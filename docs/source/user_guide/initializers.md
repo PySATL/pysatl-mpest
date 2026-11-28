@@ -139,5 +139,5 @@ weight=0.429  Exponential {'lambda_': 0.459}
 ## Что дальше
 
 - [Справочник API `initializers`](../api/initializers/index.rst) — параметры и исключения всех классов.
-- [Модуль `initializers`](../design/modules/initializers/initializers.md) — как устроен подбор старта, как написать свой способ разбиения или сопоставитель.
+- [Модуль `initializers`](../design/modules/initializers/index.md) — как устроен подбор старта, как написать свой способ разбиения или сопоставитель.
 - [Ноутбуки](notebooks.md) — смесь разных семейств, известная компонента, выбор числа компонент, сравнение способов разбиения.
