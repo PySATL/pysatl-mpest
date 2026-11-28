@@ -17,7 +17,7 @@ cluster/cluster
 | Роли `ClusterInitializer` | `Partitioner`, `ComponentEstimator`, `Matcher` и их реализации, протокол `ComponentTable` |
 | Ошибки | `InitializationError`, `ComponentEstimationError` |
 
-Всё импортируется из `pysatl_mpest.initializers`. В корне пакета лежат инициализаторы и ошибки, в подпакете `cluster/` — роли `ClusterInitializer`, они описаны на странице [«Подпакет `initializers.cluster`»](cluster/cluster.md).
+Всё импортируется из `pysatl_mpest.initializers`. В корне пакета лежат инициализаторы и ошибки, в `cluster/` — роли `ClusterInitializer`, они описаны на странице [«Модуль `initializers.cluster`»](cluster/cluster.md).
 
 Модуль зависит от `core`, `pysatl-core` и `scipy`. scikit-learn нужен только `SklearnPartitioner` и ставится extra `pysatl-mpest[sklearn]`. От `estimators` зависит один `RefiningInitializer`, обратной зависимости нет. Обращения к внутреннему устройству семейств `pysatl-core` вынесены в `core/_components.py`.
 
@@ -39,7 +39,7 @@ cluster/cluster
 
 ## `ClusterInitializer`
 
-`ClusterInitializer` строит старт в три шага: делит выборку на `k` кластеров (`Partitioner`), решает, какой кластер достаётся какому семейству (`Matcher`), и оценивает каждую компоненту по её кластеру (`ComponentEstimator`); вес компоненты — доля точек кластера. Объект не хранит состояния между вызовами, поэтому его можно вызывать многократно, в том числе из мультистарта. Устройство схемы и ролей — на странице [«Подпакет `initializers.cluster`»](cluster/cluster.md).
+`ClusterInitializer` строит старт в три шага: делит выборку на `k` кластеров (`Partitioner`), решает, какой кластер достаётся какому семейству (`Matcher`), и оценивает каждую компоненту по её кластеру (`ComponentEstimator`); вес компоненты — доля точек кластера. Объект не хранит состояния между вызовами, поэтому его можно вызывать многократно, в том числе из мультистарта. Устройство схемы и ролей — на странице [«Модуль `initializers.cluster`»](cluster/cluster.md).
 
 ## Ошибки
 
@@ -57,7 +57,7 @@ cluster/cluster
 ## Как расширить
 
 - **Инициализатор другого устройства** — наследник `Initializer` с `_initialize`. Проверки входа и результата сделает общий `initialize`, мультистарт и уточнение работают с ним без изменений.
-- **Способ разбиения, сопоставитель, оценщик компоненты** — роли `ClusterInitializer`, см. [«Подпакет `initializers.cluster`»](cluster/cluster.md).
+- **Способ разбиения, сопоставитель, оценщик компоненты** — роли `ClusterInitializer`, см. [«Модуль `initializers.cluster`»](cluster/cluster.md).
 
 ## Ограничения
 
