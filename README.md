@@ -23,7 +23,7 @@ $$f(x \mid \Psi) = \sum_{j=1}^k \omega_j f_j(x \mid \theta_j)$$
 - $\theta_j$ - the parameters of the $j$-th component
 - $\Psi = (\omega_1, \dots, \omega_k, \theta_1, \dots, \theta_k)$ - all parameters of the mixture
 
-The problem is to estimate $\Psi$ from a sample when $k$ and the families of the components are known (or guessed) and a user-provided initial approximation is given.
+The problem is to estimate $\Psi$ from a sample when $k$ and the families of the components are known (or guessed). The initial approximation is either given by the user or built from the sample by the `initializers` module.
 
 The components of a mixture are distributions of [pysatl-core](https://github.com/PySATL/pysatl-core), so the package works with any family registered there, and a mixture may consist of different families, for example Gaussian and exponential ones. The package itself is concerned with the estimation algorithms and the optimizers they use.
 
@@ -95,8 +95,60 @@ weight=0.594  {'mu': 5.984, 'sigma': 1.489}
 
 `parameters` of a component lists only its free parameters, so the fixed mean of the first component is not shown in the second fit; it stays exactly `0.0`.
 
+### Initial approximation
+
+When only the families of the components are known, `initializers` builds the starting mixture from the sample. `ClusterInitializer` partitions the sample into clusters, assigns a cluster to every family and estimates each component from its cluster; `MultiStartInitializer` repeats it and keeps the best start, and `RefiningInitializer` compares the starts after a short EM run. The components of the start follow the order of `families`.
+
+```Python
+import numpy as np
+from pysatl_core.families import ParametricFamilyRegister
+from pysatl_core.types import FamilyName
+
+from pysatl_mpest.core import MixtureModel
+from pysatl_mpest.estimators import EM
+from pysatl_mpest.estimators.iterative import StepBreakpointer
+from pysatl_mpest.initializers import ClusterInitializer, KMeansPartitioner, MultiStartInitializer, RefiningInitializer
+from pysatl_mpest.optimizers import ScipyNelderMead
+
+normal = ParametricFamilyRegister.get(FamilyName.NORMAL)
+expon = ParametricFamilyRegister.get(FamilyName.EXPONENTIAL)
+
+
+def show(mixture: MixtureModel) -> None:
+    for weight, component in zip(mixture.weights, mixture):
+        parameters = {name: round(value, 3) for name, value in component.parameters.items()}
+        print(f"weight={weight:.3f}  {component.family_name} {parameters}")
+
+
+# Two normal modes and an exponential one; only the families of the components are known.
+rng = np.random.default_rng(42)
+X = np.concatenate([rng.normal(-8, 1, 200), rng.normal(-3, 0.7, 200), rng.exponential(2, 300)])
+families = [normal, normal, expon]
+
+# The best of 10 k-means starts, each refined by 20 EM iterations.
+short_em = EM(breakpointers=[StepBreakpointer(20)], pruners=[], optimizer=ScipyNelderMead())
+initializer = RefiningInitializer(ClusterInitializer(KMeansPartitioner()), short_em)
+start = MultiStartInitializer(initializer, n_init=10).initialize(X, families, random_state=42)
+
+em = EM(breakpointers=[StepBreakpointer(100)], pruners=[], optimizer=ScipyNelderMead())
+show(em.fit(X, start))
+```
+
+Output:
+
+```
+weight=0.284  Normal {'mu': -8.043, 'sigma': 0.86}
+weight=0.287  Normal {'mu': -2.995, 'sigma': 0.724}
+weight=0.429  Exponential {'lambda_': 0.459}
+```
+
+![The sample and the mixture fitted from the start built by MultiStartInitializer](https://raw.githubusercontent.com/PySATL/pysatl-mpest/main/docs/source/user_guide/figures/readme-start.png)
+
+See the [initial approximation guide](docs/source/user_guide/initializers.md) for the partitioning methods, the multistart, fixed parameters and failed runs.
+
 ## Requirements
 - python >= 3.12, < 3.14
 - numpy
 - scipy
 - pysatl-core
+- scikit-learn (optional, only for `SklearnPartitioner`): `pip install pysatl-mpest[sklearn]`
