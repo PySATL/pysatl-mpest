@@ -23,13 +23,13 @@
           <mxGeometry height="34" width="165" x="-1" y="305" as="geometry" />
         </mxCell>
         <mxCell id="overview-c6" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=130;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;fillColor=#ffffff;" value="initializers" vertex="1">
-          <mxGeometry height="400" width="660" x="205" y="40" as="geometry" />
+          <mxGeometry height="400" width="525" x="205" y="40" as="geometry" />
         </mxCell>
         <mxCell id="jQTqObdIH_bD8SoK_e3D-1" edge="1" parent="1" source="overview-c7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;endSize=10;endArrow=open;endFill=0;strokeWidth=1.5;dashed=1;exitX=0;exitY=0.8571;exitPerimeter=0;entryX=1;entryY=0.25;entryPerimeter=0;strokeColor=#000000;" target="overview-c3">
           <mxGeometry relative="1" x="-0.0017" as="geometry"><Array as="points"><mxPoint x="195" y="166" /><mxPoint x="195" y="260" /></Array></mxGeometry>
         </mxCell>
         <mxCell id="overview-c7" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=40;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="«abstract»&lt;br&gt;&lt;i&gt;Initializer&lt;/i&gt;" vertex="1">
-          <mxGeometry height="112" width="240" x="365" y="70" as="geometry" />
+          <mxGeometry height="112" width="240" x="220" y="70" as="geometry" />
         </mxCell>
         <mxCell id="overview-c8" parent="overview-c7" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ initialize(X, families,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;random_state): MixtureModel&lt;br&gt;&lt;i&gt;# _initialize(X, families, rng):&lt;/i&gt;&lt;br&gt;&lt;i&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MixtureModel&lt;/i&gt;" vertex="1">
           <mxGeometry height="72" width="240" y="40" as="geometry" />
@@ -38,7 +38,7 @@
           <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="185" y="130" /><mxPoint x="185" y="184" /></Array></mxGeometry>
         </mxCell>
         <mxCell id="overview-c11" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="ClusterInitializer" vertex="1">
-          <mxGeometry height="173" width="220" x="445" y="245" as="geometry" />
+          <mxGeometry height="173" width="220" x="220" y="245" as="geometry" />
         </mxCell>
         <mxCell id="overview-c12" parent="overview-c11" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ partitioner: Partitioner&lt;br&gt;+ component_estimator:&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ComponentEstimator&lt;br&gt;+ matcher: Matcher&lt;br&gt;+ min_cluster_size: int | None" vertex="1">
           <mxGeometry height="93" width="220" y="30" as="geometry" />
@@ -49,11 +49,11 @@
         <mxCell id="overview-c14" parent="overview-c11" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="# _initialize(X, families,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;rng): MixtureModel" vertex="1">
           <mxGeometry height="42" width="220" y="131" as="geometry" />
         </mxCell>
-        <mxCell id="overview-e15" edge="1" parent="1" source="overview-c11" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=12;exitX=0.1818;exitY=0.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;" target="overview-c7" value="">
+        <mxCell id="overview-e15" edge="1" parent="1" source="overview-c11" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=12;exitX=0.5455;exitY=0.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;" target="overview-c7" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="overview-c16" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="MultiStartInitializer" vertex="1">
-          <mxGeometry height="122" width="175" x="680" y="245" as="geometry" />
+          <mxGeometry height="122" width="175" x="540" y="245" as="geometry" />
         </mxCell>
         <mxCell id="overview-c17" parent="overview-c16" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ initializer: Initializer&lt;br&gt;+ n_init: int" vertex="1">
           <mxGeometry height="42" width="175" y="30" as="geometry" />
@@ -64,16 +64,16 @@
         <mxCell id="overview-c19" parent="overview-c16" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="# _initialize(X, families,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;rng): MixtureModel" vertex="1">
           <mxGeometry height="42" width="175" y="80" as="geometry" />
         </mxCell>
-        <mxCell id="overview-e20" edge="1" parent="1" source="overview-c16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=12;exitX=0.3429;exitY=0.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;" target="overview-c7" value="">
-          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="740" y="222" /><mxPoint x="485" y="222" /></Array></mxGeometry>
+        <mxCell id="overview-e20" edge="1" parent="1" source="overview-c16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=12;exitX=0.1714;exitY=0.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;" target="overview-c7" value="">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="570" y="228" /><mxPoint x="340" y="228" /></Array></mxGeometry>
         </mxCell>
-        <mxCell id="overview-e21" edge="1" parent="1" source="overview-c16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=0.8571;exitY=0.0;exitPerimeter=0;entryX=0.9375;entryY=1.0;entryPerimeter=0;" target="overview-c7" value="">
+        <mxCell id="overview-e21" edge="1" parent="1" source="overview-c16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=0.8571;exitY=0.0;exitPerimeter=0;entryX=0.9167;entryY=1.0;entryPerimeter=0;" target="overview-c7" value="">
           <mxGeometry relative="1" as="geometry">
 
-          <Array as="points"><mxPoint x="830" y="198" /><mxPoint x="590" y="198" /></Array></mxGeometry>
+          <Array as="points"><mxPoint x="690" y="210" /><mxPoint x="440" y="210" /></Array></mxGeometry>
         </mxCell>
         <mxCell id="overview-c22" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="1" vertex="1">
-          <mxGeometry height="16" width="14" x="574" y="183" as="geometry" />
+          <mxGeometry height="16" width="14" x="444" y="184" as="geometry" />
         </mxCell>
         <mxCell id="overview-lg" parent="1" style="swimlane;startSize=18;html=1;fontSize=10;fontStyle=1;align=left;spacingLeft=6;fillColor=none;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;collapsible=0;fontFamily=Helvetica;fontColor=#000000;" value="Legend" vertex="1">
           <mxGeometry height="68" width="110" x="-11" y="372" as="geometry" />
@@ -97,7 +97,7 @@
           <mxGeometry height="34" width="165" x="-1" y="72" as="geometry" />
         </mxCell>
         <mxCell id="overview-RefiningInitializer" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="RefiningInitializer" vertex="1">
-          <mxGeometry height="136" width="210" x="650" y="50" as="geometry" />
+          <mxGeometry height="136" width="210" x="505" y="50" as="geometry" />
         </mxCell>
         <mxCell id="overview-RefiningInitializer-f" parent="overview-RefiningInitializer" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ initializer: Initializer&lt;br&gt;+ estimator: BaseEstimator&lt;br&gt;+ fit_kwargs: dict[str, Any]" vertex="1">
           <mxGeometry height="56" width="210" y="30" as="geometry" />
@@ -115,10 +115,10 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="overview-agg-RefiningInitializer-m" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="1" vertex="1">
-          <mxGeometry height="16" width="14" x="609" y="132" as="geometry" />
+          <mxGeometry height="16" width="14" x="464" y="133" as="geometry" />
         </mxCell>
         <mxCell id="overview-dep-RefiningInitializer" edge="1" parent="1" source="overview-RefiningInitializer" target="overview-BaseEstimator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" value="">
-          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="755" y="28" /><mxPoint x="190" y="28" /><mxPoint x="190" y="89" /></Array></mxGeometry>
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="610" y="28" /><mxPoint x="190" y="28" /><mxPoint x="190" y="89" /></Array></mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
