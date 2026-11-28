@@ -8,7 +8,7 @@
 core/core
 optimizers/optimizers
 estimators/index
-initializers/initializers
+initializers/index
 structure_selection/structure_selection
 ```
 
@@ -20,7 +20,7 @@ structure_selection/structure_selection
 | [`optimizers`](optimizers/optimizers.md) | Численные оптимизаторы для M-шага | Готово |
 | [`estimators`](estimators/index.md) | Готовые оценщики `EM`, `ECM`, `ECME` | Готово |
 | [`estimators.iterative`](estimators/iterative/iterative.md) | Итерационный конвейер: шаги, критерии остановки, удаление компонент, история | Готово |
-| [`initializers`](initializers/initializers.md) | Подбор начальных параметров по выборке | Готово |
+| [`initializers`](initializers/index.md) | Подбор начальных параметров по выборке | Готово |
 | [`estimators.direct`](estimators/direct/direct.md) | Неитерационные оценщики | Запланировано |
 | [`structure_selection`](structure_selection/structure_selection.md) | Выбор числа компонент и их семейств | Запланировано |
 
