@@ -14,6 +14,7 @@ Key modules include:
 - `core`: Provides the main `MixtureModel` class.
 - `estimators`: Provides the EM, ECM and ECME estimators and the iterative pipeline they are built on.
 - `optimizers`: Provides the numerical optimizers used by the maximization step.
+- `initializers`: Builds a starting mixture from a sample and the families of its components.
 """
 
 __author__ = "Danil Totmyanin"
