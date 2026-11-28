@@ -6,9 +6,12 @@
 poetry run make -C docs html                      # сборка, как в CI
 PYSATL_DOCS_NB_EXECUTION=off poetry run make -C docs html   # без исполнения ноутбуков
 poetry run python docs/tools/export_diagrams.py   # PNG из всех листов .drawio
+poetry run python docs/tools/make_figures.py      # картинки README и руководства вне ноутбуков
 ```
 
 Ноутбуки каталога `notebooks/` подключены символической ссылкой `source/notebooks` и при сборке исполняются расширением `myst-nb`: страницы получают свежие графики, а ошибка в ноутбуке останавливает сборку. С переменной `PYSATL_DOCS_NB_EXECUTION=off` ноутбуки не исполняются, и страницы показывают только выводы, сохранённые в файле (в репозитории их нет: `nbstripout` вырезает их при коммите), — для быстрой сборки при правке текста.
+
+Картинки `README.md` и руководства, которые не строят ноутбуки, строит `tools/make_figures.py` в `source/user_guide/figures/`: пример меняется — скрипт перезапускается, PNG коммитится вместе с правкой.
 
 Вне Sphinx лежат исходные материалы: `review/` — обзор литературы, `requirements_dashboard.html` и `usecases_dashboard.html` — дашборды требований и сценариев.
 
