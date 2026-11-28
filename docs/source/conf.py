@@ -26,7 +26,7 @@ extensions = [
     "sphinx.ext.napoleon",
     "sphinx.ext.viewcode",
     "sphinx.ext.intersphinx",
-    "myst_parser",
+    "myst_nb",
     "sphinx.ext.mathjax",
     "sphinxcontrib.mermaid",
     "sphinx.ext.autosummary",
@@ -49,7 +49,7 @@ napoleon_custom_sections = [
 autosummary_generate = True
 add_module_names = False
 templates_path = ["_templates"]
-exclude_patterns = []
+exclude_patterns = ["**/.ipynb_checkpoints"]
 
 # -- Myst Parser config --
 
@@ -57,6 +57,14 @@ myst_enable_extensions = [
     "dollarmath",
     "amsmath",
 ]
+
+# -- MyST-NB: the notebooks of notebooks/ (linked as source/notebooks) are executed during the build --
+
+# PYSATL_DOCS_NB_EXECUTION=off builds the notebook pages without running them, for quick local builds.
+nb_execution_mode = os.environ.get("PYSATL_DOCS_NB_EXECUTION", "force")
+nb_execution_raise_on_error = True
+# Seconds per cell, the default of nbmake that runs the same notebooks in CI.
+nb_execution_timeout = 300
 
 # -- Bibliography and math --
 
