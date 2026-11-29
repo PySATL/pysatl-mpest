@@ -503,7 +503,7 @@ class MixtureModel:
             raise ValueError(f"Components number ({n_components}) must be equal to weights number ({len(weights)}).")
 
         if np.any(weights < 0):
-            raise ValueError("Weights must be positive.")
+            raise ValueError("Weights must be non-negative.")
 
         if not np.isclose(np.sum(weights), 1.0):
             raise ValueError(f"Sum of the weights must be equal 1, but it equal {np.sum(weights)}.")
