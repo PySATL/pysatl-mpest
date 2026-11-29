@@ -95,11 +95,7 @@ class Pipeline(BaseEstimator):
     def fit(self, X: ArrayLike, mixture: MixtureModel) -> MixtureModel:
         """Fit mixture model parameters using the iterative pipeline.
 
-        Before the first iteration the starting mixture is checked on the sample. Three violations
-        are detected, in this order: sample points not covered by any component (log-density ``-inf``),
-        sample points where the log-density is ``NaN`` or ``+inf``, and components with zero weight
-        according to ``pysatl_mpest.core._validation.zero_weight_components``. A single exception is
-        raised for the first violation found; the later checks are not performed. A rejected start runs
+        Before the first iteration the starting mixture is checked on the sample; a rejected start runs
         no step and writes no history.
 
         Pruned components are immediately removed from responsibilities and notified
@@ -120,16 +116,10 @@ class Pipeline(BaseEstimator):
         Raises
         ------
         ValueError
-            If the starting mixture does not cover a sample point, its log-density is ``NaN`` or
-            ``+inf`` at a sample point, or a component has zero weight. The messages are
-            ``"{m} of {n} sample points are not covered by any component of the starting mixture,
-            for example {examples}."``,
-            ``"The log-density of the starting mixture is NaN or +inf at {m} of {n} sample points,
-            for example {examples}."``,
-            ``"The starting mixture has components with zero weight, which EM never updates: {j1}, {j2},
-            ..."``, where ``m`` is the number of such points, ``n`` the size of the sample and ``examples``
-            the values of at most the first three such points, separated by ``", "``.
-            Also if a maximization block requests an unknown or fixed parameter.
+            If the starting mixture does not cover a sample point, has a ``NaN`` or ``+inf``
+            log-density at a sample point, or has a zero-weight component (checked in this order, the
+            first violation is reported), or if a maximization block requests an unknown or fixed
+            parameter.
         IndexError
             If a block's component index is out of bounds.
         NotImplementedError
