@@ -82,6 +82,11 @@ git commit -m "feat(auth): implement user authentication"
 
 Try to divide commits into atomic and independent parts. That is, do not add unrelated changes to the code in one commit.
 
+#### Private Helpers
+
+- A private helper that does not need the state of an object is a module-level function `_name`, not a method or a `@staticmethod`. A method is used only when it needs `self`.
+- Place such functions after the class that uses them, so that the module reads from the public API down. Place a function before the class only when it is needed at import time: in the class body, in a decorator, in a default value or in a registration at module level.
+
 
 
 ### 5. Push Changes to Your Fork
