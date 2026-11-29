@@ -14,12 +14,9 @@ __license__ = "SPDX-License-Identifier: MIT"
 import numpy as np
 from numpy.typing import ArrayLike
 
-from ....core._numerics import NUMERICAL_TOLERANCE
+from ....core._numerics import RELATIVE_WIDTH_TOLERANCE
 from ....typings import MultivariateFloatArray
 from ...exceptions import InitializationError
-
-RELATIVE_WIDTH_TOLERANCE = 1e-6
-"""Fraction of the sample spread at or below which the interquartile width of a component counts as degenerate."""
 
 
 def validate_partition(H: ArrayLike, n: int, k: int) -> MultivariateFloatArray:
@@ -111,14 +108,3 @@ def component_is_wide_enough(width: float, scale: float) -> bool:
     """
 
     return width > RELATIVE_WIDTH_TOLERANCE * scale
-
-
-def exceeds_m_step_tolerance(value: float) -> bool:
-    """Whether ``value`` exceeds the absolute M-step tolerance (strict).
-
-    Temporary check until the M-step gets a relative tolerance (issue #51): M-step strategies only
-    update a parameter when the quantity is above ``NUMERICAL_TOLERANCE``, so a start at or below the
-    threshold would stay stuck.
-    """
-
-    return value > NUMERICAL_TOLERANCE

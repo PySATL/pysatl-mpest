@@ -35,13 +35,6 @@ def expon() -> ParametricFamily:
     return family(FamilyName.EXPONENTIAL)
 
 
-@pytest.fixture
-def uniform() -> ParametricFamily:
-    """The continuous uniform family without a view."""
-
-    return family(FamilyName.CONTINUOUS_UNIFORM)
-
-
 def univariate(values: list[float]) -> UnivariateFloatArray:
     """One-dimensional ``float64`` array from literal values."""
 
@@ -170,12 +163,19 @@ class TestEstimated:
         assert result.component is not None
         assert _components.free_parameters(result.component)["lambda_"] == pytest.approx(10.0, rel=1e-12)
 
-    # Temporary until the M-step tolerance becomes relative (issue #51).
-    def test_m_step_tolerance_does_not_apply_to_uniform(self, uniform: ParametricFamily) -> None:
-        X = 1e-10 * np.array([0.0, 1, 2, 10, 11, 12], dtype=np.float64)
+    @pytest.mark.parametrize(
+        ("make_family", "factor"),
+        [
+            pytest.param(lambda: family(FamilyName.NORMAL), 1e-5, id="normal"),
+            pytest.param(lambda: family(FamilyName.EXPONENTIAL), 1e-10, id="exponential"),
+            pytest.param(lambda: family(FamilyName.CONTINUOUS_UNIFORM), 1e-10, id="uniform"),
+        ],
+    )
+    def test_small_scale_cluster_is_estimated(self, make_family: Callable[[], ParametricFamily], factor: float) -> None:
+        X = factor * np.array([0.0, 1, 2, 10, 11, 12], dtype=np.float64)
         h = univariate([1.0, 1.0, 1.0, 0.0, 0.0, 0.0])
 
-        result = evaluate_with_mle(X, h, uniform)
+        result = evaluate_with_mle(X, h, make_family())
 
         assert_estimated(result)
 
@@ -291,29 +291,6 @@ class TestNotEstimated:
         result = evaluate_with_mle(X, h, make_family(), scale)
 
         assert not_estimated_reason(result).startswith("the interquartile width of the component ")
-
-    # Temporary until the M-step tolerance becomes relative (issue #51).
-    @pytest.mark.parametrize(
-        ("make_family", "factor", "quantity"),
-        [
-            pytest.param(lambda: family(FamilyName.NORMAL), 1e-5, "variance", id="normal"),
-            pytest.param(lambda: family(FamilyName.EXPONENTIAL), 1e-10, "mean", id="exponential"),
-        ],
-    )
-    def test_parameter_below_m_step_tolerance_is_rejected(
-        self,
-        make_family: Callable[[], ParametricFamily],
-        factor: float,
-        quantity: str,
-    ) -> None:
-        X = factor * np.array([0.0, 1, 2, 10, 11, 12], dtype=np.float64)
-        h = univariate([1.0, 1.0, 1.0, 0.0, 0.0, 0.0])
-
-        result = evaluate_with_mle(X, h, make_family())
-
-        reason = not_estimated_reason(result)
-        assert reason.startswith(f"the {quantity} of the component ")
-        assert reason.endswith("rescale the data.")
 
     def test_zero_cluster_mean_gives_non_finite_estimate_without_warnings(self, expon: ParametricFamily) -> None:
         X = univariate([-1.0, 1.0, 5.0])

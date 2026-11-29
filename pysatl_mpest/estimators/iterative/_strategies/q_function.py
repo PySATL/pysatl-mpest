@@ -18,7 +18,7 @@ from pysatl_core.families import ParametricFamilyDistribution
 from pysatl_core.types import FamilyName
 
 from ....core import _components
-from ....core._numerics import NUMERICAL_TOLERANCE
+from ....core._numerics import EXPONENTIAL_IQR, NORMAL_IQR, NUMERICAL_TOLERANCE, RELATIVE_WIDTH_TOLERANCE
 from ....optimizers import Optimizer
 from ..pipeline_state import PipelineState
 from ..steps import OptimizationBlock
@@ -72,7 +72,10 @@ def _exponential_rate(
 ) -> tuple[int, dict[str, float]]:
     """Analytical Q-function maximizer for Exponential distribution in rate parametrization.
 
-    If total responsibility or the weighted mean is <= NUMERICAL_TOLERANCE, parameter is unchanged.
+    ``lambda_`` is bounded above so that the interquartile width of the component is at least
+    ``RELATIVE_WIDTH_TOLERANCE * std(X)``; a larger estimate is lowered to the bound. If no
+    admissible value exists (a sample without spread and a non-positive weighted mean), ``lambda_``
+    is kept. A component whose total responsibility is at most NUMERICAL_TOLERANCE is not updated.
     """
 
     if state.H is None:
@@ -92,14 +95,18 @@ def _exponential_rate(
 
     # Update lambda (rate) if it's in the optimization block
     if "lambda_" in params_to_optimize:
-        weighted_sum_X = np.dot(H_j, X)
-        denominator = weighted_sum_X / N_j
+        weighted_mean = float(np.dot(H_j, X) / N_j)
+        sample_spread = float(np.std(X))
 
-        if denominator > NUMERICAL_TOLERANCE:
-            new_params["lambda_"] = float(1.0 / denominator)
+        rate = 1.0 / weighted_mean if weighted_mean > 0 else np.inf
+        upper_bound = EXPONENTIAL_IQR / (RELATIVE_WIDTH_TOLERANCE * sample_spread) if sample_spread > 0 else np.inf
+        lambda_j = min(rate, upper_bound)
+
+        if np.isfinite(lambda_j):
+            new_params["lambda_"] = float(lambda_j)
         else:
-            # If the weighted average is too close to zero,
-            # leave rate unchanged to avoid infinity.
+            # On a sample without spread and with a non-positive weighted mean
+            # there is no admissible maximum: keep the current rate.
             new_params["lambda_"] = _components.free_parameters(component)["lambda_"]
 
     return block.component_id, new_params
@@ -115,8 +122,10 @@ def _normal_mean_std(
 ) -> tuple[int, dict[str, float]]:
     """Analytical Q-function maximizer for Normal distribution in meanStd parametrization.
 
-    If total responsibility is <= NUMERICAL_TOLERANCE, parameters are unchanged.
-    If weighted variance is <= NUMERICAL_TOLERANCE, sigma is left unchanged.
+    ``sigma`` is bounded below so that the interquartile width of the component is at least
+    ``RELATIVE_WIDTH_TOLERANCE * std(X)``; a narrower estimate is raised to the bound. If no
+    admissible value exists (a sample without spread and zero weighted variance), ``sigma`` is kept.
+    A component whose total responsibility is at most NUMERICAL_TOLERANCE is not updated.
     """
 
     if state.H is None:
@@ -151,11 +160,14 @@ def _normal_mean_std(
 
         new_variance = weighted_sum_sq_diff / N_j
 
-        if new_variance > NUMERICAL_TOLERANCE:
-            new_params["sigma"] = float(np.sqrt(new_variance))
+        sample_spread = float(np.std(X))
+        sigma_j = max(float(np.sqrt(new_variance)), RELATIVE_WIDTH_TOLERANCE * sample_spread / NORMAL_IQR)
+
+        if sigma_j > 0:
+            new_params["sigma"] = float(sigma_j)
         else:
-            # If variance is too small, it can lead to instability.
-            # Keep the old sigma to prevent it from collapsing to zero.
+            # On a sample without spread and with zero weighted variance there is no
+            # admissible maximum: keep the current sigma.
             new_params["sigma"] = current["sigma"]
 
     return block.component_id, new_params
@@ -175,10 +187,11 @@ q_function_strategy = FamilyDispatch(
 Selects the implementation by the family and parametrization of the component.
 Analytical solutions are registered for the ``Normal`` family with the
 ``meanStd`` parametrization and the ``Exponential`` family with the ``rate``
-parametrization. For any other pair the parameters requested in ``block`` are
-maximized numerically by ``optimizer`` over the expected complete-data
-log-likelihood; points violating parametrization constraints are rejected
-with an infinite target value.
+parametrization. The analytical updates keep the interquartile width of the
+component at least ``RELATIVE_WIDTH_TOLERANCE * std(X)``. For any other pair the
+parameters requested in ``block`` are maximized numerically by ``optimizer``
+over the expected complete-data log-likelihood; points violating parametrization
+constraints are rejected with an infinite target value.
 
 Parameters
 ----------

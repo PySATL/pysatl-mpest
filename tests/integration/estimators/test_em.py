@@ -81,6 +81,24 @@ class TestFitting:
         assert parameters(start) == parameters_before
         assert_allclose(start.weights, weights_before)
 
+    def test_estimates_do_not_depend_on_the_units_of_the_data(
+        self, X: NDArray[np.float64], start: MixtureModel
+    ) -> None:
+        scale = 1e-5
+        scaled_start = MixtureModel(
+            [normal(1e-5, 2e-5), normal(4e-5, 2e-5)],
+            weights=[0.5, 0.5],
+        )
+
+        fitted = em_for(200).fit(X, start)
+        scaled_fitted = em_for(200).fit(X * scale, scaled_start)
+
+        mu, sigma, weights = fitted_arrays(fitted)
+        scaled_mu, scaled_sigma, scaled_weights = fitted_arrays(scaled_fitted)
+        assert_allclose(scaled_mu / scale, mu, rtol=1e-6)
+        assert_allclose(scaled_sigma / scale, sigma, rtol=1e-6)
+        assert_allclose(scaled_weights, weights, rtol=1e-6)
+
 
 class TestStartValidation:
     def test_rejects_exponential_components_that_do_not_cover_negative_points(self) -> None:
