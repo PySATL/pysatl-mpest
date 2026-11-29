@@ -6,7 +6,7 @@ __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
 __license__ = "SPDX-License-Identifier: MIT"
 
-from .component_estimators import ComponentEstimator, MLEComponentEstimator
+from .component_estimators import ComponentEstimator, MLEComponentEstimator, MomentsComponentEstimator
 from .matchers import HungarianMatcher, IdentityMatcher, Matcher
 from .partitioners import (
     KMeansPartitioner,
@@ -25,6 +25,7 @@ __all__ = [
     "KMeansPartitioner",
     "MLEComponentEstimator",
     "Matcher",
+    "MomentsComponentEstimator",
     "Partitioner",
     "QuantilePartitioner",
     "RandomCentersPartitioner",
