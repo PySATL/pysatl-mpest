@@ -126,9 +126,8 @@ class Pipeline(BaseEstimator):
             for example {examples}."``,
             ``"The log-density of the starting mixture is NaN or +inf at {m} of {n} sample points,
             for example {examples}."``,
-            ``"Component {j} of the starting mixture has zero weight: EM never updates it."`` and
-            ``"Components {j1}, {j2}, ... of the starting mixture have zero weight: EM never updates
-            them."``, where ``m`` is the number of such points, ``n`` the size of the sample and ``examples``
+            ``"The starting mixture has components with zero weight, which EM never updates: {j1}, {j2},
+            ..."``, where ``m`` is the number of such points, ``n`` the size of the sample and ``examples``
             the values of at most the first three such points, separated by ``", "``.
             Also if a maximization block requests an unknown or fixed parameter.
         IndexError
@@ -242,11 +241,9 @@ def _validate_start(mixture: MixtureModel, X: UnivariateFloatArray) -> None:
         )
 
     zero_weight = zero_weight_components(mixture)
-    if len(zero_weight) == 1:
-        raise ValueError(f"Component {zero_weight[0]} of the starting mixture has zero weight: EM never updates it.")
-    if len(zero_weight) > 1:
+    if len(zero_weight) != 0:
         indices = ", ".join(str(int(j)) for j in zero_weight)
-        raise ValueError(f"Components {indices} of the starting mixture have zero weight: EM never updates them.")
+        raise ValueError(f"The starting mixture has components with zero weight, which EM never updates: {indices}.")
 
 
 def _point_examples(X: UnivariateFloatArray, indices: UnivariateIntArray) -> str:

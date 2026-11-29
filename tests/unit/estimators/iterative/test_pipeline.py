@@ -570,32 +570,20 @@ class TestStartValidation:
         ):
             pipeline.fit(X, mixture)
 
-    def test_rejects_one_zero_weight_component_in_the_singular(self) -> None:
-        mixture = scripted_lpdf_mixture(
-            [-1.0, -1.0],
-            [-1.0, -1.0],
-            weights=[1.0, 0.0],
-        )
+    @pytest.mark.parametrize(
+        ("weights", "indices"),
+        [
+            pytest.param([1.0, 0.0], "1", id="one-component"),
+            pytest.param([0.0, 1.0, 0.0], "0, 2", id="several-components-in-ascending-order"),
+        ],
+    )
+    def test_rejects_zero_weight_components_with_their_indices(self, weights: list[float], indices: str) -> None:
+        mixture = scripted_lpdf_mixture(*([[-1.0, -1.0]] * len(weights)), weights=weights)
         pipeline = Pipeline([MockSingleStep()], [StopOnCheck(call_number=1)])
 
         with pytest.raises(
             ValueError,
-            match=r"^Component 1 of the starting mixture has zero weight: EM never updates it\.$",
-        ):
-            pipeline.fit(np.array([0.0, 1.0]), mixture)
-
-    def test_rejects_several_zero_weight_components_in_the_plural_in_ascending_order(self) -> None:
-        mixture = scripted_lpdf_mixture(
-            [-1.0, -1.0],
-            [-1.0, -1.0],
-            [-1.0, -1.0],
-            weights=[0.0, 1.0, 0.0],
-        )
-        pipeline = Pipeline([MockSingleStep()], [StopOnCheck(call_number=1)])
-
-        with pytest.raises(
-            ValueError,
-            match=r"^Components 0, 2 of the starting mixture have zero weight: EM never updates them\.$",
+            match=rf"^The starting mixture has components with zero weight, which EM never updates: {indices}\.$",
         ):
             pipeline.fit(np.array([0.0, 1.0]), mixture)
 
