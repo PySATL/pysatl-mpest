@@ -21,43 +21,6 @@ from ._sampling import DeterministicSampling
 _SAMPLING = DeterministicSampling()
 
 
-def _normalize_log_weights(log_weights: ArrayLike, n_components: int) -> UnivariateFloatArray:
-    """Copy log-weights and normalize them via log-softmax.
-
-    Parameters
-    ----------
-    log_weights : ArrayLike
-        Logarithmic component weights; they are normalized, so they need not sum to one in log space.
-    n_components : int
-        Expected number of weights.
-
-    Returns
-    -------
-    UnivariateFloatArray
-        A read-only normalized log-weights array of length ``n_components``.
-
-    Raises
-    ------
-    ValueError
-        If the length differs from ``n_components`` or the values cannot be normalized
-        (all ``-inf``, ``NaN`` or ``+inf``).
-    """
-
-    new_log_weights = np.array(log_weights, dtype=np.float64)
-
-    if len(new_log_weights) != n_components:
-        raise ValueError(
-            f"The length of the new log-weights vector ({len(new_log_weights)}) "
-            f"does not match the number of components ({n_components})."
-        )
-    if not np.isfinite(logsumexp(new_log_weights)):
-        raise ValueError("The log-weights must be normalizable: at least one finite value and no NaN or +inf.")
-
-    normalized = log_softmax(new_log_weights)
-    normalized.flags.writeable = False
-    return normalized
-
-
 class MixtureModel:
     """Represents a finite mixture of continuous probability distributions.
 
@@ -515,3 +478,40 @@ class MixtureModel:
             pairs = [(_components.component_key(comp), float(w)) for comp, w in zip(self.components, self.weights)]
             self._sorted_pairs_cache = sorted(pairs)
         return self._sorted_pairs_cache
+
+
+def _normalize_log_weights(log_weights: ArrayLike, n_components: int) -> UnivariateFloatArray:
+    """Copy log-weights and normalize them via log-softmax.
+
+    Parameters
+    ----------
+    log_weights : ArrayLike
+        Logarithmic component weights; they are normalized, so they need not sum to one in log space.
+    n_components : int
+        Expected number of weights.
+
+    Returns
+    -------
+    UnivariateFloatArray
+        A read-only normalized log-weights array of length ``n_components``.
+
+    Raises
+    ------
+    ValueError
+        If the length differs from ``n_components`` or the values cannot be normalized
+        (all ``-inf``, ``NaN`` or ``+inf``).
+    """
+
+    new_log_weights = np.array(log_weights, dtype=np.float64)
+
+    if len(new_log_weights) != n_components:
+        raise ValueError(
+            f"The length of the new log-weights vector ({len(new_log_weights)}) "
+            f"does not match the number of components ({n_components})."
+        )
+    if not np.isfinite(logsumexp(new_log_weights)):
+        raise ValueError("The log-weights must be normalizable: at least one finite value and no NaN or +inf.")
+
+    normalized = log_softmax(new_log_weights)
+    normalized.flags.writeable = False
+    return normalized
