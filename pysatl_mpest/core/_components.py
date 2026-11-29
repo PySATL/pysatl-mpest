@@ -45,6 +45,24 @@ def ppf(component: ParametricFamilyDistribution, q: ArrayLike) -> np.float64 | F
     return _evaluate(component, CharacteristicName.PPF, q)
 
 
+def interquartile_width(component: ParametricFamilyDistribution) -> float:
+    """Interquartile width ``ppf(0.75) - ppf(0.25)`` of a component.
+
+    Parameters
+    ----------
+    component : ParametricFamilyDistribution
+        The component.
+
+    Returns
+    -------
+    float
+        The difference of the upper and the lower quartile, as computed; ``NaN`` is not replaced.
+    """
+
+    lower, upper = np.asarray(ppf(component, (0.25, 0.75)))
+    return float(upper - lower)
+
+
 def free_parameters(component: ParametricFamilyDistribution) -> dict[str, float]:
     """Free (optimizable) parameters of a component in its current parametrization."""
 

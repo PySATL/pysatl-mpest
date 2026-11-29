@@ -109,3 +109,15 @@ def test_ppf_returns_a_scalar_for_a_scalar_probability() -> None:
 
     assert_is_scalar_type(result)
     assert result == 0.25  # noqa: PLR2004
+
+
+def test_interquartile_width_is_the_difference_of_the_quartiles_as_a_float() -> None:
+    component, stub = component_returning(np.array([1.0, 3.5]))
+
+    result = cc.interquartile_width(component)
+
+    assert stub.received_name == CharacteristicName.PPF
+    assert stub.received_data is not None
+    np.testing.assert_array_equal(stub.received_data, [0.25, 0.75])
+    assert type(result) is float
+    assert result == 2.5  # noqa: PLR2004
