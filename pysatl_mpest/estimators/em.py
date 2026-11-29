@@ -99,8 +99,7 @@ class EM(BaseEstimator):
         Raises
         ------
         ValueError
-            If the starting mixture does not cover a sample point, its log-density is NaN or +inf
-            at a sample point, or a component has zero weight; see
+            If the starting mixture is invalid for the sample; see
             :meth:`Pipeline.fit <pysatl_mpest.estimators.iterative.Pipeline.fit>`.
         """
 
