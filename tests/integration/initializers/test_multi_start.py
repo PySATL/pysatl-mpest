@@ -7,6 +7,7 @@ __license__ = "SPDX-License-Identifier: MIT"
 import re
 import warnings
 from collections.abc import Callable, Sequence
+from typing import Any
 
 import numpy as np
 import pytest
@@ -542,6 +543,18 @@ class TestRefinedRuns:
 
         with pytest.raises(ValueError, match="^Invalid parameter_groups"):
             MultiStartInitializer(refined, 3).initialize(X, families, random_state=42)
+
+    @pytest.mark.filterwarnings("error")
+    def test_wrong_fit_kwargs_result_interrupts_multistart(self) -> None:
+        def wrong_fit_kwargs(families: Sequence[ParametricFamily]) -> Any:
+            return [("parameter_groups", {})]
+
+        refined = RefiningInitializer(ClusterInitializer(KMeansPartitioner()), make_ecm3(), fit_kwargs=wrong_fit_kwargs)
+
+        with pytest.raises(TypeError, match=r"^fit_kwargs must return a mapping, got list\.$") as exc_info:
+            MultiStartInitializer(refined, 3).initialize(example_sample(), example_families(), random_state=42)
+
+        assert str(exc_info.value) == "fit_kwargs must return a mapping, got list."
 
     @pytest.mark.filterwarnings(r"ignore:\d+ of \d+ runs failed:RuntimeWarning")
     @pytest.mark.filterwarnings("error")
