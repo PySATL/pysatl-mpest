@@ -3,8 +3,9 @@
 The formulas live in the shared :class:`~pysatl_mpest.core._dispatch.FamilyDispatch` registry keyed by the pair
 ``(family name, parametrization name)``. The key is built from the family by
 :func:`~pysatl_mpest.core._dispatch.family_dispatch_key`, because a component does not exist yet when the initial
-mixture is being built, and the registry has no default implementation. They are registered by calling the function
-returned by ``register`` instead of using it as a decorator, because ``mutmut`` does not mutate decorated functions.
+mixture is being built, and the registry has no default implementation. The formulas are registered by calling the
+function returned by ``register`` instead of using it as a decorator, because ``mutmut`` does not mutate decorated
+functions.
 """
 
 __author__ = "Danil Totmyanin"

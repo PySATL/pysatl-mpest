@@ -254,38 +254,41 @@
         <mxCell id="strategy-members0" value="QFUNCTION&lt;br&gt;OBSERVED_DATA_LIKELIHOOD&lt;br&gt;MOMENTS" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="strategy">
           <mxGeometry x="0" y="40" width="250" height="55" as="geometry" />
         </mxCell>
-        <mxCell id="dispatch" value="FamilyDispatch" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="25" y="496" width="270" height="133" as="geometry" />
+        <mxCell id="dispatch" value="StrategyDispatch" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="25" y="496" width="270" height="92" as="geometry" />
         </mxCell>
-        <mxCell id="dispatch-members0" value="+ registry: Mapping" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="dispatch">
-          <mxGeometry x="0" y="30" width="270" height="25" as="geometry" />
+        <mxCell id="dispatch-members1" value="+ __call__(component, state, block,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;optimizer)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="dispatch">
+          <mxGeometry x="0" y="30" width="270" height="62" as="geometry" />
         </mxCell>
-        <mxCell id="dispatch-sep1" value="" style="line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;" vertex="1" parent="dispatch">
-          <mxGeometry x="0" y="55" width="270" height="8" as="geometry" />
-        </mxCell>
-        <mxCell id="dispatch-members1" value="+ register(family, parametrization)&lt;br&gt;+ dispatch(component)&lt;br&gt;+ __call__(component, state, block,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;optimizer)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="dispatch">
-          <mxGeometry x="0" y="63" width="270" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="inst-0" value="&lt;u&gt;q_function_strategy:&lt;br&gt;FamilyDispatch&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
+        <mxCell id="inst-0" value="&lt;u&gt;q_function_strategy:&lt;br&gt;StrategyDispatch&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
           <mxGeometry x="330" y="496" width="270" height="42" as="geometry" />
         </mxCell>
-        <mxCell id="e-inst-0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.158;entryPerimeter=0;" edge="1" parent="1" source="inst-0" target="dispatch">
+        <mxCell id="e-inst-0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.228;entryPerimeter=0;" edge="1" parent="1" source="inst-0" target="dispatch">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="inst-1" value="&lt;u&gt;observed_data_likelihood_strategy:&lt;br&gt;FamilyDispatch&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
+        <mxCell id="inst-2" value="&lt;u&gt;moments_strategy:&lt;br&gt;StrategyDispatch&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
           <mxGeometry x="330" y="548" width="270" height="42" as="geometry" />
         </mxCell>
-        <mxCell id="e-inst-1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.549;entryPerimeter=0;" edge="1" parent="1" source="inst-1" target="dispatch">
+        <mxCell id="e-inst-2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.793;entryPerimeter=0;" edge="1" parent="1" source="inst-2" target="dispatch">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="inst-2" value="&lt;u&gt;moments_strategy:&lt;br&gt;FamilyDispatch&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="330" y="600" width="270" height="42" as="geometry" />
+        <mxCell id="core-dispatch" value="core::FamilyDispatch" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="300" width="260" height="118" as="geometry" />
         </mxCell>
-        <mxCell id="e-inst-2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.94;entryPerimeter=0;" edge="1" parent="1" source="inst-2" target="dispatch">
+        <mxCell id="core-dispatch-members0" value="+ registry: Mapping" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="core-dispatch">
+          <mxGeometry x="0" y="30" width="260" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="core-dispatch-sep1" value="" style="line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;" vertex="1" parent="core-dispatch">
+          <mxGeometry x="0" y="55" width="260" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="core-dispatch-members1" value="+ register(family, parametrization)&lt;br&gt;+ supports(argument)&lt;br&gt;+ dispatch(argument)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="core-dispatch">
+          <mxGeometry x="0" y="63" width="260" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dispatch-core" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;exitX=0.426;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="dispatch" target="core-dispatch">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="strategies" value="_strategies" style="shape=umlFrame;whiteSpace=wrap;html=1;width=110;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;fillColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="10" y="456" width="610" height="211" as="geometry" />
+          <mxGeometry x="10" y="456" width="610" height="150" as="geometry" />
         </mxCell>
         <mxCell id="e-m-block" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0.621;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="m" target="block">
           <mxGeometry x="0.7" relative="1" as="geometry">
