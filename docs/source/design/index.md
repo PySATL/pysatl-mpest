@@ -58,6 +58,6 @@ modules/index
 | Критерии остановки (`StepBreakpointer`, `LikelihoodBreakpointer`) | [`estimators.iterative`](modules/estimators/iterative/iterative.md) | Готово |
 | Удаление компонент с малым весом (`PriorThresholdPruner`) | [`estimators.iterative`](modules/estimators/iterative/iterative.md) | Готово |
 | Численные оптимизаторы (`ScipyNelderMead`, `ScipyPowell`) | [`optimizers`](modules/optimizers/optimizers.md) | Готово |
-| Подбор начального приближения | [`initializers`](modules/initializers/initializers.md) | Готово |
+| Подбор начального приближения | [`initializers`](modules/initializers/index.md) | Готово |
 | Прямые (неитеративные) методы оценки | [`estimators.direct`](modules/estimators/direct/direct.md) | Запланировано |
 | Выбор структуры смеси (число компонент и семейства) | [`structure_selection`](modules/structure_selection/structure_selection.md) | Запланировано |
