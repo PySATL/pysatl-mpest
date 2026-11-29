@@ -31,7 +31,10 @@ from tests.helpers.estimator_data import (
     fitted_arrays,
     normal,
     parameters,
+    sample_with_atom,
     stray_start,
+    uniform,
+    width_bound,
 )
 from tests.helpers.families import family
 from tests.helpers.reference_em import reference_em
@@ -154,6 +157,14 @@ class TestNumericalOptimization:
         assert numerical_params[0]["var"] == pytest.approx(analytical_params[0]["sigma"] ** 2, rel=5e-3)
         assert numerical_params[1] == pytest.approx(analytical_params[1], rel=5e-3)
         assert_allclose(numerical.weights, analytical.weights, atol=5e-3)
+
+    def test_keeps_a_uniform_component_on_an_atom_not_narrower_than_the_width_bound(self) -> None:
+        X = sample_with_atom()
+        start = MixtureModel([normal(0.0, 1.0), uniform(4.0, 6.0)], weights=[0.5, 0.5])
+
+        fitted = em_for(5).fit(X, start)
+
+        assert cc.interquartile_width(fitted[1]) >= width_bound(X)
 
 
 class TestPruning:
