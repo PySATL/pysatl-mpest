@@ -13,13 +13,13 @@ cluster/cluster
 
 | Группа | Классы |
 | --- | --- |
-| Инициализаторы | `Initializer` (абстрактный), `ClusterInitializer`, `MultiStartInitializer`, `RefiningInitializer` |
+| Инициализаторы | `Initializer` (абстрактный), `ClusterInitializer`, `MultiStartInitializer`, `RefiningInitializer`, `MultiStartRefiningInitializer` |
 | Роли `ClusterInitializer` | `Partitioner`, `ComponentEstimator`, `Matcher` и их реализации, протокол `ComponentTable` |
 | Ошибки | `InitializationError`, `ComponentEstimationError` |
 
 Всё импортируется из `pysatl_mpest.initializers`. В корне пакета лежат инициализаторы и ошибки, в `cluster/` — роли `ClusterInitializer`, они описаны на странице [«Модуль `initializers.cluster`»](cluster/cluster.md).
 
-Модуль зависит от `core`, `pysatl-core` и `scipy`. scikit-learn нужен только `SklearnPartitioner` и ставится extra `pysatl-mpest[sklearn]`. От `estimators` зависит один `RefiningInitializer`, обратной зависимости нет. Обращения к внутреннему устройству семейств `pysatl-core` вынесены в `core/_components.py`.
+Модуль зависит от `core`, `pysatl-core` и `scipy`. scikit-learn нужен только `SklearnPartitioner` и ставится extra `pysatl-mpest[sklearn]`. От `estimators` зависят только `RefiningInitializer` и фасад над ним `MultiStartRefiningInitializer`, оба — лишь от `BaseEstimator`; обратной зависимости нет. Обращения к внутреннему устройству семейств `pysatl-core` вынесены в `core/_components.py`.
 
 ## Диаграмма классов
 
@@ -27,6 +27,7 @@ cluster/cluster
 
 - `Initializer.initialize` общий для всех и помечен `@final`, наследник реализует только `_initialize`. Поэтому гарантии результата одинаковы для любого инициализатора, в том числе пользовательского.
 - `MultiStartInitializer` и `RefiningInitializer` оборачивают любой `Initializer` и комбинируются вложением.
+- `MultiStartRefiningInitializer` — фасад: собирает обе обёртки в одном порядке и делегирует им `_initialize`. Его атрибуты только читают значения собранных обёрток, поэтому присвоить их нельзя.
 - `ClusterInitializer` получает роли в конструкторе; их классы — на листе `Cluster`.
 
 ## Общий `initialize`
@@ -44,13 +45,22 @@ cluster/cluster
 Исключения разделены по тому, поможет ли другое разбиение:
 
 - `InitializationError` и его наследник `ComponentEstimationError` — неудачное разбиение: маленький кластер, нет допустимого назначения кластеров, выбранную компоненту нельзя оценить, смесь не покрывает выборку. Такие запуски пропускает `MultiStartInitializer`. Класс наследует `Exception`, а не `ValueError`, чтобы `except ValueError` его не перехватывал.
-- Остальное пробрасывается: ошибки входа и конфигурации (`ValueError`, `TypeError`), неподдерживаемое семейство (`NotImplementedError`), ошибки в коде ролей. Другое разбиение их не исправит.
+- Остальное пробрасывается: ошибки входа и конфигурации (`ValueError`, `TypeError`, в том числе неверный результат функции `fit_kwargs`), неподдерживаемое семейство (`NotImplementedError`), ошибки в коде ролей. Другое разбиение их не исправит.
 
 ## Мультистарт и уточнение
 
 `MultiStartInitializer` вызывает вложенный инициализатор `n_init` раз и возвращает смесь с наибольшим `loglikelihood(X)`. Запуски получают независимые генераторы `rng.spawn(n_init)` и воспроизводятся по целому сиду. Запуск с `InitializationError` пропускается, о пропусках сообщает `RuntimeWarning`; если упали все запуски, бросается `InitializationError`.
 
 `RefiningInitializer` доводит старт вложенного инициализатора оценщиком смеси и возвращает результат `estimator.fit`. Вложенный в `MultiStartInitializer`, он заставляет мультистарт сравнивать запуски по итогу оценщика, а не по стартовому правдоподобию; с коротким `EM` это схема emEM. Если оценщик с pruners удалил компоненту, `RefiningInitializer` бросает `InitializationError`, и мультистарт пропускает запуск.
+
+Аргументы `fit` задаёт `fit_kwargs` в одной из двух форм:
+
+- **словарь** — одни и те же аргументы на каждый вызов; имена сверяются с сигнатурой `fit` при создании;
+- **функция от семейств** — вызывается на каждый `initialize` с кортежем семейств вызова в порядке компонент результата, до построения старта; её результат должен быть словарём, подходящим к сигнатуре `fit`, иначе `TypeError`.
+
+Функция нужна потому, что настройки `ECM.fit` и `ECME.fit` (`parameter_groups`, `q_indices_raw`, `odl_indices_raw`) индексируются по номерам компонент, а семейства становятся известны только в `initialize`. Со словарём один `RefiningInitializer` с `ECM` годится для одной смеси, с функцией — для любой. Передавать аргументы `fit` через `initialize` не стали: общему шаблонному методу и каждой обёртке пришлось бы пробрасывать чужие аргументы. Функция вызывается до старта, чтобы ошибка настройки не зависела от удачи запуска: в мультистарте, где все старты провалились, иначе вышла бы `InitializationError` вместо `TypeError`.
+
+`MultiStartRefiningInitializer(initializer, estimator, n_init, *, fit_kwargs=None)` — фасад над вложением `MultiStartInitializer(RefiningInitializer(initializer, estimator, fit_kwargs=fit_kwargs), n_init)`: результат, случайность, предупреждения и ошибки у них одинаковы. Фасад делает схему находимой по имени класса и не даёт перепутать порядок обёрток: обратное вложение `RefiningInitializer(MultiStartInitializer(...), estimator)` — другая схема, в ней уточняется только лучший по стартовому правдоподобию запуск. Фасад один на все схемы «много коротких прогонов оценщика, лучший по правдоподобию»: с коротким `EM` это emEM, с `CEM` (#83) будет CEM-EM. Отдельные классы на схемы не нужны: длинный прогон выполняется вне инициализатора, и такие классы отличались бы только оценщиком — так же устроены `initMethod` во flexmix и `mixmodStrategy` в Rmixmod. Длину короткого прогона задают breakpointers оценщика.
 
 ## Как расширить
 
