@@ -26,6 +26,7 @@ from pysatl_mpest.estimators.iterative._strategies import q_function_strategy
 from pysatl_mpest.optimizers import Optimizer, ScipyNelderMead, ScipyPowell
 from scipy import stats
 
+from tests.helpers.estimator_data import sample_with_atom, uniform, width_bound
 from tests.helpers.families import family
 from tests.helpers.moments import weighted_moments
 from tests.helpers.pipeline import make_state, q_block
@@ -134,6 +135,18 @@ def _exponential_rate_upper_bound(X: Sequence[float]) -> float:
 
 def _component_width(component: ParametricFamilyDistribution) -> float:
     return float(cc.ppf(component, 0.75) - cc.ppf(component, 0.25))
+
+
+def _fit_uniform_on_atom(scale: float, optimizer: Optimizer) -> dict[str, float]:
+    X = sample_with_atom(scale)
+    component = uniform(4.0 * scale, 6.0 * scale)
+    atom = np.equal(X, 5.0 * scale).astype(float)
+    state = make_state(
+        X=X,
+        H=np.column_stack([1.0 - atom, atom]),
+        mixture=MixtureModel([normal(0.0, scale), component]),
+    )
+    return q_function_strategy(component, state, q_block(component_id=1), optimizer)[1]
 
 
 def _scaled_analytical_state(component: ParametricFamilyDistribution, scale: float) -> PipelineState:
@@ -713,3 +726,26 @@ class TestNumericalOptimization:
 
         assert 1.0 / numerical["beta"] == pytest.approx(analytical["lambda_"], rel=1e-3)
         assert_allclose(numerical["beta"], 1.0 / analytical["lambda_"], rtol=1e-3)
+
+    @pytest.mark.parametrize("optimizer_class", [ScipyNelderMead, ScipyPowell], ids=["nelder-mead", "powell"])
+    @pytest.mark.parametrize("scale", [1.0, 1e-5], ids=["scale-1", "scale-1e-5"])
+    def test_does_not_narrow_a_component_below_the_width_bound_on_an_atom(
+        self, optimizer_class: type[Optimizer], scale: float
+    ) -> None:
+        """Does not narrow a uniform component below the width bound on an atom."""
+        X = sample_with_atom(scale)
+
+        result = _fit_uniform_on_atom(scale, optimizer_class())
+
+        assert cc.interquartile_width(uniform(**result)) >= width_bound(X)
+        assert result["lower_bound"] <= 5.0 * scale <= result["upper_bound"]
+
+    def test_estimates_on_an_atom_are_proportional_to_the_data(self) -> None:
+        """Nelder-Mead estimates on an atom are proportional to the scale of the data."""
+        scale = 1e-5
+
+        base = _fit_uniform_on_atom(1.0, ScipyNelderMead())
+        scaled = _fit_uniform_on_atom(scale, ScipyNelderMead())
+
+        assert scaled["lower_bound"] / scale == pytest.approx(base["lower_bound"], rel=1e-9)
+        assert scaled["upper_bound"] / scale == pytest.approx(base["upper_bound"], rel=1e-9)
