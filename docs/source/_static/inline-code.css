@@ -1,0 +1,12 @@
+/* Inline code reads as part of the text: no box and no accent colour, only the monospace font.
+   Code inside links keeps the colour of links. */
+html[data-theme="light"],
+html[data-theme="dark"] {
+  --pst-color-inline-code: var(--pst-color-text-base);
+}
+
+code.literal {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
