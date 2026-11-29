@@ -361,9 +361,7 @@ class TestExponentialWidthBound:
             pytest.param([1e-9, 1e-9, 1e-9, 10.0], [1.0, 1.0, 1.0, 0.0], id="rate-above-the-bound"),
         ],
     )
-    def test_slows_a_too_fast_component_exactly_to_the_limit(
-        self, X: list[float], responsibilities: list[float]
-    ) -> None:
+    def test_lowers_a_too_large_rate_exactly_to_the_limit(self, X: list[float], responsibilities: list[float]) -> None:
         component = exponential(1.0)
 
         with warnings.catch_warnings():
