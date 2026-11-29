@@ -12,12 +12,10 @@ from hypothesis import given
 from hypothesis import strategies as st
 from numpy.typing import ArrayLike
 from pysatl_mpest.core import _numerics
-from pysatl_mpest.core._numerics import NUMERICAL_TOLERANCE
 from pysatl_mpest.initializers.cluster._table import _validation
 from pysatl_mpest.initializers.cluster._table._validation import (
     cluster_is_large_enough,
     component_is_wide_enough,
-    exceeds_m_step_tolerance,
     has_enough_distinct_values,
     validate_partition,
     validate_permutation,
@@ -154,7 +152,7 @@ class TestValidatePermutation:
 
 
 class TestThresholds:
-    """Boundary predicates for degenerate clusters and M-step quantities."""
+    """Boundary predicates for degenerate clusters."""
 
     @pytest.mark.parametrize(
         ("size", "min_cluster_size", "expected"),
@@ -202,21 +200,3 @@ class TestThresholds:
     def test_width_threshold_is_the_shared_core_constant(self) -> None:
         assert _validation.RELATIVE_WIDTH_TOLERANCE is _numerics.RELATIVE_WIDTH_TOLERANCE
         assert _validation.RELATIVE_WIDTH_TOLERANCE == 1e-6  # noqa: PLR2004
-
-    @pytest.mark.parametrize(
-        ("value", "expected"),
-        [
-            pytest.param(NUMERICAL_TOLERANCE, False, id="equal-to-tolerance"),
-            pytest.param(np.nextafter(NUMERICAL_TOLERANCE, 1.0), True, id="just-above-tolerance"),
-            pytest.param(0.0, False, id="zero"),
-            pytest.param(1.0, True, id="large-value"),
-        ],
-    )
-    def test_value_must_strictly_exceed_m_step_tolerance(self, value: float, expected: bool) -> None:
-        assert exceeds_m_step_tolerance(value) == expected
-
-    def test_m_step_threshold_reads_module_tolerance(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setattr(_validation, "NUMERICAL_TOLERANCE", 0.25)
-
-        assert not exceeds_m_step_tolerance(0.25)
-        assert exceeds_m_step_tolerance(0.5)
