@@ -80,15 +80,15 @@ weight=0.429  Exponential {'lambda_': 0.459}
 Один запуск со случайным разбиением может дать плохой старт, из которого `EM` попадёт в локальный максимум. `MultiStartInitializer` повторяет любой инициализатор `n_init` раз и возвращает смесь с наибольшим логарифмом правдоподобия:
 
 ```python
-from pysatl_mpest.initializers import MultiStartInitializer, RefiningInitializer
+from pysatl_mpest.initializers import MultiStartInitializer, MultiStartRefiningInitializer
 
 # Лучший из 10 запусков по правдоподобию старта.
 start = MultiStartInitializer(initializer, n_init=10).initialize(X, [normal, normal, expon], random_state=42)
 
-# Лучший из 10 запусков по итогу 20 итераций EM.
+# Лучший из 10 запусков по итогу 20 итераций EM (схема emEM).
 short_em = EM(breakpointers=[StepBreakpointer(20)], pruners=[], optimizer=ScipyNelderMead())
-refined = RefiningInitializer(initializer, short_em)
-start = MultiStartInitializer(refined, n_init=10).initialize(X, [normal, normal, expon], random_state=42)
+emem = MultiStartRefiningInitializer(initializer, short_em, n_init=10)
+start = emem.initialize(X, [normal, normal, expon], random_state=42)
 
 show(em.fit(X, start))
 ```
@@ -102,20 +102,50 @@ show(em.fit(X, start))
 ```
 
 - **По старту** сравнивать дёшево, но лучший старт не обязательно приводит к лучшему итогу.
-- **По итогу короткого `EM`** (`RefiningInitializer` внутри `MultiStartInitializer`) плохие запуски успевают проявиться, а лучший затем доводится полным `EM`. Это стоит `n_init` вызовов `fit`.
+- **По итогу короткого `EM`** (`MultiStartRefiningInitializer`) плохие запуски успевают проявиться, а лучший затем доводится полным `EM`. Это стоит `n_init` вызовов `fit`. Фасад равносилен вложению `MultiStartInitializer(RefiningInitializer(initializer, short_em), n_init=10)`; обратное вложение — другая схема: оно уточняет только лучший по старту запуск. Длину короткого прогона задают breakpointers оценщика, а с другим оценщиком получается другая схема того же вида.
 - **Запуски независимы и воспроизводимы:** запуск `i` получает потомка `i` генератора через `spawn`.
 - **С детерминированным способом** (`QuantilePartitioner`, `SklearnPartitioner(AgglomerativeClustering())`) мультистарт бесполезен: все запуски одинаковы.
 
 Подробный разбор с шестью модами — в ноутбуке {doc}`«Escaping local optima with a multistart» </notebooks/examples/initializers/local-optima>`.
+
+Аргументы `fit` короткого прогона передаёт `fit_kwargs`. Настройки `ECM` и `ECME` задаются по номерам компонент, поэтому вместо словаря можно передать функцию от семейств: она вызывается на каждый `initialize` с семействами этого вызова, и один инициализатор подходит к любой смеси.
+
+```python
+from pysatl_mpest.estimators import ECM
+
+
+def ecm_kwargs(families):
+    # mu и sigma нормальных компонент обновляются по очереди.
+    return {
+        "parameter_groups": {
+            j: [{"mu"}, {"sigma"}] for j, family in enumerate(families) if family.name == FamilyName.NORMAL
+        }
+    }
+
+
+short_ecm = ECM(breakpointers=[StepBreakpointer(20)], pruners=[], optimizer=ScipyNelderMead())
+ecm_start = MultiStartRefiningInitializer(initializer, short_ecm, n_init=10, fit_kwargs=ecm_kwargs)
+show(ecm_start.initialize(X, [normal, normal, expon], random_state=42))
+show(ecm_start.initialize(X, [expon, normal, normal], random_state=42))
+```
+
+```text
+weight=0.284  Normal {'mu': -8.043, 'sigma': 0.86}
+weight=0.287  Normal {'mu': -2.995, 'sigma': 0.724}
+weight=0.429  Exponential {'lambda_': 0.459}
+weight=0.429  Exponential {'lambda_': 0.459}
+weight=0.284  Normal {'mu': -8.043, 'sigma': 0.86}
+weight=0.287  Normal {'mu': -2.995, 'sigma': 0.724}
+```
+
+Со словарём `{"parameter_groups": {0: ..., 1: ...}}` второй вызов не прошёл бы: компонента 0 в нём экспоненциальная. Результат функции проверяется по сигнатуре `fit` при каждом вызове, ошибка — `TypeError`.
 
 ## Фиксированные параметры
 
 Параметры, фиксированные через `family.view(...)`, не оцениваются ни при подборе старта, ни в `EM`:
 
 ```python
-start = MultiStartInitializer(refined, n_init=10).initialize(
-    X, [normal.view(mu=-8), normal, expon], random_state=42
-)
+start = emem.initialize(X, [normal.view(mu=-8), normal, expon], random_state=42)
 show(em.fit(X, start))
 ```
 
