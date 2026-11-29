@@ -16,19 +16,13 @@ __license__ = "SPDX-License-Identifier: MIT"
 import numpy as np
 from pysatl_core.families import ParametricFamilyDistribution
 from pysatl_core.types import FamilyName
-from scipy import stats
 
 from ....core import _components
-from ....core._numerics import NUMERICAL_TOLERANCE, RELATIVE_WIDTH_TOLERANCE
+from ....core._numerics import EXPONENTIAL_IQR, NORMAL_IQR, NUMERICAL_TOLERANCE, RELATIVE_WIDTH_TOLERANCE
 from ....optimizers import Optimizer
 from ..pipeline_state import PipelineState
 from ..steps import OptimizationBlock
 from ._dispatch import FamilyDispatch
-
-# Interquartile range ppf(0.75) - ppf(0.25) of the standard normal distribution.
-_NORMAL_IQR = float(2 * stats.norm.ppf(0.75))
-# Interquartile range ppf(0.75) - ppf(0.25) of the standard exponential distribution.
-_EXPONENTIAL_IQR = float(np.log(3))
 
 # ------------------------
 # Base Q-function strategy
@@ -78,13 +72,10 @@ def _exponential_rate(
 ) -> tuple[int, dict[str, float]]:
     """Analytical Q-function maximizer for Exponential distribution in rate parametrization.
 
-    The interquartile width of the component is not allowed below
-    ``RELATIVE_WIDTH_TOLERANCE * std(X)``, so the rate is bounded from above: a too fast
-    component is slowed down exactly to the bound, which is the maximum of the Q-function
-    under this constraint. On a sample without spread the bound degenerates, and the parameter
-    is kept only if the moments are exactly zero: with a non-positive weighted mean there is no
-    admissible maximum, so the current ``lambda_`` is returned. A component whose total
-    responsibility is not greater than NUMERICAL_TOLERANCE is not updated.
+    ``lambda_`` is bounded above so that the interquartile width of the component is at least
+    ``RELATIVE_WIDTH_TOLERANCE * std(X)``; a larger estimate is lowered to the bound. If no
+    admissible value exists (a sample without spread and a non-positive weighted mean), ``lambda_``
+    is kept. A component whose total responsibility is at most NUMERICAL_TOLERANCE is not updated.
     """
 
     if state.H is None:
@@ -108,7 +99,7 @@ def _exponential_rate(
         sample_spread = float(np.std(X))
 
         rate = 1.0 / weighted_mean if weighted_mean > 0 else np.inf
-        upper_bound = _EXPONENTIAL_IQR / (RELATIVE_WIDTH_TOLERANCE * sample_spread) if sample_spread > 0 else np.inf
+        upper_bound = EXPONENTIAL_IQR / (RELATIVE_WIDTH_TOLERANCE * sample_spread) if sample_spread > 0 else np.inf
         lambda_j = min(rate, upper_bound)
 
         if np.isfinite(lambda_j):
@@ -131,13 +122,10 @@ def _normal_mean_std(
 ) -> tuple[int, dict[str, float]]:
     """Analytical Q-function maximizer for Normal distribution in meanStd parametrization.
 
-    The interquartile width of the component is not allowed below
-    ``RELATIVE_WIDTH_TOLERANCE * std(X)``: a too narrow ``sigma`` is lifted exactly to the
-    bound, which is the maximum of the Q-function under this constraint. On a sample without
-    spread the bound degenerates, and the parameter is kept only if the moments are exactly
-    zero: with zero weighted variance there is no admissible maximum, so the current ``sigma``
-    is returned. A component whose total responsibility is not greater than
-    NUMERICAL_TOLERANCE is not updated.
+    ``sigma`` is bounded below so that the interquartile width of the component is at least
+    ``RELATIVE_WIDTH_TOLERANCE * std(X)``; a narrower estimate is raised to the bound. If no
+    admissible value exists (a sample without spread and zero weighted variance), ``sigma`` is kept.
+    A component whose total responsibility is at most NUMERICAL_TOLERANCE is not updated.
     """
 
     if state.H is None:
@@ -173,7 +161,7 @@ def _normal_mean_std(
         new_variance = weighted_sum_sq_diff / N_j
 
         sample_spread = float(np.std(X))
-        sigma_j = max(float(np.sqrt(new_variance)), RELATIVE_WIDTH_TOLERANCE * sample_spread / _NORMAL_IQR)
+        sigma_j = max(float(np.sqrt(new_variance)), RELATIVE_WIDTH_TOLERANCE * sample_spread / NORMAL_IQR)
 
         if sigma_j > 0:
             new_params["sigma"] = float(sigma_j)
@@ -200,9 +188,7 @@ Selects the implementation by the family and parametrization of the component.
 Analytical solutions are registered for the ``Normal`` family with the
 ``meanStd`` parametrization and the ``Exponential`` family with the ``rate``
 parametrization. The analytical updates keep the interquartile width of the
-component from falling below ``RELATIVE_WIDTH_TOLERANCE * std(X)``: a too narrow
-component is widened exactly to the bound, and on a sample without spread the
-parameter is kept only if the moments are exactly zero. For any other pair the
+component at least ``RELATIVE_WIDTH_TOLERANCE * std(X)``. For any other pair the
 parameters requested in ``block`` are maximized numerically by ``optimizer``
 over the expected complete-data log-likelihood; points violating parametrization
 constraints are rejected with an infinite target value.
