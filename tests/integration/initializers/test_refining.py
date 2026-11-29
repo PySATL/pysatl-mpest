@@ -4,7 +4,7 @@ __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
 __license__ = "SPDX-License-Identifier: MIT"
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import Any
 
 import numpy as np
@@ -77,6 +77,18 @@ def exponential_then_two_normal_families() -> list[ParametricFamily]:
     """One exponential family followed by two normal families."""
 
     return [exponential_family(), normal_family(), normal_family()]
+
+
+def normal_groups(families: Sequence[ParametricFamily]) -> dict[str, Any]:
+    """ECM parameter groups that split ``sigma`` and ``mu`` of every normal component."""
+
+    return {
+        "parameter_groups": {
+            j: [{"sigma"}, {"mu"}]
+            for j, component_family in enumerate(families)
+            if component_family.name == FamilyName.NORMAL
+        }
+    }
 
 
 def make_em3() -> EM:
@@ -217,6 +229,33 @@ class TestFitKwargs:
         without_keywords = make_estimator().fit(X, start)
         assert result == expected
         assert result != without_keywords
+
+    def test_function_serves_two_family_lists_with_one_initializer(self) -> None:
+        X = example_sample()
+        inner = ClusterInitializer(RandomCentersPartitioner())
+        refining = RefiningInitializer(inner, make_ecm3(), fit_kwargs=normal_groups)
+
+        for families in (example_families(), exponential_then_two_normal_families()):
+            result = refining.initialize(X, families, random_state=42)
+
+            start = inner.initialize(X, families, random_state=42)
+            expected = make_ecm3().fit(X, start, **normal_groups(families))
+            without_keywords = make_ecm3().fit(X, start)
+            assert result == expected
+            assert result != without_keywords
+
+    def test_function_result_with_invalid_name_fails_at_call(self) -> None:
+        def strategy_indices(families: Sequence[ParametricFamily]) -> dict[str, Any]:
+            return {"q_indices_raw": [0]}
+
+        refining = RefiningInitializer(
+            ClusterInitializer(KMeansPartitioner()), make_ecm3(), fit_kwargs=strategy_indices
+        )
+
+        with pytest.raises(TypeError, match=r"^fit_kwargs do not match the signature of ECM\.fit: ") as exc_info:
+            refining.initialize(example_sample(), example_families(), random_state=42)
+
+        assert "q_indices_raw" in str(exc_info.value)
 
     @pytest.mark.parametrize(
         ("make_estimator", "make_fit_kwargs", "bad_name"),
