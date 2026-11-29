@@ -1,4 +1,9 @@
-"""Observed data log-likelihood maximization strategy."""
+"""Observed data log-likelihood maximization strategy.
+
+The numerical objective keeps the interquartile width of a component at least
+``RELATIVE_WIDTH_TOLERANCE * std(X)`` by rejecting narrower candidates with an infinite value,
+so the optimizer cannot collapse a component onto a group of equal values of the sample.
+"""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2025 PySATL project"
@@ -10,6 +15,7 @@ from pysatl_core.families import ParametricFamilyDistribution
 from scipy.special import logsumexp
 
 from ....core import _components
+from ....core._numerics import RELATIVE_WIDTH_TOLERANCE
 from ....optimizers import Optimizer
 from ..pipeline_state import PipelineState
 from ..steps import OptimizationBlock
@@ -28,9 +34,12 @@ def observed_data_likelihood_strategy(
 
     The mixture log-density of each observation is bounded below by ``LOG_FLOOR`` to assign a finite
     penalty to unsupported observations instead of freezing the objective. Parameter
-    constraint violations or non-finite objectives evaluate to ``+inf``. Only
-    parameters specified by ``block`` are updated, preserving fixed view parameters.
-    Posterior responsibilities (``state.H``) are not used.
+    constraint violations or non-finite objectives evaluate to ``+inf``. The target function also evaluates to
+    ``+inf`` where the interquartile width of the candidate component is smaller than
+    ``RELATIVE_WIDTH_TOLERANCE * std(X)``, so that the optimizer cannot narrow a component below the width bound.
+    A width exactly at the bound is admissible. On a sample without spread (``std(X) = 0``) the bound is zero and
+    no positive-width candidate is cut off. Only parameters specified by ``block`` are updated, preserving fixed
+    view parameters. Posterior responsibilities (``state.H``) are not used.
 
     Raises
     ------
@@ -55,11 +64,14 @@ def observed_data_likelihood_strategy(
 
     log_target_weight = log_weights[component_id]
     current = _components.free_parameters(component)
+    min_width = RELATIVE_WIDTH_TOLERANCE * float(np.std(X))
 
     def target(vector_params: list[float]) -> float:
         try:
             candidate = _components.with_parameters(component, **dict(zip(params_to_optimize, vector_params)))
         except ValueError:
+            return np.inf
+        if _components.interquartile_width(candidate) < min_width:
             return np.inf
         log_mixture = np.logaddexp(log_background, log_target_weight + _components.lpdf(candidate, X))
         bounded_log_mixture = np.maximum(log_mixture, LOG_FLOOR)

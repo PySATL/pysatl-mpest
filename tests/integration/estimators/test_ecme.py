@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 from numpy.testing import assert_allclose
 from pysatl_mpest.core import MixtureModel
+from pysatl_mpest.core import _components as cc
 from pysatl_mpest.estimators import ECME
 from pysatl_mpest.estimators.iterative import PriorThresholdPruner, StepBreakpointer
 from pysatl_mpest.optimizers import ScipyNelderMead
@@ -21,7 +22,10 @@ from tests.helpers.estimator_data import (
     exponential,
     fitted_arrays,
     normal,
+    sample_with_atom,
     stray_start,
+    uniform,
+    width_bound,
 )
 
 MONOTONICITY_TOLERANCE = 1e-6  # Slack for numerical noise in the non-decrease assertion.
@@ -123,6 +127,17 @@ class TestLikelihoodMonotonicity:
         # The ODL objective floors the mixture log-density at LOG_FLOOR = -1e4; it is never approached here.
         min_log_density = min(float(np.min(record.mixture.lpdf(record.X))) for record in records)
         assert min_log_density > MIN_LOG_DENSITY_BOUND
+
+
+class TestWidthBound:
+    def test_keeps_a_uniform_component_on_an_atom_not_narrower_than_the_width_bound(self) -> None:
+        X = sample_with_atom()
+        start = MixtureModel([normal(0.0, 1.0), uniform(4.0, 6.0)], weights=[0.5, 0.5])
+        ecme = ECME(breakpointers=[StepBreakpointer(5)], pruners=[], optimizer=ScipyNelderMead())
+
+        fitted = ecme.fit(X, start)
+
+        assert cc.interquartile_width(fitted[1]) >= width_bound(X)
 
 
 class TestPruning:
