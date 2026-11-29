@@ -14,8 +14,6 @@ import pytest
 from pysatl_core.families import ParametricFamily
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import _components
-from pysatl_mpest.core._numerics import NUMERICAL_TOLERANCE
-from pysatl_mpest.initializers.cluster._table import _validation
 from pysatl_mpest.initializers.cluster._table._pair import PairEvaluation, evaluate_pair
 from pysatl_mpest.initializers.cluster.component_estimators.base import ComponentEstimator
 from pysatl_mpest.initializers.exceptions import ComponentEstimationError, InitializationError
@@ -418,7 +416,7 @@ class TestNotEstimated:
         )
         assert re.fullmatch(pattern, result.reason)
 
-    def test_rejects_component_too_narrow_before_the_m_step_threshold(self, normal: ParametricFamily) -> None:
+    def test_rejects_a_component_whose_width_rounds_to_zero(self, normal: ParametricFamily) -> None:
         X = univariate([0.1, 0.2, 0.3])
         h = univariate([1.0, 1.0, 1.0])
 
@@ -450,17 +448,14 @@ class TestNotEstimated:
 
         assert_estimated(result)
 
-    # Temporary until the M-step tolerance becomes relative (issue #51).
     @pytest.mark.parametrize(
-        ("make_family", "X_values", "answer", "scale", "quantity_name", "quantity"),
+        ("make_family", "X_values", "answer", "scale"),
         [
             pytest.param(
                 lambda: family(FamilyName.NORMAL),
                 [1e-5, 2e-5, 3e-5],
                 {"mu": 2e-5, "sigma": 1e-5},
                 1e-4,
-                "variance",
-                1e-5**2,
                 id="normal-variance",
             ),
             pytest.param(
@@ -468,136 +463,11 @@ class TestNotEstimated:
                 [1e-9, 2e-9, 3e-9],
                 {"lambda_": 2e9},
                 1e-5,
-                "mean",
-                1 / 2e9,
                 id="exponential-mean",
             ),
         ],
     )
-    def test_rejects_parameter_at_or_below_the_m_step_tolerance(
-        self,
-        make_family: Callable[[], ParametricFamily],
-        X_values: list[float],
-        answer: dict[str, float],
-        scale: float,
-        quantity_name: str,
-        quantity: float,
-    ) -> None:
-        X = univariate(X_values)
-        h = univariate([1.0, 1.0, 1.0])
-
-        result = evaluate_pair(X, h, make_family(), ScriptedEstimator(answer), scale)
-
-        assert_not_estimated(
-            result,
-            f"the {quantity_name} of the component {quantity} does not exceed "
-            f"the absolute M-step tolerance {NUMERICAL_TOLERANCE}; rescale the data.",
-        )
-
-    # Temporary until the M-step tolerance becomes relative (issue #51).
-    @pytest.mark.parametrize(
-        ("make_family", "X_values", "answer", "quantity_name", "quantity"),
-        [
-            pytest.param(
-                lambda: family(FamilyName.NORMAL),
-                [4.0, 5.0, 6.0, 100.0],
-                {"mu": 5.0, "sigma": 0.5},
-                "variance",
-                0.25,
-                id="normal-variance",
-            ),
-            pytest.param(
-                lambda: family(FamilyName.EXPONENTIAL),
-                [1.0, 2.0, 3.0, 100.0],
-                {"lambda_": 4.0},
-                "mean",
-                0.25,
-                id="exponential-mean",
-            ),
-        ],
-    )
-    def test_rejects_parameter_equal_to_the_module_m_step_tolerance(
-        self,
-        make_family: Callable[[], ParametricFamily],
-        X_values: list[float],
-        answer: dict[str, float],
-        quantity_name: str,
-        quantity: float,
-        monkeypatch: pytest.MonkeyPatch,
-    ) -> None:
-        monkeypatch.setattr(_validation, "NUMERICAL_TOLERANCE", 0.25)
-        X = univariate(X_values)
-        h = univariate([1.0, 1.0, 1.0, 0.0])
-
-        result = evaluate_pair(X, h, make_family(), ScriptedEstimator(answer), 1.0)
-
-        assert_not_estimated(
-            result,
-            f"the {quantity_name} of the component {quantity} does not exceed "
-            f"the absolute M-step tolerance {_validation.NUMERICAL_TOLERANCE}; rescale the data.",
-        )
-
-    # Temporary until the M-step tolerance becomes relative (issue #51).
-    @pytest.mark.parametrize(
-        ("make_family", "X_values", "answer"),
-        [
-            pytest.param(
-                lambda: family(FamilyName.NORMAL),
-                [4.0, 5.0, 6.0, 100.0],
-                {"mu": 5.0, "sigma": float(np.nextafter(0.5, 1))},
-                id="normal-variance",
-            ),
-            pytest.param(
-                lambda: family(FamilyName.EXPONENTIAL),
-                [1.0, 2.0, 3.0, 100.0],
-                {"lambda_": float(np.nextafter(4.0, 0))},
-                id="exponential-mean",
-            ),
-        ],
-    )
-    def test_accepts_parameter_one_float_step_above_the_module_m_step_tolerance(
-        self,
-        make_family: Callable[[], ParametricFamily],
-        X_values: list[float],
-        answer: dict[str, float],
-        monkeypatch: pytest.MonkeyPatch,
-    ) -> None:
-        monkeypatch.setattr(_validation, "NUMERICAL_TOLERANCE", 0.25)
-        X = univariate(X_values)
-        h = univariate([1.0, 1.0, 1.0, 0.0])
-
-        result = evaluate_pair(X, h, make_family(), ScriptedEstimator(answer), 1.0)
-
-        assert_estimated(result)
-
-    # Temporary until the M-step tolerance becomes relative (issue #51).
-    @pytest.mark.parametrize(
-        ("make_family", "X_values", "answer", "scale"),
-        [
-            pytest.param(
-                lambda: family(FamilyName.CONTINUOUS_UNIFORM),
-                [0.5e-10, 1e-10, 1.5e-10],
-                {"lower_bound": 0.0, "upper_bound": 2e-10},
-                1e-5,
-                id="uniform",
-            ),
-            pytest.param(
-                lambda: family(FamilyName.NORMAL).view(sigma=1e-5),
-                [0.0, 1e-5, 2e-5],
-                {"mu": 1e-5},
-                1e-4,
-                id="normal-fixed-sigma",
-            ),
-            pytest.param(
-                lambda: family(FamilyName.NORMAL).view(parametrization_name="meanVar"),
-                [0.0, 1e-5, 2e-5],
-                {"mu": 1e-5, "var": 1e-10},
-                1e-4,
-                id="normal-meanVar",
-            ),
-        ],
-    )
-    def test_m_step_threshold_does_not_apply_to_other_cases(
+    def test_accepts_a_small_scale_component_wider_than_the_relative_threshold(
         self,
         make_family: Callable[[], ParametricFamily],
         X_values: list[float],

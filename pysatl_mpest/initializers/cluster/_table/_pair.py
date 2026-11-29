@@ -14,7 +14,6 @@ from typing import Any
 
 import numpy as np
 from pysatl_core.families import ParametricFamily, ParametricFamilyDistribution
-from pysatl_core.types import FamilyName
 
 from ....core import _components
 from ....typings import UnivariateFloatArray
@@ -98,7 +97,6 @@ def evaluate_pair(
     #. real scalar type and finiteness of every value;
     #. constraints of the parametrization;
     #. interquartile width of the component relative to ``scale``;
-    #. the temporary absolute M-step tolerance;
     #. finiteness of the cluster log-likelihood and points outside the support.
 
     The whole evaluation runs with numpy warnings suppressed: a numerical failure is reported by the
@@ -133,8 +131,8 @@ def evaluate_pair(
         if isinstance(prepared, str):
             return PairEvaluation(None, -np.inf, prepared)
 
-        free, component = prepared
-        if failure := _width_failure(component, scale) or _m_step_failure(family, free):
+        _, component = prepared
+        if failure := _width_failure(component, scale):
             return PairEvaluation(None, -np.inf, failure)
 
         logdensities = _components.lpdf(component, points)
@@ -196,32 +194,3 @@ def _width_failure(component: ParametricFamilyDistribution, scale: float) -> str
         f"the interquartile width of the component {width} does not exceed "
         f"{_validation.RELATIVE_WIDTH_TOLERANCE} of the sample standard deviation {scale}."
     )
-
-
-def _m_step_failure(family: ParametricFamily, free: dict[str, float]) -> str | None:
-    """Failure message for a component whose quantity the M-step would never update, if any.
-
-    Temporary check until the M-step tolerance becomes relative (issue #51). Only parametrizations
-    with an analytic M-step are checked, and a fixed parameter is not checked because the M-step does
-    not update it anyway.
-    """
-
-    name, parametrization, _ = _components.family_key(family)
-
-    if (name, parametrization) == (FamilyName.NORMAL, "meanStd") and "sigma" in free:
-        value = free["sigma"] ** 2
-        if not _validation.exceeds_m_step_tolerance(value):
-            return (
-                f"the variance of the component {value} does not exceed "
-                f"the absolute M-step tolerance {_validation.NUMERICAL_TOLERANCE}; rescale the data."
-            )
-
-    if (name, parametrization) == (FamilyName.EXPONENTIAL, "rate"):
-        value = 1 / free["lambda_"]
-        if not _validation.exceeds_m_step_tolerance(value):
-            return (
-                f"the mean of the component {value} does not exceed "
-                f"the absolute M-step tolerance {_validation.NUMERICAL_TOLERANCE}; rescale the data."
-            )
-
-    return None
