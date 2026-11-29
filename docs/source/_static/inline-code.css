@@ -1,0 +1,13 @@
+/* Inline code reads as part of the text: a faint background instead of a box and no accent colour.
+   Code inside links keeps the colour of links. */
+html[data-theme="light"],
+html[data-theme="dark"] {
+  --pst-color-inline-code: var(--pst-color-text-base);
+}
+
+code.literal {
+  background-color: color-mix(in srgb, var(--pst-color-text-base) 8%, transparent);
+  border: none;
+  border-radius: 0.2rem;
+  padding: 0.05rem 0.2rem;
+}
