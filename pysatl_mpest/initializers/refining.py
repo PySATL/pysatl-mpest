@@ -24,12 +24,9 @@ class RefiningInitializer(Initializer):
     The start of ``initializer`` goes to ``estimator.fit(X, start, **fit_kwargs)``. Only the nested initializer gets
     the generator.
 
-    ``fit_kwargs`` has two forms. A mapping is copied and checked against the signature of ``fit`` at creation. A
-    function is stored as is; on every ``initialize`` call it is called before the nested initializer builds the
-    start, receives the tuple of the families of this call in the order of the result components, and its result is
-    checked against the signature of ``fit`` at that moment. For example, the function can build the ECM parameter
-    groups of the normal components of any mixture. The values of the keyword arguments are not checked in either
-    form.
+    ``fit_kwargs`` is a mapping checked against the signature of ``fit`` at creation, or a function of the families
+    of the call whose result is checked on every ``initialize``; for example, it can build the ECM parameter groups of
+    any mixture. The values are not checked.
 
     If the estimator returns fewer components than families (a pruner removed one), the run fails with
     :class:`~.InitializationError`, so a multistart skips it.
@@ -100,8 +97,7 @@ class RefiningInitializer(Initializer):
         """Build the start with the nested initializer and refine it with the estimator.
 
         If ``fit_kwargs`` is a function, it is called with ``tuple(families)`` before the nested initializer builds
-        the start. The result of the function is checked against the signature of ``fit``. If ``fit_kwargs`` is a
-        dictionary, it is used directly.
+        the start, and its result is checked against the signature of ``fit``.
 
         Parameters
         ----------

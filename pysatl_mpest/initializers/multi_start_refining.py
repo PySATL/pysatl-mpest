@@ -26,9 +26,8 @@ class MultiStartRefiningInitializer(Initializer):
     with a short ``EM``: the length of the run is controlled by the breakpointers of the estimator.
 
     The facade is equivalent to ``MultiStartInitializer(RefiningInitializer(initializer, estimator,
-    fit_kwargs=fit_kwargs), n_init)`` and has no checks of its own: the constructors of the wrappers validate the
-    arguments. Note the difference from the reverse nesting ``RefiningInitializer(MultiStartInitializer(...),
-    estimator)``, where only the best start is refined.
+    fit_kwargs=fit_kwargs), n_init)``. Note the difference from the reverse nesting
+    ``RefiningInitializer(MultiStartInitializer(...), estimator)``, where only the best start is refined.
 
     Parameters
     ----------
@@ -108,40 +107,9 @@ class MultiStartRefiningInitializer(Initializer):
     def _initialize(
         self, X: UnivariateFloatArray, families: Sequence[ParametricFamily], rng: np.random.Generator
     ) -> MixtureModel:
-        """Run the multistart with refinement and return the best refined mixture.
+        """Delegate to the nested ``MultiStartInitializer`` over ``RefiningInitializer``.
 
-        The behavior is the behavior of ``MultiStartInitializer`` over ``RefiningInitializer``: every run builds
-        its start with the nested initializer on its own child generator, refines it with the estimator, and the
-        successful refinement with the largest log-likelihood is returned.
-
-        Parameters
-        ----------
-        X : UnivariateFloatArray
-            The checked sample.
-        families : Sequence[ParametricFamily]
-            One family per component of the mixture.
-        rng : numpy.random.Generator
-            The parent generator of the independent run generators.
-
-        Returns
-        -------
-        MixtureModel
-            The best successful refinement, the same object that its run returned.
-
-        Raises
-        ------
-        TypeError
-            If the ``fit_kwargs`` function does not return a mapping, or its result does not fit the signature of
-            ``fit``; such an error stops the multistart at once. Errors of the nested initializer and the estimator
-            pass through unchanged, as in :class:`~.MultiStartInitializer` and :class:`~.RefiningInitializer`.
-        InitializationError
-            ``"All {n_init} runs failed; the last reason: {reason}"`` if every run failed; the last error is the
-            ``__cause__``.
-
-        Warns
-        -----
-        RuntimeWarning
-            ``"{m} of {n_init} runs failed; the last reason: {reason}"`` if some runs failed.
+        The results, warnings and errors are theirs.
         """
 
         return self._multi_start._initialize(X, families, rng)
