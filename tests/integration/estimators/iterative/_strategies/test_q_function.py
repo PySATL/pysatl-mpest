@@ -6,6 +6,7 @@ __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
 __license__ = "SPDX-License-Identifier: MIT"
 
+import warnings
 from collections.abc import Callable, Sequence
 
 import numpy as np
@@ -17,10 +18,13 @@ from numpy.typing import NDArray
 from pysatl_core.families import ParametricFamilyDistribution
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
+from pysatl_mpest.core import _components as cc
+from pysatl_mpest.core._numerics import RELATIVE_WIDTH_TOLERANCE
 from pysatl_mpest.estimators.iterative import PipelineState
 from pysatl_mpest.estimators.iterative._strategies import q_function as q_function_module
 from pysatl_mpest.estimators.iterative._strategies import q_function_strategy
 from pysatl_mpest.optimizers import Optimizer, ScipyNelderMead, ScipyPowell
+from scipy import stats
 
 from tests.helpers.families import family
 from tests.helpers.moments import weighted_moments
@@ -91,7 +95,7 @@ def exponential_state() -> PipelineState:
 
 @pytest.fixture
 def coarse_tolerance(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Set only the Q-function threshold to the binary-exact value 0.25."""
+    """Set only the Q-function threshold of the total responsibility to the binary-exact value 0.25."""
     monkeypatch.setattr(q_function_module, "NUMERICAL_TOLERANCE", TOLERANCE)
 
 
@@ -102,6 +106,42 @@ def _run_threshold(
 ) -> dict[str, float]:
     state = make_state(np.array(X), np.array(H), mixture=MixtureModel([component]))
     return q_function_strategy(component, state, q_block(), ScipyNelderMead())[1]
+
+
+def _run_one_component(
+    component: ParametricFamilyDistribution, X: Sequence[float], responsibilities: Sequence[float]
+) -> dict[str, float]:
+    state = make_state(
+        X=np.asarray(X, dtype=float),
+        H=np.asarray(responsibilities, dtype=float).reshape(-1, 1),
+        mixture=MixtureModel([component]),
+    )
+    return q_function_strategy(component, state, q_block(), ScipyNelderMead())[1]
+
+
+def _sample_spread(X: Sequence[float]) -> float:
+    return float(np.std(np.asarray(X, dtype=float)))
+
+
+def _normal_sigma_lower_bound(X: Sequence[float]) -> float:
+    normal_interquartile_range = float(2 * stats.norm.ppf(0.75))
+    return RELATIVE_WIDTH_TOLERANCE * _sample_spread(X) / normal_interquartile_range
+
+
+def _exponential_rate_upper_bound(X: Sequence[float]) -> float:
+    return float(np.log(3) / (RELATIVE_WIDTH_TOLERANCE * _sample_spread(X)))
+
+
+def _component_width(component: ParametricFamilyDistribution) -> float:
+    return float(cc.ppf(component, 0.75) - cc.ppf(component, 0.25))
+
+
+def _scaled_analytical_state(component: ParametricFamilyDistribution, scale: float) -> PipelineState:
+    return make_state(
+        X=scale * np.array([1.0, 2.0, 3.0, 4.0, 5.0]),
+        H=np.array([[0.9, 0.1], [0.8, 0.2], [0.7, 0.3], [0.6, 0.4], [0.5, 0.5]]),
+        mixture=MixtureModel([component] * 2),
+    )
 
 
 def sample_state(true_mu: float, true_var: float, size: int = 2000) -> PipelineState:
@@ -302,8 +342,8 @@ class TestNormalFormula:
 
         assert new_params == pytest.approx({"sigma": std_around_current})
 
-    def test_keeps_the_standard_deviation_if_the_variance_is_zero(self) -> None:
-        """Keeps the standard deviation if the variance is zero."""
+    def test_keeps_the_standard_deviation_on_a_constant_sample(self) -> None:
+        """Keeps the standard deviation on a constant sample."""
         normal_state = make_state(
             X=np.array([10.0, 10.0]), H=np.array([[1.0, 0.0], [1.0, 0.0]]), mixture=MixtureModel([normal(0.0, 1.0)] * 2)
         )
@@ -328,6 +368,41 @@ def test_recovers_the_true_parameters_on_ideal_data(data: tuple[NDArray[np.float
 
     assert new_params["mu"] == pytest.approx(true_mu, abs=1.0)
     assert new_params["sigma"] == pytest.approx(true_sigma, rel=0.1)
+
+
+class TestNormalWidthBound:
+    """The lower bound of the normal component width."""
+
+    @pytest.mark.parametrize(
+        ("X", "responsibilities"),
+        [
+            pytest.param([0.0, 0.0, 0.0, 10.0], [1.0, 1.0, 1.0, 0.0], id="zero-variance"),
+            pytest.param([0.0, 1e-9, 10.0], [1.0, 1.0, 0.0], id="variance-below-the-bound"),
+        ],
+    )
+    def test_lifts_a_too_narrow_component_exactly_to_the_limit(
+        self, X: list[float], responsibilities: list[float]
+    ) -> None:
+        """Lifts a too narrow component exactly to the limit."""
+        component = normal(0.0, 1.0)
+
+        new_params = _run_one_component(component, X, responsibilities)
+
+        expected_sigma = _normal_sigma_lower_bound(X)
+        assert new_params["sigma"] == pytest.approx(expected_sigma, rel=1e-12)
+        assert type(new_params["sigma"]) is float
+        updated = cc.with_parameters(component, **new_params)
+        assert _component_width(updated) == pytest.approx(RELATIVE_WIDTH_TOLERANCE * _sample_spread(X), rel=1e-12)
+
+    def test_uses_the_usual_formula_above_the_limit(self) -> None:
+        """Uses the usual formula above the limit."""
+        X = [-1e-5, 1e-5, 10.0, -10.0]
+
+        new_params = _run_one_component(normal(0.0, 1.0), X, [1.0, 1.0, 0.0, 0.0])
+
+        ordinary_sigma = 1e-5
+        assert new_params == pytest.approx({"mu": 0.0, "sigma": ordinary_sigma}, rel=1e-12)
+        assert ordinary_sigma > _normal_sigma_lower_bound(X)
 
 
 class TestExponentialFormula:
@@ -358,8 +433,8 @@ class TestExponentialFormula:
 
         assert new_params["lambda_"] == pytest.approx(H_j.sum() / np.dot(H_j, exponential_state.X))
 
-    def test_keeps_the_rate_if_the_weighted_mean_is_zero(self) -> None:
-        """Keeps the rate if the weighted mean is zero."""
+    def test_keeps_the_rate_on_a_constant_zero_sample(self) -> None:
+        """Keeps the rate on a constant zero sample."""
         exponential_state = make_state(
             X=np.array([0.0]), H=np.array([[1.0, 0.0]]), mixture=MixtureModel([exponential(1.0)] * 2)
         )
@@ -382,6 +457,76 @@ def test_recovers_the_true_rate_on_ideal_data(data: tuple[NDArray[np.float64], f
     _, new_params = q_function_strategy(exponential(0.001), exponential_state, q_block(), optimizer=ScipyNelderMead())
 
     assert new_params["lambda_"] == pytest.approx(true_rate, rel=0.05)
+
+
+class TestExponentialWidthBound:
+    """The upper bound of the exponential component rate."""
+
+    @pytest.mark.parametrize(
+        ("X", "responsibilities"),
+        [
+            pytest.param([0.0, 0.0, 0.0, 10.0], [1.0, 1.0, 1.0, 0.0], id="zero-mean"),
+            pytest.param([-1.0, -2.0], [1.0, 1.0], id="negative-mean"),
+            pytest.param([1e-9, 1e-9, 1e-9, 10.0], [1.0, 1.0, 1.0, 0.0], id="rate-above-the-bound"),
+        ],
+    )
+    def test_slows_a_too_fast_component_exactly_to_the_limit(
+        self, X: list[float], responsibilities: list[float]
+    ) -> None:
+        """Slows a too fast component exactly to the limit without warnings."""
+        component = exponential(1.0)
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            new_params = _run_one_component(component, X, responsibilities)
+
+        expected_rate = _exponential_rate_upper_bound(X)
+        assert new_params["lambda_"] == pytest.approx(expected_rate, rel=1e-12)
+        assert type(new_params["lambda_"]) is float
+        updated = cc.with_parameters(component, **new_params)
+        assert _component_width(updated) == pytest.approx(RELATIVE_WIDTH_TOLERANCE * _sample_spread(X), rel=1e-12)
+
+    def test_uses_the_usual_formula_below_the_rate_limit(self) -> None:
+        """Uses the usual formula below the rate limit."""
+        X = [5e-10, 1e-3]
+
+        new_params = _run_one_component(exponential(1.0), X, [1.0, 0.0])
+
+        ordinary_rate = 2e9
+        assert new_params["lambda_"] == pytest.approx(ordinary_rate, rel=1e-12)
+        assert ordinary_rate < _exponential_rate_upper_bound(X)
+
+    def test_uses_the_inverse_mean_on_a_constant_positive_sample(self) -> None:
+        """Uses the inverse mean on a constant positive sample."""
+        assert _run_one_component(exponential(1.0), [2.0, 2.0], [1.0, 1.0]) == {"lambda_": 0.5}
+
+
+class TestScaleInvariance:
+    """Estimates scale together with the data."""
+
+    @pytest.mark.parametrize("scale", [1e-10, 1e-5, 1e5])
+    @pytest.mark.parametrize("pair", ["normal-meanStd", "exponential-rate"])
+    def test_estimates_are_proportional_to_the_data(self, pair: str, scale: float) -> None:
+        """Estimates are proportional to the data and the starting parameters."""
+        if pair == "normal-meanStd":
+            base_component = normal(0.5, 1.0)
+            scaled_component = normal(0.5 * scale, 1.0 * scale)
+        else:
+            base_component = exponential(1.0)
+            scaled_component = exponential(1.0 / scale)
+
+        _, base_params = q_function_strategy(
+            base_component, _scaled_analytical_state(base_component, 1.0), q_block(), ScipyNelderMead()
+        )
+        _, scaled_params = q_function_strategy(
+            scaled_component, _scaled_analytical_state(scaled_component, scale), q_block(), ScipyNelderMead()
+        )
+
+        if pair == "normal-meanStd":
+            expected = {"mu": base_params["mu"] * scale, "sigma": base_params["sigma"] * scale}
+        else:
+            expected = {"lambda_": base_params["lambda_"] / scale}
+        assert scaled_params == pytest.approx(expected, rel=1e-9)
 
 
 class TestAnalyticalContracts:
@@ -518,36 +663,6 @@ class TestTotalResponsibility:
     ) -> None:
         """Above the tolerance the parameters are updated."""
         assert _run_threshold(make_component(), [1.0], [[0.5]]) != {}
-
-
-class TestExponentialMean:
-    """Boundary behavior with an explicitly requested threshold."""
-
-    def test_at_the_tolerance_the_rate_is_kept(self, coarse_tolerance: None) -> None:
-        """At the tolerance the rate is kept."""
-        assert _run_threshold(exponential(2.5), [TOLERANCE], [[1.0]]) == {"lambda_": 2.5}
-
-    def test_above_the_tolerance_the_rate_is_updated(self, coarse_tolerance: None) -> None:
-        """Above the tolerance the rate is updated."""
-        assert _run_threshold(exponential(2.5), [0.5], [[1.0]]) == {"lambda_": 2.0}
-
-
-class TestNormalVariance:
-    """Boundary behavior with an explicitly requested threshold."""
-
-    def test_at_the_tolerance_the_standard_deviation_is_kept(self, coarse_tolerance: None) -> None:
-        """At the tolerance the standard deviation is kept."""
-        # The mean is 0.5 and the variance is exactly 0.25.
-        result = _run_threshold(normal(0.0, 2.0), [0.0, 1.0], [[0.5], [0.5]])
-
-        assert result == {"mu": 0.5, "sigma": 2.0}
-
-    def test_above_the_tolerance_the_standard_deviation_is_updated(self, coarse_tolerance: None) -> None:
-        """Above the tolerance the standard deviation is updated."""
-        # The mean is 1 and the variance is 1.
-        result = _run_threshold(normal(0.0, 2.0), [0.0, 2.0], [[0.5], [0.5]])
-
-        assert result == {"mu": 1.0, "sigma": 1.0}
 
 
 class TestNumericalOptimization:
