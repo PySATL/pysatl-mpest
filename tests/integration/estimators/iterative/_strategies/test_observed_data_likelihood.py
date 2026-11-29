@@ -9,10 +9,12 @@ import pytest
 from pysatl_core.families import ParametricFamilyDistribution
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
+from pysatl_mpest.core import _components as cc
 from pysatl_mpest.estimators.iterative import MaximizationStrategy, OptimizationBlock
 from pysatl_mpest.estimators.iterative._strategies import observed_data_likelihood_strategy
-from pysatl_mpest.optimizers import ScipyNelderMead
+from pysatl_mpest.optimizers import Optimizer, ScipyNelderMead, ScipyPowell
 
+from tests.helpers.estimator_data import sample_with_atom, uniform, width_bound
 from tests.helpers.families import family
 from tests.helpers.pipeline import make_state
 
@@ -82,3 +84,20 @@ def test_recovers_the_scale_of_a_component_with_fixed_mean(sample_mixture: tuple
 
     assert set(new_params) == {"sigma"}
     assert new_params["sigma"] == pytest.approx(1.0, abs=0.1)
+
+
+@pytest.mark.parametrize("optimizer_class", [ScipyNelderMead, ScipyPowell], ids=["nelder-mead", "powell"])
+def test_does_not_narrow_a_uniform_component_below_the_width_bound_on_an_atom(
+    optimizer_class: type[Optimizer],
+) -> None:
+    X = sample_with_atom()
+    component = uniform(4.0, 6.0)
+    mixture = MixtureModel([normal(0.0, 1.0), component], weights=[0.5, 0.5])
+
+    _, result = observed_data_likelihood_strategy(
+        component, make_state(X, None, mixture), odl_block(), optimizer_class()
+    )
+
+    fitted = uniform(**result)
+    assert cc.interquartile_width(fitted) >= width_bound(X)
+    assert result["lower_bound"] <= 5.0 <= result["upper_bound"]  # noqa: PLR2004
