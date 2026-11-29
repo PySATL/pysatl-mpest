@@ -96,16 +96,14 @@ def _continuous_uniform_standard(
     """
 
     mean = float(np.average(X, weights=h))
+    half_width = float(np.sqrt(3.0)) * float(np.sqrt(np.average((X - mean) ** 2, weights=h)))
     free = {}
-    if "lower_bound" not in fixed and "upper_bound" not in fixed:
-        standard_deviation = float(np.sqrt(np.average((X - mean) ** 2, weights=h)))
-        half_width = float(np.sqrt(3.0)) * standard_deviation
-        free["lower_bound"] = float(mean - half_width)
-        free["upper_bound"] = float(mean + half_width)
-    elif "lower_bound" not in fixed:
-        free["lower_bound"] = float(2.0 * mean - fixed["upper_bound"])
-    elif "upper_bound" not in fixed:
-        free["upper_bound"] = float(2.0 * mean - fixed["lower_bound"])
+    if "lower_bound" not in fixed:
+        lower = 2.0 * mean - fixed["upper_bound"] if "upper_bound" in fixed else mean - half_width
+        free["lower_bound"] = float(lower)
+    if "upper_bound" not in fixed:
+        upper = 2.0 * mean - fixed["lower_bound"] if "lower_bound" in fixed else mean + half_width
+        free["upper_bound"] = float(upper)
     return free
 
 
