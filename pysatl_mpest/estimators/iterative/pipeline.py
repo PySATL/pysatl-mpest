@@ -21,42 +21,6 @@ from .pipeline_step import PipelineStep
 from .pruner import Pruner
 
 
-def _point_examples(X: UnivariateFloatArray, indices: UnivariateIntArray) -> str:
-    """Values of the sample in the first three points with the given indices."""
-
-    return ", ".join(str(float(X[index])) for index in indices[:3])
-
-
-def _validate_start(mixture: MixtureModel, X: UnivariateFloatArray) -> None:
-    """Raise ``ValueError`` on the first violation of the starting mixture found on the sample.
-
-    The checks run in the order "uncovered points, then points with NaN or +inf log-density, then
-    zero-weight components"; only the first violation is reported.
-    """
-
-    coverage = sample_coverage(mixture, X)
-    n = len(X)
-
-    if len(coverage.uncovered) != 0:
-        raise ValueError(
-            f"{len(coverage.uncovered)} of {n} sample points are not covered by any component of the "
-            f"starting mixture, for example {_point_examples(X, coverage.uncovered)}."
-        )
-
-    if len(coverage.undefined) != 0:
-        raise ValueError(
-            f"The log-density of the starting mixture is NaN or +inf at {len(coverage.undefined)} of {n} "
-            f"sample points, for example {_point_examples(X, coverage.undefined)}."
-        )
-
-    zero_weight = zero_weight_components(mixture)
-    if len(zero_weight) == 1:
-        raise ValueError(f"Component {zero_weight[0]} of the starting mixture has zero weight: EM never updates it.")
-    if len(zero_weight) > 1:
-        indices = ", ".join(str(int(j)) for j in zero_weight)
-        raise ValueError(f"Components {indices} of the starting mixture have zero weight: EM never updates them.")
-
-
 class Pipeline(BaseEstimator):
     """Iterative mixture model parameter estimator.
 
@@ -115,7 +79,7 @@ class Pipeline(BaseEstimator):
         pruners: Sequence[Pruner] | None = None,
         once_in_iterations: int = 1,
     ):
-        self._validate_steps(list(steps))
+        _validate_steps(list(steps))
 
         if not breakpointers:
             raise ValueError(
@@ -127,20 +91,6 @@ class Pipeline(BaseEstimator):
         self.pruners = list(pruners) if pruners else []
         self.steps = list(steps)
         self.history = IterationsHistory(once_in_iterations)
-
-    def _validate_steps(self, steps: list[PipelineStep]):
-        if not steps:
-            raise ValueError("The 'steps' list cannot be empty for a Pipeline.")
-
-        for i in range(-1, len(steps) - 1, 1):
-            curr_step, next_step = steps[i], steps[i + 1]
-            available_steps = tuple(curr_step.available_next_steps)
-
-            if not isinstance(next_step, available_steps):
-                raise ValueError(
-                    f"Wrong pipeline configuration. Step '{curr_step}' have"
-                    f"available next steps:'{curr_step.available_next_steps}', but got '{next_step}'"
-                )
 
     def fit(self, X: ArrayLike, mixture: MixtureModel) -> MixtureModel:
         """Fit mixture model parameters using the iterative pipeline.
@@ -250,3 +200,56 @@ class Pipeline(BaseEstimator):
             state.H = np.delete(state.H, removed_components_indices, axis=1)
         for step in self.steps:
             step.clear_after_prune(removed_components_indices)
+
+
+def _validate_steps(steps: list[PipelineStep]) -> None:
+    """Check that the steps are not empty and that every step may follow the previous one, cyclically."""
+
+    if not steps:
+        raise ValueError("The 'steps' list cannot be empty for a Pipeline.")
+
+    for i in range(-1, len(steps) - 1, 1):
+        curr_step, next_step = steps[i], steps[i + 1]
+        available_steps = tuple(curr_step.available_next_steps)
+
+        if not isinstance(next_step, available_steps):
+            raise ValueError(
+                f"Wrong pipeline configuration. Step '{curr_step}' have"
+                f"available next steps:'{curr_step.available_next_steps}', but got '{next_step}'"
+            )
+
+
+def _validate_start(mixture: MixtureModel, X: UnivariateFloatArray) -> None:
+    """Raise ``ValueError`` on the first violation of the starting mixture found on the sample.
+
+    The checks run in the order "uncovered points, then points with NaN or +inf log-density, then
+    zero-weight components"; only the first violation is reported.
+    """
+
+    coverage = sample_coverage(mixture, X)
+    n = len(X)
+
+    if len(coverage.uncovered) != 0:
+        raise ValueError(
+            f"{len(coverage.uncovered)} of {n} sample points are not covered by any component of the "
+            f"starting mixture, for example {_point_examples(X, coverage.uncovered)}."
+        )
+
+    if len(coverage.undefined) != 0:
+        raise ValueError(
+            f"The log-density of the starting mixture is NaN or +inf at {len(coverage.undefined)} of {n} "
+            f"sample points, for example {_point_examples(X, coverage.undefined)}."
+        )
+
+    zero_weight = zero_weight_components(mixture)
+    if len(zero_weight) == 1:
+        raise ValueError(f"Component {zero_weight[0]} of the starting mixture has zero weight: EM never updates it.")
+    if len(zero_weight) > 1:
+        indices = ", ".join(str(int(j)) for j in zero_weight)
+        raise ValueError(f"Components {indices} of the starting mixture have zero weight: EM never updates them.")
+
+
+def _point_examples(X: UnivariateFloatArray, indices: UnivariateIntArray) -> str:
+    """Values of the sample in the first three points with the given indices."""
+
+    return ", ".join(str(float(X[index])) for index in indices[:3])
