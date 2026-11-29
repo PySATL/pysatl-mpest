@@ -70,25 +70,18 @@ def sample_coverage(mixture: MixtureModel, X: UnivariateFloatArray) -> SampleCov
 def zero_weight_components(mixture: MixtureModel) -> UnivariateIntArray:
     """Find the components of a mixture whose weight is zero.
 
-    A component has zero weight when its normalized log-weight is at most ``log(2 * tiny)``, where ``tiny`` is
-    ``np.finfo(np.float64).tiny``. ``MixtureModel`` adds ``tiny`` to every constructor weight before taking the
-    logarithm, then normalizes the weights, whose sum may differ from one within ``np.isclose``. A weight of
-    ``0.0`` is therefore stored as a number of the order of ``tiny``, not as exactly zero. The threshold
-    ``log(2 * tiny)`` covers such stored weights with a margin. A component whose log-weight is ``-inf`` is
-    zero-weight as well.
-
-    The mixture is not changed, and no exception is raised.
+    ``MixtureModel`` stores a weight of ``0.0`` as a number of the order of ``np.finfo(np.float64).tiny``, so a
+    weight counts as zero when its log-weight is at most ``log(2 * tiny)``.
 
     Parameters
     ----------
     mixture : MixtureModel
-        Mixture whose normalized log-weights are checked.
+        The mixture to check.
 
     Returns
     -------
     UnivariateIntArray
-        Indices of the zero-weight components in ascending order; empty when every component has positive
-        weight above the threshold.
+        Indices of the zero-weight components in ascending order.
     """
 
     return np.flatnonzero(mixture.log_weights <= _ZERO_WEIGHT_LOG_THRESHOLD)
