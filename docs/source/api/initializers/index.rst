@@ -58,6 +58,7 @@ Component Estimators
    :template: class.rst
 
    ~MLEComponentEstimator
+   ~MomentsComponentEstimator
 
 Matchers
 ========
