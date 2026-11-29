@@ -26,6 +26,12 @@ class BaseEstimator(ABC):
     def fit(self, X: ArrayLike, mixture: MixtureModel) -> MixtureModel:
         """Fit mixture model parameters to input data.
 
+        The estimator checks the starting mixture on the sample before fitting and raises
+        ``ValueError`` if the start does not cover the sample, its density at a sample point is
+        undefined, or a component has zero weight. Estimators built on
+        :class:`~pysatl_mpest.estimators.iterative.Pipeline` get this check from ``Pipeline.fit``;
+        other estimators call the common checks themselves.
+
         Parameters
         ----------
         X : ArrayLike
@@ -37,4 +43,10 @@ class BaseEstimator(ABC):
         -------
         MixtureModel
             Fitted mixture model with estimated parameters.
+
+        Raises
+        ------
+        ValueError
+            If the starting mixture does not cover a sample point, its log-density at a sample
+            point is undefined, or a component has zero weight.
         """

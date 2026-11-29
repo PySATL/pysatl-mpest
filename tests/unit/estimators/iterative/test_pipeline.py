@@ -6,9 +6,13 @@ __license__ = "SPDX-License-Identifier: MIT"
 
 
 from collections.abc import Callable
+from contextlib import suppress
+from typing import cast
 
 import numpy as np
 import pytest
+from numpy.typing import ArrayLike
+from pysatl_core.families import ParametricFamilyDistribution
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
 from pysatl_mpest.core import _components as cc
@@ -27,6 +31,7 @@ from pysatl_mpest.optimizers import Optimizer
 from pytest_mock import MockerFixture
 
 from tests.helpers.families import family
+from tests.mocks.distributions import ScriptedLpdfDistribution
 
 # --- Mock objects for isolated testing ---
 
@@ -235,6 +240,13 @@ def initial_mixture() -> MixtureModel:
 def sample_data() -> np.ndarray:
     """Provides a simple data array."""
     return np.array([1, 2, 6, 7], dtype=np.float64)
+
+
+def scripted_lpdf_mixture(*lpdf_columns: ArrayLike, weights: ArrayLike | None = None) -> MixtureModel:
+    """A mixture whose components return the given log-densities, one column per component."""
+
+    components = [cast(ParametricFamilyDistribution, ScriptedLpdfDistribution(column)) for column in lpdf_columns]
+    return MixtureModel(components, weights=weights)
 
 
 # --- Initialization (`__init__`) Tests ---
@@ -518,6 +530,125 @@ class TestFit:
         assert pipeline.history[0].iteration == EXPECTED_ITERATIONS[0]
         assert pipeline.history[1].iteration == EXPECTED_ITERATIONS[1]
         assert pipeline.history[1].mixture == fitted_mixture
+
+
+# --- Start validation tests ---
+
+
+class TestStartValidation:
+    def test_rejects_uncovered_points_with_their_count_and_first_examples(self) -> None:
+        X = np.array([-1.0, -3.4, 2.0, -7.0, -9.0])
+        mixture = scripted_lpdf_mixture(
+            [-np.inf, -np.inf, -1.0, -np.inf, -np.inf],
+            [-np.inf, -np.inf, -1.0, -np.inf, -np.inf],
+        )
+        pipeline = Pipeline([MockSingleStep()], [StopOnCheck(call_number=1)])
+
+        with pytest.raises(
+            ValueError,
+            match=(
+                r"^4 of 5 sample points are not covered by any component of the starting mixture, "
+                r"for example -1\.0, -3\.4, -7\.0\.$"
+            ),
+        ):
+            pipeline.fit(X, mixture)
+
+    def test_rejects_nan_or_positive_infinite_log_density_with_count_and_examples(self) -> None:
+        X = np.array([10.0, 20.0, 30.0])
+        mixture = scripted_lpdf_mixture(
+            [np.nan, -1.0, np.inf],
+            [-1.0, -1.0, -1.0],
+        )
+        pipeline = Pipeline([MockSingleStep()], [StopOnCheck(call_number=1)])
+
+        with pytest.raises(
+            ValueError,
+            match=(
+                r"^The log-density of the starting mixture is NaN or \+inf at 2 of 3 sample points, "
+                r"for example 10\.0, 30\.0\.$"
+            ),
+        ):
+            pipeline.fit(X, mixture)
+
+    def test_rejects_one_zero_weight_component_in_the_singular(self) -> None:
+        mixture = scripted_lpdf_mixture(
+            [-1.0, -1.0],
+            [-1.0, -1.0],
+            weights=[1.0, 0.0],
+        )
+        pipeline = Pipeline([MockSingleStep()], [StopOnCheck(call_number=1)])
+
+        with pytest.raises(
+            ValueError,
+            match=r"^Component 1 of the starting mixture has zero weight: EM never updates it\.$",
+        ):
+            pipeline.fit(np.array([0.0, 1.0]), mixture)
+
+    def test_rejects_several_zero_weight_components_in_the_plural_in_ascending_order(self) -> None:
+        mixture = scripted_lpdf_mixture(
+            [-1.0, -1.0],
+            [-1.0, -1.0],
+            [-1.0, -1.0],
+            weights=[0.0, 1.0, 0.0],
+        )
+        pipeline = Pipeline([MockSingleStep()], [StopOnCheck(call_number=1)])
+
+        with pytest.raises(
+            ValueError,
+            match=r"^Components 0, 2 of the starting mixture have zero weight: EM never updates them\.$",
+        ):
+            pipeline.fit(np.array([0.0, 1.0]), mixture)
+
+    @pytest.mark.parametrize(
+        ("lpdf_columns", "weights", "expected_start"),
+        [
+            pytest.param(
+                ((-np.inf, np.nan, -1.0), (-np.inf, -1.0, -1.0)),
+                [0.5, 0.5],
+                r"^1 of 3 sample points are not covered by any component of the starting mixture",
+                id="uncovered-point-before-nan-point",
+            ),
+            pytest.param(
+                ((-np.inf, -1.0), (-np.inf, -1.0)),
+                [1.0, 0.0],
+                r"^1 of 2 sample points are not covered by any component of the starting mixture",
+                id="uncovered-point-before-zero-weight",
+            ),
+            pytest.param(
+                ((np.nan, -1.0), (-1.0, -1.0)),
+                [1.0, 0.0],
+                r"^The log-density of the starting mixture is NaN or \+inf at 1 of 2 sample points",
+                id="nan-point-before-zero-weight",
+            ),
+        ],
+    )
+    def test_reports_the_first_violation_in_priority_order(
+        self,
+        lpdf_columns: tuple[tuple[float, ...], ...],
+        weights: list[float],
+        expected_start: str,
+    ) -> None:
+        X = np.arange(len(lpdf_columns[0]), dtype=np.float64)
+        mixture = scripted_lpdf_mixture(*lpdf_columns, weights=weights)
+        pipeline = Pipeline([MockSingleStep()], [StopOnCheck(call_number=1)])
+
+        with pytest.raises(ValueError, match=expected_start):
+            pipeline.fit(X, mixture)
+
+    def test_rejection_runs_no_step_and_writes_no_history(self) -> None:
+        X = np.array([-1.0, -3.4, 2.0, -7.0, -9.0])
+        mixture = scripted_lpdf_mixture(
+            [-np.inf, -np.inf, -1.0, -np.inf, -np.inf],
+            [-np.inf, -np.inf, -1.0, -np.inf, -np.inf],
+        )
+        call_log: list[str] = []
+        pipeline = Pipeline([MockSingleStep(call_log)], [StopOnCheck(call_number=1)])
+
+        with suppress(ValueError):
+            pipeline.fit(X, mixture)
+
+        assert call_log == []
+        assert len(pipeline.history) == 0
 
 
 # --- Breakpointer reset tests ---

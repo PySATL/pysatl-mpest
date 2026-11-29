@@ -117,6 +117,9 @@ class ECM(BaseEstimator):
         ValueError
             If a component index is invalid or its groups do not partition its
             free parameters into non-empty, disjoint sets.
+            Also if the starting mixture does not cover a sample point, its log-density is
+            NaN or +inf at a sample point, or a component has zero weight; see
+            :meth:`Pipeline.fit <pysatl_mpest.estimators.iterative.Pipeline.fit>`.
         """
 
         blocks = build_optimization_blocks(
