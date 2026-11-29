@@ -10,7 +10,8 @@ The package exports the base :class:`Initializer`, the cluster initializer
 dependency installed with ``pip install pysatl-mpest[sklearn]``; the rest of the package works without it. The
 wrapper :class:`MultiStartInitializer` repeats another initializer and keeps the best start, and
 :class:`RefiningInitializer` improves a start with a mixture estimator of :mod:`pysatl_mpest.estimators`, the only
-dependency of the package on the estimators.
+dependency of the package on the estimators. The facade :class:`MultiStartRefiningInitializer` combines both:
+every run of the multistart refines its start with the estimator.
 """
 
 __author__ = "Danil Totmyanin"
@@ -34,6 +35,7 @@ from .cluster_initializer import ClusterInitializer
 from .exceptions import ComponentEstimationError, InitializationError
 from .initializer import Initializer
 from .multi_start import MultiStartInitializer
+from .multi_start_refining import MultiStartRefiningInitializer
 from .refining import RefiningInitializer
 
 __all__ = [
@@ -49,6 +51,7 @@ __all__ = [
     "MLEComponentEstimator",
     "Matcher",
     "MultiStartInitializer",
+    "MultiStartRefiningInitializer",
     "Partitioner",
     "QuantilePartitioner",
     "RandomCentersPartitioner",

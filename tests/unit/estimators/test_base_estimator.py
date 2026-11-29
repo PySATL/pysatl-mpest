@@ -17,7 +17,7 @@ from pysatl_mpest.estimators import BaseEstimator
 from tests.helpers.mixtures import scripted_lpdf_mixture
 
 
-class RecordingEstimator(BaseEstimator):
+class RecordingSubclass(BaseEstimator):
     """Estimator that records the arguments of every ``fit`` call and returns the start."""
 
     def __init__(self) -> None:
@@ -30,11 +30,11 @@ class RecordingEstimator(BaseEstimator):
         return mixture
 
 
-class InheritingEstimator(RecordingEstimator):
+class InheritingEstimator(RecordingSubclass):
     """Subclass that inherits ``fit``."""
 
 
-class OverridingEstimator(RecordingEstimator):
+class OverridingEstimator(RecordingSubclass):
     """Subclass that overrides ``fit`` and calls the parent one."""
 
     def fit(self, X: ArrayLike, mixture: MixtureModel, tolerance: float = 1e-3, *, groups: Any = None) -> MixtureModel:
@@ -84,7 +84,7 @@ def test_rejects_uncovered_points_with_their_count_and_first_examples() -> None:
             r"for example -1\.0, -3\.4, -7\.0\.$"
         ),
     ):
-        RecordingEstimator().fit(UNCOVERED_X, uncovered_start())
+        RecordingSubclass().fit(UNCOVERED_X, uncovered_start())
 
 
 def test_rejects_nan_or_positive_infinite_log_density_with_count_and_examples() -> None:
@@ -97,7 +97,7 @@ def test_rejects_nan_or_positive_infinite_log_density_with_count_and_examples() 
             r"for example 10\.0, 30\.0\.$"
         ),
     ):
-        RecordingEstimator().fit(np.array([10.0, 20.0, 30.0]), mixture)
+        RecordingSubclass().fit(np.array([10.0, 20.0, 30.0]), mixture)
 
 
 @pytest.mark.parametrize(
@@ -114,7 +114,7 @@ def test_rejects_zero_weight_components_with_their_indices(weights: list[float],
         ValueError,
         match=rf"^The starting mixture has components with zero weight, which EM never updates: {indices}\.$",
     ):
-        RecordingEstimator().fit(np.array([0.0, 1.0]), mixture)
+        RecordingSubclass().fit(np.array([0.0, 1.0]), mixture)
 
 
 @pytest.mark.parametrize(
@@ -147,11 +147,11 @@ def test_reports_the_first_violation_in_priority_order(
     mixture = scripted_lpdf_mixture(*lpdf_columns, weights=weights)
 
     with pytest.raises(ValueError, match=expected_start):
-        RecordingEstimator().fit(X, mixture)
+        RecordingSubclass().fit(X, mixture)
 
 
 def test_rejected_start_does_not_reach_the_fit_of_the_subclass() -> None:
-    estimator = RecordingEstimator()
+    estimator = RecordingSubclass()
 
     with pytest.raises(ValueError, match="not covered"):
         estimator.fit(UNCOVERED_X, uncovered_start())
@@ -163,7 +163,7 @@ def test_rejected_start_does_not_reach_the_fit_of_the_subclass() -> None:
 def test_valid_start_reaches_the_fit_of_the_subclass_with_all_arguments(by_keyword: bool) -> None:
     X = [0.0, 1.0]
     mixture = scripted_lpdf_mixture([-1.0, -1.0], [-1.0, -1.0])
-    estimator = RecordingEstimator()
+    estimator = RecordingSubclass()
 
     if by_keyword:
         result = estimator.fit(X=X, mixture=mixture, tolerance=0.5, groups="g")
@@ -186,13 +186,13 @@ def test_checked_fit_keeps_the_signature_and_docstring_of_the_subclass() -> None
 
         return mixture
 
-    assert inspect.signature(RecordingEstimator.fit) == inspect.signature(reference)
-    assert RecordingEstimator.fit.__doc__ == "Record the call."
-    assert RecordingEstimator.fit.__name__ == "fit"
+    assert inspect.signature(RecordingSubclass.fit) == inspect.signature(reference)
+    assert RecordingSubclass.fit.__doc__ == "Record the call."
+    assert RecordingSubclass.fit.__name__ == "fit"
 
 
 @pytest.mark.parametrize("estimator_class", [InheritingEstimator, OverridingEstimator])
-def test_subclass_of_an_estimator_checks_the_start(estimator_class: type[RecordingEstimator]) -> None:
+def test_subclass_of_an_estimator_checks_the_start(estimator_class: type[RecordingSubclass]) -> None:
     estimator = estimator_class()
 
     with pytest.raises(ValueError, match="not covered"):
@@ -203,7 +203,7 @@ def test_subclass_of_an_estimator_checks_the_start(estimator_class: type[Recordi
 
 @pytest.mark.parametrize("estimator_class", [InheritingEstimator, OverridingEstimator])
 def test_subclass_of_an_estimator_with_a_valid_start_reaches_the_fit_once(
-    estimator_class: type[RecordingEstimator],
+    estimator_class: type[RecordingSubclass],
 ) -> None:
     mixture = scripted_lpdf_mixture([-1.0, -1.0], [-1.0, -1.0])
     estimator = estimator_class()

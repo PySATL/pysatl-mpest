@@ -20,6 +20,7 @@ Initializers
    ~ClusterInitializer
    ~MultiStartInitializer
    ~RefiningInitializer
+   ~MultiStartRefiningInitializer
 
 Abstract Classes
 ================
