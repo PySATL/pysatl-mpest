@@ -1,11 +1,12 @@
 """
 Internal module with numerical constants shared by `estimators` and `initializers`.
 
-`NUMERICAL_TOLERANCE` is an absolute threshold at or below which M-step strategies treat a quantity
-as zero in their closed-form updates and leave the parameter unchanged. `RELATIVE_WIDTH_TOLERANCE`
-is the fraction of the standard deviation of the whole sample against which the interquartile width
-of a component is compared; the degeneracy check of the initializer uses it. Modules import the
-names themselves so that tests can replace either constant on a single module.
+`NUMERICAL_TOLERANCE` is an absolute threshold at or below which the M-step treats the total
+responsibility of a component as zero and does not update the component. `RELATIVE_WIDTH_TOLERANCE`
+is a fraction of the standard deviation of the sample: the degeneracy check of the initializer
+rejects a component whose interquartile width is not wider than this fraction, and the closed-form
+M-step does not let a component become narrower than it. Modules import the names themselves so
+that tests can replace either constant on a single module.
 """
 
 __author__ = "Danil Totmyanin"
