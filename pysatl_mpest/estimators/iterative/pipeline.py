@@ -11,8 +11,6 @@ import numpy as np
 from numpy.typing import ArrayLike
 
 from ...core import MixtureModel
-from ...core._validation import sample_coverage, zero_weight_components
-from ...typings import UnivariateFloatArray, UnivariateIntArray
 from ..base_estimator import BaseEstimator
 from ._iteration_history import IterationRecord, IterationsHistory
 from .breakpointer import Breakpointer
@@ -133,7 +131,6 @@ class Pipeline(BaseEstimator):
         """
 
         X = np.asarray(X, dtype=np.float64)
-        _validate_start(mixture, X)
         state = PipelineState(X, None, None, mixture, None)
 
         for breakpointer in self.breakpointers:
@@ -206,37 +203,3 @@ def _validate_steps(steps: list[PipelineStep]) -> None:
                 f"Wrong pipeline configuration. Step '{curr_step}' have"
                 f"available next steps:'{curr_step.available_next_steps}', but got '{next_step}'"
             )
-
-
-def _validate_start(mixture: MixtureModel, X: UnivariateFloatArray) -> None:
-    """Raise ``ValueError`` on the first violation of the starting mixture found on the sample.
-
-    The checks run in the order "uncovered points, then points with NaN or +inf log-density, then
-    zero-weight components"; only the first violation is reported.
-    """
-
-    coverage = sample_coverage(mixture, X)
-    n = len(X)
-
-    if len(coverage.uncovered) != 0:
-        raise ValueError(
-            f"{len(coverage.uncovered)} of {n} sample points are not covered by any component of the "
-            f"starting mixture, for example {_point_examples(X, coverage.uncovered)}."
-        )
-
-    if len(coverage.undefined) != 0:
-        raise ValueError(
-            f"The log-density of the starting mixture is NaN or +inf at {len(coverage.undefined)} of {n} "
-            f"sample points, for example {_point_examples(X, coverage.undefined)}."
-        )
-
-    zero_weight = zero_weight_components(mixture)
-    if len(zero_weight) != 0:
-        indices = ", ".join(str(int(j)) for j in zero_weight)
-        raise ValueError(f"The starting mixture has components with zero weight, which EM never updates: {indices}.")
-
-
-def _point_examples(X: UnivariateFloatArray, indices: UnivariateIntArray) -> str:
-    """Values of the sample in the first three points with the given indices."""
-
-    return ", ".join(str(float(X[index])) for index in indices[:3])
