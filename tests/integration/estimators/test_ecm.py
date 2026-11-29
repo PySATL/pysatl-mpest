@@ -268,33 +268,18 @@ class TestPruning:
 
 
 class TestUnsupportedData:
-    def test_fit_with_a_point_outside_the_support_keeps_pdf_equal_to_exp_lpdf(self) -> None:
+    def test_rejects_start_that_does_not_cover_a_point(self) -> None:
         start = MixtureModel([exponential(1.0), exponential(3.0)])
         data = np.array([-1.0, -2.0, 0.5, 1.0, 2.0, 0.1])
 
-        fitted = ecm_for(1).fit(data, start)
-
-        assert np.sum(np.exp(fitted.log_weights)) == pytest.approx(1.0)
-        on_support = data[2:]
-        assert fitted.pdf(on_support) == pytest.approx(np.exp(fitted.lpdf(on_support)))
-
-    def test_likelihood_breakpointer_converges_with_an_unsupported_point(self) -> None:
-        truth = MixtureModel([exponential(1.5), exponential(6.0)], weights=[0.4, 0.6])
-        clean = np.asarray(truth.generate(size=600, random_state=42), dtype=np.float64)
-        start = MixtureModel([exponential(0.5), exponential(3.0)])
-        step_limit = 500
-        reference = ecm_for(step_limit, tolerance=1e-6)
-        with_outlier = ecm_for(step_limit, tolerance=1e-6)
-
-        clean_fit = reference.fit(clean, start)
-        outlier_fit = with_outlier.fit(np.append(clean, -0.5), start)
-
-        assert 1 < len(reference.history) < step_limit
-        assert len(with_outlier.history) == len(reference.history)
-        for actual, expected in zip(parameters(outlier_fit), parameters(clean_fit), strict=True):
-            assert actual == pytest.approx(expected, rel=1e-9)
-        assert_allclose(outlier_fit.weights, clean_fit.weights, rtol=1e-9)
-        assert np.isneginf(outlier_fit.loglikelihood(np.append(clean, -0.5)))
+        with pytest.raises(
+            ValueError,
+            match=(
+                r"^2 of 6 sample points are not covered by any component of the starting mixture, "
+                r"for example -1\.0, -2\.0\.$"
+            ),
+        ):
+            ecm_for(1).fit(data, start)
 
 
 class TestParameterGroups:

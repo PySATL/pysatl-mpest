@@ -95,6 +95,12 @@ class EM(BaseEstimator):
         -------
         MixtureModel
             Fitted mixture model with estimated parameters.
+
+        Raises
+        ------
+        ValueError
+            If the starting mixture is invalid for the sample; see
+            :meth:`BaseEstimator.fit <pysatl_mpest.estimators.BaseEstimator.fit>`.
         """
 
         # No parameter names: every free parameter of a component is optimized, and the parameters

@@ -6,6 +6,7 @@ __license__ = "SPDX-License-Identifier: MIT"
 
 
 from collections.abc import Callable
+from contextlib import suppress
 
 import numpy as np
 import pytest
@@ -27,6 +28,7 @@ from pysatl_mpest.optimizers import Optimizer
 from pytest_mock import MockerFixture
 
 from tests.helpers.families import family
+from tests.helpers.mixtures import scripted_lpdf_mixture
 
 # --- Mock objects for isolated testing ---
 
@@ -518,6 +520,26 @@ class TestFit:
         assert pipeline.history[0].iteration == EXPECTED_ITERATIONS[0]
         assert pipeline.history[1].iteration == EXPECTED_ITERATIONS[1]
         assert pipeline.history[1].mixture == fitted_mixture
+
+
+# --- Start validation tests ---
+
+
+class TestStartValidation:
+    def test_rejection_runs_no_step_and_writes_no_history(self) -> None:
+        X = np.array([-1.0, -3.4, 2.0, -7.0, -9.0])
+        mixture = scripted_lpdf_mixture(
+            [-np.inf, -np.inf, -1.0, -np.inf, -np.inf],
+            [-np.inf, -np.inf, -1.0, -np.inf, -np.inf],
+        )
+        call_log: list[str] = []
+        pipeline = Pipeline([MockSingleStep(call_log)], [StopOnCheck(call_number=1)])
+
+        with suppress(ValueError):
+            pipeline.fit(X, mixture)
+
+        assert call_log == []
+        assert len(pipeline.history) == 0
 
 
 # --- Breakpointer reset tests ---

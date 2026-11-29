@@ -96,6 +96,7 @@ only_mutate = [
     "pysatl_mpest/core/_validation.py",
     "pysatl_mpest/estimators/iterative/_strategies/*.py",
     "pysatl_mpest/estimators/iterative/steps/*.py",
+    "pysatl_mpest/estimators/base_estimator.py",
     "pysatl_mpest/estimators/iterative/pipeline.py",
     "pysatl_mpest/initializers/*.py",
 ]

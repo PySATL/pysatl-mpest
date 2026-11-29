@@ -77,7 +77,7 @@ class Pipeline(BaseEstimator):
         pruners: Sequence[Pruner] | None = None,
         once_in_iterations: int = 1,
     ):
-        self._validate_steps(list(steps))
+        _validate_steps(list(steps))
 
         if not breakpointers:
             raise ValueError(
@@ -89,20 +89,6 @@ class Pipeline(BaseEstimator):
         self.pruners = list(pruners) if pruners else []
         self.steps = list(steps)
         self.history = IterationsHistory(once_in_iterations)
-
-    def _validate_steps(self, steps: list[PipelineStep]):
-        if not steps:
-            raise ValueError("The 'steps' list cannot be empty for a Pipeline.")
-
-        for i in range(-1, len(steps) - 1, 1):
-            curr_step, next_step = steps[i], steps[i + 1]
-            available_steps = tuple(curr_step.available_next_steps)
-
-            if not isinstance(next_step, available_steps):
-                raise ValueError(
-                    f"Wrong pipeline configuration. Step '{curr_step}' have"
-                    f"available next steps:'{curr_step.available_next_steps}', but got '{next_step}'"
-                )
 
     def fit(self, X: ArrayLike, mixture: MixtureModel) -> MixtureModel:
         """Fit mixture model parameters using the iterative pipeline.
@@ -125,7 +111,9 @@ class Pipeline(BaseEstimator):
         Raises
         ------
         ValueError
-            If a maximization block requests an unknown or fixed parameter.
+            If the starting mixture is invalid for the sample; see :meth:`BaseEstimator.fit
+            <pysatl_mpest.estimators.BaseEstimator.fit>`. Also if a maximization block requests an
+            unknown or fixed parameter.
         IndexError
             If a block's component index is out of bounds.
         NotImplementedError
@@ -194,3 +182,20 @@ class Pipeline(BaseEstimator):
             state.H = np.delete(state.H, removed_components_indices, axis=1)
         for step in self.steps:
             step.clear_after_prune(removed_components_indices)
+
+
+def _validate_steps(steps: list[PipelineStep]) -> None:
+    """Check that the steps are not empty and that every step may follow the previous one, cyclically."""
+
+    if not steps:
+        raise ValueError("The 'steps' list cannot be empty for a Pipeline.")
+
+    for i in range(-1, len(steps) - 1, 1):
+        curr_step, next_step = steps[i], steps[i + 1]
+        available_steps = tuple(curr_step.available_next_steps)
+
+        if not isinstance(next_step, available_steps):
+            raise ValueError(
+                f"Wrong pipeline configuration. Step '{curr_step}' have"
+                f"available next steps:'{curr_step.available_next_steps}', but got '{next_step}'"
+            )

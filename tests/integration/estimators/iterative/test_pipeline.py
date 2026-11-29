@@ -5,6 +5,7 @@ __copyright__ = "Copyright (c) 2026 PySATL project"
 __license__ = "SPDX-License-Identifier: MIT"
 
 import numpy as np
+import pytest
 from numpy.testing import assert_allclose
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
@@ -98,3 +99,20 @@ def test_pipeline_without_weights_step_keeps_weights_fixed() -> None:
 
     assert cc.all_parameters(fitted[0]) != cc.all_parameters(mixture[0])
     assert_allclose(fitted.weights, [0.5, 0.5], atol=1e-12)
+
+
+def test_rejects_a_start_with_a_nan_parameter_of_a_real_family() -> None:
+    """A NaN parameter makes the starting log-density undefined at every sample point."""
+    normal = family(FamilyName.NORMAL)
+    mixture = MixtureModel([normal(mu=0.0, sigma=1.0), normal(mu=np.nan, sigma=1.0)])
+    blocks = [OptimizationBlock(index, None, MaximizationStrategy.QFUNCTION) for index in range(mixture.n_components)]
+    pipeline = Pipeline(
+        [ExpectationStep(), WeightsStep(), MaximizationStep(blocks, ScipyNelderMead())],
+        [StepBreakpointer(1)],
+    )
+
+    with pytest.raises(
+        ValueError,
+        match=r"^The log-density of the starting mixture is NaN or \+inf at 3 of 3 sample points",
+    ):
+        pipeline.fit(np.array([0.0, 1.0, 2.0]), mixture)

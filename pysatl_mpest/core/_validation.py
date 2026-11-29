@@ -1,5 +1,5 @@
 """
-Checks of a mixture against a sample: which points the mixture does not cover.
+Checks of a mixture: which sample points it does not cover and which components have zero weight.
 
 The functions here only report what they find; the caller chooses the exception and its message.
 """
@@ -14,6 +14,8 @@ import numpy as np
 
 from ..typings import UnivariateFloatArray, UnivariateIntArray
 from .mixture import MixtureModel
+
+_ZERO_WEIGHT_LOG_THRESHOLD = np.log(2.0 * np.finfo(np.float64).tiny)
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,3 +65,23 @@ def sample_coverage(mixture: MixtureModel, X: UnivariateFloatArray) -> SampleCov
     undefined = np.flatnonzero(np.isnan(log_density) | np.isposinf(log_density))
 
     return SampleCoverage(uncovered=uncovered, undefined=undefined)
+
+
+def zero_weight_components(mixture: MixtureModel) -> UnivariateIntArray:
+    """Find the components of a mixture whose weight is zero.
+
+    ``MixtureModel`` stores a weight of ``0.0`` as a number of the order of ``np.finfo(np.float64).tiny``, so a
+    weight counts as zero when its log-weight is at most ``log(2 * tiny)``.
+
+    Parameters
+    ----------
+    mixture : MixtureModel
+        The mixture to check.
+
+    Returns
+    -------
+    UnivariateIntArray
+        Indices of the zero-weight components in ascending order.
+    """
+
+    return np.flatnonzero(mixture.log_weights <= _ZERO_WEIGHT_LOG_THRESHOLD)

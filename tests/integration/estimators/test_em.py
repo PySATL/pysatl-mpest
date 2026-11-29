@@ -27,6 +27,7 @@ from pysatl_mpest.optimizers import ScipyNelderMead
 from tests.helpers.estimator_data import (
     PRUNING_THRESHOLD,
     TRUE_WEIGHTS,
+    exponential,
     fitted_arrays,
     normal,
     parameters,
@@ -79,6 +80,23 @@ class TestFitting:
             assert_allclose(actual, reference, rtol=1e-9)
         assert parameters(start) == parameters_before
         assert_allclose(start.weights, weights_before)
+
+
+class TestStartValidation:
+    def test_rejects_exponential_components_that_do_not_cover_negative_points(self) -> None:
+        rng = np.random.default_rng(42)
+        X = np.concatenate([rng.normal(-3, 1, 300), rng.exponential(1.0, 300)])
+        start = MixtureModel([exponential(1.0), exponential(0.5)], weights=[0.5, 0.5])
+        m = np.count_nonzero(X < 0)
+
+        with pytest.raises(
+            ValueError,
+            match=(
+                rf"^{m} of 600 sample points are not covered by any component of the starting mixture, "
+                r"for example "
+            ),
+        ):
+            em_for(100, tolerance=1e-6).fit(X, start)
 
 
 class TestHistory:

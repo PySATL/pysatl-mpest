@@ -126,7 +126,7 @@ class TestConstruction:
             MixtureModel([])
 
     def test_invalid_weights_are_rejected(self, mock_comps: tuple[ParametricFamilyDistribution, ...]) -> None:
-        with pytest.raises(ValueError, match=r"^Weights must be positive\.$"):
+        with pytest.raises(ValueError, match=r"^Weights must be non-negative\.$"):
             MixtureModel(mock_comps, weights=[-0.1, 1.1])
 
         with pytest.raises(ValueError, match=r"^Sum of the weights must be equal 1, but it equal 1\.1\.$"):
