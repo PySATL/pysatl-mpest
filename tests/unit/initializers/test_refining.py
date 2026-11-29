@@ -23,23 +23,10 @@ from pysatl_mpest.typings import UnivariateFloatArray
 from tests.helpers.estimator_data import exponential as exponential_component
 from tests.helpers.estimator_data import normal as normal_component
 from tests.helpers.families import family
+from tests.mocks.estimators import RecordingEstimator
 from tests.mocks.initializers import ScriptedInitializer
 
 X_INPUT = [0.0, 1.0, 2.0]
-
-type Result = Callable[[MixtureModel], MixtureModel]
-
-
-class RecordingEstimator(BaseEstimator):
-    """Estimator that records its arguments and returns a scripted result."""
-
-    def __init__(self, result: Result | None = None) -> None:
-        self._result = result if result is not None else lambda mixture: mixture
-        self.calls: list[tuple[ArrayLike, MixtureModel, dict[str, Any]]] = []
-
-    def fit(self, X: ArrayLike, mixture: MixtureModel, tolerance: float = 1e-3, *, groups: Any = None) -> MixtureModel:
-        self.calls.append((X, mixture, {"tolerance": tolerance, "groups": groups}))
-        return self._result(mixture)
 
 
 class OptionsEstimator(BaseEstimator):
