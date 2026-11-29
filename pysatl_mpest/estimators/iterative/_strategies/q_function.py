@@ -22,7 +22,7 @@ from ....core._numerics import EXPONENTIAL_IQR, NORMAL_IQR, NUMERICAL_TOLERANCE,
 from ....optimizers import Optimizer
 from ..pipeline_state import PipelineState
 from ..steps import OptimizationBlock
-from ._dispatch import FamilyDispatch
+from ._dispatch import StrategyDispatch
 
 # ------------------------
 # Base Q-function strategy
@@ -179,7 +179,7 @@ def _normal_mean_std(
 
 # The implementations are plain functions and are registered by a call, not by a decorator:
 # the mutation testing tool does not mutate decorated functions.
-q_function_strategy = FamilyDispatch(
+q_function_strategy = StrategyDispatch(
     _numerical_q_function,
     name="q_function_strategy",
     doc="""M-step strategy based on maximizing the Q-function.
