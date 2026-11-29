@@ -93,9 +93,6 @@ class Pipeline(BaseEstimator):
     def fit(self, X: ArrayLike, mixture: MixtureModel) -> MixtureModel:
         """Fit mixture model parameters using the iterative pipeline.
 
-        Before the first iteration the starting mixture is checked on the sample; a rejected start runs
-        no step and writes no history.
-
         Pruned components are immediately removed from responsibilities and notified
         to steps via :meth:`~PipelineStep.clear_after_prune`.
 
@@ -114,10 +111,9 @@ class Pipeline(BaseEstimator):
         Raises
         ------
         ValueError
-            If the starting mixture does not cover a sample point, has a ``NaN`` or ``+inf``
-            log-density at a sample point, or has a zero-weight component (checked in this order, the
-            first violation is reported), or if a maximization block requests an unknown or fixed
-            parameter.
+            If the starting mixture is invalid for the sample; see :meth:`BaseEstimator.fit
+            <pysatl_mpest.estimators.BaseEstimator.fit>`. Also if a maximization block requests an
+            unknown or fixed parameter.
         IndexError
             If a block's component index is out of bounds.
         NotImplementedError

@@ -161,7 +161,7 @@ class ECME(BaseEstimator):
             If a component index is invalid or assigned both strategies, or its
             groups do not partition its free parameters into non-empty, disjoint sets.
             Also if the starting mixture is invalid for the sample; see
-            :meth:`Pipeline.fit <pysatl_mpest.estimators.iterative.Pipeline.fit>`.
+            :meth:`BaseEstimator.fit <pysatl_mpest.estimators.BaseEstimator.fit>`.
         """
 
         n_components = mixture.n_components

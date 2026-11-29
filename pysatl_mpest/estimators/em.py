@@ -100,7 +100,7 @@ class EM(BaseEstimator):
         ------
         ValueError
             If the starting mixture is invalid for the sample; see
-            :meth:`Pipeline.fit <pysatl_mpest.estimators.iterative.Pipeline.fit>`.
+            :meth:`BaseEstimator.fit <pysatl_mpest.estimators.BaseEstimator.fit>`.
         """
 
         # No parameter names: every free parameter of a component is optimized, and the parameters

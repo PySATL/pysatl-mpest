@@ -59,7 +59,8 @@ class BaseEstimator(ABC):
         ------
         ValueError
             If the starting mixture leaves a sample point uncovered, has a NaN or +inf log-density at a
-            sample point, or has a zero-weight component.
+            sample point, or has a zero-weight component (checked in this order; the first violation is
+            reported).
         """
 
 
