@@ -19,11 +19,14 @@ from pysatl_mpest.core import _components
 from pysatl_mpest.initializers import (
     ClusterInitializer,
     ComponentEstimationError,
+    ComponentEstimator,
     HungarianMatcher,
     IdentityMatcher,
     InitializationError,
     KMeansPartitioner,
     Matcher,
+    MLEComponentEstimator,
+    MomentsComponentEstimator,
     Partitioner,
     QuantilePartitioner,
     RandomCentersPartitioner,
@@ -81,6 +84,18 @@ def make_identity_matcher() -> Matcher:
     return IdentityMatcher()
 
 
+def make_mle_component_estimator() -> ComponentEstimator:
+    """The maximum likelihood component estimator."""
+
+    return MLEComponentEstimator()
+
+
+def make_moments_component_estimator() -> ComponentEstimator:
+    """The method of moments component estimator."""
+
+    return MomentsComponentEstimator()
+
+
 PARTITIONER_FACTORIES: tuple[Callable[[], Partitioner], ...] = (
     make_kmeans_partitioner,
     make_quantile_partitioner,
@@ -91,6 +106,10 @@ PARTITIONER_FACTORIES: tuple[Callable[[], Partitioner], ...] = (
 PARTITIONER_IDS = ("kmeans", "quantile", "random-centers", "sklearn-kmeans", "sklearn-agglomerative")
 MATCHER_FACTORIES: tuple[Callable[[], Matcher], ...] = (make_hungarian_matcher, make_identity_matcher)
 MATCHER_IDS = ("hungarian", "identity")
+ESTIMATOR_FACTORIES: tuple[Callable[[], ComponentEstimator], ...] = (
+    make_mle_component_estimator,
+    make_moments_component_estimator,
+)
 FACTORIES: tuple[Callable[[], ParametricFamily], ...] = (
     lambda: family(FamilyName.NORMAL),
     lambda: family(FamilyName.EXPONENTIAL),
@@ -532,12 +551,14 @@ class TestErrors:
     family_indices=st.lists(st.integers(0, len(FACTORIES) - 1), min_size=MAX_CLUSTERS, max_size=MAX_CLUSTERS),
     partitioner_index=st.integers(0, 2),
     matcher_index=st.integers(0, 1),
+    estimator_index=st.integers(0, 1),
 )
 def test_real_roles_return_a_mixture_or_initialization_error(
     inputs: tuple[UnivariateFloatArray, int, int],
     family_indices: list[int],
     partitioner_index: int,
     matcher_index: int,
+    estimator_index: int,
 ) -> None:
     X, k, seed = inputs
     assume(np.std(X) > 0 or len(np.unique(X)) == 1)
@@ -546,7 +567,12 @@ def test_real_roles_return_a_mixture_or_initialization_error(
     matcher = MATCHER_FACTORIES[matcher_index]()
 
     try:
-        mixture = ClusterInitializer(partitioner, matcher=matcher, min_cluster_size=1).initialize(X, families, seed)
+        mixture = ClusterInitializer(
+            partitioner,
+            matcher=matcher,
+            component_estimator=ESTIMATOR_FACTORIES[estimator_index](),
+            min_cluster_size=1,
+        ).initialize(X, families, seed)
     except InitializationError:
         return
 
@@ -664,3 +690,110 @@ class TestClusterStatistics:
             assert start.weights[j] == pytest.approx(np.count_nonzero(H[:, cluster]) / len(X), rel=1e-12)
 
         assert len(set(matched_clusters)) == len(families)
+
+
+class TestMomentsEstimator:
+    """Starting mixtures built with the method of moments component estimator."""
+
+    @pytest.mark.parametrize(
+        ("make_sample", "make_families"),
+        [
+            pytest.param(
+                example_sample,
+                [
+                    lambda: family(FamilyName.NORMAL),
+                    lambda: family(FamilyName.NORMAL),
+                    lambda: family(FamilyName.EXPONENTIAL),
+                ],
+                id="normal-normal-exponential",
+            ),
+            pytest.param(
+                modes_zero_and_ten,
+                [
+                    lambda: family(FamilyName.NORMAL).view(mu=0),
+                    lambda: family(FamilyName.NORMAL),
+                ],
+                id="normal-fixed-mu",
+            ),
+        ],
+    )
+    def test_start_equals_maximum_likelihood_start_for_normal_and_exponential_families(
+        self,
+        make_sample: Callable[[], UnivariateFloatArray],
+        make_families: list[Callable[[], ParametricFamily]],
+    ) -> None:
+        X = make_sample()
+        families = [make_family() for make_family in make_families]
+
+        moments_start = ClusterInitializer(
+            KMeansPartitioner(), component_estimator=MomentsComponentEstimator()
+        ).initialize(X, families, random_state=42)
+        maximum_likelihood_start = ClusterInitializer(KMeansPartitioner()).initialize(X, families, random_state=42)
+
+        assert moments_start == maximum_likelihood_start
+
+    def test_uniform_family_takes_cluster_covered_by_its_interval(self) -> None:
+        X = np.asarray([0, 1, 2, 3, 10, 20, 21, 22, 23, 24], dtype=np.float64)
+        families = [family(FamilyName.CONTINUOUS_UNIFORM), family(FamilyName.NORMAL)]
+
+        mixture = ClusterInitializer(QuantilePartitioner(), component_estimator=MomentsComponentEstimator()).initialize(
+            X, families, random_state=42
+        )
+
+        uniform_parameters = _components.all_parameters(mixture[0])
+        normal_parameters = _components.all_parameters(mixture[1])
+        assert uniform_parameters["lower_bound"] == pytest.approx(22 - np.sqrt(6), rel=1e-12)
+        assert uniform_parameters["upper_bound"] == pytest.approx(22 + np.sqrt(6), rel=1e-12)
+        assert normal_parameters["mu"] == pytest.approx(3.2, rel=1e-12)
+        assert normal_parameters["sigma"] == pytest.approx(np.sqrt(12.56), rel=1e-12)
+        assert mixture.weights == pytest.approx([0.5, 0.5], rel=1e-12)
+
+    @pytest.mark.parametrize(
+        ("x_values", "make_families", "reasons"),
+        [
+            pytest.param(
+                [0, 1, 2, 3, 10, 20, 21, 22, 23, 40],
+                [
+                    lambda: family(FamilyName.CONTINUOUS_UNIFORM),
+                    lambda: family(FamilyName.NORMAL),
+                ],
+                (
+                    "outside the support of the component, for example 10.0.",
+                    "outside the support of the component, for example 40.0.",
+                ),
+                id="interval-does-not-cover",
+            ),
+            pytest.param(
+                [0, 1, 2, 3, 4, 20, 21, 22, 23, 24],
+                [
+                    lambda: family(FamilyName.CONTINUOUS_UNIFORM).view(lower_bound=30.0),
+                    lambda: family(FamilyName.NORMAL),
+                ],
+                (
+                    "violate the constraints of the parametrization",
+                    "violate the constraints of the parametrization",
+                ),
+                id="fixed-bound-beyond-mean",
+            ),
+        ],
+    )
+    def test_no_assignment_when_uniform_pair_is_impossible_on_every_cluster(
+        self,
+        x_values: list[float],
+        make_families: list[Callable[[], ParametricFamily]],
+        reasons: tuple[str, str],
+    ) -> None:
+        X = np.asarray(x_values, dtype=np.float64)
+        families = [make_family() for make_family in make_families]
+
+        with pytest.raises(
+            InitializationError, match=r"^No assignment gives every family a suitable cluster\. Impossible pairs:"
+        ) as exc_info:
+            ClusterInitializer(QuantilePartitioner(), component_estimator=MomentsComponentEstimator()).initialize(
+                X, families, random_state=42
+            )
+
+        lines = str(exc_info.value).splitlines()
+        for cluster, reason in enumerate(reasons):
+            prefix = f"family 0 (ContinuousUniform), cluster {cluster}: "
+            assert any(line.startswith(prefix) and reason in line for line in lines)
