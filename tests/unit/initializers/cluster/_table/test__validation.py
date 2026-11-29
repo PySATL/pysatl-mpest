@@ -11,6 +11,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 from numpy.typing import ArrayLike
+from pysatl_mpest.core import _numerics
 from pysatl_mpest.core._numerics import NUMERICAL_TOLERANCE
 from pysatl_mpest.initializers.cluster._table import _validation
 from pysatl_mpest.initializers.cluster._table._validation import (
@@ -197,6 +198,10 @@ class TestThresholds:
     )
     def test_width_must_strictly_exceed_relative_threshold(self, width: float, scale: float, expected: bool) -> None:
         assert component_is_wide_enough(width, scale) == expected
+
+    def test_width_threshold_is_the_shared_core_constant(self) -> None:
+        assert _validation.RELATIVE_WIDTH_TOLERANCE is _numerics.RELATIVE_WIDTH_TOLERANCE
+        assert _validation.RELATIVE_WIDTH_TOLERANCE == 1e-6  # noqa: PLR2004
 
     @pytest.mark.parametrize(
         ("value", "expected"),
