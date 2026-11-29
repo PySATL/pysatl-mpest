@@ -11,12 +11,50 @@ import numpy as np
 from numpy.typing import ArrayLike
 
 from ...core import MixtureModel
+from ...core._validation import sample_coverage, zero_weight_components
+from ...typings import UnivariateFloatArray, UnivariateIntArray
 from ..base_estimator import BaseEstimator
 from ._iteration_history import IterationRecord, IterationsHistory
 from .breakpointer import Breakpointer
 from .pipeline_state import PipelineState
 from .pipeline_step import PipelineStep
 from .pruner import Pruner
+
+
+def _point_examples(X: UnivariateFloatArray, indices: UnivariateIntArray) -> str:
+    """Values of the sample in the first three points with the given indices."""
+
+    return ", ".join(str(float(X[index])) for index in indices[:3])
+
+
+def _validate_start(mixture: MixtureModel, X: UnivariateFloatArray) -> None:
+    """Raise ``ValueError`` on the first violation of the starting mixture found on the sample.
+
+    The checks run in the order "uncovered points, then points with NaN or +inf log-density, then
+    zero-weight components"; only the first violation is reported.
+    """
+
+    coverage = sample_coverage(mixture, X)
+    n = len(X)
+
+    if len(coverage.uncovered) != 0:
+        raise ValueError(
+            f"{len(coverage.uncovered)} of {n} sample points are not covered by any component of the "
+            f"starting mixture, for example {_point_examples(X, coverage.uncovered)}."
+        )
+
+    if len(coverage.undefined) != 0:
+        raise ValueError(
+            f"The log-density of the starting mixture is NaN or +inf at {len(coverage.undefined)} of {n} "
+            f"sample points, for example {_point_examples(X, coverage.undefined)}."
+        )
+
+    zero_weight = zero_weight_components(mixture)
+    if len(zero_weight) == 1:
+        raise ValueError(f"Component {zero_weight[0]} of the starting mixture has zero weight: EM never updates it.")
+    if len(zero_weight) > 1:
+        indices = ", ".join(str(int(j)) for j in zero_weight)
+        raise ValueError(f"Components {indices} of the starting mixture have zero weight: EM never updates them.")
 
 
 class Pipeline(BaseEstimator):
@@ -107,6 +145,13 @@ class Pipeline(BaseEstimator):
     def fit(self, X: ArrayLike, mixture: MixtureModel) -> MixtureModel:
         """Fit mixture model parameters using the iterative pipeline.
 
+        Before the first iteration the starting mixture is checked on the sample. Three violations
+        are detected, in this order: sample points not covered by any component (log-density ``-inf``),
+        sample points where the log-density is ``NaN`` or ``+inf``, and components with zero weight
+        according to ``pysatl_mpest.core._validation.zero_weight_components``. A single exception is
+        raised for the first violation found; the later checks are not performed. A rejected start runs
+        no step and writes no history.
+
         Pruned components are immediately removed from responsibilities and notified
         to steps via :meth:`~PipelineStep.clear_after_prune`.
 
@@ -125,7 +170,17 @@ class Pipeline(BaseEstimator):
         Raises
         ------
         ValueError
-            If a maximization block requests an unknown or fixed parameter.
+            If the starting mixture does not cover a sample point, its log-density is ``NaN`` or
+            ``+inf`` at a sample point, or a component has zero weight. The messages are
+            ``"{m} of {n} sample points are not covered by any component of the starting mixture,
+            for example {examples}."``,
+            ``"The log-density of the starting mixture is NaN or +inf at {m} of {n} sample points,
+            for example {examples}."``,
+            ``"Component {j} of the starting mixture has zero weight: EM never updates it."`` and
+            ``"Components {j1}, {j2}, ... of the starting mixture have zero weight: EM never updates
+            them."``, where ``m`` is the number of such points, ``n`` the size of the sample and ``examples``
+            the values of at most the first three such points, separated by ``", "``.
+            Also if a maximization block requests an unknown or fixed parameter.
         IndexError
             If a block's component index is out of bounds.
         NotImplementedError
@@ -139,6 +194,7 @@ class Pipeline(BaseEstimator):
         """
 
         X = np.asarray(X, dtype=np.float64)
+        _validate_start(mixture, X)
         state = PipelineState(X, None, None, mixture, None)
 
         for breakpointer in self.breakpointers:

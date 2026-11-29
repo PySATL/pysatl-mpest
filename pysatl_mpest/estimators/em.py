@@ -95,6 +95,13 @@ class EM(BaseEstimator):
         -------
         MixtureModel
             Fitted mixture model with estimated parameters.
+
+        Raises
+        ------
+        ValueError
+            If the starting mixture does not cover a sample point, its log-density is NaN or +inf
+            at a sample point, or a component has zero weight; see
+            :meth:`Pipeline.fit <pysatl_mpest.estimators.iterative.Pipeline.fit>`.
         """
 
         # No parameter names: every free parameter of a component is optimized, and the parameters
