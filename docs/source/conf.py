@@ -8,6 +8,7 @@
 
 import os
 import sys
+import tomllib
 
 sys.path.insert(0, os.path.abspath("../../"))
 sys.path.insert(0, os.path.abspath("./_ext"))
@@ -15,7 +16,10 @@ sys.path.insert(0, os.path.abspath("./_ext"))
 project = "pysatl-mpest"
 copyright = "2025–2026, Danil Totmyanin, Anton Kazancev"
 author = "Danil Totmyanin, Anton Kazancev"
-release = "1.0"
+# The version of the package, so that the documentation never names another one.
+with open(os.path.join(os.path.dirname(__file__), "../../pyproject.toml"), "rb") as _pyproject:
+    release = tomllib.load(_pyproject)["tool"]["poetry"]["version"]
+version = release
 language = "ru"
 
 # -- General configuration ---------------------------------------------------
