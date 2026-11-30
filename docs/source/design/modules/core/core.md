@@ -33,6 +33,7 @@
 - `DeterministicSampling` наследует `SamplingStrategy` из `pysatl-core`.
 - `to_core_mixture()` только экспортирует смесь в `FiniteMixtureDistribution` из `pysatl-core`. `MixtureModel` не построена на этом классе, а внутри библиотеки метод не вызывается.
 - Оценщики `estimators` принимают и возвращают `MixtureModel`, в `estimators.iterative` текущую и предыдущую смесь хранит `PipelineState`. Приватный `_components` вызывают `OptimizationBlock` и `MaximizationStep`, а также приватная стратегия M-шага `observed_data_likelihood`, которая на листе не показана.
+- Приватные `_dispatch`, `_validation` и `_numerics` на листе не показаны. Реестр `FamilyDispatch`, его функции ключей и пользователи — на листе Dispatch в разделе {ref}`core-dispatch`.
 
 ## `MixtureModel`
 
@@ -90,6 +91,8 @@
 ## `_dispatch`
 
 `FamilyDispatch` хранит реализации по паре «имя семейства, имя параметризации» и выбирает реализацию для аргумента. Им пользуются два пакета: стратегии M-шага в `estimators.iterative` и `MLEComponentEstimator` в `initializers`. Реестр лежит в `core`, потому что `core` — их общая зависимость, и ни один из пакетов не импортирует другой.
+
+[Исходник схемы реестра](diagrams/core.drawio "Dispatch")
 
 `functools.singledispatch` здесь не подходит: он выбирает по классу первого аргумента, а все компоненты — один класс `ParametricFamilyDistribution`, все семейства — `ParametricFamily` или его представление. Поэтому выбор идёт по паре имён, а пару строит функция ключа, которую реестр получает при создании:
 
