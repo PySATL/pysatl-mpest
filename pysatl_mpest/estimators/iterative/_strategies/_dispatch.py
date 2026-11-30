@@ -1,14 +1,7 @@
-"""Provides M-step strategies dispatched by the family and parametrization of a component.
+"""Provides M-step strategies selected by the family and parametrization of a component.
 
-An M-step strategy is a :class:`~pysatl_mpest.core._dispatch.FamilyDispatch` whose key is taken
-from the component and whose default implementation is mandatory: an unregistered pair receives
-the default implementation. :class:`StrategyDispatch` adds calling the dispatcher as a function,
-``strategy(component, state, block, optimizer)``, and explicit ``__name__``, ``__qualname__`` and
-``__doc__`` so that ``help()`` describes the strategy as a whole.
-
-Why this selection cannot use `functools.singledispatch` and why registrations are made by calling
-the function returned by :meth:`~pysatl_mpest.core._dispatch.FamilyDispatch.register` is explained
-in the module docstring of :mod:`pysatl_mpest.core._dispatch`.
+:class:`StrategyDispatch` is a :class:`~pysatl_mpest.core._dispatch.FamilyDispatch` keyed by the
+component that can be called as the strategy itself: ``strategy(component, state, block, optimizer)``.
 """
 
 __author__ = "Danil Totmyanin"
@@ -28,20 +21,18 @@ class StrategyDispatch[**P, R](
 ):
     """An M-step strategy whose implementation is selected by the family and parametrization of a component.
 
-    The first argument of a call must be a component of the mixture. The selected implementation
-    receives that component followed by the positional and keyword arguments of the call.
-    :meth:`register`, :meth:`supports` and :meth:`dispatch` are inherited without overriding from
-    :class:`~pysatl_mpest.core._dispatch.FamilyDispatch`.
+    A call selects the implementation by its first argument, the component, and passes it all the
+    arguments of the call. ``P`` are the parameters after the component, ``R`` is the result.
+    The default implementation is mandatory.
 
     Parameters
     ----------
     default : Callable[Concatenate[ParametricFamilyDistribution, P], R]
-        The implementation used when nothing is registered for the family and parametrization
-        of the component.
+        The implementation for an unregistered key.
     name : str
-        The dispatcher's own ``__name__`` and ``__qualname__``.
+        ``__name__`` and ``__qualname__`` of the strategy.
     doc : str
-        The dispatcher's own docstring, describing the whole dispatch and shown by ``help()``.
+        The docstring of the strategy, shown by ``help()``.
 
     Methods
     -------
@@ -75,11 +66,11 @@ class StrategyDispatch[**P, R](
         Parameters
         ----------
         component : ParametricFamilyDistribution
-            The mixture component to pass to the selected implementation.
+            The mixture component; also the first argument of the implementation.
         *args : P.args
-            Positional arguments passed to the selected implementation after the component.
+            Positional arguments of the implementation after the component.
         **kwargs : P.kwargs
-            Keyword arguments passed to the selected implementation.
+            Keyword arguments of the implementation.
 
         Returns
         -------
