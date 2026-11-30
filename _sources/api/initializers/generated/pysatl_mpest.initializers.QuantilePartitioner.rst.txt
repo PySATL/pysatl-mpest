@@ -1,0 +1,30 @@
+﻿
+QuantilePartitioner
+===================
+
+.. currentmodule:: pysatl_mpest.initializers
+
+.. autoclass:: pysatl_mpest.initializers.QuantilePartitioner
+   :show-inheritance:
+
+
+
+    
+
+    
+        
+    
+
+
+
+
+.. autosummary::
+   :toctree: .
+   :template: method.rst
+   :hidden:
+
+
+   ~QuantilePartitioner.partition
+
+
+

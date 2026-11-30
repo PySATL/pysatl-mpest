@@ -31,9 +31,11 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -392,50 +394,34 @@
 <li><p><strong>M-шаг.</strong> Новые параметры — точка максимума <span class="math notranslate nohighlight">\(Q\)</span>:</p></li>
 </ol>
 <div class="math notranslate nohighlight" id="equation-eq-em-m-step">
-<span class="eqno">(6)<a class="headerlink" href="#equation-eq-em-m-step" title="Ссылка на эту формулу">#</a></span>\[
-\Psi^{(t+1)} = \arg\max_{\Psi} Q(\Psi \mid \Psi^{(t)}).
-\]</div>
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-em-m-step" title="Ссылка на эту формулу">#</a></span>\[\Psi^{(t+1)} = \arg\max_{\Psi} Q(\Psi \mid \Psi^{(t)}).\]</div>
 <p>Сгруппируем слагаемые <a class="reference internal" href="../mixture_model.html#equation-eq-q-function">(5)</a> по тому, от каких параметров они зависят:</p>
 <div class="math notranslate nohighlight" id="equation-eq-q-split">
-<span class="eqno">(7)<a class="headerlink" href="#equation-eq-q-split" title="Ссылка на эту формулу">#</a></span>\[
-Q(\Psi \mid \Psi^{(t)}) = \underbrace{\sum_{j=1}^{k} \Bigl(\sum_{i=1}^{n} \gamma_{ij}^{(t)}\Bigr) \ln \omega_j}_{\text{только веса}} + \sum_{j=1}^{k} \underbrace{\sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j)}_{\text{только } \theta_j}.
-\]</div>
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-q-split" title="Ссылка на эту формулу">#</a></span>\[Q(\Psi \mid \Psi^{(t)}) = \underbrace{\sum_{j=1}^{k} \Bigl(\sum_{i=1}^{n} \gamma_{ij}^{(t)}\Bigr) \ln \omega_j}_{\text{только веса}} + \sum_{j=1}^{k} \underbrace{\sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j)}_{\text{только } \theta_j}.\]</div>
 <p>Первое слагаемое зависит только от весов, каждое слагаемое второй суммы — только от параметров своей компоненты. Поэтому M-шаг <a class="reference internal" href="#equation-eq-em-m-step">(6)</a> распадается на <span class="math notranslate nohighlight">\(k + 1\)</span> независимых задач: одну для весов и по одной для каждой компоненты.</p>
 <section id="id4">
 <h3>Веса<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">#</a></h3>
 <p>Обозначим ожидаемое число наблюдений <span class="math notranslate nohighlight">\(j\)</span>-й компоненты:</p>
 <div class="math notranslate nohighlight" id="equation-eq-nj">
-<span class="eqno">(8)<a class="headerlink" href="#equation-eq-nj" title="Ссылка на эту формулу">#</a></span>\[
-n_j^{(t)} = \sum_{i=1}^{n} \gamma_{ij}^{(t)}.
-\]</div>
+<span class="eqno">(8)<a class="headerlink" href="#equation-eq-nj" title="Ссылка на эту формулу">#</a></span>\[n_j^{(t)} = \sum_{i=1}^{n} \gamma_{ij}^{(t)}.\]</div>
 <p>Слагаемое весов в <a class="reference internal" href="#equation-eq-q-split">(7)</a> максимизируется при ограничении на сумму весов:</p>
 <div class="math notranslate nohighlight">
-\[
-\max_{\omega} \sum_{j=1}^{k} n_j^{(t)} \ln \omega_j \quad \text{при} \quad \sum_{j=1}^{k} \omega_j = 1.
-\]</div>
+\[\max_{\omega} \sum_{j=1}^{k} n_j^{(t)} \ln \omega_j \quad \text{при} \quad \sum_{j=1}^{k} \omega_j = 1.\]</div>
 <p>Функция Лагранжа и условие её стационарности:</p>
 <div class="math notranslate nohighlight">
-\[
-\Lambda(\omega, \lambda) = \sum_{j=1}^{k} n_j^{(t)} \ln \omega_j - \lambda \Bigl(\sum_{j=1}^{k} \omega_j - 1\Bigr), \qquad \frac{\partial \Lambda}{\partial \omega_j} = \frac{n_j^{(t)}}{\omega_j} - \lambda = 0 \;\Longrightarrow\; \omega_j = \frac{n_j^{(t)}}{\lambda}.
-\]</div>
+\[\Lambda(\omega, \lambda) = \sum_{j=1}^{k} n_j^{(t)} \ln \omega_j - \lambda \Bigl(\sum_{j=1}^{k} \omega_j - 1\Bigr), \qquad \frac{\partial \Lambda}{\partial \omega_j} = \frac{n_j^{(t)}}{\omega_j} - \lambda = 0 \;\Longrightarrow\; \omega_j = \frac{n_j^{(t)}}{\lambda}.\]</div>
 <p>Сумма ответственностей в каждой строке равна единице, поэтому</p>
 <div class="math notranslate nohighlight">
-\[
-\lambda = \lambda \sum_{j=1}^{k} \omega_j = \sum_{j=1}^{k} n_j^{(t)} = \sum_{i=1}^{n} \sum_{j=1}^{k} \gamma_{ij}^{(t)} = n,
-\]</div>
+\[\lambda = \lambda \sum_{j=1}^{k} \omega_j = \sum_{j=1}^{k} n_j^{(t)} = \sum_{i=1}^{n} \sum_{j=1}^{k} \gamma_{ij}^{(t)} = n,\]</div>
 <p>и новые веса равны</p>
 <div class="math notranslate nohighlight" id="equation-eq-em-weights">
-<span class="eqno">(9)<a class="headerlink" href="#equation-eq-em-weights" title="Ссылка на эту формулу">#</a></span>\[
-\omega_j^{(t+1)} = \frac{n_j^{(t)}}{n} = \frac{1}{n} \sum_{i=1}^{n} \gamma_{ij}^{(t)}.
-\]</div>
+<span class="eqno">(9)<a class="headerlink" href="#equation-eq-em-weights" title="Ссылка на эту формулу">#</a></span>\[\omega_j^{(t+1)} = \frac{n_j^{(t)}}{n} = \frac{1}{n} \sum_{i=1}^{n} \gamma_{ij}^{(t)}.\]</div>
 </section>
 <section id="id5">
 <h3>Параметры компонент<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">#</a></h3>
 <p>Для <span class="math notranslate nohighlight">\(j\)</span>-й компоненты остаётся задача</p>
 <div class="math notranslate nohighlight" id="equation-eq-em-component">
-<span class="eqno">(10)<a class="headerlink" href="#equation-eq-em-component" title="Ссылка на эту формулу">#</a></span>\[
-\theta_j^{(t+1)} = \arg\max_{\theta_j} \sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j).
-\]</div>
+<span class="eqno">(10)<a class="headerlink" href="#equation-eq-em-component" title="Ссылка на эту формулу">#</a></span>\[\theta_j^{(t+1)} = \arg\max_{\theta_j} \sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j).\]</div>
 <p>Это оценка максимального правдоподобия для одного распределения, в которой наблюдение <span class="math notranslate nohighlight">\(x_i\)</span> входит с весом <span class="math notranslate nohighlight">\(\gamma_{ij}^{(t)}\)</span>. Для некоторых семейств и параметризаций у <a class="reference internal" href="#equation-eq-em-component">(10)</a> есть решение в явном виде, для остальных её решает численный оптимизатор. Какие пары семейства и параметризации решаются в явном виде и как, описано на странице стратегии <a class="reference internal" href="../strategies/q_function.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">q_function</span></code></span></a>.</p>
 </section>
 </section>
@@ -447,9 +433,7 @@ n_j^{(t)} = \sum_{i=1}^{n} \gamma_{ij}^{(t)}.
 <section class="definition-content" id="proof-content">
 <p>Итерация называется итерацией обобщённого EM (GEM), если</p>
 <div class="math notranslate nohighlight">
-\[
-Q(\Psi^{(t+1)} \mid \Psi^{(t)}) \ge Q(\Psi^{(t)} \mid \Psi^{(t)}).
-\]</div>
+\[Q(\Psi^{(t+1)} \mid \Psi^{(t)}) \ge Q(\Psi^{(t)} \mid \Psi^{(t)}).\]</div>
 </section>
 </div><p>Итерация EM <a class="reference internal" href="#equation-eq-em-m-step">(6)</a> — частный случай GEM. К GEM относятся и <a class="reference internal" href="../../glossary.html#term-CM"><span class="xref std std-term">CM-шаги</span></a> <code class="docutils literal notranslate"><span class="pre">ECM</span></code>: каждый из них максимизирует <span class="math notranslate nohighlight">\(Q\)</span> по части параметров и потому её не уменьшает.</p>
 <div class="proof theorem admonition" id="thm-gem-monotone">
@@ -457,41 +441,27 @@ Q(\Psi^{(t+1)} \mid \Psi^{(t)}) \ge Q(\Psi^{(t)} \mid \Psi^{(t)}).
 <section class="theorem-content" id="proof-content">
 <p>Если итерация <span class="math notranslate nohighlight">\(\Psi^{(t)} \to \Psi^{(t+1)}\)</span> — итерация обобщённого EM, то</p>
 <div class="math notranslate nohighlight">
-\[
-\ln L(\Psi^{(t+1)} \mid x) \ge \ln L(\Psi^{(t)} \mid x).
-\]</div>
+\[\ln L(\Psi^{(t+1)} \mid x) \ge \ln L(\Psi^{(t)} \mid x).\]</div>
 </section>
 </div><div class="proof admonition" id="proof">
 <p>Proof. По определению ответственностей <a class="reference internal" href="../mixture_model.html#equation-eq-responsibilities">(4)</a> для любых параметров <span class="math notranslate nohighlight">\(\Psi\)</span></p>
 <div class="math notranslate nohighlight">
-\[
-\ln f(x_i \mid \Psi) = \ln \omega_j + \ln f_j(x_i \mid \theta_j) - \ln \gamma_{ij}(\Psi) \qquad \text{при } \gamma_{ij}(\Psi) &gt; 0.
-\]</div>
+\[\ln f(x_i \mid \Psi) = \ln \omega_j + \ln f_j(x_i \mid \theta_j) - \ln \gamma_{ij}(\Psi) \qquad \text{при } \gamma_{ij}(\Psi) &gt; 0.\]</div>
 <p>Левая часть от <span class="math notranslate nohighlight">\(j\)</span> не зависит. Умножим равенство на <span class="math notranslate nohighlight">\(\gamma_{ij}^{(t)}\)</span> и сложим по <span class="math notranslate nohighlight">\(j\)</span> и по <span class="math notranslate nohighlight">\(i\)</span>. Так как</p>
 <div class="math notranslate nohighlight">
-\[
-\sum_{j=1}^{k} \gamma_{ij}^{(t)} = 1,
-\]</div>
+\[\sum_{j=1}^{k} \gamma_{ij}^{(t)} = 1,\]</div>
 <p>получаем</p>
 <div class="math notranslate nohighlight" id="equation-eq-loglik-q-r">
-<span class="eqno">(11)<a class="headerlink" href="#equation-eq-loglik-q-r" title="Ссылка на эту формулу">#</a></span>\[
-\ln L(\Psi \mid x) = Q(\Psi \mid \Psi^{(t)}) - R(\Psi \mid \Psi^{(t)}), \qquad R(\Psi \mid \Psi^{(t)}) = \sum_{i=1}^{n} \sum_{j=1}^{k} \gamma_{ij}^{(t)} \ln \gamma_{ij}(\Psi).
-\]</div>
+<span class="eqno">(11)<a class="headerlink" href="#equation-eq-loglik-q-r" title="Ссылка на эту формулу">#</a></span>\[\ln L(\Psi \mid x) = Q(\Psi \mid \Psi^{(t)}) - R(\Psi \mid \Psi^{(t)}), \qquad R(\Psi \mid \Psi^{(t)}) = \sum_{i=1}^{n} \sum_{j=1}^{k} \gamma_{ij}^{(t)} \ln \gamma_{ij}(\Psi).\]</div>
 <p>Строки <span class="math notranslate nohighlight">\(\gamma_i^{(t)}\)</span> и <span class="math notranslate nohighlight">\(\gamma_i(\Psi)\)</span> — распределения вероятностей на <span class="math notranslate nohighlight">\(\{1, \dots, k\}\)</span>. По неравенству Гиббса для любых распределений <span class="math notranslate nohighlight">\(p\)</span> и <span class="math notranslate nohighlight">\(q\)</span></p>
 <div class="math notranslate nohighlight">
-\[
-\sum_{j=1}^{k} p_j \ln q_j \le \sum_{j=1}^{k} p_j \ln p_j,
-\]</div>
+\[\sum_{j=1}^{k} p_j \ln q_j \le \sum_{j=1}^{k} p_j \ln p_j,\]</div>
 <p>поэтому при любом <span class="math notranslate nohighlight">\(\Psi\)</span></p>
 <div class="math notranslate nohighlight">
-\[
-R(\Psi \mid \Psi^{(t)}) \le R(\Psi^{(t)} \mid \Psi^{(t)}).
-\]</div>
+\[R(\Psi \mid \Psi^{(t)}) \le R(\Psi^{(t)} \mid \Psi^{(t)}).\]</div>
 <p>Вычитая <a class="reference internal" href="#equation-eq-loglik-q-r">(11)</a> при <span class="math notranslate nohighlight">\(\Psi = \Psi^{(t)}\)</span> из <a class="reference internal" href="#equation-eq-loglik-q-r">(11)</a> при <span class="math notranslate nohighlight">\(\Psi = \Psi^{(t+1)}\)</span>, получаем</p>
 <div class="math notranslate nohighlight">
-\[
-\ln L(\Psi^{(t+1)} \mid x) - \ln L(\Psi^{(t)} \mid x) = \underbrace{\bigl[Q(\Psi^{(t+1)} \mid \Psi^{(t)}) - Q(\Psi^{(t)} \mid \Psi^{(t)})\bigr]}_{\ge 0 \text{ по условию}} - \underbrace{\bigl[R(\Psi^{(t+1)} \mid \Psi^{(t)}) - R(\Psi^{(t)} \mid \Psi^{(t)})\bigr]}_{\le 0} \ge 0.
-\]</div>
+\[\ln L(\Psi^{(t+1)} \mid x) - \ln L(\Psi^{(t)} \mid x) = \underbrace{\bigl[Q(\Psi^{(t+1)} \mid \Psi^{(t)}) - Q(\Psi^{(t)} \mid \Psi^{(t)})\bigr]}_{\ge 0 \text{ по условию}} - \underbrace{\bigl[R(\Psi^{(t+1)} \mid \Psi^{(t)}) - R(\Psi^{(t)} \mid \Psi^{(t)})\bigr]}_{\le 0} \ge 0.\]</div>
 </div>
 <p>Теорема <a class="reference internal" href="#thm-gem-monotone">Теорема 1</a> доказана в Dempster <em>et al.</em><a class="footnote-reference brackets" href="#footcite-dempster1977em" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>; здесь доказательство записано для смеси, где <span class="math notranslate nohighlight">\(R\)</span> выражается через ответственности явно. Монотонность ещё не означает сходимости к точке максимума. Условия сходимости дал Wu<a class="footnote-reference brackets" href="#footcite-wu1983convergence" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p>
 <div class="proof theorem admonition" id="thm-em-convergence">
@@ -499,9 +469,7 @@ R(\Psi \mid \Psi^{(t)}) \le R(\Psi^{(t)} \mid \Psi^{(t)}).
 <section class="theorem-content" id="proof-content">
 <p>Обозначим множество параметров, при которых правдоподобие не меньше начального:</p>
 <div class="math notranslate nohighlight">
-\[
-\Omega_0 = \bigl\{\Psi : L(\Psi \mid x) \ge L(\Psi^{(0)} \mid x)\bigr\}.
-\]</div>
+\[\Omega_0 = \bigl\{\Psi : L(\Psi \mid x) \ge L(\Psi^{(0)} \mid x)\bigr\}.\]</div>
 <p>Пусть выполнены условия:</p>
 <ol class="arabic simple">
 <li><p><span class="math notranslate nohighlight">\(\Omega_0\)</span> компактно;</p></li>
@@ -510,17 +478,13 @@ R(\Psi \mid \Psi^{(t)}) \le R(\Psi^{(t)} \mid \Psi^{(t)}).
 </ol>
 <p>Тогда каждая предельная точка <span class="math notranslate nohighlight">\(\Psi^*\)</span> последовательности EM — стационарная точка правдоподобия, и для некоторой такой точки</p>
 <div class="math notranslate nohighlight">
-\[
-\nabla L(\Psi^* \mid x) = 0, \qquad L(\Psi^{(t)} \mid x) \nearrow L(\Psi^* \mid x) \quad \text{при} \quad t \to \infty.
-\]</div>
+\[\nabla L(\Psi^* \mid x) = 0, \qquad L(\Psi^{(t)} \mid x) \nearrow L(\Psi^* \mid x) \quad \text{при} \quad t \to \infty.\]</div>
 </section>
 </div><p>Формулировка приведена по Wu<a class="footnote-reference brackets" href="#footcite-wu1983convergence" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> и McLachlan and Krishnan<a class="footnote-reference brackets" href="#footcite-mclachlan2008em" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>; доказательство опирается на теорему Зангвилла о глобальной сходимости и здесь не повторяется. Из теоремы следуют два практических вывода.</p>
 <p><strong>Зависимость от начальной точки.</strong> Стационарная точка может быть локальным максимумом или седловой точкой, поэтому результат EM зависит от начальной смеси, которую передают в <code class="docutils literal notranslate"><span class="pre">fit</span></code>.</p>
 <p><strong>Вырождение.</strong> Условие компактности для смесей обычно не выполняется. Например, правдоподобие смеси нормальных распределений неограниченно <a class="footnote-reference brackets" href="#footcite-mclachlan2000finite" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>:</p>
 <div class="math notranslate nohighlight">
-\[
-\mu_j = x_i, \quad \sigma_j \to 0 \quad \Longrightarrow \quad \ln L(\Psi \mid x) \to +\infty.
-\]</div>
+\[\mu_j = x_i, \quad \sigma_j \to 0 \quad \Longrightarrow \quad \ln L(\Psi \mid x) \to +\infty.\]</div>
 <p>Последовательность EM может уйти к такому вырожденному решению.</p>
 </section>
 <section id="id12">
@@ -559,9 +523,7 @@ R(\Psi \mid \Psi^{(t)}) \le R(\Psi^{(t)} \mid \Psi^{(t)}).
 <p>Оценщик <code class="docutils literal notranslate"><span class="pre">EM</span></code> строит по одному блоку на компоненту. Блок без имён параметров обновляет все свободные параметры компоненты; параметры, зафиксированные через <code class="docutils literal notranslate"><span class="pre">family.view(...)</span></code>, не меняются. Блоки разных компонент решают независимые задачи из разложения <a class="reference internal" href="#equation-eq-q-split">(7)</a>, поэтому <code class="docutils literal notranslate"><span class="pre">MaximizationStep</span></code> вычисляет их в одной волне из одного снимка смеси.</p>
 <p><code class="docutils literal notranslate"><span class="pre">WeightsStep</span></code> вычисляет <a class="reference internal" href="#equation-eq-em-weights">(9)</a> и передаёт логарифмы весов в <code class="docutils literal notranslate"><span class="pre">MixtureModel.with_log_weights</span></code>, который их нормирует. Нормировка совпадает с <a class="reference internal" href="#equation-eq-em-weights">(9)</a>, когда все строки <code class="docutils literal notranslate"><span class="pre">state.H</span></code> дают в сумме единицу. Если у наблюдения строка нулевая, потому что оно вне носителя всех компонент, то фактически</p>
 <div class="math notranslate nohighlight">
-\[
-\omega_j^{(t+1)} = \frac{n_j^{(t)}}{n'}, \qquad n' = \#\bigl\{i : \textstyle\sum_{j} \gamma_{ij}^{(t)} = 1\bigr\},
-\]</div>
+\[\omega_j^{(t+1)} = \frac{n_j^{(t)}}{n'}, \qquad n' = \#\bigl\{i : \textstyle\sum_{j} \gamma_{ij}^{(t)} = 1\bigr\},\]</div>
 <p>то есть такие наблюдения просто исключаются из оценки весов.</p>
 </section>
 <section id="math-em-deviations">
@@ -569,11 +531,9 @@ R(\Psi \mid \Psi^{(t)}) \le R(\Psi^{(t)} \mid \Psi^{(t)}).
 <p>Теорема <a class="reference internal" href="#thm-gem-monotone">Теорема 1</a> верна для итерации, которая точно следует определению <a class="reference internal" href="#def-gem">Определение 3</a>. В коде есть места, где это условие выполняется только при оговорках или не выполняется совсем.</p>
 <p><strong>Численный M-шаг.</strong> Если для пары «семейство, параметризация» нет решения в явном виде, задачу <a class="reference internal" href="#equation-eq-em-component">(10)</a> решает оптимизатор из <code class="docutils literal notranslate"><span class="pre">optimizer</span></code>, начиная с <span class="math notranslate nohighlight">\(\theta_j^{(t)}\)</span>. Он находит не точный максимум, и итерация остаётся итерацией GEM, только если найденная точка не хуже стартовой:</p>
 <div class="math notranslate nohighlight">
-\[
-\sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j^{(t+1)}) \ge \sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j^{(t)}).
-\]</div>
+\[\sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j^{(t+1)}) \ge \sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j^{(t)}).\]</div>
 <p>Контракт <code class="docutils literal notranslate"><span class="pre">Optimizer</span></code> требует вернуть лучшую найденную точку. Для <code class="docutils literal notranslate"><span class="pre">ScipyNelderMead</span></code> условие выполняется: стартовая точка входит в начальный симплекс, а метод возвращает лучшую его вершину. Для <code class="docutils literal notranslate"><span class="pre">ScipyPowell</span></code> выполнение условия не проверено.</p>
-<p><strong>Защита от вырождения.</strong> В вырожденных случаях решения в явном виде оставляют параметры прежними; условия перечислены в таблице <a class="reference internal" href="../strategies/q_function.html#math-q-guards"><span class="std std-ref">Защита от вырождения</span></a>. Оставить параметры прежними — значит не уменьшить <span class="math notranslate nohighlight">\(Q\)</span>, поэтому итерация остаётся итерацией GEM. Цель защиты — не дать последовательности уйти к вырожденному решению с <span class="math notranslate nohighlight">\(\sigma_j \to 0\)</span>.</p>
+<p><strong>Граница ширины.</strong> M-шаг, и в явном виде, и численный, максимизирует <span class="math notranslate nohighlight">\(Q_j\)</span> при ограничении: межквартильная ширина компоненты не меньше <span class="math notranslate nohighlight">\(10^{-6} \cdot \mathrm{std}(X)\)</span> (вывод — в разделе <a class="reference internal" href="../strategies/index.html#math-width-bound"><span class="std std-ref">Граница ширины</span></a>). Если все компоненты текущей смеси удовлетворяют ограничению, итерация остаётся итерацией GEM. Если стартовая смесь уже границы, первая итерация может уменьшить <span class="math notranslate nohighlight">\(Q\)</span>, но после неё все компоненты лежат в допустимом множестве. Для смеси из нормальных, экспоненциальных и равномерных компонент правдоподобие на допустимом множестве ограничено сверху, так как плотность нормальной компоненты не больше <span class="math notranslate nohighlight">\(1 / (\sigma_j \sqrt{2\pi})\)</span>, экспоненциальной — не больше <span class="math notranslate nohighlight">\(\lambda_j\)</span>, а равномерной шириной <span class="math notranslate nohighlight">\(w\)</span> равна <span class="math notranslate nohighlight">\(1 / (2 w) \le 1 / (2 c s)\)</span>. Поэтому последовательность не уходит к вырожденному решению с <span class="math notranslate nohighlight">\(\sigma_j \to 0\)</span> или к отрезку нулевой длины.</p>
 <p><strong><a class="reference internal" href="../../glossary.html#term-5"><span class="xref std std-term">Жёсткий E-шаг</span></a>.</strong> При <code class="docutils literal notranslate"><span class="pre">ExpectationStep(is_soft=False)</span></code> строки <code class="docutils literal notranslate"><span class="pre">state.H</span></code> — индикаторы, а не апостериорные вероятности, и тождество <a class="reference internal" href="#equation-eq-loglik-q-r">(11)</a> не выполняется. Такой вариант известен как классификационный EM <a class="footnote-reference brackets" href="#footcite-celeux1992cem" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>; теорема <a class="reference internal" href="#thm-gem-monotone">Теорема 1</a> для него рост правдоподобия не гарантирует.</p>
 <p><strong><a class="reference internal" href="../../glossary.html#term-13"><span class="xref std std-term">Удаление компонент</span></a>.</strong> Правила <code class="docutils literal notranslate"><span class="pre">pruners</span></code> срабатывают после M-шага. Удалённая компонента исчезает из смеси, веса остальных перенормируются, и правдоподобие может уменьшиться. Монотонность гарантирована только для итераций, в которых ни одна компонента не удалена.</p>
 </section>

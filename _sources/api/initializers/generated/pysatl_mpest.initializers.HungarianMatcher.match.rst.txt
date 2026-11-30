@@ -1,0 +1,7 @@
+
+match
+=====
+
+.. currentmodule:: pysatl_mpest.initializers
+
+.. automethod:: pysatl_mpest.initializers.HungarianMatcher.match

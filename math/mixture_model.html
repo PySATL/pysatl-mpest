@@ -31,9 +31,11 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -436,30 +438,22 @@
 <section class="definition-content" id="proof-content">
 <p>Плотность конечной смеси из <span class="math notranslate nohighlight">\(k\)</span> компонент равна</p>
 <div class="math notranslate nohighlight" id="equation-eq-mixture-density">
-<span class="eqno">(1)<a class="headerlink" href="#equation-eq-mixture-density" title="Ссылка на эту формулу">#</a></span>\[
-f(x \mid \Psi) = \sum_{j=1}^{k} \omega_j \, f_j(x \mid \theta_j),
-\]</div>
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-mixture-density" title="Ссылка на эту формулу">#</a></span>\[f(x \mid \Psi) = \sum_{j=1}^{k} \omega_j \, f_j(x \mid \theta_j),\]</div>
 <p>где веса неотрицательны и в сумме дают единицу:</p>
 <div class="math notranslate nohighlight">
-\[
-\omega_j \ge 0, \qquad \sum_{j=1}^{k} \omega_j = 1.
-\]</div>
+\[\omega_j \ge 0, \qquad \sum_{j=1}^{k} \omega_j = 1.\]</div>
 </section>
 </div><p>Компоненты не обязаны принадлежать одному семейству: в <code class="docutils literal notranslate"><span class="pre">MixtureModel</span></code> можно сложить, например, нормальное и экспоненциальное распределения.</p>
 <p>Веса хранятся в виде логарифмов, а <code class="docutils literal notranslate"><span class="pre">MixtureModel.lpdf</span></code> считает логарифм плотности <a class="reference internal" href="#equation-eq-mixture-density">(1)</a> так:</p>
 <div class="math notranslate nohighlight">
-\[
-\ln f(x \mid \Psi) = \operatorname{logsumexp}_{j} \bigl(\ln \omega_j + \ln f_j(x \mid \theta_j)\bigr).
-\]</div>
+\[\ln f(x \mid \Psi) = \operatorname{logsumexp}_{j} \bigl(\ln \omega_j + \ln f_j(x \mid \theta_j)\bigr).\]</div>
 <p>Так сумма малых плотностей не обнуляется в арифметике с плавающей точкой.</p>
 </section>
 <section id="math-observed-loglik">
 <span id="id4"></span><h2>Правдоподобие наблюдаемых данных<a class="headerlink" href="#math-observed-loglik" title="Ссылка на этот заголовок">#</a></h2>
 <p>Наблюдения независимы, поэтому правдоподобие смеси по выборке — произведение плотностей <a class="reference internal" href="#equation-eq-mixture-density">(1)</a>, а его логарифм — сумма:</p>
 <div class="math notranslate nohighlight" id="equation-eq-observed-loglik">
-<span class="eqno">(2)<a class="headerlink" href="#equation-eq-observed-loglik" title="Ссылка на эту формулу">#</a></span>\[
-\ln L(\Psi \mid x) = \sum_{i=1}^{n} \ln \sum_{j=1}^{k} \omega_j \, f_j(x_i \mid \theta_j).
-\]</div>
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-observed-loglik" title="Ссылка на эту формулу">#</a></span>\[\ln L(\Psi \mid x) = \sum_{i=1}^{n} \ln \sum_{j=1}^{k} \omega_j \, f_j(x_i \mid \theta_j).\]</div>
 <p>Оценка максимального правдоподобия — параметры, при которых <a class="reference internal" href="#equation-eq-observed-loglik">(2)</a> максимально. Найти их напрямую трудно. Логарифм стоит перед суммой по компонентам, поэтому <a class="reference internal" href="#equation-eq-observed-loglik">(2)</a> не распадается на слагаемые по отдельным компонентам, и условие экстремума по параметрам одной компоненты зависит от параметров всех остальных.</p>
 <p>В коде <a class="reference internal" href="#equation-eq-observed-loglik">(2)</a> считает <code class="docutils literal notranslate"><span class="pre">MixtureModel.loglikelihood</span></code>. Это же значение записывается в историю итераций и проверяется критериями остановки по правдоподобию.</p>
 </section>
@@ -467,36 +461,26 @@ f(x \mid \Psi) = \sum_{j=1}^{k} \omega_j \, f_j(x \mid \theta_j),
 <span id="id5"></span><h2>Скрытые переменные и полные данные<a class="headerlink" href="#math-complete-data" title="Ссылка на этот заголовок">#</a></h2>
 <p>EM-подход <a class="footnote-reference brackets" href="#footcite-dempster1977em" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> дополняет каждое наблюдение ненаблюдаемой меткой — номером компоненты, которая его породила. Метку записывают индикаторами:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-z_{ij} =
+\[\begin{split}z_{ij} =
 \begin{cases}
 1, &amp; \text{если наблюдение } x_i \text{ порождено компонентой } j, \\
 0, &amp; \text{иначе.}
-\end{cases}
-\end{split}\]</div>
+\end{cases}\end{split}\]</div>
 <p>В каждой строке ровно один индикатор равен единице. Вероятность того, что наблюдение порождено компонентой <span class="math notranslate nohighlight">\(j\)</span>, равна её весу:</p>
 <div class="math notranslate nohighlight">
-\[
-P(z_{ij} = 1) = \omega_j.
-\]</div>
+\[P(z_{ij} = 1) = \omega_j.\]</div>
 <p>Выборку вместе с метками называют <a class="reference internal" href="../glossary.html#term-11"><span class="xref std std-term">полными данными</span></a>. Если бы метки были известны, в правдоподобие полных данных входили бы только сомножители, у которых индикатор равен единице:</p>
 <div class="math notranslate nohighlight">
-\[
-L_c(\Psi \mid x, z) = \prod_{i=1}^{n} \prod_{j=1}^{k} \bigl(\omega_j \, f_j(x_i \mid \theta_j)\bigr)^{z_{ij}}.
-\]</div>
+\[L_c(\Psi \mid x, z) = \prod_{i=1}^{n} \prod_{j=1}^{k} \bigl(\omega_j \, f_j(x_i \mid \theta_j)\bigr)^{z_{ij}}.\]</div>
 <p>Его логарифм уже не содержит логарифма суммы <a class="footnote-reference brackets" href="#footcite-mclachlan2000finite" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>, формула (2.26):</p>
 <div class="math notranslate nohighlight" id="equation-eq-complete-loglik">
-<span class="eqno">(3)<a class="headerlink" href="#equation-eq-complete-loglik" title="Ссылка на эту формулу">#</a></span>\[
-\ln L_c(\Psi \mid x, z) = \sum_{i=1}^{n} \sum_{j=1}^{k} z_{ij} \bigl(\ln \omega_j + \ln f_j(x_i \mid \theta_j)\bigr).
-\]</div>
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-complete-loglik" title="Ссылка на эту формулу">#</a></span>\[\ln L_c(\Psi \mid x, z) = \sum_{i=1}^{n} \sum_{j=1}^{k} z_{ij} \bigl(\ln \omega_j + \ln f_j(x_i \mid \theta_j)\bigr).\]</div>
 </section>
 <section id="math-responsibilities">
 <span id="id8"></span><h2>Апостериорные вероятности<a class="headerlink" href="#math-responsibilities" title="Ссылка на этот заголовок">#</a></h2>
 <p>Метки неизвестны. Обозначим через <span class="math notranslate nohighlight">\(Z_{ij}\)</span> случайные величины, значения которых — индикаторы <span class="math notranslate nohighlight">\(z_{ij}\)</span>, и заменим каждый индикатор условным математическим ожиданием при текущих параметрах. Так как <span class="math notranslate nohighlight">\(Z_{ij}\)</span> принимает только значения 0 и 1, её условное ожидание равно вероятности единицы. По формуле Байеса эта вероятность равна</p>
 <div class="math notranslate nohighlight" id="equation-eq-responsibilities">
-<span class="eqno">(4)<a class="headerlink" href="#equation-eq-responsibilities" title="Ссылка на эту формулу">#</a></span>\[
-\gamma_{ij}^{(t)} = \mathbb{E}\bigl[Z_{ij} \mid x, \Psi^{(t)}\bigr] = P\bigl(Z_{ij} = 1 \mid x_i, \Psi^{(t)}\bigr) = \frac{\omega_j^{(t)} \, f_j(x_i \mid \theta_j^{(t)})}{\sum_{l=1}^{k} \omega_l^{(t)} \, f_l(x_i \mid \theta_l^{(t)})}.
-\]</div>
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-responsibilities" title="Ссылка на эту формулу">#</a></span>\[\gamma_{ij}^{(t)} = \mathbb{E}\bigl[Z_{ij} \mid x, \Psi^{(t)}\bigr] = P\bigl(Z_{ij} = 1 \mid x_i, \Psi^{(t)}\bigr) = \frac{\omega_j^{(t)} \, f_j(x_i \mid \theta_j^{(t)})}{\sum_{l=1}^{k} \omega_l^{(t)} \, f_l(x_i \mid \theta_l^{(t)})}.\]</div>
 <p>Та же формула для произвольных параметров <span class="math notranslate nohighlight">\(\Psi\)</span> вместо <span class="math notranslate nohighlight">\(\Psi^{(t)}\)</span> задаёт <span class="math notranslate nohighlight">\(\gamma_{ij}(\Psi)\)</span>, так что <span class="math notranslate nohighlight">\(\gamma_{ij}^{(t)} = \gamma_{ij}(\Psi^{(t)})\)</span>.</p>
 <p>Матрицу <a class="reference internal" href="../glossary.html#term-1"><span class="xref std std-term">ответственностей</span></a> размера <span class="math notranslate nohighlight">\(n \times k\)</span> на <a class="reference internal" href="../glossary.html#term-E"><span class="xref std std-term">E-шаге</span></a> вычисляет <code class="docutils literal notranslate"><span class="pre">ExpectationStep</span></code> и записывает в <code class="docutils literal notranslate"><span class="pre">state.H</span></code>. Числитель и знаменатель <a class="reference internal" href="#equation-eq-responsibilities">(4)</a> считаются в логарифмах: из каждой строки логарифмов взвешенных плотностей вычитается её <code class="docutils literal notranslate"><span class="pre">logsumexp</span></code>, и результат возводится в экспоненту.</p>
 <p>У этого вычисления есть две особенности, которых нет в формуле:</p>
@@ -505,22 +489,18 @@ L_c(\Psi \mid x, z) = \prod_{i=1}^{n} \prod_{j=1}^{k} \bigl(\omega_j \, f_j(x_i 
 <li><p>При <code class="docutils literal notranslate"><span class="pre">ExpectationStep(is_soft=False)</span></code> (<a class="reference internal" href="../glossary.html#term-5"><span class="xref std std-term">жёсткий E-шаг</span></a>) каждая строка заменяется индикатором компоненты с наибольшей ответственностью: наблюдение целиком относится к одной компоненте вместо распределения по всем.</p></li>
 </ul>
 </section>
-<section id="q">
-<span id="math-q-function"></span><h2>Q-функция<a class="headerlink" href="#q" title="Ссылка на этот заголовок">#</a></h2>
+<section id="math-q-function">
+<span id="q"></span><h2>Q-функция<a class="headerlink" href="#math-q-function" title="Ссылка на этот заголовок">#</a></h2>
 <p>Подставим ответственности вместо неизвестных индикаторов в логарифм правдоподобия полных данных <a class="reference internal" href="#equation-eq-complete-loglik">(3)</a>. Формально это математическое ожидание <a class="reference internal" href="#equation-eq-complete-loglik">(3)</a> по распределению меток при текущих параметрах.</p>
 <div class="proof definition admonition" id="def-q-function">
 <p class="admonition-title"><span class="caption-number">Определение 2 </span> (Q-функция)</p>
 <section class="definition-content" id="proof-content">
 <div class="math notranslate nohighlight">
-\[
-Q(\Psi \mid \Psi^{(t)}) = \mathbb{E}_{Z \mid x, \Psi^{(t)}}\bigl[\ln L_c(\Psi \mid x, Z)\bigr].
-\]</div>
+\[Q(\Psi \mid \Psi^{(t)}) = \mathbb{E}_{Z \mid x, \Psi^{(t)}}\bigl[\ln L_c(\Psi \mid x, Z)\bigr].\]</div>
 </section>
 </div><p>Логарифм правдоподобия полных данных <a class="reference internal" href="#equation-eq-complete-loglik">(3)</a> линеен по <span class="math notranslate nohighlight">\(Z_{ij}\)</span>. Поэтому математическое ожидание проходит внутрь суммы и заменяет каждую <span class="math notranslate nohighlight">\(Z_{ij}\)</span> ответственностью <a class="reference internal" href="#equation-eq-responsibilities">(4)</a> <a class="footnote-reference brackets" href="#footcite-mclachlan2000finite" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>, формула (2.27):</p>
 <div class="math notranslate nohighlight" id="equation-eq-q-function">
-<span class="eqno">(5)<a class="headerlink" href="#equation-eq-q-function" title="Ссылка на эту формулу">#</a></span>\[
-Q(\Psi \mid \Psi^{(t)}) = \sum_{i=1}^{n} \sum_{j=1}^{k} \gamma_{ij}^{(t)} \bigl(\ln \omega_j + \ln f_j(x_i \mid \theta_j)\bigr).
-\]</div>
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-q-function" title="Ссылка на эту формулу">#</a></span>\[Q(\Psi \mid \Psi^{(t)}) = \sum_{i=1}^{n} \sum_{j=1}^{k} \gamma_{ij}^{(t)} \bigl(\ln \omega_j + \ln f_j(x_i \mid \theta_j)\bigr).\]</div>
 <p>В отличие от <a class="reference internal" href="#equation-eq-observed-loglik">(2)</a>, в <a class="reference internal" href="#equation-eq-q-function">(5)</a> нет логарифма суммы. Ответственности фиксированы на текущей итерации, а параметры входят в отдельные слагаемые. На этом свойстве строятся <a class="reference internal" href="../glossary.html#term-9"><span class="xref std std-term">M-шаги</span></a> библиотеки. Связь между ростом Q-функции и ростом правдоподобия <a class="reference internal" href="#equation-eq-observed-loglik">(2)</a> доказали Dempster <em>et al.</em><a class="footnote-reference brackets" href="#footcite-dempster1977em" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
 </section>
 <section id="id11">
@@ -595,7 +575,7 @@ Q(\Psi \mid \Psi^{(t)}) = \sum_{i=1}^{n} \sum_{j=1}^{k} \gamma_{ij}^{(t)} \bigl(
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-observed-loglik">Правдоподобие наблюдаемых данных</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-complete-data">Скрытые переменные и полные данные</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-responsibilities">Апостериорные вероятности</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q">Q-функция</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-q-function">Q-функция</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Литература</a></li>
 </ul>
   </nav></div>

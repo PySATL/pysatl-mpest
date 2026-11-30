@@ -31,9 +31,11 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -310,7 +312,10 @@
 <li class="toctree-l3"><a class="reference internal" href="estimators/direct/direct.html">Модуль <code class="docutils literal notranslate"><span class="pre">estimators.direct</span></code></a></li>
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="initializers/initializers.html">Модуль <code class="docutils literal notranslate"><span class="pre">initializers</span></code></a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="initializers/index.html">Модуль <code class="docutils literal notranslate"><span class="pre">initializers</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="initializers/cluster/cluster.html">Модуль <code class="docutils literal notranslate"><span class="pre">initializers.cluster</span></code></a></li>
+</ul>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="structure_selection/structure_selection.html">Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection</span></code></a></li>
 </ul>
 </details></li>
@@ -405,12 +410,12 @@
 <td><p>Итерационный конвейер: шаги, критерии остановки, удаление компонент, история</p></td>
 <td><p>Готово</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="estimators/direct/direct.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">estimators.direct</span></code></span></a></p></td>
-<td><p>Неитерационные оценщики</p></td>
-<td><p>Запланировано</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="initializers/initializers.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">initializers</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="initializers/index.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">initializers</span></code></span></a></p></td>
 <td><p>Подбор начальных параметров по выборке</p></td>
+<td><p>Готово</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="estimators/direct/direct.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">estimators.direct</span></code></span></a></p></td>
+<td><p>Неитерационные оценщики</p></td>
 <td><p>Запланировано</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="structure_selection/structure_selection.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">structure_selection</span></code></span></a></p></td>
@@ -420,11 +425,11 @@
 </tbody>
 </table>
 </div>
-<p>Зависимости между модулями показаны на странице <a class="reference internal" href="../architecture.html"><span class="std std-doc">«Архитектура»</span></a>. Читать удобно в порядке зависимостей: <code class="docutils literal notranslate"><span class="pre">core</span></code>, <code class="docutils literal notranslate"><span class="pre">optimizers</span></code>, <code class="docutils literal notranslate"><span class="pre">estimators</span></code>, <code class="docutils literal notranslate"><span class="pre">estimators.iterative</span></code>.</p>
+<p>Зависимости между модулями показаны на странице <a class="reference internal" href="../architecture.html"><span class="std std-doc">«Архитектура»</span></a>. Читать удобно в порядке зависимостей: <code class="docutils literal notranslate"><span class="pre">core</span></code>, <code class="docutils literal notranslate"><span class="pre">optimizers</span></code>, <code class="docutils literal notranslate"><span class="pre">estimators</span></code>, <code class="docutils literal notranslate"><span class="pre">estimators.iterative</span></code>, <code class="docutils literal notranslate"><span class="pre">initializers</span></code>.</p>
 </section>
 <section id="id3">
 <h2>Устройство страниц<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">#</a></h2>
-<p>Страница реализованного модуля состоит из одних и тех же разделов: состав модуля, диаграмма классов, устройство его механизмов, как расширить модуль и ограничения. Сигнатуры и параметры на страницах не повторяются — они в <a class="reference internal" href="../../api/index.html"><span class="std std-doc">справочнике API</span></a>. Страницы запланированных модулей содержат только назначение.</p>
+<p>Страница реализованного модуля состоит из одних и тех же разделов: состав модуля, диаграмма классов, устройство его механизмов, как расширить модуль и ограничения. Сигнатуры и параметры на страницах реализованных модулей не повторяются — они в <a class="reference internal" href="../../api/index.html"><span class="std std-doc">справочнике API</span></a>. Страница запланированного модуля содержит назначение, а когда модуль готовится к реализации — и его дизайн с сигнатурами: справочника API для ненаписанного кода ещё нет. После реализации сигнатуры уходят в справочник.</p>
 </section>
 </section>
 

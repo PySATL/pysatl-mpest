@@ -30,9 +30,11 @@
 <link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -829,7 +831,7 @@ window.addEventListener("load", load);
         <span class="n">pruners</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Pruner</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">once_in_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_steps</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">steps</span><span class="p">))</span>
+        <span class="n">_validate_steps</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">steps</span><span class="p">))</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">breakpointers</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
@@ -841,20 +843,6 @@ window.addEventListener("load", load);
         <span class="bp">self</span><span class="o">.</span><span class="n">pruners</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">pruners</span><span class="p">)</span> <span class="k">if</span> <span class="n">pruners</span> <span class="k">else</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">steps</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">history</span> <span class="o">=</span> <span class="n">IterationsHistory</span><span class="p">(</span><span class="n">once_in_iterations</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_steps</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">steps</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PipelineStep</span><span class="p">]):</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">steps</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The 'steps' list cannot be empty for a Pipeline."</span><span class="p">)</span>
-
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
-            <span class="n">curr_step</span><span class="p">,</span> <span class="n">next_step</span> <span class="o">=</span> <span class="n">steps</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">steps</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
-            <span class="n">available_steps</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">curr_step</span><span class="o">.</span><span class="n">available_next_steps</span><span class="p">)</span>
-
-            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">next_step</span><span class="p">,</span> <span class="n">available_steps</span><span class="p">):</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"Wrong pipeline configuration. Step '</span><span class="si">{</span><span class="n">curr_step</span><span class="si">}</span><span class="s2">' have"</span>
-                    <span class="sa">f</span><span class="s2">"available next steps:'</span><span class="si">{</span><span class="n">curr_step</span><span class="o">.</span><span class="n">available_next_steps</span><span class="si">}</span><span class="s2">', but got '</span><span class="si">{</span><span class="n">next_step</span><span class="si">}</span><span class="s2">'"</span>
-                <span class="p">)</span>
 
 <div class="viewcode-block" id="Pipeline.fit">
 <a class="viewcode-back" href="../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.Pipeline.fit.html#pysatl_mpest.estimators.iterative.Pipeline.fit">[документация]</a>
@@ -879,7 +867,9 @@ window.addEventListener("load", load);
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If a maximization block requests an unknown or fixed parameter.</span>
+<span class="sd">            If the starting mixture is invalid for the sample; see :meth:`BaseEstimator.fit</span>
+<span class="sd">            &lt;pysatl_mpest.estimators.BaseEstimator.fit&gt;`. Also if a maximization block requests an</span>
+<span class="sd">            unknown or fixed parameter.</span>
 <span class="sd">        IndexError</span>
 <span class="sd">            If a block's component index is out of bounds.</span>
 <span class="sd">        NotImplementedError</span>
@@ -950,6 +940,23 @@ window.addEventListener("load", load);
         <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
             <span class="n">step</span><span class="o">.</span><span class="n">clear_after_prune</span><span class="p">(</span><span class="n">removed_components_indices</span><span class="p">)</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_steps</span><span class="p">(</span><span class="n">steps</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PipelineStep</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Check that the steps are not empty and that every step may follow the previous one, cyclically."""</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">steps</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The 'steps' list cannot be empty for a Pipeline."</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">curr_step</span><span class="p">,</span> <span class="n">next_step</span> <span class="o">=</span> <span class="n">steps</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">steps</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">available_steps</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">curr_step</span><span class="o">.</span><span class="n">available_next_steps</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">next_step</span><span class="p">,</span> <span class="n">available_steps</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Wrong pipeline configuration. Step '</span><span class="si">{</span><span class="n">curr_step</span><span class="si">}</span><span class="s2">' have"</span>
+                <span class="sa">f</span><span class="s2">"available next steps:'</span><span class="si">{</span><span class="n">curr_step</span><span class="o">.</span><span class="n">available_next_steps</span><span class="si">}</span><span class="s2">', but got '</span><span class="si">{</span><span class="n">next_step</span><span class="si">}</span><span class="s2">'"</span>
+            <span class="p">)</span>
 </pre></div>
 
                 </article>

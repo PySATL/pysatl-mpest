@@ -1,0 +1,36 @@
+﻿
+ComponentEstimator
+==================
+
+.. currentmodule:: pysatl_mpest.initializers
+
+.. autoclass:: pysatl_mpest.initializers.ComponentEstimator
+   :show-inheritance:
+
+
+
+    
+
+    
+        
+    
+
+    
+        
+    
+
+
+
+
+.. autosummary::
+   :toctree: .
+   :template: method.rst
+   :hidden:
+
+
+   ~ComponentEstimator.estimate
+
+   ~ComponentEstimator.supports
+
+
+

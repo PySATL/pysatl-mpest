@@ -31,9 +31,11 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -384,38 +386,26 @@
 <h2>Задача<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">#</a></h2>
 <p>Блок стратегии <code class="docutils literal notranslate"><span class="pre">OBSERVED_DATA_LIKELIHOOD</span></code> для компоненты <span class="math notranslate nohighlight">\(q\)</span> максимизирует не <span class="math notranslate nohighlight">\(Q\)</span>, а само <a class="reference internal" href="../../glossary.html#term-12"><span class="xref std std-term">правдоподобие наблюдаемых данных</span></a> <a class="reference internal" href="../mixture_model.html#equation-eq-observed-loglik">(2)</a> по параметрам блока. Веса и параметры остальных компонент фиксированы. Обозначим вклад остальных компонент в плотность смеси в точке <span class="math notranslate nohighlight">\(x_i\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-b_i = \sum_{j \ne q} \omega_j \, f_j(x_i \mid \theta_j).
-\]</div>
+\[b_i = \sum_{j \ne q} \omega_j \, f_j(x_i \mid \theta_j).\]</div>
 <p>Тогда задача блока:</p>
 <div class="math notranslate nohighlight" id="equation-eq-odl-target">
-<span class="eqno">(18)<a class="headerlink" href="#equation-eq-odl-target" title="Ссылка на эту формулу">#</a></span>\[
-\theta_q^{[s]} \leftarrow \arg\max_{\theta_q^{[s]}} \ell(\theta_q), \qquad \ell(\theta_q) = \sum_{i=1}^{n} \ln\bigl(b_i + \omega_q \, f_q(x_i \mid \theta_q)\bigr).
-\]</div>
+<span class="eqno">(18)<a class="headerlink" href="#equation-eq-odl-target" title="Ссылка на эту формулу">#</a></span>\[\theta_q^{[s]} \leftarrow \arg\max_{\theta_q^{[s]}} \ell(\theta_q), \qquad \ell(\theta_q) = \sum_{i=1}^{n} \ln\bigl(b_i + \omega_q \, f_q(x_i \mid \theta_q)\bigr).\]</div>
 <p>Ответственности <span class="math notranslate nohighlight">\(\gamma^{(t)}\)</span> в <a class="reference internal" href="#equation-eq-odl-target">(18)</a> не входят: стратегия не использует <code class="docutils literal notranslate"><span class="pre">state.H</span></code>. Такие шаги составляют ECME <a class="footnote-reference brackets" href="#footcite-liu1994ecme" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>: часть CM-шагов в нём максимизирует не <span class="math notranslate nohighlight">\(Q\)</span>, а правдоподобие при тех же ограничениях.</p>
 </section>
 <section id="math-odl-gradient">
 <span id="id3"></span><h2>Зависимость от других компонент<a class="headerlink" href="#math-odl-gradient" title="Ссылка на этот заголовок">#</a></h2>
 <p>От <span class="math notranslate nohighlight">\(\theta_q\)</span> в <a class="reference internal" href="#equation-eq-odl-target">(18)</a> зависит только слагаемое <span class="math notranslate nohighlight">\(\omega_q f_q\)</span>, поэтому</p>
 <div class="math notranslate nohighlight">
-\[
-\nabla_{\theta_q} \ell(\theta_q) = \sum_{i=1}^{n} \frac{\omega_q \, \nabla_{\theta_q} f_q(x_i \mid \theta_q)}{b_i + \omega_q \, f_q(x_i \mid \theta_q)}.
-\]</div>
+\[\nabla_{\theta_q} \ell(\theta_q) = \sum_{i=1}^{n} \frac{\omega_q \, \nabla_{\theta_q} f_q(x_i \mid \theta_q)}{b_i + \omega_q \, f_q(x_i \mid \theta_q)}.\]</div>
 <p>Подставим</p>
 <div class="math notranslate nohighlight">
-\[
-\nabla_{\theta_q} f_q = f_q \, \nabla_{\theta_q} \ln f_q.
-\]</div>
+\[\nabla_{\theta_q} f_q = f_q \, \nabla_{\theta_q} \ln f_q.\]</div>
 <p>Множитель перед <span class="math notranslate nohighlight">\(\nabla \ln f_q\)</span> — ответственность <a class="reference internal" href="../mixture_model.html#equation-eq-responsibilities">(4)</a>, но вычисленная при текущем, а не зафиксированном на E-шаге <span class="math notranslate nohighlight">\(\theta_q\)</span>:</p>
 <div class="math notranslate nohighlight" id="equation-eq-odl-gradient">
-<span class="eqno">(19)<a class="headerlink" href="#equation-eq-odl-gradient" title="Ссылка на эту формулу">#</a></span>\[
-\nabla_{\theta_q} \ell(\theta_q) = \sum_{i=1}^{n} \gamma_{iq}(\theta_q) \, \nabla_{\theta_q} \ln f_q(x_i \mid \theta_q), \qquad \gamma_{iq}(\theta_q) = \frac{\omega_q \, f_q(x_i \mid \theta_q)}{b_i + \omega_q \, f_q(x_i \mid \theta_q)}.
-\]</div>
+<span class="eqno">(19)<a class="headerlink" href="#equation-eq-odl-gradient" title="Ссылка на эту формулу">#</a></span>\[\nabla_{\theta_q} \ell(\theta_q) = \sum_{i=1}^{n} \gamma_{iq}(\theta_q) \, \nabla_{\theta_q} \ln f_q(x_i \mid \theta_q), \qquad \gamma_{iq}(\theta_q) = \frac{\omega_q \, f_q(x_i \mid \theta_q)}{b_i + \omega_q \, f_q(x_i \mid \theta_q)}.\]</div>
 <p>Для сравнения градиент целевой функции стратегии <a class="reference internal" href="q_function.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">q_function</span></code></span></a> <a class="reference internal" href="q_function.html#equation-eq-qj">(15)</a>:</p>
 <div class="math notranslate nohighlight">
-\[
-\nabla_{\theta_q} Q_q(\theta_q) = \sum_{i=1}^{n} \gamma_{iq}^{(t)} \, \nabla_{\theta_q} \ln f_q(x_i \mid \theta_q).
-\]</div>
+\[\nabla_{\theta_q} Q_q(\theta_q) = \sum_{i=1}^{n} \gamma_{iq}^{(t)} \, \nabla_{\theta_q} \ln f_q(x_i \mid \theta_q).\]</div>
 <p>Слагаемые те же, различаются веса. В <span class="math notranslate nohighlight">\(\nabla Q_q\)</span> веса <span class="math notranslate nohighlight">\(\gamma_{iq}^{(t)}\)</span> зафиксированы на E-шаге. В <a class="reference internal" href="#equation-eq-odl-gradient">(19)</a> веса <span class="math notranslate nohighlight">\(\gamma_{iq}(\theta_q)\)</span> меняются вместе с <span class="math notranslate nohighlight">\(\theta_q\)</span> и через <span class="math notranslate nohighlight">\(b_i\)</span> зависят от параметров и весов всех остальных компонент. Поэтому:</p>
 <ul class="simple">
 <li><p>условие максимума <a class="reference internal" href="#equation-eq-odl-target">(18)</a> по <span class="math notranslate nohighlight">\(\theta_q\)</span> зависит от значений остальных компонент в момент вычисления блока;</p></li>
@@ -450,14 +440,16 @@ b_i = \sum_{j \ne q} \omega_j \, f_j(x_i \mid \theta_j).
 <p>Значения <span class="math notranslate nohighlight">\(\ln b_i\)</span> вычисляются один раз до оптимизации: внутри блока параметры других компонент не меняются. Как и у численного пути <code class="docutils literal notranslate"><span class="pre">q_function</span></code>, недопустимые параметры дают <span class="math notranslate nohighlight">\(+\infty\)</span>, а поиск начинается с текущих значений.</p>
 <p>От <a class="reference internal" href="#equation-eq-odl-target">(18)</a> целевая функция отличается одним: логарифм плотности смеси в каждой точке ограничен снизу константой <code class="docutils literal notranslate"><span class="pre">LOG_FLOOR</span></code>. Фактически максимизируется</p>
 <div class="math notranslate nohighlight" id="equation-eq-odl-floor">
-<span class="eqno">(20)<a class="headerlink" href="#equation-eq-odl-floor" title="Ссылка на эту формулу">#</a></span>\[
-\tilde{\ell}(\theta_q) = \sum_{i=1}^{n} \max\Bigl(\ln\bigl(b_i + \omega_q \, f_q(x_i \mid \theta_q)\bigr), \; -10^{4}\Bigr).
-\]</div>
+<span class="eqno">(20)<a class="headerlink" href="#equation-eq-odl-floor" title="Ссылка на эту формулу">#</a></span>\[\tilde{\ell}(\theta_q) = \sum_{i=1}^{n} \max\Bigl(\ln\bigl(b_i + \omega_q \, f_q(x_i \mid \theta_q)\bigr), \; -10^{4}\Bigr).\]</div>
 <p>Без ограничения одна точка вне носителя кандидата давала бы слагаемое <span class="math notranslate nohighlight">\(\ln 0 = -\infty\)</span>, и вся целевая функция становилась бы бесконечной. С ограничением такая точка даёт конечный штраф, и оптимизатор может сравнивать кандидатов.</p>
+<p>Как и численный путь <code class="docutils literal notranslate"><span class="pre">q_function</span></code>, целевая функция не выпускает компоненту из допустимого множества раздела <a class="reference internal" href="index.html#math-width-bound"><span class="std std-ref">Граница ширины</span></a>. Кандидат, межквартильная ширина которого меньше доли <span class="math notranslate nohighlight">\(c\)</span> = <code class="docutils literal notranslate"><span class="pre">RELATIVE_WIDTH_TOLERANCE</span></code> от <span class="math notranslate nohighlight">\(s = \mathrm{std}(X)\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[w(f_q) &lt; c s,\]</div>
+<p>получает <span class="math notranslate nohighlight">\(+\infty\)</span> ещё до вычисления плотности смеси. Граница <span class="math notranslate nohighlight">\(c s\)</span> считается один раз до оптимизации, ширина ровно <span class="math notranslate nohighlight">\(c s\)</span> допустима, а при <span class="math notranslate nohighlight">\(s = 0\)</span> отсечения нет.</p>
 </section>
 <section id="math-odl-monotone">
 <span id="id5"></span><h2>Монотонность шага<a class="headerlink" href="#math-odl-monotone" title="Ссылка на этот заголовок">#</a></h2>
-<p>Если оптимизатор не возвращает точку хуже стартовой, блок не уменьшает <a class="reference internal" href="#equation-eq-odl-floor">(20)</a>. Пока ограничение не срабатывает ни в одной точке, <span class="math notranslate nohighlight">\(\tilde{\ell} = \ell\)</span>, и шаг не уменьшает правдоподобие наблюдаемых данных. Когда ограничение срабатывает, рост <span class="math notranslate nohighlight">\(\tilde{\ell}\)</span> не гарантирует роста <span class="math notranslate nohighlight">\(\ln L\)</span>.</p>
+<p>Если текущая компонента лежит в допустимом множестве <span class="math notranslate nohighlight">\(w(f_q) \ge c s\)</span> и оптимизатор не возвращает точку хуже стартовой, блок не уменьшает <a class="reference internal" href="#equation-eq-odl-floor">(20)</a>. Пока ограничение не срабатывает ни в одной точке, <span class="math notranslate nohighlight">\(\tilde{\ell} = \ell\)</span>, и шаг не уменьшает правдоподобие наблюдаемых данных. Когда ограничение срабатывает, рост <span class="math notranslate nohighlight">\(\tilde{\ell}\)</span> не гарантирует роста <span class="math notranslate nohighlight">\(\ln L\)</span>.</p>
 <p>Отдельный шаг не уменьшает <span class="math notranslate nohighlight">\(\ln L\)</span>, но это ещё не доказывает монотонность всей итерации ECME, в которой есть и шаги по <span class="math notranslate nohighlight">\(Q(\cdot \mid \Psi^{(t)})\)</span>. Итерация монотонна, если все такие шаги стоят раньше шагов этой стратегии: теорема <a class="reference internal" href="../algorithms/ecme.html#thm-ecme-monotone">Теорема 4</a>.</p>
 </section>
 <section id="id6">

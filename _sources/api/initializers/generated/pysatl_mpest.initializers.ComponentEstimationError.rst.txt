@@ -1,0 +1,12 @@
+﻿
+ComponentEstimationError
+========================
+
+.. currentmodule:: pysatl_mpest.initializers
+
+.. autoclass:: pysatl_mpest.initializers.ComponentEstimationError
+   :show-inheritance:
+
+
+
+

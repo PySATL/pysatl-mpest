@@ -1,0 +1,7 @@
+
+loglikelihood
+=============
+
+.. currentmodule:: pysatl_mpest.initializers
+
+.. automethod:: pysatl_mpest.initializers.ComponentTable.loglikelihood

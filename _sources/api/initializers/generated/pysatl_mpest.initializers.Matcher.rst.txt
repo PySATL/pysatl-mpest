@@ -1,0 +1,30 @@
+﻿
+Matcher
+=======
+
+.. currentmodule:: pysatl_mpest.initializers
+
+.. autoclass:: pysatl_mpest.initializers.Matcher
+   :show-inheritance:
+
+
+
+    
+
+    
+        
+    
+
+
+
+
+.. autosummary::
+   :toctree: .
+   :template: method.rst
+   :hidden:
+
+
+   ~Matcher.match
+
+
+

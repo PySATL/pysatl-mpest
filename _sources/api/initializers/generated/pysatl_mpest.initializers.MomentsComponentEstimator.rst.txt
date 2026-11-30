@@ -1,0 +1,36 @@
+﻿
+MomentsComponentEstimator
+=========================
+
+.. currentmodule:: pysatl_mpest.initializers
+
+.. autoclass:: pysatl_mpest.initializers.MomentsComponentEstimator
+   :show-inheritance:
+
+
+
+    
+
+    
+        
+    
+
+    
+        
+    
+
+
+
+
+.. autosummary::
+   :toctree: .
+   :template: method.rst
+   :hidden:
+
+
+   ~MomentsComponentEstimator.estimate
+
+   ~MomentsComponentEstimator.supports
+
+
+

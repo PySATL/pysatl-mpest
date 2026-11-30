@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ru" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Example: degenerate data &#8212; документация pysatl-mpest 1.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/drawio-viewer.css?v=fefc087d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/inline-code.css?v=52d095f9" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=cd1d70c9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/examples/initializers/degenerate-data';</script>
+    <script src="../../../_static/navigation-early.js?v=3315ea9b"></script>
+    <script defer="defer" src="../../../_static/navigation.js?v=60fd207b"></script>
+    <link rel="index" title="Алфавитный указатель" href="../../../genindex.html" />
+    <link rel="search" title="Поиск" href="../../../search.html" />
+    <link rel="next" title="Example: a partitioner from domain knowledge" href="custom-partitioner.html" />
+    <link rel="prev" title="Example: choosing the number of components" href="choosing-k.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ru"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Перейти к основному содержанию</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Навигация по сайту">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">документация pysatl-mpest 1.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../math/index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="На этой странице">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../math/index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="В этом разделе">
+  <p class="bd-links__title" role="heading" aria-level="1">В этом разделе</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../user_guide/quickstart.html">Быстрый старт</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user_guide/mixtures.html">Компоненты и смеси</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user_guide/estimators.html">Выбор и настройка оценщика</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user_guide/initializers.html">Начальное приближение</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user_guide/results.html">Результат и история</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../user_guide/notebooks.html">Ноутбуки</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/03-initializers-api.html">03. PySATL mpest Initializers API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="local-optima.html">Example: escaping local optima with a multistart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heterogeneous-mixture.html">Example: a mixture of different families</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-component.html">Example: a component with a known parameter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="choosing-k.html">Example: choosing the number of components</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Example: degenerate data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom-partitioner.html">Example: a partitioner from domain knowledge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partitioner-benchmark.html">Example: comparing partitioners</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Хлебная крошка" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Главная">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../user_guide/index.html" class="nav-link">User Guide</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../../user_guide/notebooks.html" class="nav-link">Ноутбуки</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Example: degenerate data</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="example-degenerate-data">
+<h1>Example: degenerate data<a class="headerlink" href="#example-degenerate-data" title="Ссылка на этот заголовок">#</a></h1>
+<p><strong>The problem.</strong> Real samples contain values that break the picture of a smooth mixture: a sensor stuck at one
+reading, single outliers. A component built on such a group is almost a spike. Here the log-likelihood becomes a
+trap: a spike explains its few points extremely well, so a start with a spike has a <strong>higher</strong> likelihood than a
+sensible start — and EM never leaves the spike. This notebook shows the two checks that keep such starts out, and
+what happens without them.</p>
+<p><strong>How to read the numbers.</strong> The sample has two real modes, <code class="docutils literal notranslate"><span class="pre">N(0,</span> <span class="pre">1000)</span></code> and <code class="docutils literal notranslate"><span class="pre">N(6000,</span> <span class="pre">1500)</span></code>, plus 40 stuck readings.
+A good fit has one component near each mode; the stuck readings belong to no real mode, and the last section
+gives them a component of their own that is not a spike.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.families</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParametricFamilyRegister</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FamilyName</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixtureModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators</span><span class="w"> </span><span class="kn">import</span> <span class="n">EM</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators.iterative</span><span class="w"> </span><span class="kn">import</span> <span class="n">StepBreakpointer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.optimizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScipyNelderMead</span>
+
+<span class="n">normal</span> <span class="o">=</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">NORMAL</span><span class="p">)</span>
+<span class="n">expon</span> <span class="o">=</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">EXPONENTIAL</span><span class="p">)</span>
+<span class="n">uniform</span> <span class="o">=</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">CONTINUOUS_UNIFORM</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">mixture</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">weight</span><span class="p">,</span> <span class="n">component</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">mixture</span><span class="p">):</span>
+        <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">component</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"weight=</span><span class="si">{</span><span class="n">weight</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">component</span><span class="o">.</span><span class="n">family_name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">parameters</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">em</span><span class="p">(</span><span class="n">steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EM</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">EM</span><span class="p">(</span><span class="n">breakpointers</span><span class="o">=</span><span class="p">[</span><span class="n">StepBreakpointer</span><span class="p">(</span><span class="n">steps</span><span class="p">)],</span> <span class="n">pruners</span><span class="o">=</span><span class="p">[],</span> <span class="n">optimizer</span><span class="o">=</span><span class="n">ScipyNelderMead</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_mixtures</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">mixtures</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">X</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">1000</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">mixture</span> <span class="ow">in</span> <span class="n">mixtures</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="n">grid</span><span class="p">)),</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gap</span><span class="p">(</span><span class="n">mixture</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">truth</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""How much worse the mixture explains X than the true mixture; near 0 is as good as the truth."""</span>
+    <span class="k">return</span> <span class="n">mixture</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">-</span> <span class="n">truth</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">component</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">component</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">truth</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">,</span> <span class="n">fitted</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">,</span> <span class="n">labels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Print the true and the fitted components side by side."""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'component'</span><span class="si">:</span><span class="s2">22</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'true'</span><span class="si">:</span><span class="s2">42</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'fitted'</span><span class="si">:</span><span class="s2">42</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">true</span><span class="p">,</span> <span class="n">est</span><span class="p">,</span> <span class="n">w_true</span><span class="p">,</span> <span class="n">w_est</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">truth</span><span class="p">,</span> <span class="n">fitted</span><span class="p">,</span> <span class="n">truth</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">fitted</span><span class="o">.</span><span class="n">weights</span><span class="p">):</span>
+        <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"share </span><span class="si">{</span><span class="n">w_true</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">describe</span><span class="p">(</span><span class="n">true</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"share </span><span class="si">{</span><span class="n">w_est</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">describe</span><span class="p">(</span><span class="n">est</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">22</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">left</span><span class="si">:</span><span class="s2">42</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">right</span><span class="si">:</span><span class="s2">42</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_components</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">mixture</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">truth</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"x"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Histogram of X, every component of the mixture separately and the true mixture dashed."""</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">X</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">1000</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="p">(</span><span class="n">weight</span><span class="p">,</span> <span class="n">component</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">mixture</span><span class="p">)):</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">labels</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="k">if</span> <span class="n">labels</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"component </span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">weight</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">MixtureModel</span><span class="p">([</span><span class="n">component</span><span class="p">])</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="n">grid</span><span class="p">)),</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">truth</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">truth</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="n">grid</span><span class="p">)),</span> <span class="s2">"k--"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"true mixture"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">xlabel</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.initializers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ClusterInitializer</span><span class="p">,</span>
+    <span class="n">InitializationError</span><span class="p">,</span>
+    <span class="n">KMeansPartitioner</span><span class="p">,</span>
+    <span class="n">MultiStartInitializer</span><span class="p">,</span>
+    <span class="n">RandomCentersPartitioner</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="a-stuck-sensor">
+<h2>A stuck sensor<a class="headerlink" href="#a-stuck-sensor" title="Ссылка на этот заголовок">#</a></h2>
+<p>The data: two wide modes and 40 readings stuck near 15000 (the thin bar on the right).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">6000</span><span class="p">,</span> <span class="mi">1500</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span> <span class="mi">15000</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="mi">40</span><span class="p">)])</span>
+<span class="n">modes</span> <span class="o">=</span> <span class="n">MixtureModel</span><span class="p">([</span><span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span> <span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mi">6000</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mi">1500</span><span class="p">)])</span>
+<span class="n">families</span> <span class="o">=</span> <span class="p">[</span><span class="n">normal</span><span class="p">,</span> <span class="n">normal</span><span class="p">]</span>
+<span class="n">initializer</span> <span class="o">=</span> <span class="n">ClusterInitializer</span><span class="p">(</span><span class="n">RandomCentersPartitioner</span><span class="p">())</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="n">plot_components</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">modes</span><span class="p">,</span> <span class="s2">"Two real modes and the stuck readings"</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"mode at 0"</span><span class="p">,</span> <span class="s2">"mode at 6000"</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/8c54869864e7722dcc534bd94941389098f7258d2c5cea02034616ed583dcbc1.png" src="../../../_images/8c54869864e7722dcc534bd94941389098f7258d2c5cea02034616ed583dcbc1.png" />
+</div>
+</div>
+<p>Ten draws of random centers. Some of them put the stuck readings into a cluster of their own. The component on
+it would be narrower than a millionth of the spread of the sample, so the <strong>width check</strong> rejects it, and the
+multistart skips the run with a warning:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">initializer</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">families</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">child</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">InitializationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"rejected run:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="n">MultiStartInitializer</span><span class="p">(</span><span class="n">initializer</span><span class="p">,</span> <span class="n">n_init</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">families</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"warning of the multistart:"</span><span class="p">,</span> <span class="n">caught</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>rejected run: family 1 (Normal), cluster 1: the interquartile width of the component 0.0008062140295805875 does not exceed 1e-06 of the sample standard deviation 3601.1147442049764.
+
+warning of the multistart: 1 of 10 runs failed; the last reason: family 1 (Normal), cluster 1: the interquartile width of the component 0.0008062140295805875 does not exceed 1e-06 of the sample standard deviation 3601.1147442049764.
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>What the rejected run would give.</strong> Build its start by hand — the stuck readings as one component, the rest
+as the other — and compare it with the kept start. The spike start has the higher likelihood: without the check it
+would win the multistart.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ordinary</span><span class="p">,</span> <span class="n">stuck</span> <span class="o">=</span> <span class="n">X</span><span class="p">[:</span><span class="mi">2000</span><span class="p">],</span> <span class="n">X</span><span class="p">[</span><span class="mi">2000</span><span class="p">:]</span>
+<span class="n">spike</span> <span class="o">=</span> <span class="n">MixtureModel</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="n">ordinary</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">sigma</span><span class="o">=</span><span class="n">ordinary</span><span class="o">.</span><span class="n">std</span><span class="p">()),</span> <span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="n">stuck</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">sigma</span><span class="o">=</span><span class="n">stuck</span><span class="o">.</span><span class="n">std</span><span class="p">())],</span>
+    <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mi">2000</span> <span class="o">/</span> <span class="mi">2040</span><span class="p">,</span> <span class="mi">40</span> <span class="o">/</span> <span class="mi">2040</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"log-likelihood: spike start </span><span class="si">{</span><span class="n">spike</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">, kept start </span><span class="si">{</span><span class="n">kept</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">from_spike</span><span class="p">,</span> <span class="n">from_kept</span> <span class="o">=</span> <span class="n">em</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">spike</span><span class="p">),</span> <span class="n">em</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">kept</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plot_components</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">X</span><span class="p">,</span> <span class="n">from_spike</span><span class="p">,</span> <span class="s2">"EM from the spike start"</span><span class="p">,</span> <span class="n">truth</span><span class="o">=</span><span class="n">modes</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">plot_components</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">X</span><span class="p">,</span> <span class="n">from_kept</span><span class="p">,</span> <span class="s2">"EM from the kept start"</span><span class="p">,</span> <span class="n">truth</span><span class="o">=</span><span class="n">modes</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="c1"># the spike is thousands of times taller than the modes: cut the axis at the scale of the modes</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.3</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="n">X</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"EM from the spike start:"</span><span class="p">)</span>
+<span class="n">compare</span><span class="p">(</span><span class="n">modes</span><span class="p">,</span> <span class="n">from_spike</span><span class="p">,</span> <span class="p">[</span><span class="s2">"mode at 0"</span><span class="p">,</span> <span class="s2">"mode at 6000"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">EM from the kept start:"</span><span class="p">)</span>
+<span class="n">compare</span><span class="p">(</span><span class="n">modes</span><span class="p">,</span> <span class="n">from_kept</span><span class="p">,</span> <span class="p">[</span><span class="s2">"mode at 0"</span><span class="p">,</span> <span class="s2">"mode at 6000"</span><span class="p">])</span>
+
+<span class="k">assert</span> <span class="n">spike</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">kept</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">from_spike</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s2">"sigma"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">1</span>
+<span class="k">assert</span> <span class="n">from_kept</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s2">"sigma"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="mi">1500</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>log-likelihood: spike start -18949, kept start -19181
+</pre></div>
+</div>
+<img alt="../../../_images/6a08a5b165c1c4880e437548e4f84aaa71a5c1196704417b383a4b83ffb01147.png" src="../../../_images/6a08a5b165c1c4880e437548e4f84aaa71a5c1196704417b383a4b83ffb01147.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>EM from the spike start:
+component              true                                       fitted                                    
+mode at 0              share 0.50: mu=0, sigma=1e+03              share 0.98: mu=2.92e+03, sigma=3.22e+03   
+mode at 6000           share 0.50: mu=6e+03, sigma=1.5e+03        share 0.02: mu=1.5e+04, sigma=0.00267     
+
+EM from the kept start:
+component              true                                       fitted                                    
+mode at 0              share 0.50: mu=0, sigma=1e+03              share 0.44: mu=-137, sigma=903            
+mode at 6000           share 0.50: mu=6e+03, sigma=1.5e+03        share 0.56: mu=5.75e+03, sigma=2.69e+03   
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Reading the result.</strong> From the spike start, one component stays on the stuck readings and the other covers
+both real modes with one wide bell (dashed: what it should be). From the kept start, EM finds the mode at 0, but
+the right component stretches from the mode at 6000 to the stuck readings: its <code class="docutils literal notranslate"><span class="pre">sigma</span></code> is almost twice the true one.
+This is not a failure of EM — it has converged — and not of the start: two normal components have to explain all
+2040 points, and the 40 stuck readings far to the right pull the nearest one towards them.</p>
+</section>
+<section id="a-background-component">
+<h2>A background component<a class="headerlink" href="#a-background-component" title="Ссылка на этот заголовок">#</a></h2>
+<p>The stuck readings need a component of their own, but not a spike. A third component <code class="docutils literal notranslate"><span class="pre">ContinuousUniform</span></code> serves as
+a background: it is wide and low, so it takes the stuck readings and leaves the modes alone. Its upper bound is fixed
+at the largest value of the sample with <code class="docutils literal notranslate"><span class="pre">uniform.view(upper_bound=X.max())</span></code>, so the background covers the stuck
+readings whatever cluster it gets; the lower bound comes from its cluster. The width check applies to the background
+too: a run that puts it on the stuck readings alone is rejected like the spike above.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">background</span> <span class="o">=</span> <span class="n">uniform</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">upper_bound</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">MultiStartInitializer</span><span class="p">(</span><span class="n">initializer</span><span class="p">,</span> <span class="n">n_init</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="p">[</span><span class="n">normal</span><span class="p">,</span> <span class="n">normal</span><span class="p">,</span> <span class="n">background</span><span class="p">],</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"warning of the multistart:"</span><span class="p">,</span> <span class="n">caught</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+<span class="n">with_background</span> <span class="o">=</span> <span class="n">em</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"component 0"</span><span class="p">,</span> <span class="s2">"component 1"</span><span class="p">,</span> <span class="s2">"background"</span><span class="p">]</span>
+<span class="n">plot_components</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">with_background</span><span class="p">,</span> <span class="s2">"EM with a background component"</span><span class="p">,</span> <span class="n">truth</span><span class="o">=</span><span class="n">modes</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">compare</span><span class="p">(</span><span class="n">modes</span><span class="p">,</span> <span class="n">with_background</span><span class="p">,</span> <span class="p">[</span><span class="s2">"mode at 0"</span><span class="p">,</span> <span class="s2">"mode at 6000"</span><span class="p">])</span>
+<span class="n">lower</span> <span class="o">=</span> <span class="n">with_background</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s2">"lower_bound"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'background'</span><span class="si">:</span><span class="s2">22</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">''</span><span class="si">:</span><span class="s2">42</span><span class="si">}</span><span class="s2"> share </span><span class="si">{</span><span class="n">with_background</span><span class="o">.</span><span class="n">weights</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">: from </span><span class="si">{</span><span class="n">lower</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">X</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">with_background</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s2">"mu"</span><span class="p">]</span> <span class="o">-</span> <span class="mi">6000</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">300</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">with_background</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s2">"sigma"</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1500</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">150</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>warning of the multistart: 2 of 10 runs failed; the last reason: No assignment gives every family a suitable cluster. Impossible pairs:
+family 0 (Normal), cluster 1: the interquartile width of the component 0.0006919807601661887 does not exceed 1e-06 of the sample standard deviation 3601.1147442049764.
+family 1 (Normal), cluster 1: the interquartile width of the component 0.0006919807601661887 does not exceed 1e-06 of the sample standard deviation 3601.1147442049764.
+family 2 (ContinuousUniform), cluster 1: the interquartile width of the component 0.0008011641548364423 does not exceed 1e-06 of the sample standard deviation 3601.1147442049764.
+</pre></div>
+</div>
+<img alt="../../../_images/c577f82198ae35161b24680426363547766e5be5d0a04a3322999225f18732fd.png" src="../../../_images/c577f82198ae35161b24680426363547766e5be5d0a04a3322999225f18732fd.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>component              true                                       fitted                                    
+mode at 0              share 0.50: mu=0, sigma=1e+03              share 0.49: mu=-17.2, sigma=1e+03         
+mode at 6000           share 0.50: mu=6e+03, sigma=1.5e+03        share 0.48: mu=5.84e+03, sigma=1.45e+03   
+background                                                        share 0.03: from 7849 to 15000
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Reading the result.</strong> Both modes are found: the background takes the stuck readings and a little of the right
+tail of the mode at 6000 that lies over its range.</p>
+</section>
+<section id="an-outlier">
+<h2>An outlier<a class="headerlink" href="#an-outlier" title="Ссылка на этот заголовок">#</a></h2>
+<p>A small sample of 20 points with one value at 100. Without the size threshold (<code class="docutils literal notranslate"><span class="pre">min_cluster_size=1</span></code>) k-means gives
+the outlier a cluster of its own, and the start has a component on one point. With the default threshold — at least
+4 points per cluster for <code class="docutils literal notranslate"><span class="pre">Normal</span></code>, twice its two free parameters — such a partition is rejected, and a multistart
+looks for another one.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">small</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">[</span><span class="mf">100.0</span><span class="p">]])</span>
+
+<span class="n">lax</span> <span class="o">=</span> <span class="n">ClusterInitializer</span><span class="p">(</span><span class="n">KMeansPartitioner</span><span class="p">(),</span> <span class="n">min_cluster_size</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">small</span><span class="p">,</span> <span class="p">[</span><span class="n">normal</span><span class="p">,</span> <span class="n">expon</span><span class="p">],</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"min_cluster_size=1 — the second component is built on the outlier alone:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">weight</span><span class="p">,</span> <span class="n">component</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">lax</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">lax</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  share </span><span class="si">{</span><span class="n">weight</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">component</span><span class="o">.</span><span class="n">family_name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">describe</span><span class="p">(</span><span class="n">component</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">ClusterInitializer</span><span class="p">(</span><span class="n">KMeansPartitioner</span><span class="p">())</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">small</span><span class="p">,</span> <span class="p">[</span><span class="n">normal</span><span class="p">,</span> <span class="n">normal</span><span class="p">],</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">InitializationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">default threshold:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>min_cluster_size=1 — the second component is built on the outlier alone:
+  share 0.952: Normal mu=-0.0329, sigma=0.848
+  share 0.048: Exponential lambda_=0.01
+
+default threshold: The partition has clusters with fewer than 4 points: cluster 1 has 1.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="takeaway">
+<h2>Takeaway<a class="headerlink" href="#takeaway" title="Ссылка на этот заголовок">#</a></h2>
+<p>Both checks are on by default and need no tuning: the width check catches groups of almost equal values, the size
+threshold catches clusters of a few points. Neither silently replaces a bad component: the run fails, and a
+multistart finds another one.</p>
+<p>The checks keep a spike out of the start, but they do not clean the data: values that belong to no real mode
+still have to go into some component. A wide background component gives them a place without distorting the
+modes.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="choosing-k.html"
+       title="предыдущая страница">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">назад</p>
+        <p class="prev-next-title">Example: choosing the number of components</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="custom-partitioner.html"
+       title="следующая страница">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">вперёд</p>
+        <p class="prev-next-title">Example: a partitioner from domain knowledge</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> На этой странице
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-stuck-sensor">A stuck sensor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-background-component">A background component</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-outlier">An outlier</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#takeaway">Takeaway</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Копирайт 2025–2026, Danil Totmyanin, Anton Kazancev.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Создано с использованием <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Собрано с использованием темы <a href=\"https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html\">PyData Sphinx</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -31,9 +31,11 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -395,9 +397,7 @@
 <li><p><strong>L-шаги.</strong> Для каждой компоненты <span class="math notranslate nohighlight">\(q \in \mathcal{J}_L\)</span> по порядку групп <span class="math notranslate nohighlight">\(s = 1, \dots, S_q\)</span>:</p></li>
 </ol>
 <div class="math notranslate nohighlight" id="equation-eq-ecme-l-step">
-<span class="eqno">(14)<a class="headerlink" href="#equation-eq-ecme-l-step" title="Ссылка на эту формулу">#</a></span>\[
-\theta_q^{[s]} \leftarrow \arg\max_{\theta_q^{[s]}} \ln L(\Psi \mid x),
-\]</div>
+<span class="eqno">(14)<a class="headerlink" href="#equation-eq-ecme-l-step" title="Ссылка на эту формулу">#</a></span>\[\theta_q^{[s]} \leftarrow \arg\max_{\theta_q^{[s]}} \ln L(\Psi \mid x),\]</div>
 <p>где все параметры <span class="math notranslate nohighlight">\(\Psi\)</span>, кроме группы <span class="math notranslate nohighlight">\(\theta_q^{[s]}\)</span>, фиксированы на последних известных значениях. Это задача стратегии <a class="reference internal" href="../strategies/observed_data_likelihood.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">observed_data_likelihood</span></code></span></a> <a class="reference internal" href="../strategies/observed_data_likelihood.html#equation-eq-odl-target">(18)</a>.</p>
 <p>Все Q-шаги стоят раньше всех L-шагов. В общем определении ECME <a class="footnote-reference brackets" href="#footcite-liu1994ecme" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> порядок шагов не ограничен, но доказательство монотонности ниже работает только для такого порядка.</p>
 </section>
@@ -408,45 +408,31 @@
 <section class="theorem-content" id="proof-content">
 <p>Пусть в итерации ECME все Q-шаги, включая шаг для весов, выполняются раньше всех L-шагов, каждый Q-шаг не уменьшает <span class="math notranslate nohighlight">\(Q(\cdot \mid \Psi^{(t)})\)</span>, а каждый L-шаг не уменьшает <span class="math notranslate nohighlight">\(\ln L\)</span>. Тогда</p>
 <div class="math notranslate nohighlight">
-\[
-\ln L(\Psi^{(t+1)} \mid x) \ge \ln L(\Psi^{(t)} \mid x).
-\]</div>
+\[\ln L(\Psi^{(t+1)} \mid x) \ge \ln L(\Psi^{(t)} \mid x).\]</div>
 </section>
 </div><div class="proof admonition" id="proof">
 <p>Proof. Пусть итерация состоит из <span class="math notranslate nohighlight">\(C\)</span> шагов, первые <span class="math notranslate nohighlight">\(C_Q\)</span> из них — Q-шаги, и <span class="math notranslate nohighlight">\(\Psi^{(t, c)}\)</span> — параметры после <span class="math notranslate nohighlight">\(c\)</span>-го шага:</p>
 <div class="math notranslate nohighlight">
-\[
-\Psi^{(t, 0)} = \Psi^{(t)}, \qquad \Psi^{(t, C)} = \Psi^{(t+1)}.
-\]</div>
+\[\Psi^{(t, 0)} = \Psi^{(t)}, \qquad \Psi^{(t, C)} = \Psi^{(t+1)}.\]</div>
 <p><em>Q-шаги.</em> Каждый Q-шаг не уменьшает <span class="math notranslate nohighlight">\(Q(\cdot \mid \Psi^{(t)})\)</span>, поэтому, как в доказательстве теоремы <a class="reference internal" href="ecm.html#thm-ecm-monotone">Теорема 3</a>,</p>
 <div class="math notranslate nohighlight">
-\[
-Q(\Psi^{(t, C_Q)} \mid \Psi^{(t)}) \ge Q(\Psi^{(t)} \mid \Psi^{(t)}).
-\]</div>
+\[Q(\Psi^{(t, C_Q)} \mid \Psi^{(t)}) \ge Q(\Psi^{(t)} \mid \Psi^{(t)}).\]</div>
 <p>Доказательство теоремы <a class="reference internal" href="em.html#thm-gem-monotone">Теорема 1</a> использует только это неравенство между точкой и <span class="math notranslate nohighlight">\(\Psi^{(t)}\)</span>, поэтому</p>
 <div class="math notranslate nohighlight">
-\[
-\ln L(\Psi^{(t, C_Q)} \mid x) \ge \ln L(\Psi^{(t)} \mid x).
-\]</div>
+\[\ln L(\Psi^{(t, C_Q)} \mid x) \ge \ln L(\Psi^{(t)} \mid x).\]</div>
 <p><em>L-шаги.</em> Каждый L-шаг максимизирует <span class="math notranslate nohighlight">\(\ln L\)</span> по группе параметров, а текущее значение группы — допустимая точка, поэтому</p>
 <div class="math notranslate nohighlight">
-\[
-\ln L(\Psi^{(t, c)} \mid x) \ge \ln L(\Psi^{(t, c-1)} \mid x), \qquad c = C_Q + 1, \dots, C.
-\]</div>
+\[\ln L(\Psi^{(t, c)} \mid x) \ge \ln L(\Psi^{(t, c-1)} \mid x), \qquad c = C_Q + 1, \dots, C.\]</div>
 <p>Объединяя неравенства, получаем</p>
 <div class="math notranslate nohighlight">
-\[
-\ln L(\Psi^{(t+1)} \mid x) \ge \ln L(\Psi^{(t, C_Q)} \mid x) \ge \ln L(\Psi^{(t)} \mid x).
-\]</div>
+\[\ln L(\Psi^{(t+1)} \mid x) \ge \ln L(\Psi^{(t, C_Q)} \mid x) \ge \ln L(\Psi^{(t)} \mid x).\]</div>
 </div>
 <section id="math-ecme-order">
 <span id="id7"></span><h3>Почему важен порядок<a class="headerlink" href="#math-ecme-order" title="Ссылка на этот заголовок">#</a></h3>
 <p>Liu and Rubin<a class="footnote-reference brackets" href="#footcite-liu1994ecme" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> доказывают монотонность одной строкой: Q-шаги увеличивают <span class="math notranslate nohighlight">\(Q\)</span>, а значит и <span class="math notranslate nohighlight">\(\ln L\)</span>, L-шаги увеличивают <span class="math notranslate nohighlight">\(\ln L\)</span> по определению. Первая часть верна, только пока все предыдущие шаги итерации — Q-шаги.</p>
 <p>Пусть шаг <span class="math notranslate nohighlight">\(c\)</span> — L-шаг, а шаг <span class="math notranslate nohighlight">\(c + 1\)</span> — Q-шаг. По тождеству <a class="reference internal" href="em.html#equation-eq-loglik-q-r">(11)</a></p>
 <div class="math notranslate nohighlight">
-\[
-\ln L(\Psi^{(t, c+1)} \mid x) - \ln L(\Psi^{(t, c)} \mid x) = \underbrace{\bigl[Q(\Psi^{(t, c+1)} \mid \Psi^{(t)}) - Q(\Psi^{(t, c)} \mid \Psi^{(t)})\bigr]}_{\ge 0} - \bigl[R(\Psi^{(t, c+1)} \mid \Psi^{(t)}) - R(\Psi^{(t, c)} \mid \Psi^{(t)})\bigr].
-\]</div>
+\[\ln L(\Psi^{(t, c+1)} \mid x) - \ln L(\Psi^{(t, c)} \mid x) = \underbrace{\bigl[Q(\Psi^{(t, c+1)} \mid \Psi^{(t)}) - Q(\Psi^{(t, c)} \mid \Psi^{(t)})\bigr]}_{\ge 0} - \bigl[R(\Psi^{(t, c+1)} \mid \Psi^{(t)}) - R(\Psi^{(t, c)} \mid \Psi^{(t)})\bigr].\]</div>
 <p>Неравенство Гиббса ограничивает <span class="math notranslate nohighlight">\(R(\cdot \mid \Psi^{(t)})\)</span> сверху только значением в точке <span class="math notranslate nohighlight">\(\Psi^{(t)}\)</span>, а не в <span class="math notranslate nohighlight">\(\Psi^{(t, c)}\)</span>. Поэтому вторая скобка может быть положительной, и рассуждение не даёт <span class="math notranslate nohighlight">\(\ln L(\Psi^{(t, c+1)}) \ge \ln L(\Psi^{(t, c)})\)</span>. Не помогает и сравнение с <span class="math notranslate nohighlight">\(\Psi^{(t)}\)</span>: L-шаг мог уменьшить <span class="math notranslate nohighlight">\(Q(\cdot \mid \Psi^{(t)})\)</span>, и тогда неизвестно даже, что <span class="math notranslate nohighlight">\(Q(\Psi^{(t, c+1)} \mid \Psi^{(t)}) \ge Q(\Psi^{(t)} \mid \Psi^{(t)})\)</span>.</p>
 <p>Чтобы Q-шаг после L-шага сохранял монотонность, перед ним нужен новый E-шаг в точке <span class="math notranslate nohighlight">\(\Psi^{(t, c)}\)</span>. Так устроен алгоритм AECM <a class="footnote-reference brackets" href="#footcite-meng1997folksong" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>: итерация делится на циклы, каждый цикл начинается своим E-шагом и является итерацией GEM. ECME с порядком «Q-шаги, затем L-шаги» укладывается в эту схему из двух циклов: в первом скрытые данные — метки компонент, во втором скрытых данных нет и <span class="math notranslate nohighlight">\(Q = \ln L\)</span>.</p>
 </section>

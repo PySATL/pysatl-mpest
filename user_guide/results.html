@@ -31,9 +31,11 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -52,8 +54,8 @@
     <script defer="defer" src="../_static/navigation.js?v=60fd207b"></script>
     <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
     <link rel="search" title="Поиск" href="../search.html" />
-    <link rel="next" title="Design" href="../design/index.html" />
-    <link rel="prev" title="Выбор и настройка оценщика" href="estimators.html" />
+    <link rel="next" title="Ноутбуки" href="notebooks.html" />
+    <link rel="prev" title="Начальное приближение" href="initializers.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ru"/>
   <meta name="docsearch:version" content="" />
@@ -304,7 +306,19 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Быстрый старт</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mixtures.html">Компоненты и смеси</a></li>
 <li class="toctree-l1"><a class="reference internal" href="estimators.html">Выбор и настройка оценщика</a></li>
+<li class="toctree-l1"><a class="reference internal" href="initializers.html">Начальное приближение</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Результат и история</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="notebooks.html">Ноутбуки</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/user_guide/03-initializers-api.html">03. PySATL mpest Initializers API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/local-optima.html">Example: escaping local optima with a multistart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/heterogeneous-mixture.html">Example: a mixture of different families</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/known-component.html">Example: a component with a known parameter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/choosing-k.html">Example: choosing the number of components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/degenerate-data.html">Example: degenerate data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/custom-partitioner.html">Example: a partitioner from domain knowledge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/partitioner-benchmark.html">Example: comparing partitioners</a></li>
+</ul>
+</details></li>
 </ul>
 </div>
 </nav></div>
@@ -412,8 +426,8 @@
 <section id="id4">
 <h2>Типичные проблемы<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">#</a></h2>
 <p><strong>Сошлась ли оценка.</strong> Если оценка остановилась по <code class="docutils literal notranslate"><span class="pre">StepBreakpointer</span></code>, а не по <code class="docutils literal notranslate"><span class="pre">LikelihoodBreakpointer</span></code>, правдоподобие ещё менялось и результат может быть далёк от стационарной точки. При <code class="docutils literal notranslate"><span class="pre">once_in_iterations=1</span></code> это видно по длине истории: <code class="docutils literal notranslate"><span class="pre">len(em.history)</span> <span class="pre">&lt;</span> <span class="pre">max_steps</span></code> означает, что сработал <code class="docutils literal notranslate"><span class="pre">LikelihoodBreakpointer</span></code>. Если лимит исчерпан, увеличьте <code class="docutils literal notranslate"><span class="pre">max_steps</span></code> или возьмите другую начальную смесь.</p>
-<p><strong>Результат зависит от начальной смеси.</strong> Алгоритмы находят стационарную точку правдоподобия, которая может быть локальным максимумом. Автоматического подбора начального приближения пока нет, начальную смесь задаёт пользователь. Разумная начальная смесь строится по виду выборки: центры компонент — в районе пиков гистограммы, масштабы — порядка ширины пиков, веса — равные. Если оценки выглядят неправдоподобно, запустите <code class="docutils literal notranslate"><span class="pre">fit</span></code> из нескольких начальных смесей и сравните <code class="docutils literal notranslate"><span class="pre">loglikelihood(X)</span></code> результатов.</p>
-<p><strong>Вырождение.</strong> Правдоподобие смеси нормальных распределений неограниченно: компонента может «сесть» на одно наблюдение с <span class="math notranslate nohighlight">\(\sigma \to 0\)</span>. Явные формулы M-шага в таких случаях оставляют параметры прежними, но при численной оптимизации и неудачной начальной смеси вырождение возможно. Подробнее — в разделе о <a class="reference internal" href="../math/algorithms/em.html"><span class="std std-doc">сходимости EM</span></a>.</p>
+<p><strong>Результат зависит от начальной смеси.</strong> Алгоритмы находят стационарную точку правдоподобия, которая может быть локальным максимумом. Начальную смесь можно задать вручную по виду выборки — центры компонент в районе пиков гистограммы, масштабы порядка ширины пиков, равные веса — или построить модулем <code class="docutils literal notranslate"><span class="pre">initializers</span></code>. Если оценки выглядят неправдоподобно, сравните итоги нескольких стартов: <code class="docutils literal notranslate"><span class="pre">MultiStartInitializer</span></code> делает это сам, см. <a class="reference internal" href="initializers.html"><span class="std std-doc">«Начальное приближение»</span></a>.</p>
+<p><strong>Вырождение.</strong> Правдоподобие смеси нормальных распределений неограниченно: компонента может «сесть» на одно наблюдение с <span class="math notranslate nohighlight">\(\sigma \to 0\)</span>. Явные формулы M-шага не дают компоненте стать уже <span class="math notranslate nohighlight">\(10^{-6} \cdot \mathrm{std}(X)\)</span> по межквартильному размаху, но при численной оптимизации и неудачной начальной смеси вырождение возможно. Подробнее — в разделе о <a class="reference internal" href="../math/algorithms/em.html"><span class="std std-doc">сходимости EM</span></a>.</p>
 <p><strong>Наблюдения вне носителя.</strong> Если наблюдение не попадает в носитель ни одной компоненты, например отрицательное значение при смеси экспоненциальных распределений, его ответственности нулевые, и оно молча исключается из оценки весов и из критерия <code class="docutils literal notranslate"><span class="pre">LikelihoodBreakpointer</span></code>. Предупреждения при этом нет, а <code class="docutils literal notranslate"><span class="pre">mixture.loglikelihood(X)</span></code> такой выборки равен <span class="math notranslate nohighlight">\(-\infty\)</span>. Проверяйте, что начальная смесь покрывает все данные.</p>
 <p><strong>Удаление компонент меняет правдоподобие.</strong> На итерации, где <code class="docutils literal notranslate"><span class="pre">PriorThresholdPruner</span></code> удалил компоненту, правдоподобие может уменьшиться. Где это произошло, видно по <code class="docutils literal notranslate"><span class="pre">mixture.n_components</span></code> соседних записей истории.</p>
 </section>
@@ -430,20 +444,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="estimators.html"
+       href="initializers.html"
        title="предыдущая страница">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">назад</p>
-        <p class="prev-next-title">Выбор и настройка оценщика</p>
+        <p class="prev-next-title">Начальное приближение</p>
       </div>
     </a>
     <a class="right-next"
-       href="../design/index.html"
+       href="notebooks.html"
        title="следующая страница">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">вперёд</p>
-        <p class="prev-next-title">Design</p>
+        <p class="prev-next-title">Ноутбуки</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

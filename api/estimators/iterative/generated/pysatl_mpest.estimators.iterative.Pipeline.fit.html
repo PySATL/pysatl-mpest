@@ -31,9 +31,11 @@
 <link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -368,7 +370,8 @@ to steps via <a class="reference internal" href="pysatl_mpest.estimators.iterati
 </dd>
 <dt class="field-even">Исключение<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>ValueError</strong> – If a maximization block requests an unknown or fixed parameter.</p></li>
+<li><p><strong>ValueError</strong> – If the starting mixture is invalid for the sample; see <a class="reference internal" href="../../generated/pysatl_mpest.estimators.BaseEstimator.fit.html#pysatl_mpest.estimators.BaseEstimator.fit" title="pysatl_mpest.estimators.BaseEstimator.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BaseEstimator.fit</span></code></a>. Also if a maximization block requests an
+    unknown or fixed parameter.</p></li>
 <li><p><strong>IndexError</strong> – If a block’s component index is out of bounds.</p></li>
 <li><p><strong>NotImplementedError</strong> – If a maximization strategy is not implemented for the component’s family.</p></li>
 </ul>

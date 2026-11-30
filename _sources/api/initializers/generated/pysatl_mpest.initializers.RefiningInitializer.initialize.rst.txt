@@ -1,0 +1,7 @@
+
+initialize
+==========
+
+.. currentmodule:: pysatl_mpest.initializers
+
+.. automethod:: pysatl_mpest.initializers.RefiningInitializer.initialize

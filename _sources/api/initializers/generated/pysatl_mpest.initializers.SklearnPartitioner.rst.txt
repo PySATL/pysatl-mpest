@@ -1,0 +1,30 @@
+﻿
+SklearnPartitioner
+==================
+
+.. currentmodule:: pysatl_mpest.initializers
+
+.. autoclass:: pysatl_mpest.initializers.SklearnPartitioner
+   :show-inheritance:
+
+
+
+    
+
+    
+        
+    
+
+
+
+
+.. autosummary::
+   :toctree: .
+   :template: method.rst
+   :hidden:
+
+
+   ~SklearnPartitioner.partition
+
+
+

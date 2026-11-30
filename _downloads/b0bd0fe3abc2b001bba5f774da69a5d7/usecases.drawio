@@ -23,7 +23,7 @@
         <mxCell id="conf" value="Configure mixture" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=13;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
           <mxGeometry x="125" y="190" width="130" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="init" value="Use initializer" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.5;dashed=1;fontSize=13;fontFamily=Helvetica;fontColor=#666666;" vertex="1" parent="1">
+        <mxCell id="init" value="Use initializer" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=13;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
           <mxGeometry x="330" y="190" width="130" height="56" as="geometry" />
         </mxCell>
         <mxCell id="run" value="Run algorithm" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=13;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
@@ -92,7 +92,7 @@
         <mxCell id="i-run-algo" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="run" target="algo">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="x-init-conf" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;strokeColor=#666666;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#666666;" edge="1" parent="1" source="init" target="conf">
+        <mxCell id="x-init-conf" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="init" target="conf">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="g-iter-algo" value="" style="html=1;rounded=0;endArrow=block;endFill=0;endSize=12;strokeColor=#000000;strokeWidth=1.5;" edge="1" parent="1" source="iter" target="algo">

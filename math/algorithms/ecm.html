@@ -31,9 +31,11 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -388,9 +390,7 @@
 <h2>Итерация<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">#</a></h2>
 <p>Разобьём параметры <span class="math notranslate nohighlight">\(j\)</span>-й компоненты на упорядоченные непересекающиеся группы:</p>
 <div class="math notranslate nohighlight">
-\[
-\theta_j = \bigl(\theta_j^{[1]}, \dots, \theta_j^{[S_j]}\bigr).
-\]</div>
+\[\theta_j = \bigl(\theta_j^{[1]}, \dots, \theta_j^{[S_j]}\bigr).\]</div>
 <p>Итерация <span class="math notranslate nohighlight">\(t \to t + 1\)</span> состоит из таких шагов:</p>
 <ol class="arabic simple">
 <li><p><strong>E-шаг.</strong> Как в EM: по <span class="math notranslate nohighlight">\(\Psi^{(t)}\)</span> вычисляются ответственности <a class="reference internal" href="../mixture_model.html#equation-eq-responsibilities">(4)</a>.</p></li>
@@ -398,9 +398,7 @@
 <li><p><strong>CM-шаги для компонент.</strong> Для каждой компоненты <span class="math notranslate nohighlight">\(j\)</span> по порядку групп <span class="math notranslate nohighlight">\(s = 1, \dots, S_j\)</span>:</p></li>
 </ol>
 <div class="math notranslate nohighlight" id="equation-eq-ecm-cm-step">
-<span class="eqno">(12)<a class="headerlink" href="#equation-eq-ecm-cm-step" title="Ссылка на эту формулу">#</a></span>\[
-\theta_j^{[s]} \leftarrow \arg\max_{\theta_j^{[s]}} \sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j\bigl(x_i \mid \theta_j^{[1]}, \dots, \theta_j^{[s]}, \dots, \theta_j^{[S_j]}\bigr).
-\]</div>
+<span class="eqno">(12)<a class="headerlink" href="#equation-eq-ecm-cm-step" title="Ссылка на эту формулу">#</a></span>\[\theta_j^{[s]} \leftarrow \arg\max_{\theta_j^{[s]}} \sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j\bigl(x_i \mid \theta_j^{[1]}, \dots, \theta_j^{[s]}, \dots, \theta_j^{[S_j]}\bigr).\]</div>
 <p>В <a class="reference internal" href="#equation-eq-ecm-cm-step">(12)</a> группы с номерами меньше <span class="math notranslate nohighlight">\(s\)</span> уже обновлены на этой итерации, а группы с номерами больше <span class="math notranslate nohighlight">\(s\)</span> ещё имеют значения с итерации <span class="math notranslate nohighlight">\(t\)</span>.</p>
 <p>Все CM-шаги одной итерации максимизируют одну и ту же функцию <span class="math notranslate nohighlight">\(Q(\cdot \mid \Psi^{(t)})\)</span>: ответственности между CM-шагами не пересчитываются. По разложению <a class="reference internal" href="em.html#equation-eq-q-split">(7)</a> CM-шаги разных компонент решают независимые задачи, поэтому порядок важен только между группами одной компоненты. При <span class="math notranslate nohighlight">\(S_j = 1\)</span> CM-шаг совпадает с M-шагом EM <a class="reference internal" href="em.html#equation-eq-em-component">(10)</a>.</p>
 </section>
@@ -414,19 +412,13 @@
 </div><div class="proof admonition" id="proof">
 <p>Proof. Пусть итерация состоит из <span class="math notranslate nohighlight">\(C\)</span> CM-шагов, и <span class="math notranslate nohighlight">\(\Psi^{(t, c)}\)</span> — параметры после <span class="math notranslate nohighlight">\(c\)</span>-го из них:</p>
 <div class="math notranslate nohighlight">
-\[
-\Psi^{(t, 0)} = \Psi^{(t)}, \qquad \Psi^{(t, C)} = \Psi^{(t+1)}.
-\]</div>
+\[\Psi^{(t, 0)} = \Psi^{(t)}, \qquad \Psi^{(t, C)} = \Psi^{(t+1)}.\]</div>
 <p>Каждый CM-шаг максимизирует <span class="math notranslate nohighlight">\(Q(\cdot \mid \Psi^{(t)})\)</span> по части параметров, а текущее значение этой части — одна из допустимых точек, поэтому</p>
 <div class="math notranslate nohighlight">
-\[
-Q(\Psi^{(t, c)} \mid \Psi^{(t)}) \ge Q(\Psi^{(t, c-1)} \mid \Psi^{(t)}), \qquad c = 1, \dots, C.
-\]</div>
+\[Q(\Psi^{(t, c)} \mid \Psi^{(t)}) \ge Q(\Psi^{(t, c-1)} \mid \Psi^{(t)}), \qquad c = 1, \dots, C.\]</div>
 <p>Складывая неравенства по <span class="math notranslate nohighlight">\(c\)</span>, получаем</p>
 <div class="math notranslate nohighlight">
-\[
-Q(\Psi^{(t+1)} \mid \Psi^{(t)}) \ge Q(\Psi^{(t)} \mid \Psi^{(t)}),
-\]</div>
+\[Q(\Psi^{(t+1)} \mid \Psi^{(t)}) \ge Q(\Psi^{(t)} \mid \Psi^{(t)}),\]</div>
 <p>то есть определение <a class="reference internal" href="em.html#def-gem">Определение 3</a>. Монотонность правдоподобия следует из теоремы <a class="reference internal" href="em.html#thm-gem-monotone">Теорема 1</a>.</p>
 </div>
 <p>Доказательство использует только то, что каждый CM-шаг не уменьшает <span class="math notranslate nohighlight">\(Q\)</span>. Поэтому оно верно и для CM-шагов, которые находят не точный максимум, а лишь не ухудшают текущую точку. Meng and Rubin<a class="footnote-reference brackets" href="#footcite-meng1993ecm" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> показывают, что ECM сохраняет свойства сходимости EM, в том числе монотонный рост правдоподобия.</p>
@@ -434,31 +426,21 @@ Q(\Psi^{(t+1)} \mid \Psi^{(t)}) \ge Q(\Psi^{(t)} \mid \Psi^{(t)}),
 <h3>Пример: нормальная компонента<a class="headerlink" href="#id6" title="Ссылка на этот заголовок">#</a></h3>
 <p>Для нормальной компоненты с параметрами <span class="math notranslate nohighlight">\(\mu_j\)</span> и <span class="math notranslate nohighlight">\(\sigma_j\)</span> целевая функция CM-шага <a class="reference internal" href="#equation-eq-ecm-cm-step">(12)</a> с точностью до константы равна</p>
 <div class="math notranslate nohighlight">
-\[
-\sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \mu_j, \sigma_j) = -n_j^{(t)} \ln \sigma_j - \frac{1}{2 \sigma_j^2} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2 + \text{const}.
-\]</div>
+\[\sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \mu_j, \sigma_j) = -n_j^{(t)} \ln \sigma_j - \frac{1}{2 \sigma_j^2} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2 + \text{const}.\]</div>
 <p>Обозначим взвешенное среднее:</p>
 <div class="math notranslate nohighlight">
-\[
-\bar{x}_j = \frac{1}{n_j^{(t)}} \sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i.
-\]</div>
+\[\bar{x}_j = \frac{1}{n_j^{(t)}} \sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i.\]</div>
 <p>Приравнивая нулю частные производные, получаем условные максимумы (вывод — в разделе <a class="reference internal" href="../strategies/q_function.html#math-q-normal"><span class="std std-ref">Normal, параметризация meanStd</span></a>):</p>
 <div class="math notranslate nohighlight" id="equation-eq-ecm-normal">
-<span class="eqno">(13)<a class="headerlink" href="#equation-eq-ecm-normal" title="Ссылка на эту формулу">#</a></span>\[
-\mu_j = \bar{x}_j \quad \text{при любом } \sigma_j, \qquad \sigma_j^2 = \frac{1}{n_j^{(t)}} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2 \quad \text{при фиксированном } \mu_j.
-\]</div>
+<span class="eqno">(13)<a class="headerlink" href="#equation-eq-ecm-normal" title="Ссылка на эту формулу">#</a></span>\[\mu_j = \bar{x}_j \quad \text{при любом } \sigma_j, \qquad \sigma_j^2 = \frac{1}{n_j^{(t)}} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2 \quad \text{при фиксированном } \mu_j.\]</div>
 <p>Порядок групп влияет на результат.</p>
 <p><strong>Группы <code class="docutils literal notranslate"><span class="pre">[{&quot;mu&quot;},</span> <span class="pre">{&quot;sigma&quot;}]</span></code>.</strong> Сначала <span class="math notranslate nohighlight">\(\mu_j = \bar{x}_j\)</span>, затем <span class="math notranslate nohighlight">\(\sigma_j^2\)</span> по <a class="reference internal" href="#equation-eq-ecm-normal">(13)</a> относительно нового <span class="math notranslate nohighlight">\(\mu_j\)</span>. Условный максимум по <span class="math notranslate nohighlight">\(\mu_j\)</span> не зависит от <span class="math notranslate nohighlight">\(\sigma_j\)</span>, поэтому результат совпадает с итерацией EM.</p>
 <p><strong>Группы <code class="docutils literal notranslate"><span class="pre">[{&quot;sigma&quot;},</span> <span class="pre">{&quot;mu&quot;}]</span></code>.</strong> Сначала <span class="math notranslate nohighlight">\(\sigma_j^2\)</span> вычисляется относительно старого <span class="math notranslate nohighlight">\(\mu_j^{(t)}\)</span>, затем <span class="math notranslate nohighlight">\(\mu_j = \bar{x}_j\)</span>. Из разложения суммы квадратов</p>
 <div class="math notranslate nohighlight">
-\[
-\sum_{i=1}^{n} \gamma_{ij}^{(t)} \bigl(x_i - \mu_j^{(t)}\bigr)^2 = \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \bar{x}_j)^2 + n_j^{(t)} \bigl(\bar{x}_j - \mu_j^{(t)}\bigr)^2
-\]</div>
+\[\sum_{i=1}^{n} \gamma_{ij}^{(t)} \bigl(x_i - \mu_j^{(t)}\bigr)^2 = \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \bar{x}_j)^2 + n_j^{(t)} \bigl(\bar{x}_j - \mu_j^{(t)}\bigr)^2\]</div>
 <p>следует, что новая дисперсия больше, чем у EM:</p>
 <div class="math notranslate nohighlight">
-\[
-\sigma_{j, \text{ECM}}^2 = \sigma_{j, \text{EM}}^2 + \bigl(\bar{x}_j - \mu_j^{(t)}\bigr)^2.
-\]</div>
+\[\sigma_{j, \text{ECM}}^2 = \sigma_{j, \text{EM}}^2 + \bigl(\bar{x}_j - \mu_j^{(t)}\bigr)^2.\]</div>
 <p>Итерация отличается от EM, но по теореме <a class="reference internal" href="#thm-ecm-monotone">Теорема 3</a> остаётся монотонной.</p>
 <p>Стратегия <code class="docutils literal notranslate"><span class="pre">QFUNCTION</span></code> для пары (<code class="docutils literal notranslate"><span class="pre">Normal</span></code>, <code class="docutils literal notranslate"><span class="pre">meanStd</span></code>) реализует ровно формулы <a class="reference internal" href="#equation-eq-ecm-normal">(13)</a>: если в блоке есть только <code class="docutils literal notranslate"><span class="pre">sigma</span></code>, дисперсия считается относительно текущего <code class="docutils literal notranslate"><span class="pre">mu</span></code> компоненты.</p>
 </section>

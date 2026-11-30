@@ -31,9 +31,11 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -302,7 +304,19 @@
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Быстрый старт</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mixtures.html">Компоненты и смеси</a></li>
 <li class="toctree-l1"><a class="reference internal" href="estimators.html">Выбор и настройка оценщика</a></li>
+<li class="toctree-l1"><a class="reference internal" href="initializers.html">Начальное приближение</a></li>
 <li class="toctree-l1"><a class="reference internal" href="results.html">Результат и история</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="notebooks.html">Ноутбуки</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/user_guide/03-initializers-api.html">03. PySATL mpest Initializers API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/local-optima.html">Example: escaping local optima with a multistart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/heterogeneous-mixture.html">Example: a mixture of different families</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/known-component.html">Example: a component with a known parameter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/choosing-k.html">Example: choosing the number of components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/degenerate-data.html">Example: degenerate data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/custom-partitioner.html">Example: a partitioner from domain knowledge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../notebooks/examples/initializers/partitioner-benchmark.html">Example: comparing partitioners</a></li>
+</ul>
+</details></li>
 </ul>
 </div>
 </nav></div>
@@ -425,6 +439,7 @@ weight=0.595  {'mu': 5.978, 'sigma': 1.495}
 <ul class="simple">
 <li><p><a class="reference internal" href="mixtures.html"><span class="std std-doc">Компоненты и смеси</span></a> — другие семейства и параметризации, фиксированные параметры, смеси разных семейств.</p></li>
 <li><p><a class="reference internal" href="estimators.html"><span class="std std-doc">Выбор и настройка оценщика</span></a> — чем различаются <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> и <code class="docutils literal notranslate"><span class="pre">ECME</span></code>, критерии остановки, удаление компонент и оптимизаторы.</p></li>
+<li><p><a class="reference internal" href="initializers.html"><span class="std std-doc">Начальное приближение</span></a> — как построить начальную смесь по выборке, не угадывая параметры.</p></li>
 <li><p><a class="reference internal" href="results.html"><span class="std std-doc">Результат и история</span></a> — история итераций, ошибки и типичные проблемы оценки.</p></li>
 </ul>
 </section>

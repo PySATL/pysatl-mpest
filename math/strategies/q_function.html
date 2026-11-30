@@ -31,9 +31,11 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -384,14 +386,10 @@
 <h2>Задача<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">#</a></h2>
 <p>Обозначим слагаемое Q-функции, относящееся к <span class="math notranslate nohighlight">\(j\)</span>-й компоненте в разложении <a class="reference internal" href="../algorithms/em.html#equation-eq-q-split">(7)</a>:</p>
 <div class="math notranslate nohighlight" id="equation-eq-qj">
-<span class="eqno">(15)<a class="headerlink" href="#equation-eq-qj" title="Ссылка на эту формулу">#</a></span>\[
-Q_j(\theta_j) = \sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j).
-\]</div>
+<span class="eqno">(15)<a class="headerlink" href="#equation-eq-qj" title="Ссылка на эту формулу">#</a></span>\[Q_j(\theta_j) = \sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j).\]</div>
 <p>Блок стратегии <code class="docutils literal notranslate"><span class="pre">QFUNCTION</span></code> для компоненты <span class="math notranslate nohighlight">\(j\)</span> с набором параметров <span class="math notranslate nohighlight">\(\theta_j^{[s]}\)</span> максимизирует <a class="reference internal" href="#equation-eq-qj">(15)</a> по этому набору, остальные параметры <span class="math notranslate nohighlight">\(\theta_j\)</span> не меняются:</p>
 <div class="math notranslate nohighlight">
-\[
-\theta_j^{[s]} \leftarrow \arg\max_{\theta_j^{[s]}} Q_j(\theta_j).
-\]</div>
+\[\theta_j^{[s]} \leftarrow \arg\max_{\theta_j^{[s]}} Q_j(\theta_j).\]</div>
 <p>Если блок содержит все параметры компоненты, это M-шаг EM <a class="reference internal" href="../algorithms/em.html#equation-eq-em-component">(10)</a>, иначе — CM-шаг ECM <a class="reference internal" href="../algorithms/ecm.html#equation-eq-ecm-cm-step">(12)</a>.</p>
 </section>
 <section id="id2">
@@ -408,21 +406,25 @@ Q_j(\theta_j) = \sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j).
 <p>Для пар «семейство, параметризация» без решения в явном виде стратегия передаёт оптимизатору функцию <span class="math notranslate nohighlight">\(-Q_j\)</span> от параметров блока и начинает поиск с текущих значений. Две детали реализации.</p>
 <p><strong>Нулевые ответственности.</strong> Слагаемые с <span class="math notranslate nohighlight">\(\gamma_{ij}^{(t)} = 0\)</span> исключаются из суммы, даже если в них <span class="math notranslate nohighlight">\(f_j(x_i \mid \theta_j) = 0\)</span>: иначе слагаемое <span class="math notranslate nohighlight">\(0 \cdot (-\infty)\)</span> дало бы <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. Фактически минимизируется</p>
 <div class="math notranslate nohighlight">
-\[
--\sum_{i \,:\, \gamma_{ij}^{(t)} &gt; 0} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j).
-\]</div>
+\[-\sum_{i \,:\, \gamma_{ij}^{(t)} &gt; 0} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j).\]</div>
 <p><strong>Недопустимые параметры.</strong> Если параметры недопустимы для параметризации (например, отрицательный масштаб), целевая функция равна <span class="math notranslate nohighlight">\(+\infty\)</span>, и оптимизатор отбрасывает эту точку.</p>
+<p><strong>Граница ширины.</strong> Кандидат уже доли <span class="math notranslate nohighlight">\(c\)</span> = <code class="docutils literal notranslate"><span class="pre">RELATIVE_WIDTH_TOLERANCE</span></code> от <span class="math notranslate nohighlight">\(s = \mathrm{std}(X)\)</span> тоже получает <span class="math notranslate nohighlight">\(+\infty\)</span>. С обеими деталями оптимизатор минимизирует</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{cases}
+-\sum_{i \,:\, \gamma_{ij}^{(t)} &gt; 0} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j), &amp; w(f_j) \ge c s, \\
++\infty, &amp; w(f_j) &lt; c s \text{ или параметры недопустимы},
+\end{cases}\end{split}\]</div>
+<p>где <span class="math notranslate nohighlight">\(w(f_j)\)</span> — межквартильная ширина компоненты. Граница <span class="math notranslate nohighlight">\(c s\)</span> считается один раз до оптимизации; допустимое множество и монотонность описаны в разделе <a class="reference internal" href="index.html#math-width-bound"><span class="std std-ref">Граница ширины</span></a>.</p>
+<p><strong>Стоимость.</strong> Для ширины целевая функция на каждом вызове вычисляет квантили кандидата (<code class="docutils literal notranslate"><span class="pre">ppf</span></code>). У трёх семейств <code class="docutils literal notranslate"><span class="pre">pysatl-core</span> <span class="pre">0.1.0a0</span></code> квантиль вычисляется по формуле, и это заметно, но не критично: <code class="docutils literal notranslate"><span class="pre">EM</span></code> с <code class="docutils literal notranslate"><span class="pre">ScipyNelderMead</span></code> на выборке из 330 точек с атомом проходит 50 итераций за 3.0 с вместо 1.7 с без границы. У семейства без формулы квантиля (например, Gamma) <code class="docutils literal notranslate"><span class="pre">ppf</span></code> обращает функцию распределения численно, и эта цена ляжет на каждый шаг оптимизатора.</p>
 <p>Численный путь находит не точный максимум <a class="reference internal" href="#equation-eq-qj">(15)</a>, поэтому монотонность итерации зависит от того, возвращает ли оптимизатор точку не хуже стартовой; это разобрано в разделе <a class="reference internal" href="../algorithms/em.html#math-em-deviations"><span class="std std-ref">Отступления от теории</span></a>.</p>
 </section>
 <section id="id4">
 <h2>Решения в явном виде<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">#</a></h2>
 <p>Ниже используются сумма ответственностей компоненты <a class="reference internal" href="../algorithms/em.html#equation-eq-nj">(8)</a> и взвешенное среднее:</p>
 <div class="math notranslate nohighlight">
-\[
-n_j = \sum_{i=1}^{n} \gamma_{ij}^{(t)}, \qquad \bar{x}_j = \frac{1}{n_j} \sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i.
-\]</div>
-<section id="normal-meanstd">
-<span id="math-q-normal"></span><h3><code class="docutils literal notranslate"><span class="pre">Normal</span></code>, параметризация <code class="docutils literal notranslate"><span class="pre">meanStd</span></code><a class="headerlink" href="#normal-meanstd" title="Ссылка на этот заголовок">#</a></h3>
+\[n_j = \sum_{i=1}^{n} \gamma_{ij}^{(t)}, \qquad \bar{x}_j = \frac{1}{n_j} \sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i.\]</div>
+<section id="math-q-normal">
+<span id="normal-meanstd"></span><h3><code class="docutils literal notranslate"><span class="pre">Normal</span></code>, параметризация <code class="docutils literal notranslate"><span class="pre">meanStd</span></code><a class="headerlink" href="#math-q-normal" title="Ссылка на этот заголовок">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Символ</p></th>
@@ -441,29 +443,19 @@ n_j = \sum_{i=1}^{n} \gamma_{ij}^{(t)}, \qquad \bar{x}_j = \frac{1}{n_j} \sum_{i
 </div>
 <p>Плотность компоненты:</p>
 <div class="math notranslate nohighlight">
-\[
-f_j(x \mid \mu_j, \sigma_j) = \frac{1}{\sigma_j \sqrt{2\pi}} \exp\Bigl(-\frac{(x - \mu_j)^2}{2\sigma_j^2}\Bigr).
-\]</div>
+\[f_j(x \mid \mu_j, \sigma_j) = \frac{1}{\sigma_j \sqrt{2\pi}} \exp\Bigl(-\frac{(x - \mu_j)^2}{2\sigma_j^2}\Bigr).\]</div>
 <p>Подставляя её в <a class="reference internal" href="#equation-eq-qj">(15)</a>, получаем</p>
 <div class="math notranslate nohighlight">
-\[
-Q_j(\mu_j, \sigma_j) = -n_j \ln \sigma_j - \frac{1}{2\sigma_j^2} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2 + \text{const}.
-\]</div>
+\[Q_j(\mu_j, \sigma_j) = -n_j \ln \sigma_j - \frac{1}{2\sigma_j^2} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2 + \text{const}.\]</div>
 <p>Частные производные:</p>
 <div class="math notranslate nohighlight">
-\[
-\frac{\partial Q_j}{\partial \mu_j} = \frac{1}{\sigma_j^2} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j), \qquad \frac{\partial Q_j}{\partial \sigma_j} = -\frac{n_j}{\sigma_j} + \frac{1}{\sigma_j^3} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2.
-\]</div>
+\[\frac{\partial Q_j}{\partial \mu_j} = \frac{1}{\sigma_j^2} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j), \qquad \frac{\partial Q_j}{\partial \sigma_j} = -\frac{n_j}{\sigma_j} + \frac{1}{\sigma_j^3} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2.\]</div>
 <p>Приравнивая их нулю, получаем</p>
 <div class="math notranslate nohighlight" id="equation-eq-q-normal">
-<span class="eqno">(16)<a class="headerlink" href="#equation-eq-q-normal" title="Ссылка на эту формулу">#</a></span>\[
-\mu_j = \bar{x}_j, \qquad \sigma_j^2 = \frac{1}{n_j} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2.
-\]</div>
+<span class="eqno">(16)<a class="headerlink" href="#equation-eq-q-normal" title="Ссылка на эту формулу">#</a></span>\[\mu_j = \bar{x}_j, \qquad \sigma_j^2 = \frac{1}{n_j} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2.\]</div>
 <p>Обе точки — максимумы. По <span class="math notranslate nohighlight">\(\mu_j\)</span> функция <span class="math notranslate nohighlight">\(Q_j\)</span> вогнута. По <span class="math notranslate nohighlight">\(\sigma_j\)</span> при фиксированном <span class="math notranslate nohighlight">\(\mu_j\)</span> она стремится к <span class="math notranslate nohighlight">\(-\infty\)</span> на обоих концах интервала:</p>
 <div class="math notranslate nohighlight">
-\[
-Q_j \to -\infty \quad \text{при} \quad \sigma_j \to 0 \quad \text{и} \quad \sigma_j \to \infty,
-\]</div>
+\[Q_j \to -\infty \quad \text{при} \quad \sigma_j \to 0 \quad \text{и} \quad \sigma_j \to \infty,\]</div>
 <p>поэтому единственная стационарная точка — максимум. Условие для <span class="math notranslate nohighlight">\(\mu_j\)</span> не зависит от <span class="math notranslate nohighlight">\(\sigma_j\)</span>, а условие для <span class="math notranslate nohighlight">\(\sigma_j\)</span> — условный максимум при данном <span class="math notranslate nohighlight">\(\mu_j\)</span>. Поэтому <a class="reference internal" href="#equation-eq-q-normal">(16)</a> решает задачу блока для любого набора параметров:</p>
 <ul class="simple">
 <li><p>блок <code class="docutils literal notranslate"><span class="pre">{&quot;mu&quot;,</span> <span class="pre">&quot;sigma&quot;}</span></code> или блок без имён: <span class="math notranslate nohighlight">\(\mu_j = \bar{x}_j\)</span>, затем <span class="math notranslate nohighlight">\(\sigma_j^2\)</span> относительно нового <span class="math notranslate nohighlight">\(\mu_j\)</span>; это совместный максимум;</p></li>
@@ -472,8 +464,8 @@ Q_j \to -\infty \quad \text{при} \quad \sigma_j \to 0 \quad \text{и} \quad \
 </ul>
 <p>Как порядок блоков <code class="docutils literal notranslate"><span class="pre">{&quot;mu&quot;}</span></code> и <code class="docutils literal notranslate"><span class="pre">{&quot;sigma&quot;}</span></code> меняет итерацию, показано в <a class="reference internal" href="../algorithms/ecm.html"><span class="std std-doc">примере на странице ECM</span></a>.</p>
 </section>
-<section id="exponential-rate">
-<span id="math-q-exponential"></span><h3><code class="docutils literal notranslate"><span class="pre">Exponential</span></code>, параметризация <code class="docutils literal notranslate"><span class="pre">rate</span></code><a class="headerlink" href="#exponential-rate" title="Ссылка на этот заголовок">#</a></h3>
+<section id="math-q-exponential">
+<span id="exponential-rate"></span><h3><code class="docutils literal notranslate"><span class="pre">Exponential</span></code>, параметризация <code class="docutils literal notranslate"><span class="pre">rate</span></code><a class="headerlink" href="#math-q-exponential" title="Ссылка на этот заголовок">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Символ</p></th>
@@ -489,47 +481,17 @@ Q_j \to -\infty \quad \text{при} \quad \sigma_j \to 0 \quad \text{и} \quad \
 </div>
 <p>Плотность компоненты:</p>
 <div class="math notranslate nohighlight">
-\[
-f_j(x \mid \lambda_j) = \lambda_j e^{-\lambda_j x}, \qquad x \ge 0.
-\]</div>
+\[f_j(x \mid \lambda_j) = \lambda_j e^{-\lambda_j x}, \qquad x \ge 0.\]</div>
 <p>Подставляя её в <a class="reference internal" href="#equation-eq-qj">(15)</a> и дифференцируя:</p>
 <div class="math notranslate nohighlight">
-\[
-Q_j(\lambda_j) = n_j \ln \lambda_j - \lambda_j \sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i, \qquad \frac{d Q_j}{d \lambda_j} = \frac{n_j}{\lambda_j} - \sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i.
-\]</div>
+\[Q_j(\lambda_j) = n_j \ln \lambda_j - \lambda_j \sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i, \qquad \frac{d Q_j}{d \lambda_j} = \frac{n_j}{\lambda_j} - \sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i.\]</div>
 <p>Функция <span class="math notranslate nohighlight">\(Q_j\)</span> вогнута, и единственная стационарная точка — максимум:</p>
 <div class="math notranslate nohighlight" id="equation-eq-q-exponential">
-<span class="eqno">(17)<a class="headerlink" href="#equation-eq-q-exponential" title="Ссылка на эту формулу">#</a></span>\[
-\lambda_j = \frac{n_j}{\sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i} = \frac{1}{\bar{x}_j}.
-\]</div>
+<span class="eqno">(17)<a class="headerlink" href="#equation-eq-q-exponential" title="Ссылка на эту формулу">#</a></span>\[\lambda_j = \frac{n_j}{\sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i} = \frac{1}{\bar{x}_j}.\]</div>
 </section>
-<section id="math-q-guards">
-<span id="id5"></span><h3>Защита от вырождения<a class="headerlink" href="#math-q-guards" title="Ссылка на этот заголовок">#</a></h3>
-<p>Формулы <a class="reference internal" href="#equation-eq-q-normal">(16)</a> и <a class="reference internal" href="#equation-eq-q-exponential">(17)</a> не определены или вырождаются на краях. В этих случаях код оставляет параметры прежними; порог <code class="docutils literal notranslate"><span class="pre">NUMERICAL_TOLERANCE</span></code> равен <span class="math notranslate nohighlight">\(10^{-9}\)</span>.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Условие</p></th>
-<th class="head"><p>Что делает код</p></th>
-<th class="head"><p>Почему</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(n_j \le 10^{-9}\)</span></p></td>
-<td><p>параметры компоненты не обновляются</p></td>
-<td><p>у компоненты нет наблюдений, <span class="math notranslate nohighlight">\(\bar{x}_j\)</span> не определено</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\sigma_j^2 \le 10^{-9}\)</span> по <a class="reference internal" href="#equation-eq-q-normal">(16)</a></p></td>
-<td><p><span class="math notranslate nohighlight">\(\sigma_j\)</span> не обновляется</p></td>
-<td><p>при <span class="math notranslate nohighlight">\(\sigma_j \to 0\)</span> правдоподобие смеси неограниченно</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\bar{x}_j \le 10^{-9}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(\lambda_j\)</span> не обновляется</p></td>
-<td><p><span class="math notranslate nohighlight">\(1 / \bar{x}_j \to \infty\)</span></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Оставить параметры прежними — значит не уменьшить <span class="math notranslate nohighlight">\(Q\)</span>, поэтому итерация остаётся итерацией <a class="reference internal" href="../../glossary.html#term-EM"><span class="xref std std-term">обобщённого EM</span></a>.</p>
+<section id="id5">
+<h3>Граница ширины<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">#</a></h3>
+<p>Решения <a class="reference internal" href="#equation-eq-q-normal">(16)</a> и <a class="reference internal" href="#equation-eq-q-exponential">(17)</a> ограничены снизу по ширине компоненты, а при пустой компоненте или выборке без разброса параметры не обновляются. Численный путь ограничен той же границей. Всё это описано в разделе <a class="reference internal" href="index.html#math-width-bound"><span class="std std-ref">Граница ширины</span></a>.</p>
 </section>
 </section>
 </section>
@@ -585,9 +547,9 @@ Q_j(\lambda_j) = n_j \ln \lambda_j - \lambda_j \sum_{i=1}^{n} \gamma_{ij}^{(t)} 
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Независимость компонент</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Численный путь</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Решения в явном виде</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#normal-meanstd"><code class="docutils literal notranslate"><span class="pre">Normal</span></code>, параметризация <code class="docutils literal notranslate"><span class="pre">meanStd</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exponential-rate"><code class="docutils literal notranslate"><span class="pre">Exponential</span></code>, параметризация <code class="docutils literal notranslate"><span class="pre">rate</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#math-q-guards">Защита от вырождения</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#math-q-normal"><code class="docutils literal notranslate"><span class="pre">Normal</span></code>, параметризация <code class="docutils literal notranslate"><span class="pre">meanStd</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#math-q-exponential"><code class="docutils literal notranslate"><span class="pre">Exponential</span></code>, параметризация <code class="docutils literal notranslate"><span class="pre">rate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Граница ширины</a></li>
 </ul>
 </li>
 </ul>

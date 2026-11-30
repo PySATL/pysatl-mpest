@@ -30,9 +30,11 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -914,6 +916,8 @@ window.addEventListener("load", load);
 <span class="sd">        ValueError</span>
 <span class="sd">            If a component index is invalid or assigned both strategies, or its</span>
 <span class="sd">            groups do not partition its free parameters into non-empty, disjoint sets.</span>
+<span class="sd">            Also if the starting mixture is invalid for the sample; see</span>
+<span class="sd">            :meth:`BaseEstimator.fit &lt;pysatl_mpest.estimators.BaseEstimator.fit&gt;`.</span>
 <span class="sd">        """</span>
 
         <span class="n">n_components</span> <span class="o">=</span> <span class="n">mixture</span><span class="o">.</span><span class="n">n_components</span>

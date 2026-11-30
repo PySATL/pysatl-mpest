@@ -30,9 +30,11 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -754,17 +756,27 @@ window.addEventListener("load", load);
 <span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"Copyright (c) 2025 PySATL project"</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s2">"SPDX-License-Identifier: MIT"</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixtureModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core._validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">sample_coverage</span><span class="p">,</span> <span class="n">zero_weight_components</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..typings</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">UnivariateIntArray</span>
 
 
 <div class="viewcode-block" id="BaseEstimator">
 <a class="viewcode-back" href="../../../api/estimators/generated/pysatl_mpest.estimators.BaseEstimator.html#pysatl_mpest.estimators.BaseEstimator">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BaseEstimator</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Abstract base class for mixture model parameter estimators.</span>
+
+<span class="sd">    Every subclass that defines ``fit`` gets the check of the starting mixture automatically: before its</span>
+<span class="sd">    ``fit`` runs, the start is checked on the sample. The signature and the docstring of ``fit`` stay those</span>
+<span class="sd">    of the subclass.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -773,6 +785,13 @@ window.addEventListener("load", load);
 
 <span class="sd">        fit</span>
 <span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__init_subclass__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__init_subclass__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="c1"># An abstract ``fit`` stays abstract after wrapping: ``functools.wraps`` copies ``__isabstractmethod__``.</span>
+        <span class="n">fit</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fit"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="nb">setattr</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="s2">"fit"</span><span class="p">,</span> <span class="n">_with_start_check</span><span class="p">(</span><span class="n">fit</span><span class="p">))</span>
 
 <div class="viewcode-block" id="BaseEstimator.fit">
 <a class="viewcode-back" href="../../../api/estimators/generated/pysatl_mpest.estimators.BaseEstimator.fit.html#pysatl_mpest.estimators.BaseEstimator.fit">[документация]</a>
@@ -791,9 +810,63 @@ window.addEventListener("load", load);
 <span class="sd">        -------</span>
 <span class="sd">        MixtureModel</span>
 <span class="sd">            Fitted mixture model with estimated parameters.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the starting mixture leaves a sample point uncovered, has a NaN or +inf log-density at a</span>
+<span class="sd">            sample point, or has a zero-weight component (checked in this order; the first violation is</span>
+<span class="sd">            reported).</span>
 <span class="sd">        """</span></div>
 </div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_with_start_check</span><span class="p">(</span><span class="n">fit</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">MixtureModel</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">MixtureModel</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Wrap the ``fit`` of a subclass so that it checks the starting mixture first."""</span>
+
+    <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">fit</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">checked_fit</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">:</span> <span class="n">BaseEstimator</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">mixture</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MixtureModel</span><span class="p">:</span>
+        <span class="n">_validate_start</span><span class="p">(</span><span class="n">mixture</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">mixture</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">checked_fit</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_start</span><span class="p">(</span><span class="n">mixture</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Raise ``ValueError`` on the first violation of the starting mixture found on the sample.</span>
+
+<span class="sd">    The checks run in the order "uncovered points, then points with NaN or +inf log-density, then</span>
+<span class="sd">    zero-weight components"; only the first violation is reported.</span>
+<span class="sd">    """</span>
+
+    <span class="n">coverage</span> <span class="o">=</span> <span class="n">sample_coverage</span><span class="p">(</span><span class="n">mixture</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">coverage</span><span class="o">.</span><span class="n">uncovered</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">coverage</span><span class="o">.</span><span class="n">uncovered</span><span class="p">)</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> sample points are not covered by any component of the "</span>
+            <span class="sa">f</span><span class="s2">"starting mixture, for example </span><span class="si">{</span><span class="n">_point_examples</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">coverage</span><span class="o">.</span><span class="n">uncovered</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">coverage</span><span class="o">.</span><span class="n">undefined</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"The log-density of the starting mixture is NaN or +inf at </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">coverage</span><span class="o">.</span><span class="n">undefined</span><span class="p">)</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"sample points, for example </span><span class="si">{</span><span class="n">_point_examples</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">coverage</span><span class="o">.</span><span class="n">undefined</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+
+    <span class="n">zero_weight</span> <span class="o">=</span> <span class="n">zero_weight_components</span><span class="p">(</span><span class="n">mixture</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">zero_weight</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">indices</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">j</span><span class="p">))</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">zero_weight</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The starting mixture has components with zero weight, which EM never updates: </span><span class="si">{</span><span class="n">indices</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_point_examples</span><span class="p">(</span><span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">indices</span><span class="p">:</span> <span class="n">UnivariateIntArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Values of the sample in the first three points with the given indices."""</span>
+
+    <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">index</span><span class="p">]))</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">indices</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>
 </pre></div>
 
                 </article>

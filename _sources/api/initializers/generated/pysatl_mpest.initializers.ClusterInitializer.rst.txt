@@ -1,0 +1,30 @@
+﻿
+ClusterInitializer
+==================
+
+.. currentmodule:: pysatl_mpest.initializers
+
+.. autoclass:: pysatl_mpest.initializers.ClusterInitializer
+   :show-inheritance:
+
+
+
+    
+
+    
+        
+    
+
+
+
+
+.. autosummary::
+   :toctree: .
+   :template: method.rst
+   :hidden:
+
+
+   ~ClusterInitializer.initialize
+
+
+

@@ -30,9 +30,11 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/drawio-viewer.css?v=fefc087d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/inline-code.css?v=52d095f9" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -771,43 +773,6 @@ window.addEventListener("load", load);
 <span class="n">_SAMPLING</span> <span class="o">=</span> <span class="n">DeterministicSampling</span><span class="p">()</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_log_weights</span><span class="p">(</span><span class="n">log_weights</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">n_components</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnivariateFloatArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Copy log-weights and normalize them via log-softmax.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    log_weights : ArrayLike</span>
-<span class="sd">        Logarithmic component weights; they are normalized, so they need not sum to one in log space.</span>
-<span class="sd">    n_components : int</span>
-<span class="sd">        Expected number of weights.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    UnivariateFloatArray</span>
-<span class="sd">        A read-only normalized log-weights array of length ``n_components``.</span>
-
-<span class="sd">    Raises</span>
-<span class="sd">    ------</span>
-<span class="sd">    ValueError</span>
-<span class="sd">        If the length differs from ``n_components`` or the values cannot be normalized</span>
-<span class="sd">        (all ``-inf``, ``NaN`` or ``+inf``).</span>
-<span class="sd">    """</span>
-
-    <span class="n">new_log_weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">log_weights</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">new_log_weights</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n_components</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"The length of the new log-weights vector (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">new_log_weights</span><span class="p">)</span><span class="si">}</span><span class="s2">) "</span>
-            <span class="sa">f</span><span class="s2">"does not match the number of components (</span><span class="si">{</span><span class="n">n_components</span><span class="si">}</span><span class="s2">)."</span>
-        <span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">logsumexp</span><span class="p">(</span><span class="n">new_log_weights</span><span class="p">)):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The log-weights must be normalizable: at least one finite value and no NaN or +inf."</span><span class="p">)</span>
-
-    <span class="n">normalized</span> <span class="o">=</span> <span class="n">log_softmax</span><span class="p">(</span><span class="n">new_log_weights</span><span class="p">)</span>
-    <span class="n">normalized</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="k">return</span> <span class="n">normalized</span>
-
-
 <div class="viewcode-block" id="MixtureModel">
 <a class="viewcode-back" href="../../../api/core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MixtureModel</span><span class="p">:</span>
@@ -1288,7 +1253,7 @@ window.addEventListener("load", load);
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Components number (</span><span class="si">{</span><span class="n">n_components</span><span class="si">}</span><span class="s2">) must be equal to weights number (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span><span class="si">}</span><span class="s2">)."</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">weights</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Weights must be positive."</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Weights must be non-negative."</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">weights</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sum of the weights must be equal 1, but it equal </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
@@ -1301,6 +1266,43 @@ window.addEventListener("load", load);
             <span class="bp">self</span><span class="o">.</span><span class="n">_sorted_pairs_cache</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sorted_pairs_cache</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_log_weights</span><span class="p">(</span><span class="n">log_weights</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">n_components</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnivariateFloatArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Copy log-weights and normalize them via log-softmax.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    log_weights : ArrayLike</span>
+<span class="sd">        Logarithmic component weights; they are normalized, so they need not sum to one in log space.</span>
+<span class="sd">    n_components : int</span>
+<span class="sd">        Expected number of weights.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    UnivariateFloatArray</span>
+<span class="sd">        A read-only normalized log-weights array of length ``n_components``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the length differs from ``n_components`` or the values cannot be normalized</span>
+<span class="sd">        (all ``-inf``, ``NaN`` or ``+inf``).</span>
+<span class="sd">    """</span>
+
+    <span class="n">new_log_weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">log_weights</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">new_log_weights</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n_components</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"The length of the new log-weights vector (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">new_log_weights</span><span class="p">)</span><span class="si">}</span><span class="s2">) "</span>
+            <span class="sa">f</span><span class="s2">"does not match the number of components (</span><span class="si">{</span><span class="n">n_components</span><span class="si">}</span><span class="s2">)."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">logsumexp</span><span class="p">(</span><span class="n">new_log_weights</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The log-weights must be normalizable: at least one finite value and no NaN or +inf."</span><span class="p">)</span>
+
+    <span class="n">normalized</span> <span class="o">=</span> <span class="n">log_softmax</span><span class="p">(</span><span class="n">new_log_weights</span><span class="p">)</span>
+    <span class="n">normalized</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">normalized</span>
 </pre></div>
 
                 </article>

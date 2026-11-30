@@ -1,0 +1,7 @@
+
+cluster\_means
+==============
+
+.. currentmodule:: pysatl_mpest.initializers
+
+.. automethod:: pysatl_mpest.initializers.ComponentTable.cluster_means

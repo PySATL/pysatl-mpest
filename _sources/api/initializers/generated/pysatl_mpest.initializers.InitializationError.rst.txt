@@ -1,0 +1,12 @@
+﻿
+InitializationError
+===================
+
+.. currentmodule:: pysatl_mpest.initializers
+
+.. autoclass:: pysatl_mpest.initializers.InitializationError
+   :show-inheritance:
+
+
+
+

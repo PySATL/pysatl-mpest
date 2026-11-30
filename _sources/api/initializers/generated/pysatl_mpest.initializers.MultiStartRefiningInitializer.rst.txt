@@ -1,0 +1,30 @@
+﻿
+MultiStartRefiningInitializer
+=============================
+
+.. currentmodule:: pysatl_mpest.initializers
+
+.. autoclass:: pysatl_mpest.initializers.MultiStartRefiningInitializer
+   :show-inheritance:
+
+
+
+    
+
+    
+        
+    
+
+
+
+
+.. autosummary::
+   :toctree: .
+   :template: method.rst
+   :hidden:
+
+
+   ~MultiStartRefiningInitializer.initialize
+
+
+

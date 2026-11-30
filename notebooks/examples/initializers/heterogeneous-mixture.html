@@ -1,0 +1,784 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ru" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Example: a mixture of different families &#8212; документация pysatl-mpest 1.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/drawio-viewer.css?v=fefc087d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/inline-code.css?v=52d095f9" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=cd1d70c9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/examples/initializers/heterogeneous-mixture';</script>
+    <script src="../../../_static/navigation-early.js?v=3315ea9b"></script>
+    <script defer="defer" src="../../../_static/navigation.js?v=60fd207b"></script>
+    <link rel="index" title="Алфавитный указатель" href="../../../genindex.html" />
+    <link rel="search" title="Поиск" href="../../../search.html" />
+    <link rel="next" title="Example: a component with a known parameter" href="known-component.html" />
+    <link rel="prev" title="Example: escaping local optima with a multistart" href="local-optima.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ru"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Перейти к основному содержанию</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Навигация по сайту">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">документация pysatl-mpest 1.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../math/index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="На этой странице">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../math/index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="В этом разделе">
+  <p class="bd-links__title" role="heading" aria-level="1">В этом разделе</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../user_guide/quickstart.html">Быстрый старт</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user_guide/mixtures.html">Компоненты и смеси</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user_guide/estimators.html">Выбор и настройка оценщика</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user_guide/initializers.html">Начальное приближение</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user_guide/results.html">Результат и история</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../user_guide/notebooks.html">Ноутбуки</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/03-initializers-api.html">03. PySATL mpest Initializers API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="local-optima.html">Example: escaping local optima with a multistart</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Example: a mixture of different families</a></li>
+<li class="toctree-l2"><a class="reference internal" href="known-component.html">Example: a component with a known parameter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="choosing-k.html">Example: choosing the number of components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="degenerate-data.html">Example: degenerate data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom-partitioner.html">Example: a partitioner from domain knowledge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partitioner-benchmark.html">Example: comparing partitioners</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Хлебная крошка" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Главная">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../user_guide/index.html" class="nav-link">User Guide</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../../user_guide/notebooks.html" class="nav-link">Ноутбуки</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Example: a mixture of different families</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="example-a-mixture-of-different-families">
+<h1>Example: a mixture of different families<a class="headerlink" href="#example-a-mixture-of-different-families" title="Ссылка на этот заголовок">#</a></h1>
+<p><strong>The problem.</strong> Response times of a service, in milliseconds, come from three sources:</p>
+<ul class="simple">
+<li><p>most requests hit a cache and finish quickly — an <strong>exponential</strong> component starting at 0;</p></li>
+<li><p>requests that go to the database take about 60 ms — a <strong>normal</strong> peak;</p></li>
+<li><p>timeouts and retries are spread evenly up to 200 ms — a <strong>uniform</strong> background.</p></li>
+</ul>
+<p>We know these three families and want EM to find their parameters and shares. EM needs a starting mixture, and the
+start is built by <code class="docutils literal notranslate"><span class="pre">ClusterInitializer</span></code>, which first splits the sample into clusters. The question of this notebook:
+<strong>which way of splitting gives a start from which EM finds the true mixture?</strong></p>
+<p><strong>How to read the numbers.</strong> The sample here is generated from a known mixture, so every fitted mixture can be
+compared with the truth by the log-likelihood <code class="docutils literal notranslate"><span class="pre">ℓ</span></code> — how well the mixture explains the sample; higher is better. Only
+the difference matters, so the notebook shows the <strong>gap</strong> <code class="docutils literal notranslate"><span class="pre">ℓ(fitted)</span> <span class="pre">−</span> <span class="pre">ℓ(true</span> <span class="pre">mixture)</span></code>:</p>
+<ul class="simple">
+<li><p>a gap near 0 (above −5) means the fit explains the sample as well as the true mixture does;</p></li>
+<li><p>a gap of −100 or lower means the fit is clearly wrong, and the plot shows where.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.families</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParametricFamilyRegister</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FamilyName</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixtureModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators</span><span class="w"> </span><span class="kn">import</span> <span class="n">EM</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators.iterative</span><span class="w"> </span><span class="kn">import</span> <span class="n">StepBreakpointer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.optimizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScipyNelderMead</span>
+
+<span class="n">normal</span> <span class="o">=</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">NORMAL</span><span class="p">)</span>
+<span class="n">expon</span> <span class="o">=</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">EXPONENTIAL</span><span class="p">)</span>
+<span class="n">uniform</span> <span class="o">=</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">CONTINUOUS_UNIFORM</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">mixture</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">weight</span><span class="p">,</span> <span class="n">component</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">mixture</span><span class="p">):</span>
+        <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">component</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"weight=</span><span class="si">{</span><span class="n">weight</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">component</span><span class="o">.</span><span class="n">family_name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">parameters</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">em</span><span class="p">(</span><span class="n">steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EM</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">EM</span><span class="p">(</span><span class="n">breakpointers</span><span class="o">=</span><span class="p">[</span><span class="n">StepBreakpointer</span><span class="p">(</span><span class="n">steps</span><span class="p">)],</span> <span class="n">pruners</span><span class="o">=</span><span class="p">[],</span> <span class="n">optimizer</span><span class="o">=</span><span class="n">ScipyNelderMead</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_mixtures</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">mixtures</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">X</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">1000</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">mixture</span> <span class="ow">in</span> <span class="n">mixtures</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="n">grid</span><span class="p">)),</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgglomerativeClustering</span><span class="p">,</span> <span class="n">KMeans</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.initializers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ClusterInitializer</span><span class="p">,</span>
+    <span class="n">KMeansPartitioner</span><span class="p">,</span>
+    <span class="n">MultiStartInitializer</span><span class="p">,</span>
+    <span class="n">QuantilePartitioner</span><span class="p">,</span>
+    <span class="n">RandomCentersPartitioner</span><span class="p">,</span>
+    <span class="n">RefiningInitializer</span><span class="p">,</span>
+    <span class="n">SklearnPartitioner</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">NAMES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Exponential"</span><span class="p">:</span> <span class="s2">"cache hits (exponential)"</span><span class="p">,</span> <span class="s2">"Normal"</span><span class="p">:</span> <span class="s2">"database (normal)"</span><span class="p">,</span> <span class="s2">"ContinuousUniform"</span><span class="p">:</span> <span class="s2">"background (uniform)"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gap</span><span class="p">(</span><span class="n">mixture</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""How much worse the mixture explains the sample than the true mixture; near 0 is as good as the truth."""</span>
+    <span class="k">return</span> <span class="n">mixture</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">-</span> <span class="n">truth</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">fitted</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Print the true and the fitted parameters side by side, one row per component."""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'component'</span><span class="si">:</span><span class="s2">28</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'true'</span><span class="si">:</span><span class="s2">44</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'fitted'</span><span class="si">:</span><span class="s2">44</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">true</span><span class="p">,</span> <span class="n">est</span><span class="p">,</span> <span class="n">w_true</span><span class="p">,</span> <span class="n">w_est</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="n">fitted</span><span class="p">,</span> <span class="n">truth</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">fitted</span><span class="o">.</span><span class="n">weights</span><span class="p">):</span>
+        <span class="n">cells</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">component</span><span class="p">,</span> <span class="n">weight</span> <span class="ow">in</span> <span class="p">((</span><span class="n">true</span><span class="p">,</span> <span class="n">w_true</span><span class="p">),</span> <span class="p">(</span><span class="n">est</span><span class="p">,</span> <span class="n">w_est</span><span class="p">)):</span>
+            <span class="n">parameters</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">component</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+            <span class="n">cells</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"share </span><span class="si">{</span><span class="n">weight</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">parameters</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">NAMES</span><span class="p">[</span><span class="n">true</span><span class="o">.</span><span class="n">family_name</span><span class="p">]</span><span class="si">:</span><span class="s2">28</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">cells</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">44</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">cells</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">44</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_components</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">mixture</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Histogram of the sample, every component of the mixture and the true mixture."""</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">1000</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">weight</span><span class="p">,</span> <span class="n">component</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">mixture</span><span class="p">):</span>
+        <span class="n">density</span> <span class="o">=</span> <span class="n">weight</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">MixtureModel</span><span class="p">([</span><span class="n">component</span><span class="p">])</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="n">grid</span><span class="p">))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">density</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">NAMES</span><span class="p">[</span><span class="n">component</span><span class="o">.</span><span class="n">family_name</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">truth</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="n">grid</span><span class="p">)),</span> <span class="s2">"k--"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"true mixture"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"response time, ms"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="the-data">
+<h2>The data<a class="headerlink" href="#the-data" title="Ссылка на этот заголовок">#</a></h2>
+<p>800 response times from the true mixture. The plot shows each source separately: the exponential part is the
+tall left edge, the database peak is at 60 ms, and the background is the low flat line that continues to 200 ms.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">truth</span> <span class="o">=</span> <span class="n">MixtureModel</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">expon</span><span class="p">(</span><span class="n">lambda_</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">15</span><span class="p">),</span> <span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mi">6</span><span class="p">),</span> <span class="n">uniform</span><span class="p">(</span><span class="n">lower_bound</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">upper_bound</span><span class="o">=</span><span class="mi">200</span><span class="p">)],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mf">0.45</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">truth</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">families</span> <span class="o">=</span> <span class="p">[</span><span class="n">expon</span><span class="p">,</span> <span class="n">normal</span><span class="p">,</span> <span class="n">uniform</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="n">plot_components</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">truth</span><span class="p">,</span> <span class="s2">"The true mixture and its three sources"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/b75fa28fb37d8f3dee26c38e7c2b34dca85182358fa26a6215358a326314c96b.png" src="../../../_images/b75fa28fb37d8f3dee26c38e7c2b34dca85182358fa26a6215358a326314c96b.png" />
+</div>
+</div>
+</section>
+<section id="five-ways-to-split-the-sample">
+<h2>Five ways to split the sample<a class="headerlink" href="#five-ways-to-split-the-sample" title="Ссылка на этот заголовок">#</a></h2>
+<p>Each partitioner gives a start; then 20 EM iterations improve it. The table shows the gap before and after EM.</p>
+<p><strong>What to look at</strong> in the plots below:</p>
+<ul class="simple">
+<li><p>the green flat line of the uniform background: in the true mixture (dashed) it covers 0–200 ms. EM can shrink the
+range of a uniform component but never widen it, so a start that puts the background in the wrong place keeps it
+there;</p></li>
+<li><p>the orange database peak: in the truth it is narrow; when the background is missing near the peak, the normal
+component widens to cover that part of the sample.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">partitioners</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"k-means"</span><span class="p">:</span> <span class="n">KMeansPartitioner</span><span class="p">(),</span>
+    <span class="s2">"quantile"</span><span class="p">:</span> <span class="n">QuantilePartitioner</span><span class="p">(),</span>
+    <span class="s2">"random centers"</span><span class="p">:</span> <span class="n">RandomCentersPartitioner</span><span class="p">(),</span>
+    <span class="s2">"sklearn KMeans"</span><span class="p">:</span> <span class="n">SklearnPartitioner</span><span class="p">(</span><span class="n">KMeans</span><span class="p">(</span><span class="n">n_init</span><span class="o">=</span><span class="mi">1</span><span class="p">)),</span>
+    <span class="s2">"agglomerative"</span><span class="p">:</span> <span class="n">SklearnPartitioner</span><span class="p">(</span><span class="n">AgglomerativeClustering</span><span class="p">()),</span>
+<span class="p">}</span>
+<span class="n">fits</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'partitioner'</span><span class="si">:</span><span class="s2">16</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'gap of the start'</span><span class="si">:</span><span class="s2">&gt;18</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'gap after EM'</span><span class="si">:</span><span class="s2">&gt;14</span><span class="si">}</span><span class="s2">  background starts at"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">partitioner</span> <span class="ow">in</span> <span class="n">partitioners</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">ClusterInitializer</span><span class="p">(</span><span class="n">partitioner</span><span class="p">)</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">families</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">fits</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">em</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span>
+    <span class="n">background</span> <span class="o">=</span> <span class="n">fits</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s2">"lower_bound"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">16</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">gap</span><span class="p">(</span><span class="n">start</span><span class="p">)</span><span class="si">:</span><span class="s2">18.1f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">gap</span><span class="p">(</span><span class="n">fits</span><span class="p">[</span><span class="n">name</span><span class="p">])</span><span class="si">:</span><span class="s2">14.1f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">background</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2"> ms"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">fits</span><span class="p">),</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">fitted</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">fits</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+    <span class="n">plot_components</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">fitted</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: gap </span><span class="si">{</span><span class="n">gap</span><span class="p">(</span><span class="n">fitted</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>partitioner        gap of the start   gap after EM  background starts at
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>k-means                       -70.6          -63.4   113.5 ms
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>quantile                     -235.0         -198.2    19.5 ms
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>random centers                -21.0            1.6    71.8 ms
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sklearn KMeans                -70.8          -63.4   113.5 ms
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>agglomerative                -120.8         -102.8   147.3 ms
+</pre></div>
+</div>
+<img alt="../../../_images/386340e6684b95528de2ffef610224b857fe08155f9383fcb730a86f3f4d6f8c.png" src="../../../_images/386340e6684b95528de2ffef610224b857fe08155f9383fcb730a86f3f4d6f8c.png" />
+</div>
+</div>
+<p><strong>Reading the result.</strong></p>
+<ul class="simple">
+<li><p><strong>Quantile</strong> cuts the sample into three parts with equal numbers of points. None of them is the database peak or
+the background: the background lands between 20 and 60 ms, where the sample has no background of its own, and the
+database component spreads over the whole range. The gap is around −200: the fit is clearly wrong.</p></li>
+<li><p><strong>k-means, its scikit-learn version and agglomerative clustering</strong> give the background only the slowest tail: it
+starts after 100 ms instead of 0 ms. The database peak widens to cover the background between 70 and 110 ms, so it
+comes out too low and too wide. The gap of several tens says the fit is noticeably worse than the truth.</p></li>
+<li><p><strong>Random centers</strong> depend on the draw; seed 0 here is one draw of many. Below we look at several draws.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="n">gap</span><span class="p">(</span><span class="n">fits</span><span class="p">[</span><span class="s2">"quantile"</span><span class="p">])</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">100</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"k-means"</span><span class="p">,</span> <span class="s2">"sklearn KMeans"</span><span class="p">,</span> <span class="s2">"agglomerative"</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">gap</span><span class="p">(</span><span class="n">fits</span><span class="p">[</span><span class="n">name</span><span class="p">])</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">30</span> <span class="ow">and</span> <span class="n">fits</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s2">"lower_bound"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">100</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="several-draws-of-random-centers">
+<h2>Several draws of random centers<a class="headerlink" href="#several-draws-of-random-centers" title="Ссылка на этот заголовок">#</a></h2>
+<p>Random centers pick three points of the sample as centers of the clusters. Different seeds give different splits,
+and some of them put a center into the background. Ten draws, each followed by 20 EM iterations:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">draws</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">ClusterInitializer</span><span class="p">(</span><span class="n">RandomCentersPartitioner</span><span class="p">())</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">families</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">child</span><span class="p">)</span>
+    <span class="n">draws</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">gap</span><span class="p">(</span><span class="n">em</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">start</span><span class="p">)))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">draws</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"tab:green"</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mi">5</span> <span class="k">else</span> <span class="s2">"tab:red"</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">draws</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"draw"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"gap after EM"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Green: as good as the true mixture; red: clearly worse"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"draws as good as the truth:"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">value</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mi">5</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">draws</span><span class="p">),</span> <span class="s2">"of 10"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/53b2fec72a7765f07b2aa508ea9ff22a8f4be0bb91055ef46a9d568965905dec.png" src="../../../_images/53b2fec72a7765f07b2aa508ea9ff22a8f4be0bb91055ef46a9d568965905dec.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>draws as good as the truth: 6 of 10
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Reading the result.</strong> Some draws end as badly as the quantile split, but some reach the truth. We cannot tell
+in advance which draw is good — but we can try several and keep the one whose fit is best. That is exactly what
+<code class="docutils literal notranslate"><span class="pre">MultiStartInitializer</span></code> around <code class="docutils literal notranslate"><span class="pre">RefiningInitializer</span></code> does.</p>
+</section>
+<section id="keeping-the-best-of-several-draws">
+<h2>Keeping the best of several draws<a class="headerlink" href="#keeping-the-best-of-several-draws" title="Ссылка на этот заголовок">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">RefiningInitializer</span></code> makes «start + 20 EM iterations» one step; <code class="docutils literal notranslate"><span class="pre">MultiStartInitializer</span></code> repeats it five times and
+keeps the run with the highest log-likelihood.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">refined</span> <span class="o">=</span> <span class="n">RefiningInitializer</span><span class="p">(</span><span class="n">ClusterInitializer</span><span class="p">(</span><span class="n">RandomCentersPartitioner</span><span class="p">()),</span> <span class="n">em</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+<span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="ne">RuntimeWarning</span><span class="p">)</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="n">MultiStartInitializer</span><span class="p">(</span><span class="n">refined</span><span class="p">,</span> <span class="n">n_init</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">families</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gap: multistart </span><span class="si">{</span><span class="n">gap</span><span class="p">(</span><span class="n">best</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, k-means </span><span class="si">{</span><span class="n">gap</span><span class="p">(</span><span class="n">fits</span><span class="p">[</span><span class="s1">'k-means'</span><span class="p">])</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">compare</span><span class="p">(</span><span class="n">best</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plot_components</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">fits</span><span class="p">[</span><span class="s2">"k-means"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"k-means, after EM: gap </span><span class="si">{</span><span class="n">gap</span><span class="p">(</span><span class="n">fits</span><span class="p">[</span><span class="s1">'k-means'</span><span class="p">])</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">plot_components</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">best</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"best of 5 refined random draws, after EM: gap </span><span class="si">{</span><span class="n">gap</span><span class="p">(</span><span class="n">best</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="k">assert</span> <span class="n">gap</span><span class="p">(</span><span class="n">best</span><span class="p">)</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mi">5</span> <span class="ow">and</span> <span class="n">gap</span><span class="p">(</span><span class="n">best</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">gap</span><span class="p">(</span><span class="n">fits</span><span class="p">[</span><span class="s2">"k-means"</span><span class="p">])</span> <span class="o">+</span> <span class="mi">30</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>gap: multistart 1.7, k-means -63.4
+
+component                    true                                         fitted                                      
+cache hits (exponential)     share 0.45: lambda_=0.0667                   share 0.53: lambda_=0.0508                  
+database (normal)            share 0.30: mu=60, sigma=6                   share 0.30: mu=59.8, sigma=6.13             
+background (uniform)         share 0.25: lower_bound=0, upper_bound=200   share 0.16: lower_bound=68.3, upper_bound=200
+</pre></div>
+</div>
+<img alt="../../../_images/4256540ce486f8f4d317604f4289e46e1cb35589b01d7cba6ecb873dc1164b9c.png" src="../../../_images/4256540ce486f8f4d317604f4289e46e1cb35589b01d7cba6ecb873dc1164b9c.png" />
+</div>
+</div>
+<p><strong>Reading the result.</strong> The kept draw explains the sample as well as the true mixture (the gap is near 0), and
+the table shows why: the shares and the parameters of the cache and the database are close to the truth, and the
+background covers much more of the range than in the k-means fit. It still starts above 0 ms — below the database
+peak the background is hidden under the cache hits, and 800 points cannot tell them apart — so its share comes out
+smaller than 0.25.</p>
+</section>
+<section id="takeaway">
+<h2>Takeaway<a class="headerlink" href="#takeaway" title="Ссылка на этот заголовок">#</a></h2>
+<ul class="simple">
+<li><p>When the families have different supports, the way of splitting matters: a split that puts the background in the
+wrong place cannot be fixed by EM.</p></li>
+<li><p>No single partitioner is safe here, but the result of EM tells good starts from bad ones. A multistart over
+refined random draws keeps the good one, at the price of a few extra EM runs.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="local-optima.html"
+       title="предыдущая страница">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">назад</p>
+        <p class="prev-next-title">Example: escaping local optima with a multistart</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="known-component.html"
+       title="следующая страница">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">вперёд</p>
+        <p class="prev-next-title">Example: a component with a known parameter</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> На этой странице
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-data">The data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#five-ways-to-split-the-sample">Five ways to split the sample</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#several-draws-of-random-centers">Several draws of random centers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keeping-the-best-of-several-draws">Keeping the best of several draws</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#takeaway">Takeaway</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Копирайт 2025–2026, Danil Totmyanin, Anton Kazancev.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Создано с использованием <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Собрано с использованием темы <a href=\"https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html\">PyData Sphinx</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
