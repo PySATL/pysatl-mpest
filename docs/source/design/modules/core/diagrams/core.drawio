@@ -166,15 +166,21 @@
           <mxGeometry height="25" width="180" y="30" as="geometry" />
         </mxCell>
         <mxCell id="d-initializers" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=130;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;fillColor=#ffffff;" value="initializers" vertex="1">
-          <mxGeometry height="80" width="220" x="670" y="200" as="geometry" />
+          <mxGeometry height="125" width="220" x="670" y="200" as="geometry" />
         </mxCell>
         <mxCell id="d-mle" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="MLEComponentEstimator" vertex="1">
           <mxGeometry height="36" width="180" x="690" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="d-moments" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="MomentsComponentEstimator" vertex="1">
+          <mxGeometry height="36" width="180" x="690" y="278" as="geometry" />
         </mxCell>
         <mxCell id="d-e-strategy-family" edge="1" parent="1" source="d-strategy-dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.695;entryPerimeter=0;" target="d-family-dispatch" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="d-e-mle-family" edge="1" parent="1" source="d-mle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.894;entryPerimeter=0;" target="d-family-dispatch" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d-e-moments-family" edge="1" parent="1" source="d-moments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.894;entryPerimeter=0;" target="d-family-dispatch" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="d-e-component-key" edge="1" parent="1" source="d-keys" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;exitX=0;exitY=0.35;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="d-family-distribution" value="">
@@ -184,19 +190,19 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="d-lg" parent="1" style="swimlane;startSize=18;html=1;fontSize=10;fontStyle=1;align=left;spacingLeft=6;fillColor=none;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;collapsible=0;fontFamily=Helvetica;fontColor=#000000;" value="Legend" vertex="1">
-          <mxGeometry height="52" width="197" x="693" y="300" as="geometry" />
+          <mxGeometry height="52" width="197" x="693" y="345" as="geometry" />
         </mxCell>
         <mxCell id="d-lg-swatch-0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
-          <mxGeometry height="14" width="24" x="703" y="328" as="geometry" />
+          <mxGeometry height="14" width="24" x="703" y="373" as="geometry" />
         </mxCell>
         <mxCell id="d-lg-caption-0" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="implemented" vertex="1">
-          <mxGeometry height="18" width="62" x="733" y="326" as="geometry" />
+          <mxGeometry height="18" width="62" x="733" y="371" as="geometry" />
         </mxCell>
         <mxCell id="d-lg-swatch-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
-          <mxGeometry height="14" width="24" x="805" y="328" as="geometry" />
+          <mxGeometry height="14" width="24" x="805" y="373" as="geometry" />
         </mxCell>
         <mxCell id="d-lg-caption-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="external" vertex="1">
-          <mxGeometry height="18" width="45" x="835" y="326" as="geometry" />
+          <mxGeometry height="18" width="45" x="835" y="371" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

@@ -8,5 +8,6 @@ __license__ = "SPDX-License-Identifier: MIT"
 
 from .base import ComponentEstimator
 from .mle_component_estimator import MLEComponentEstimator
+from .moments_component_estimator import MomentsComponentEstimator
 
-__all__ = ["ComponentEstimator", "MLEComponentEstimator"]
+__all__ = ["ComponentEstimator", "MLEComponentEstimator", "MomentsComponentEstimator"]

@@ -5,10 +5,11 @@ The package exports the base :class:`Initializer`, the cluster initializer
 :class:`ClusterInitializer` with its role contracts :class:`Partitioner`, :class:`ComponentEstimator` and
 :class:`Matcher` and the protocol :class:`ComponentTable`, the errors, the partitioning methods
 :class:`KMeansPartitioner`, :class:`QuantilePartitioner`, :class:`RandomCentersPartitioner` and
-:class:`SklearnPartitioner`, the component estimator :class:`MLEComponentEstimator`, and the matchers
-:class:`HungarianMatcher` and :class:`IdentityMatcher`. :class:`SklearnPartitioner` needs scikit-learn, an optional
-dependency installed with ``pip install pysatl-mpest[sklearn]``; the rest of the package works without it. The
-wrapper :class:`MultiStartInitializer` repeats another initializer and keeps the best start, and
+:class:`SklearnPartitioner`, the component estimators :class:`MLEComponentEstimator` and
+:class:`MomentsComponentEstimator`, and the matchers :class:`HungarianMatcher` and :class:`IdentityMatcher`.
+:class:`SklearnPartitioner` needs scikit-learn, an optional dependency installed with
+``pip install pysatl-mpest[sklearn]``; the rest of the package works without it. The wrapper
+:class:`MultiStartInitializer` repeats another initializer and keeps the best start, and
 :class:`RefiningInitializer` improves a start with a mixture estimator of :mod:`pysatl_mpest.estimators`, the only
 dependency of the package on the estimators. The facade :class:`MultiStartRefiningInitializer` combines both:
 every run of the multistart refines its start with the estimator.
@@ -26,6 +27,7 @@ from .cluster import (
     KMeansPartitioner,
     Matcher,
     MLEComponentEstimator,
+    MomentsComponentEstimator,
     Partitioner,
     QuantilePartitioner,
     RandomCentersPartitioner,
@@ -50,6 +52,7 @@ __all__ = [
     "KMeansPartitioner",
     "MLEComponentEstimator",
     "Matcher",
+    "MomentsComponentEstimator",
     "MultiStartInitializer",
     "MultiStartRefiningInitializer",
     "Partitioner",
