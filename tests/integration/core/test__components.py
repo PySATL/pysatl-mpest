@@ -77,6 +77,29 @@ class TestEvaluation:
     ) -> None:
         assert_allclose(cc.ppf(make_component(), [0.25, 0.75]), expected, rtol=1e-12)
 
+    @pytest.mark.parametrize(
+        ("make_component", "expected"),
+        [
+            (
+                lambda: family(FamilyName.NORMAL)(mu=0.5, sigma=2.0),
+                2 * stats.norm.ppf(0.75) * 2.0,
+            ),
+            (
+                lambda: family(FamilyName.EXPONENTIAL)(lambda_=0.5),
+                np.log(3) / 0.5,
+            ),
+            (
+                lambda: family(FamilyName.CONTINUOUS_UNIFORM)(lower_bound=1.0, upper_bound=5.0),
+                (5.0 - 1.0) / 2,
+            ),
+        ],
+        ids=["normal", "exponential", "uniform"],
+    )
+    def test_interquartile_width_matches_the_formula_of_the_family(
+        self, make_component: Callable[[], ParametricFamilyDistribution], expected: float
+    ) -> None:
+        assert_allclose(cc.interquartile_width(make_component()), expected, rtol=1e-12)
+
 
 class TestParameters:
     def test_returns_plain_component_parameters(self, normal: ParametricFamilyDistribution) -> None:

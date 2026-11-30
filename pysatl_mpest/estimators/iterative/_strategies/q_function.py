@@ -37,7 +37,33 @@ def _numerical_q_function(
 ) -> tuple[int, dict[str, float]]:
     """Default M-step strategy maximizing Q-function via numerical optimization.
 
-    Target evaluates to +inf where parameters violate parametrization constraints.
+    The target function evaluates to ``+inf`` in two cases: where the parameters
+    violate the parametrization constraints, and where the interquartile width of the
+    candidate component is smaller than ``RELATIVE_WIDTH_TOLERANCE * std(X)``, so that
+    the optimizer cannot narrow a component below the width bound. A width exactly at
+    the bound is admissible, as in the closed-form steps. On a sample without spread
+    (``std(X) = 0``) the bound is zero and no positive-width candidate is cut off.
+
+    Parameters
+    ----------
+    component : ParametricFamilyDistribution
+        The mixture component to update.
+    state : PipelineState
+        The pipeline state holding the data ``X`` and the responsibilities ``H``.
+    block : OptimizationBlock
+        The block describing which parameters of ``component`` to update.
+    optimizer : Optimizer
+        The optimizer maximizing the Q-function.
+
+    Returns
+    -------
+    tuple[int, dict[str, float]]
+        The component id and a mapping of updated parameter names to new values.
+
+    Raises
+    ------
+    ValueError
+        If the responsibility matrix ``H`` is not computed.
     """
 
     if state.H is None:
@@ -51,11 +77,14 @@ def _numerical_q_function(
         return component_id, {}
 
     current = _components.free_parameters(component)
+    min_width = RELATIVE_WIDTH_TOLERANCE * float(np.std(X))
 
     def target(vector_params: list[float]) -> float:
         try:
             candidate = _components.with_parameters(component, **dict(zip(params_to_optimize, vector_params)))
         except ValueError:
+            return np.inf
+        if _components.interquartile_width(candidate) < min_width:
             return np.inf
         lpdf_values = _components.lpdf(candidate, X)
         # A point with zero responsibility must not contribute even where the density is zero:
@@ -187,11 +216,12 @@ q_function_strategy = StrategyDispatch(
 Selects the implementation by the family and parametrization of the component.
 Analytical solutions are registered for the ``Normal`` family with the
 ``meanStd`` parametrization and the ``Exponential`` family with the ``rate``
-parametrization. The analytical updates keep the interquartile width of the
-component at least ``RELATIVE_WIDTH_TOLERANCE * std(X)``. For any other pair the
-parameters requested in ``block`` are maximized numerically by ``optimizer``
-over the expected complete-data log-likelihood; points violating parametrization
-constraints are rejected with an infinite target value.
+parametrization. Both the analytical updates and the numerical fallback keep the
+interquartile width of the component at least ``RELATIVE_WIDTH_TOLERANCE * std(X)``:
+the numerical variant rejects narrower candidates with an infinite target value.
+For any other pair the parameters requested in ``block`` are maximized numerically
+by ``optimizer`` over the expected complete-data log-likelihood; points violating
+parametrization constraints are rejected with an infinite target value.
 
 Parameters
 ----------

@@ -21,8 +21,6 @@ from ...exceptions import ComponentEstimationError
 from ..component_estimators.base import ComponentEstimator
 from . import _validation
 
-_QUARTILES = (0.25, 0.75)
-
 
 @dataclass(frozen=True, slots=True)
 class PairEvaluation:
@@ -185,8 +183,7 @@ def _build_component(
 def _width_failure(component: ParametricFamilyDistribution, scale: float) -> str | None:
     """Failure message for a component whose interquartile width is degenerate relative to ``scale``, if any."""
 
-    lower, upper = np.asarray(_components.ppf(component, _QUARTILES))
-    width = upper - lower
+    width = _components.interquartile_width(component)
     if _validation.component_is_wide_enough(width, scale):
         return None
 

@@ -9,6 +9,7 @@ from pysatl_core.families import ParametricFamilyDistribution
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
 from pysatl_mpest.core import _components as cc
+from pysatl_mpest.core._numerics import RELATIVE_WIDTH_TOLERANCE
 from pysatl_mpest.estimators import ECM
 from pysatl_mpest.estimators.iterative import LikelihoodBreakpointer, StepBreakpointer
 from pysatl_mpest.optimizers import Optimizer, ScipyNelderMead
@@ -30,6 +31,11 @@ def exponential(lambda_: float) -> ParametricFamilyDistribution:
     return family(FamilyName.EXPONENTIAL)(lambda_=lambda_)
 
 
+def uniform(lower_bound: float, upper_bound: float) -> ParametricFamilyDistribution:
+    """Create a continuous uniform component with the given bounds."""
+    return family(FamilyName.CONTINUOUS_UNIFORM)(lower_bound=lower_bound, upper_bound=upper_bound)
+
+
 def parameters(mixture: MixtureModel) -> list[dict[str, float]]:
     """Collect all component parameters from the mixture."""
     return [cc.all_parameters(component) for component in mixture]
@@ -38,6 +44,17 @@ def parameters(mixture: MixtureModel) -> list[dict[str, float]]:
 def sample_of(mixture: MixtureModel, seed: int = 0) -> np.ndarray:
     """Generate a reproducible sample from the mixture."""
     return np.asarray(mixture.generate(size=N_SAMPLES, random_state=seed))
+
+
+def sample_with_atom(scale: float = 1.0) -> np.ndarray:
+    """300 points of N(0, 1) and 30 points exactly at 5 (``default_rng(42)``), multiplied by ``scale``."""
+    rng = np.random.default_rng(42)
+    return np.concatenate([rng.normal(0.0, 1.0, 300), np.full(30, 5.0)]) * scale
+
+
+def width_bound(X: np.ndarray) -> float:
+    """The smallest admissible interquartile width of a component: ``RELATIVE_WIDTH_TOLERANCE * std(X)``."""
+    return RELATIVE_WIDTH_TOLERANCE * float(np.std(X))
 
 
 def ecm_for(iterations: int, optimizer: Optimizer | None = None, tolerance: float | None = None) -> ECM:

@@ -6,6 +6,8 @@ __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
 __license__ = "SPDX-License-Identifier: MIT"
 
+from collections.abc import Callable
+
 import numpy as np
 import pytest
 from pysatl_core.families import ParametricFamilyDistribution
@@ -13,11 +15,13 @@ from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
 from pysatl_mpest.core import _components as cc
 from pysatl_mpest.estimators.iterative import PipelineState
+from pysatl_mpest.estimators.iterative._strategies import q_function as q_function_module
 from pysatl_mpest.estimators.iterative._strategies import q_function_strategy
 from pysatl_mpest.optimizers import Optimizer
 from pytest_mock import MockerFixture
 from scipy import stats
 
+from tests.helpers.estimator_data import uniform
 from tests.helpers.families import family
 from tests.helpers.pipeline import make_state, q_block
 
@@ -120,6 +124,62 @@ class TestObjective:
 
         assert target([0.5, -1.0]) == np.inf
         assert target([0.5, 0.0]) == np.inf
+
+    @pytest.mark.parametrize(
+        ("make_component", "candidate"),
+        [
+            pytest.param(
+                lambda: family(FamilyName.NORMAL)(parametrization_name="meanVar", mu=1.0, var=2.0),
+                [0.25, 0.0025],
+                id="normal",
+            ),
+            pytest.param(
+                lambda: family(FamilyName.EXPONENTIAL)(parametrization_name="scale", beta=1.0),
+                [0.1],
+                id="exponential",
+            ),
+            pytest.param(lambda: uniform(lower_bound=0.0, upper_bound=1.0), [0.0, 0.4], id="uniform"),
+        ],
+    )
+    def test_is_infinite_for_a_candidate_narrower_than_the_width_bound(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        optimizer: Optimizer,
+        make_component: Callable[[], ParametricFamilyDistribution],
+        candidate: list[float],
+    ) -> None:
+        """Is infinite for a candidate narrower than the width bound."""
+        monkeypatch.setattr(q_function_module, "RELATIVE_WIDTH_TOLERANCE", 0.125)
+        component = make_component()
+        state = make_state(X=np.array([0.25, 4.25]), H=np.array([[1.0], [0.0]]), mixture=MixtureModel([component]))
+
+        q_function_strategy(component, state, q_block(), optimizer)
+        target, _ = optimizer.minimize.call_args.args  # type: ignore[attr-defined]
+
+        assert target(candidate) == np.inf
+
+    def test_is_finite_for_a_candidate_exactly_at_the_width_bound(
+        self, monkeypatch: pytest.MonkeyPatch, optimizer: Optimizer
+    ) -> None:
+        """Is finite for a candidate exactly at the width bound."""
+        monkeypatch.setattr(q_function_module, "RELATIVE_WIDTH_TOLERANCE", 0.125)
+        component = uniform(lower_bound=0.0, upper_bound=1.0)
+        state = make_state(X=np.array([0.25, 4.25]), H=np.array([[1.0], [0.0]]), mixture=MixtureModel([component]))
+
+        q_function_strategy(component, state, q_block(), optimizer)
+        target, _ = optimizer.minimize.call_args.args  # type: ignore[attr-defined]
+
+        assert target([0.0, 0.5]) == pytest.approx(-np.log(2.0))
+
+    def test_does_not_cut_off_on_a_sample_without_spread(self, optimizer: Optimizer) -> None:
+        """Does not cut off a positive-width candidate on a sample without spread."""
+        component = uniform(lower_bound=0.0, upper_bound=1.0)
+        state = make_state(X=np.array([1.0, 1.0]), H=np.array([[1.0], [1.0]]), mixture=MixtureModel([component]))
+
+        q_function_strategy(component, state, q_block(), optimizer)
+        target, _ = optimizer.minimize.call_args.args  # type: ignore[attr-defined]
+
+        assert target([1.0 - 1e-9, 1.0 + 1e-9]) == pytest.approx(2 * np.log(2e-9))
 
     def test_points_with_zero_responsibility_do_not_matter(self, optimizer: Optimizer) -> None:
         """Points with zero responsibility do not matter."""
