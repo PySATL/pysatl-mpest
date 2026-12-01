@@ -19,9 +19,6 @@
         <mxCell id="base-members0" parent="base" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="&lt;i&gt;+ fit(X, mixture): MixtureModel&lt;/i&gt;" vertex="1">
           <mxGeometry height="25" width="260" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="direct" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=70;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeColor=#666666;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#666666;dashed=1;fillColor=#ffffff;" value="direct" vertex="1">
-          <mxGeometry height="80" width="190" x="690" y="45" as="geometry" />
-        </mxCell>
         <mxCell id="em" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="EM" vertex="1">
           <mxGeometry height="148" width="280" x="10" y="175" as="geometry" />
         </mxCell>
@@ -130,21 +127,6 @@
         </mxCell>
         <mxCell id="e-groups-block" edge="1" parent="1" source="groups" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0.385;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="it-OptimizationBlock" value="«create»">
           <mxGeometry relative="1" x="-0.4" as="geometry" />
-        </mxCell>
-        <mxCell id="lg" parent="1" style="swimlane;startSize=18;html=1;fontSize=10;fontStyle=1;align=left;spacingLeft=6;fillColor=none;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;collapsible=0;fontFamily=Helvetica;fontColor=#000000;" value="Legend" vertex="1">
-          <mxGeometry height="52" width="191" x="699" y="650" as="geometry" />
-        </mxCell>
-        <mxCell id="lg-swatch-0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
-          <mxGeometry height="14" width="24" x="709" y="678" as="geometry" />
-        </mxCell>
-        <mxCell id="lg-caption-0" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="implemented" vertex="1">
-          <mxGeometry height="18" width="62" x="739" y="676" as="geometry" />
-        </mxCell>
-        <mxCell id="lg-swatch-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.5;dashed=1;" value="" vertex="1">
-          <mxGeometry height="14" width="24" x="811" y="678" as="geometry" />
-        </mxCell>
-        <mxCell id="lg-caption-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="planned" vertex="1">
-          <mxGeometry height="18" width="39" x="841" y="676" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
