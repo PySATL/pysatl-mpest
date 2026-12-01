@@ -1,26 +1,26 @@
 # Модуль `estimators.iterative`
-**Назначение:** объяснить, как устроен итерационный конвейер `Pipeline`, на котором работают `EM`, `ECM` и `ECME`, и как его расширять: шаги, критерии остановки, правила удаления компонент и стратегии M-шага.
+
+Модуль содержит итерационный конвейер `Pipeline`, на котором работают `EM`, `ECM` и `ECME`, и его части: шаги, стратегии M-шага, критерии остановки, правила удаления компонент и историю итераций. Сигнатуры и параметры — в [справочнике API](../../../../api/estimators/iterative/index.rst).
 
 ## Состав модуля
 
-Модуль экспортирует [классы конвейера](../../../../api/estimators/iterative/index.rst): `Pipeline`, `PipelineState`, `PipelineStep`, шаги, `OptimizationBlock`, `MaximizationStrategy`, критерии остановки и правила удаления компонент. Остальное приватно.
+| Группа | Классы |
+| --- | --- |
+| Конвейер | `Pipeline`, `PipelineState` |
+| Шаги | `PipelineStep` (абстрактный), `ExpectationStep`, `WeightsStep`, `MaximizationStep` |
+| Блоки M-шага | `OptimizationBlock`, `MaximizationStrategy` |
+| Критерии остановки | `Breakpointer` (абстрактный), `StepBreakpointer`, `LikelihoodBreakpointer` |
+| Удаление компонент | `Pruner` (абстрактный), `PriorThresholdPruner` |
 
-- `pipeline.py` — `Pipeline`, цикл итераций.
-- `pipeline_state.py` — `PipelineState`, состояние, которое шаги передают друг другу.
-- `pipeline_step.py`, `steps/` — абстрактный `PipelineStep` и шаги `ExpectationStep`, `WeightsStep`, `MaximizationStep`; в `steps/block.py` — `OptimizationBlock` и `MaximizationStrategy`.
-- `breakpointer.py`, `breakpointers/` — абстрактный `Breakpointer`, `StepBreakpointer` и `LikelihoodBreakpointer`.
-- `pruner.py`, `pruners/` — абстрактный `Pruner` и `PriorThresholdPruner`.
-- `_iteration_history.py` — `IterationsHistory` и `IterationRecord`.
-- `_wave_planner.py` — `plan_waves`, разбиение блоков M-шага на волны.
-- `_strategies/` — стратегии M-шага и `StrategyDispatch`, наследник реестра `FamilyDispatch` из `core` (раздел {ref}`core-dispatch`), который выбирает реализацию стратегии по семейству компоненты и вызывается как функция.
+Шаги лежат в `steps/`, критерии остановки — в `breakpointers/`, правила удаления — в `pruners/`, абстракции — в корне пакета. Приватно устроены история итераций (`_iteration_history`), разбиение блоков M-шага на волны (`_wave_planner`) и стратегии M-шага (`_strategies`) с наследником реестра `FamilyDispatch` из `core` — `StrategyDispatch`, который выбирает реализацию стратегии по семейству компоненты и вызывается как функция (раздел {ref}`core-dispatch`).
+
+Модуль зависит от `core` и `optimizers`; `Pipeline` наследует `BaseEstimator` из родительского пакета.
 
 ## Диаграмма классов
 
-Лист Overview показывает каркас конвейера: что `Pipeline` хранит и с чем работает на каждой итерации.
-
 [Исходник диаграммы классов](diagrams/iterative.drawio "Overview")
 
-- `Pipeline` наследует `BaseEstimator` из родительского пакета: конвейер сам является оценщиком, и фасады лишь собирают его.
+- `Pipeline` наследует `BaseEstimator`: конвейер сам является оценщиком, и фасады лишь собирают его.
 - Конвейер владеет шагами, критериями остановки, правилами удаления компонент и историей. Без шагов или без критериев остановки он не создаётся.
 - `PipelineState` создаётся в начале `fit` и передаётся шагам, правилам удаления и критериям остановки. Подробно шаги показаны на листе Steps.
 
@@ -44,15 +44,11 @@
 
 ### Порядок шагов
 
-Лист Step order показывает, какой шаг может следовать за каким.
-
 [Исходник схемы порядка шагов](diagrams/iterative.drawio "Step order")
 
 Каждый шаг перечисляет допустимых преемников в `available_next_steps`. `Pipeline` проверяет порядок при создании, причём по кругу: за последним шагом снова идёт первый. Поэтому корректны, например, `[ExpectationStep, WeightsStep, MaximizationStep]`, как у фасадов, и `[ExpectationStep, MaximizationStep]` — без обновления весов. Конвейер `[ExpectationStep, WeightsStep]` не создастся.
 
 ### Шаги
-
-Лист Steps показывает шаги, их данные и то, как M-шаг выбирает стратегию.
 
 [Исходник схемы шагов](diagrams/iterative.drawio "Steps")
 
@@ -84,7 +80,7 @@ M-шаг выполняет блоки волнами. Перед каждой �
 ### Критерии остановки и удаление компонент
 
 - `StepBreakpointer(max_steps)` останавливает конвейер после `max_steps` итераций.
-- `LikelihoodBreakpointer(threshold)` останавливает конвейер, когда логарифм правдоподобия меняется меньше чем на `threshold`. В сумму входят только точки внутри носителя смеси; если набор таких точек изменился, сравнение начинается заново. Если ни одна точка не лежит в носителе или сумма не конечна, критерий выдаёт `RuntimeWarning` и останавливает конвейер.
+- `LikelihoodBreakpointer(threshold)` останавливает конвейер, когда логарифм правдоподобия меняется меньше чем на `threshold`. В сумму входят только точки внутри носителя смеси.
 - `PriorThresholdPruner(threshold)` удаляет компоненты с весом меньше `threshold` и перенормирует остальные веса. Хотя бы одна компонента, с наибольшим весом, всегда остаётся.
 
 ### История
@@ -93,11 +89,11 @@ M-шаг выполняет блоки волнами. Перед каждой �
 
 ## Как расширить
 
-- **Шаг.** Унаследовать `PipelineStep` и реализовать `run`, `available_next_steps`, `clear_after_prune` и `reset`. Шаг должен заменять `curr_mixture` новым объектом, а не менять его. Чтобы новый шаг мог стоять после существующего, этот шаг тоже должен перечислить его в своём `available_next_steps`.
-- **Критерий остановки.** Унаследовать `Breakpointer`, реализовать `check` и `reset`; `reset` вызывается перед каждым `fit`.
-- **Правило удаления компонент.** Унаследовать `Pruner` и реализовать `prune`: вернуть состояние с новой смесью и отсортированный список удалённых индексов.
-- **Аналитическая реализация стратегии для семейства.** Зарегистрировать функцию в `q_function_strategy` или `moments_strategy` вызовом `register(family, parametrization)(function)` (раздел {ref}`core-dispatch`).
-- **Новая стратегия M-шага.** Добавить значение в `MaximizationStrategy`, функцию стратегии в `_strategies`, её запись в таблицу стратегий `MaximizationStep` и её доступ на чтение в `STRATEGY_ACCESS` планировщика волн.
+- Шаг — наследник `PipelineStep` с `run`, `available_next_steps`, `clear_after_prune` и `reset`. Шаг заменяет `curr_mixture` новым объектом, а не меняет его. Чтобы новый шаг мог стоять после существующего, этот шаг тоже должен перечислить его в своём `available_next_steps`.
+- Критерий остановки — наследник `Breakpointer` с `check` и `reset`; `reset` вызывается перед каждым `fit`.
+- Правило удаления компонент — наследник `Pruner` с `prune`, который возвращает состояние с новой смесью и отсортированный список удалённых индексов.
+- Аналитическая реализация стратегии для семейства регистрируется в `q_function_strategy` или `moments_strategy` вызовом `register(family, parametrization)(function)` (раздел {ref}`core-dispatch`).
+- Новая стратегия M-шага — значение в `MaximizationStrategy`, функция стратегии в `_strategies`, её запись в таблице стратегий `MaximizationStep` и её доступ на чтение в `STRATEGY_ACCESS` планировщика волн.
 
 ## Ограничения
 
@@ -106,5 +102,5 @@ M-шаг выполняет блоки волнами. Перед каждой �
 - Блоки одной волны выполняются последовательно, параллельного выполнения нет.
 - История одного `Pipeline` накапливается между вызовами `fit`.
 - Метод моментов реализован только для `Normal` с параметризацией `meanStd` и `Exponential` с параметризацией `rate`.
-- `IterationsHistory.reset()` сбрасывает и частоту записи `once_in_iterations` до 1; контракт обсуждается в [#45](https://github.com/PySATL/pysatl-mpest/issues/45).
+- `IterationsHistory.reset()` сбрасывает и частоту записи `once_in_iterations` до 1.
 - Численные стратегии M-шага (численный путь `q_function_strategy` и `observed_data_likelihood_strategy`) проверяют границу ширины на каждом вычислении целевой функции и для этого вычисляют квантили кандидата. Для семейств без формулы квантиля это численное обращение функции распределения на каждом шаге оптимизатора; подробнее — на странице [стратегии `q_function`](../../../../math/strategies/q_function.md).
