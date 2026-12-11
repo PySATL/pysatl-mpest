@@ -121,58 +121,85 @@ __license__ = "SPDX-License-Identifier: MIT"
 
 #### Docstring Style and Content
 
-We use the **NumPy docstring standard** as our base format. All public modules, classes, methods, and functions must have docstrings that are compatible with **Sphinx** for automatic documentation generation and complete for the caller: everything needed to call the code correctly and use its result.
+We use the **NumPy docstring standard**, compatible with **Sphinx**. A docstring is the reference of the contract: what the caller needs to call the code correctly and use its result. The explanation of the method lives in the documentation: the design pages (`docs/source/design/`) and the math pages (`docs/source/math/`).
 
-**Key Requirements:**
+**What goes into a docstring:**
 
-1. **Use Sphinx Roles for Cross-Referencing:**
-   To ensure that our documentation is fully navigable, all references to other code elements (classes, methods, attributes, parameters) within docstrings **must** use Sphinx roles. This turns them into clickable hyperlinks in the generated documentation.
-   - Use ``:class:`ClassName` `` to reference a class.
-   - Use ``:meth:`method_name` `` to reference a method.
-   - Use ``:attr:`attribute_name` `` to reference an attribute or property.
-   - Use ``:func:`function_name` `` to reference a function.
-   - To shorten a long path, use a tilde (~). For example, ``:class:~pysatl_mpest.core.mixture.MixtureModel` `` will be rendered simply as `MixtureModel`.
-2. **Include autosummary for Public APIs:**
-   For classes, the docstring should include an `.. autosummary::` block. This directive instructs Sphinx to automatically generate a summary table of the class's public methods and attributes.
-   - List all public methods that should be included in the documentation.
-   - Use the `:toctree: generated/` option.
-3. **Structure and Detail:**
-   - **Classes:** The docstring should clearly describe the class's purpose, followed by Parameters (for the constructor), Attributes, Methods (via autosummary), and Notes or Examples where applicable.
-   - **Methods/Functions:** Must include a description, Parameters with types, Returns with type, and Raises for any exceptions thrown.
-4. **Keep It to What the Caller Needs:**
-   - Do not restate the signature or the tests.
-   - Explain why the code is built this way in a comment next to the code or in the pull request, not in the docstring. Do not describe what the code does not have.
-   - Check every sentence: if it were removed, would a caller make a mistake? If not, remove it.
+- **Public API.** A one-line summary; for a function or method it starts with a verb in the imperative mood ("Return …", "Fit …"). Then at most three sentences on what the object does for the caller. Parameters, Returns and Raises; a parameter whose name and type say everything gets no description. See Also for related objects. Notes only for a formula.
+- **Classes.** The summary, Parameters of the constructor, Attributes, Raises of the constructor and the public methods in an `.. autosummary::` block with the `:toctree: generated/` option.
+- **Private code** (a name or a module with a leading underscore). A one-line summary. Sections only when the contract is not obvious from the signature. Trivial private code may have no docstring.
+- **Module.** One line on what the module contains.
+- **One place per fact.** A behaviour is described at its owner; other docstrings refer to it with `:func:`, `:class:`, `:meth:`, `:attr:` or `:data:` instead of retelling it.
 
-**Comprehensive Example of a Class Docstring:**
+**What does not go into a docstring:**
+
+- the rationale ("so that …", "because …"): it goes to the design or math page, and the docstring may refer to the page;
+- edge cases: they are specified by the tests, unless the case is part of the contract (an exception in Raises, a special return value in Returns);
+- how the code works: `#` comments next to the code;
+- what the code does not have or does not do, unless a caller would otherwise rely on it.
+
+Check every sentence: if it were removed, would a caller make a mistake? If not, remove it.
+
+**Form.**
+
+- References to other code elements use Sphinx roles, so that they become links: ``:class:`~pysatl_mpest.core.mixture.MixtureModel` `` is rendered as `MixtureModel`.
+- A paragraph fills the line up to 120 characters.
+
+**Bad and good:**
+
+```python
+def _numerical_q_function(component, X, H, min_width):
+    """Numerical update of a component by maximizing the Q-function.
+
+    The optimizer works in the unconstrained space of the parameters. A width exactly at the bound
+    is admissible. On a sample without spread the width bound is used, so that the optimizer
+    cannot narrow a component onto a single point.
+
+    Parameters
+    ----------
+    component : ParametricFamilyDistribution
+        The component.
+    X : UnivariateFloatArray
+        The sample.
+    ...
+    """
+```
+
+```python
+def _numerical_q_function(component, X, H, min_width):
+    """Maximize the Q-function of one component numerically; the width stays at least ``min_width``."""
+```
+
+The first one retells an edge case that the tests pin down, explains the rationale that belongs on the math page of the M-step, and describes parameters whose names and types say everything.
+
+**Example of a class docstring:**
 
 ```python
 class Pipeline(BaseEstimator):
-    """An estimator that fits a mixture model via a configurable iterative process.
+    """Iterative estimator of a mixture that runs steps in a loop until a stopping criterion fires.
 
-    The pipeline executes a sequence of defined steps in a loop. After each full
-    sequence of steps, pruning strategies are applied, and stopping conditions
-    are checked. The process is orchestrated by :class:`.PipelineStep`,
-    :class:`.Breakpointer`, and :class:`.Pruner` components.
+    After each pass of the steps the pruners are applied and the breakpointers are checked.
 
     Parameters
     ----------
     steps : Sequence[PipelineStep]
-        An ordered sequence of steps to be executed in each iteration.
+        Steps of one iteration, in order; each must permit the next one, and the last one the first.
     breakpointers : Sequence[Breakpointer]
-        A sequence of strategies that define the stopping conditions.
+        Stopping criteria; the fit stops when any of them fires.
+    pruners : Sequence[Pruner] | None, optional
+        Pruners applied after the steps of each iteration.
+    once_in_iterations : int, optional
+        Record an iteration in :attr:`history` once in this many iterations.
 
     Attributes
     ----------
-    steps : list[PipelineStep]
-        The ordered list of operations to be performed in each iteration.
-    logger : PipelineLogger
-        An object that collects information about each iteration.
+    history : IterationsHistory
+        Records of the iterations of every :meth:`fit`; it is not cleared between fits.
 
     Raises
     ------
     ValueError
-        If the sequence of :attr:`steps` or :attr:`breakpointers` is empty.
+        If ``steps`` or ``breakpointers`` is empty or the steps do not form a closed loop.
 
     Methods
     -------
@@ -181,10 +208,7 @@ class Pipeline(BaseEstimator):
 
         fit
     """
-
-    # ... class implementation
 ```
-
 
 
 #### Building and Previewing Documentation Locally
