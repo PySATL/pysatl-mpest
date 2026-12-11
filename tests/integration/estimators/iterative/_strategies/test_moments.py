@@ -548,3 +548,32 @@ class TestResponsibilityThreshold:
         self, coarse_tolerance: None, component: ParametricFamilyDistribution
     ) -> None:
         assert run_at_threshold(component, [1.0], [[0.5]]) != {}
+
+
+class TestExplicitWidthBound:
+    """An explicit ``min_relative_width`` replaces the default width bound of the moment updates."""
+
+    @pytest.mark.parametrize(
+        ("make_component", "X", "responsibilities"),
+        [
+            pytest.param(lambda: normal(0.0, 1.0), [0.0, 0.0, 0.0, 10.0], [1.0, 1.0, 1.0, 0.0], id="normal-meanStd"),
+            pytest.param(
+                lambda: exponential(1.0), [1e-9, 1e-9, 1e-9, 10.0], [1.0, 1.0, 1.0, 0.0], id="exponential-rate"
+            ),
+        ],
+    )
+    def test_moves_the_width_exactly_to_the_explicit_bound(
+        self, make_component: Callable[[], ParametricFamilyDistribution], X: list[float], responsibilities: list[float]
+    ) -> None:
+        """Moves the width exactly to the explicit bound 0.25 * std(X)."""
+        component = make_component()
+        state = one_component_state(
+            np.asarray(X, dtype=float), np.asarray(responsibilities, dtype=float).reshape(-1, 1), component
+        )
+
+        _, new_params = moments_strategy(
+            component, state, moments_block(), optimizer=ScipyNelderMead(), min_relative_width=0.25
+        )
+
+        updated = cc.with_parameters(component, **new_params)
+        assert component_width(updated) == pytest.approx(0.25 * sample_spread(X), rel=1e-12)

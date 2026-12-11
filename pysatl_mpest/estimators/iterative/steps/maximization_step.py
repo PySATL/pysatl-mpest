@@ -14,6 +14,7 @@ from typing import ClassVar
 from pysatl_core.families import ParametricFamilyDistribution
 
 from ....core import _components
+from ....core._numerics import RELATIVE_WIDTH_TOLERANCE, check_min_relative_width
 from ....optimizers import Optimizer
 from .._strategies import StrategyFunction, moments_strategy, observed_data_likelihood_strategy, q_function_strategy
 from .._wave_planner import plan_waves
@@ -35,6 +36,10 @@ class MaximizationStep(PipelineStep):
         Optimization tasks specifying components, parameters, and strategies.
     optimizer : Optimizer
         Numerical optimizer for strategies requiring numerical search.
+    min_relative_width : float, default RELATIVE_WIDTH_TOLERANCE
+        The coefficient ``c`` of the minimal relative width of a component: its interquartile width is kept
+        at least ``min_relative_width * std(X)``. It is passed to every strategy. Must be a finite positive
+        number.
 
     Attributes
     ----------
@@ -43,6 +48,8 @@ class MaximizationStep(PipelineStep):
         Pruning renumbers a private working copy that :meth:`reset` restores.
     optimizer : Optimizer
         Numerical optimizer instance.
+    min_relative_width : float
+        The validated coefficient ``c`` of the minimal relative width.
 
     Methods
     -------
@@ -62,10 +69,17 @@ class MaximizationStep(PipelineStep):
         }
     )
 
-    def __init__(self, blocks: Sequence[OptimizationBlock], optimizer: Optimizer):
+    def __init__(
+        self,
+        blocks: Sequence[OptimizationBlock],
+        optimizer: Optimizer,
+        *,
+        min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
+    ):
         self.blocks: tuple[OptimizationBlock, ...] = tuple(blocks)
         self._working_blocks: list[OptimizationBlock] = list(self.blocks)
         self.optimizer = optimizer
+        self.min_relative_width: float = check_min_relative_width(min_relative_width)
 
     @property
     def available_next_steps(self) -> list[type[PipelineStep]]:
@@ -124,7 +138,13 @@ class MaximizationStep(PipelineStep):
             for index in wave:
                 block = self._working_blocks[index]
                 strategy = self._strategies[block.maximization_strategy]
-                component_id, new_params = strategy(snapshot[block.component_id], wave_state, block, self.optimizer)
+                component_id, new_params = strategy(
+                    snapshot[block.component_id],
+                    wave_state,
+                    block,
+                    self.optimizer,
+                    min_relative_width=self.min_relative_width,
+                )
                 components[component_id] = self._update_components_params(components[component_id], new_params)
 
         state.curr_mixture = state.curr_mixture.with_components(components)

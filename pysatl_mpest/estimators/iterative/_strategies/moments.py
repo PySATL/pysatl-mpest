@@ -32,6 +32,8 @@ def _not_implemented(
     state: PipelineState,
     block: OptimizationBlock,
     optimizer: Optimizer,
+    *,
+    min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
     raise NotImplementedError(
         f"Moments strategy is not implemented for the '{component.parametrization_name}' "
@@ -40,12 +42,17 @@ def _not_implemented(
 
 
 def _exponential_rate(
-    component: ParametricFamilyDistribution, state: PipelineState, block: OptimizationBlock, optimizer: Optimizer
+    component: ParametricFamilyDistribution,
+    state: PipelineState,
+    block: OptimizationBlock,
+    optimizer: Optimizer,
+    *,
+    min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
     """Update Exponential rate parameter using weighted first moment.
 
     ``lambda_`` is bounded above so that the interquartile width of the component is at least
-    ``RELATIVE_WIDTH_TOLERANCE * std(X)``; a larger estimate is lowered to the bound. If no
+    ``min_relative_width * std(X)``; a larger estimate is lowered to the bound. If no
     admissible value exists (a sample without spread and a non-positive weighted mean), ``lambda_``
     is kept. A component whose total responsibility is within NUMERICAL_TOLERANCE of zero is not updated.
     """
@@ -71,7 +78,7 @@ def _exponential_rate(
         sample_spread = float(np.std(X))
 
         rate = 1.0 / weighted_mean if weighted_mean > 0 else np.inf
-        upper_bound = EXPONENTIAL_IQR / (RELATIVE_WIDTH_TOLERANCE * sample_spread) if sample_spread > 0 else np.inf
+        upper_bound = EXPONENTIAL_IQR / (min_relative_width * sample_spread) if sample_spread > 0 else np.inf
         lambda_j = min(rate, upper_bound)
 
         if np.isfinite(lambda_j):
@@ -90,12 +97,17 @@ def _exponential_rate(
 
 
 def _normal_mean_std(
-    component: ParametricFamilyDistribution, state: PipelineState, block: OptimizationBlock, optimizer: Optimizer
+    component: ParametricFamilyDistribution,
+    state: PipelineState,
+    block: OptimizationBlock,
+    optimizer: Optimizer,
+    *,
+    min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
     """Update Normal parameters (mu, sigma) using weighted moments.
 
     ``sigma`` is bounded below so that the interquartile width of the component is at least
-    ``RELATIVE_WIDTH_TOLERANCE * std(X)``; a narrower estimate is raised to the bound. If no
+    ``min_relative_width * std(X)``; a narrower estimate is raised to the bound. If no
     admissible value exists (a sample without spread and zero weighted variance), ``sigma`` is kept.
     A component whose total responsibility is within NUMERICAL_TOLERANCE of zero is not updated.
     """
@@ -127,7 +139,7 @@ def _normal_mean_std(
         new_variance = np.average((X - new_loc) ** 2, weights=H_j)
 
         sample_spread = float(np.std(X))
-        sigma_j = max(float(np.sqrt(new_variance)), RELATIVE_WIDTH_TOLERANCE * sample_spread / NORMAL_IQR)
+        sigma_j = max(float(np.sqrt(new_variance)), min_relative_width * sample_spread / NORMAL_IQR)
 
         if sigma_j > 0:
             new_params["sigma"] = float(sigma_j)
@@ -154,7 +166,7 @@ Selects the implementation by the family and parametrization of the component.
 Analytical moment matching is registered for the ``Normal`` family with the
 ``meanStd`` parametrization and the ``Exponential`` family with the ``rate``
 parametrization. The analytical updates keep the interquartile width of the
-component at least ``RELATIVE_WIDTH_TOLERANCE * std(X)``. No fallback exists for
+component at least ``min_relative_width * std(X)``. No fallback exists for
 other pairs.
 
 Parameters
@@ -168,6 +180,8 @@ block : OptimizationBlock
 optimizer : Optimizer
     The optimizer passed to the strategy; unused by the analytical
     implementations.
+min_relative_width : float
+    The coefficient ``c`` of the minimal relative width; the default is ``RELATIVE_WIDTH_TOLERANCE``.
 
 Returns
 -------

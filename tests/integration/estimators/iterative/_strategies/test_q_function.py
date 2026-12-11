@@ -137,7 +137,9 @@ def _component_width(component: ParametricFamilyDistribution) -> float:
     return float(cc.ppf(component, 0.75) - cc.ppf(component, 0.25))
 
 
-def _fit_uniform_on_atom(scale: float, optimizer: Optimizer) -> dict[str, float]:
+def _fit_uniform_on_atom(
+    scale: float, optimizer: Optimizer, min_relative_width: float = RELATIVE_WIDTH_TOLERANCE
+) -> dict[str, float]:
     X = sample_with_atom(scale)
     component = uniform(4.0 * scale, 6.0 * scale)
     atom = np.equal(X, 5.0 * scale).astype(float)
@@ -146,7 +148,9 @@ def _fit_uniform_on_atom(scale: float, optimizer: Optimizer) -> dict[str, float]
         H=np.column_stack([1.0 - atom, atom]),
         mixture=MixtureModel([normal(0.0, scale), component]),
     )
-    return q_function_strategy(component, state, q_block(component_id=1), optimizer)[1]
+    return q_function_strategy(
+        component, state, q_block(component_id=1), optimizer, min_relative_width=min_relative_width
+    )[1]
 
 
 def _scaled_analytical_state(component: ParametricFamilyDistribution, scale: float) -> PipelineState:
@@ -740,6 +744,15 @@ class TestNumericalOptimization:
         assert cc.interquartile_width(uniform(**result)) >= width_bound(X)
         assert result["lower_bound"] <= 5.0 * scale <= result["upper_bound"]
 
+    @pytest.mark.parametrize("optimizer_class", [ScipyNelderMead, ScipyPowell], ids=["nelder-mead", "powell"])
+    def test_keeps_an_explicit_width_bound_on_an_atom(self, optimizer_class: type[Optimizer]) -> None:
+        """An explicit coefficient 0.1 keeps the uniform component at least 0.1 * std(X) wide on an atom."""
+        X = sample_with_atom()
+
+        result = _fit_uniform_on_atom(1.0, optimizer_class(), min_relative_width=0.1)
+
+        assert cc.interquartile_width(uniform(**result)) >= 0.1 * float(np.std(X))
+
     def test_estimates_on_an_atom_are_proportional_to_the_data(self) -> None:
         """Nelder-Mead estimates on an atom are proportional to the scale of the data."""
         scale = 1e-5
@@ -749,3 +762,34 @@ class TestNumericalOptimization:
 
         assert scaled["lower_bound"] / scale == pytest.approx(base["lower_bound"], rel=1e-9)
         assert scaled["upper_bound"] / scale == pytest.approx(base["upper_bound"], rel=1e-9)
+
+
+class TestExplicitWidthBound:
+    """An explicit ``min_relative_width`` replaces the default width bound of the analytical updates."""
+
+    @pytest.mark.parametrize(
+        ("make_component", "X", "responsibilities"),
+        [
+            pytest.param(lambda: normal(0.0, 1.0), [0.0, 0.0, 0.0, 10.0], [1.0, 1.0, 1.0, 0.0], id="normal-meanStd"),
+            pytest.param(
+                lambda: exponential(1.0), [1e-9, 1e-9, 1e-9, 10.0], [1.0, 1.0, 1.0, 0.0], id="exponential-rate"
+            ),
+        ],
+    )
+    def test_moves_the_width_exactly_to_the_explicit_bound(
+        self, make_component: Callable[[], ParametricFamilyDistribution], X: list[float], responsibilities: list[float]
+    ) -> None:
+        """Moves the width exactly to the explicit bound 0.25 * std(X)."""
+        component = make_component()
+        state = make_state(
+            X=np.asarray(X, dtype=float),
+            H=np.asarray(responsibilities, dtype=float).reshape(-1, 1),
+            mixture=MixtureModel([component]),
+        )
+
+        _, new_params = q_function_strategy(
+            component, state, q_block(), optimizer=ScipyNelderMead(), min_relative_width=0.25
+        )
+
+        updated = cc.with_parameters(component, **new_params)
+        assert _component_width(updated) == pytest.approx(0.25 * _sample_spread(X), rel=1e-12)
