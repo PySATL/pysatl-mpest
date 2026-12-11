@@ -20,10 +20,8 @@ from ._pair import PairEvaluation, evaluate_pair
 class LazyComponentTable(ComponentTable):
     """Component table that evaluates a pair when it is first requested and remembers the result.
 
-    A record is keyed by the family key and the cluster, not by the family index: identical families, whose
-    keys are equal, share records. With ``d`` distinct families and ``k`` clusters there are at most
-    ``d · k`` evaluations. The input is not checked because the initializer creates the table from a sample,
-    a partition and families that it has already checked.
+    Identical families share records, so with ``d`` distinct families and ``k`` clusters there are at most
+    ``d · k`` evaluations.
 
     Parameters
     ----------
@@ -32,16 +30,13 @@ class LazyComponentTable(ComponentTable):
     H : MultivariateFloatArray
         Hard partition matrix of shape ``(n, k)`` without empty columns. It is stored as the same object.
     families : Sequence[ParametricFamily]
-        The ``k`` families of the components, stored as a tuple.
+        The ``k`` families of the components.
     component_estimator : ComponentEstimator
-        Estimator passed to the evaluation of every pair.
     min_relative_width : float
-        Coefficient ``c`` of the minimal relative width passed to the evaluation of every pair.
+        Coefficient ``c`` of the minimal relative width.
     relaxed : bool, optional
-        If ``True``, every pair is evaluated in the soft mode: its log-likelihood is taken over the points of
-        the cluster inside the fixed support of the family only; a heuristic fallback of
-        :class:`~pysatl_mpest.initializers.ClusterInitializer` when the strict table gives no assignment.
-        The soft table is a separate object: its records are not shared with a strict one.
+        If ``True``, pairs are evaluated in the soft mode of :func:`~._pair.evaluate_pair`, a heuristic fallback
+        of :class:`~pysatl_mpest.initializers.ClusterInitializer`. Its records are not shared with a strict table.
 
     Attributes
     ----------
@@ -97,10 +92,7 @@ class LazyComponentTable(ComponentTable):
         return len(self.families)
 
     def groups(self) -> tuple[tuple[int, ...], ...]:
-        """Return the groups of identical families as tuples of family indices.
-
-        The groups are computed on every call; no pair is evaluated.
-        """
+        """Return the groups of identical families as tuples of family indices. No pair is evaluated."""
 
         groups: dict[_components.FamilyKey, list[int]] = {}
         for j, family in enumerate(self.families):
@@ -108,17 +100,14 @@ class LazyComponentTable(ComponentTable):
         return tuple(tuple(group) for group in groups.values())
 
     def cluster_means(self) -> UnivariateFloatArray:
-        """Read-only means of the clusters, computed on every call; no pair is evaluated."""
+        """Return the read-only means of the clusters. No pair is evaluated."""
 
         means = self.X @ self.H / self.H.sum(axis=0)
         means.setflags(write=False)
         return means
 
     def loglikelihood(self, j: int, c: int) -> float:
-        """Log-likelihood of the pair; a non-finite value of the record is returned as ``-inf``.
-
-        In particular, ``NaN`` and ``+inf`` never leave the table.
-        """
+        """Return the log-likelihood of the pair, or ``-inf`` if it is not finite."""
 
         value = self._pair(j, c).loglikelihood
         if np.isfinite(value):
@@ -126,7 +115,7 @@ class LazyComponentTable(ComponentTable):
         return -np.inf
 
     def failure(self, j: int, c: int) -> str | None:
-        """Why the log-likelihood of the pair is not finite, with the numbers prepended when read."""
+        """Return the reason of the pair with its family and cluster numbers, or ``None`` if the pair is finite."""
 
         reason = self._pair(j, c).reason
         if reason is None:
@@ -134,17 +123,12 @@ class LazyComponentTable(ComponentTable):
         return f"family {j} ({self.families[j].name}), cluster {c}: {reason}"
 
     def component(self, j: int, c: int) -> ParametricFamilyDistribution:
-        """Component of the pair, the same object at every call.
-
-        Returns
-        -------
-        ParametricFamilyDistribution
-            Component of the pair in the states "estimated" and "does not cover the cluster".
+        """Return the component of the pair.
 
         Raises
         ------
         ComponentEstimationError
-            If the pair is not estimated. Every call raises a new object whose text is ``failure(j, c)``.
+            If the pair is not estimated.
         """
 
         component = self._pair(j, c).component

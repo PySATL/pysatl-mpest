@@ -21,13 +21,8 @@ from .exceptions import InitializationError
 class Initializer(ABC):
     """Builds a starting :class:`~pysatl_mpest.core.MixtureModel` from a sample and component families.
 
-    The initializer receives one family per component and returns the mixture from which EM starts. The common
-    template method :meth:`initialize` gives every implementation, including a user-provided one, the same
-    guarantees: the input is checked, ``random_state`` is handled in one way, and the returned mixture is checked
-    to be usable as the starting point of EM.
-
-    To write an initializer, inherit this class and implement ``_initialize``; do not override
-    :meth:`initialize`.
+    Subclasses implement ``_initialize``. The template method :meth:`initialize` is final: it checks the input and the
+    result, so every initializer, including a user-provided one, gives the same guarantees.
 
     Methods
     -------
@@ -46,21 +41,18 @@ class Initializer(ABC):
     ) -> MixtureModel:
         """Build a starting mixture from the sample.
 
-        The method checks the input, creates the random generator, calls ``_initialize``, checks its result
-        and returns that mixture unchanged. The method must not be overridden; type checkers flag an override.
-
         Parameters
         ----------
         X : ArrayLike
-            The sample; a read-only one-dimensional ``float64`` copy of it is passed to the initializer step and
-            used to check the result, so the caller's array is never modified.
+            The sample. The caller's array is not modified: the initializer step gets a read-only one-dimensional
+            ``float64`` copy.
         families : Sequence[ParametricFamily]
-            One family per component of the mixture. A parametrization is chosen and parameters are fixed through
+            One family per component of the mixture. The parametrization and the fixed parameters are chosen with
             ``family.view(...)``.
         random_state : int | numpy.random.Generator | None, optional
-            Source of randomness. An integer seed makes the same arguments produce the same mixture independently
-            of previous calls. A generator is used in place and advances, so two calls with the same generator
-            produce different mixtures. ``None`` uses fresh entropy.
+            Source of randomness. An integer seed gives the same mixture for the same arguments, independently of
+            previous calls. A generator is used in place and advances, so two calls with it give different mixtures.
+            ``None`` uses fresh entropy.
 
         Returns
         -------
@@ -70,21 +62,17 @@ class Initializer(ABC):
         Raises
         ------
         ValueError
-            If the input is invalid, or if the initializer step returned a number of components different from
-            the number of families or components not ordered as ``families``. The latter means an error in the
-            initializer implementation.
+            If the input is invalid, or if the initializer step returns a mixture whose components do not match
+            ``families`` one to one in order. The latter is an error of the initializer implementation.
         TypeError
-            If an element of ``families`` is not a parametric family.
+            If an element of ``families`` is not a ``ParametricFamily``.
         InitializationError
-            If the log-likelihood of the starting mixture on the sample is not finite. The message is
-            ``"The log-likelihood of the starting mixture on the sample is {value}."``, followed by
-            ``" {m} of {n} sample points are not covered by any component, for example {examples}."`` if some
-            points have the log-density ``-inf``, and by
-            ``" The density of the mixture is undefined at {m} of {n} sample points, for example {examples}."``
-            if some points have the log-density ``NaN`` or ``+inf``. ``examples`` are the values of at most the
-            first three such points, separated by ``", "``. NumPy warnings while the log-likelihood is computed
-            are suppressed: the error explains the failure. Exceptions raised by ``_initialize``, such as an
-            :class:`~pysatl_mpest.initializers.InitializationError` of an unlucky run, pass through unchanged.
+            If the log-likelihood of the starting mixture on the sample is not finite. The message is ``"The
+            log-likelihood of the starting mixture on the sample is {value}."``, followed by ``" {m} of {n} sample
+            points are not covered by any component, for example {examples}."`` if some points have the log-density
+            ``-inf``, and by ``" The density of the mixture is undefined at {m} of {n} sample points, for example
+            {examples}."`` if some points have the log-density ``NaN`` or ``+inf``. ``examples`` are the values of at
+            most the first three such points. Exceptions raised by the initializer step pass through unchanged.
         """
 
         sample = _validate_input(X, families)
@@ -99,29 +87,9 @@ class Initializer(ABC):
     ) -> MixtureModel:
         """Build the starting mixture from the checked input.
 
-        The sample is a read-only one-dimensional ``float64`` array of finite values with at least as many points
-        as there are families; the result is checked on the same array, so copy it to change it. ``families`` is
-        the same object that was passed to :meth:`initialize`, and ``rng`` is a ready random generator. All
-        randomness of the implementation must come from ``rng``.
-
-        Parameters
-        ----------
-        X : UnivariateFloatArray
-            The checked sample.
-        families : Sequence[ParametricFamily]
-            One family per component of the mixture.
-        rng : numpy.random.Generator
-            The only source of randomness of the implementation.
-
-        Returns
-        -------
-        MixtureModel
-            A mixture with exactly ``len(families)`` components, component ``j`` belonging to ``families[j]``.
-
-        Raises
-        ------
-        InitializationError
-            If this run of the initializer fails and another run may succeed.
+        The sample is a read-only one-dimensional ``float64`` array of finite values, with at least ``len(families)``
+        points. The result is checked on the same array, so copy the sample before changing it. All randomness must come
+        from ``rng``. Raise :class:`~.InitializationError` if this run fails and another run may succeed.
         """
 
 
@@ -151,11 +119,7 @@ def _validate_input(X: ArrayLike, families: Sequence[ParametricFamily]) -> Univa
 
 
 def _validate_result(mixture: MixtureModel, X: UnivariateFloatArray, families: Sequence[ParametricFamily]) -> None:
-    """Check the number and the families of the components and the finiteness of the log-likelihood.
-
-    The sample coverage is used only to explain a non-finite log-likelihood in the message. NumPy warnings of
-    both computations are suppressed: the error reports the failure.
-    """
+    """Check the number and the families of the components and the finiteness of the log-likelihood."""
 
     k = len(families)
     m = mixture.n_components
@@ -171,6 +135,7 @@ def _validate_result(mixture: MixtureModel, X: UnivariateFloatArray, families: S
                 f"expected {_format_family_key(expected)}, got {_format_family_key(received)}."
             )
 
+    # Warnings of both computations are suppressed: the InitializationError below reports the failure.
     with np.errstate(all="ignore"):
         loglikelihood = mixture.loglikelihood(X)
         if np.isfinite(loglikelihood):

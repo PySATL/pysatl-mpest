@@ -1,12 +1,4 @@
-"""Closed-form maximum likelihood estimation of a component from a cluster.
-
-The formulas live in the shared :class:`~pysatl_mpest.core._dispatch.FamilyDispatch` registry keyed by the pair
-``(family name, parametrization name)``. The key is built from the family by
-:func:`~pysatl_mpest.core._dispatch.family_dispatch_key`, because a component does not exist yet when the initial
-mixture is being built, and the registry has no default implementation. The formulas are registered by calling the
-function returned by ``register`` instead of using it as a decorator, because ``mutmut`` does not mutate decorated
-functions.
-"""
+"""Closed-form maximum likelihood estimation of a component from a cluster."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
@@ -29,11 +21,7 @@ _formulas: FamilyDispatch[ParametricFamily, Formula] = FamilyDispatch(family_dis
 
 
 def _normal_mean_std(X: UnivariateFloatArray, h: UnivariateFloatArray, fixed: Mapping[str, float]) -> dict[str, float]:
-    """Weighted mean and standard deviation; the deviation is taken around the fixed ``mu`` when it is fixed.
-
-    A degenerate cluster gives ``sigma = 0.0``; this is the correct answer of the formula, not its error.
-    The cluster is not empty.
-    """
+    """Return the weighted mean and the standard deviation, around the fixed ``mu`` when it is fixed."""
 
     free = {}
     if "mu" not in fixed:
@@ -45,11 +33,7 @@ def _normal_mean_std(X: UnivariateFloatArray, h: UnivariateFloatArray, fixed: Ma
 
 
 def _exponential_rate(X: UnivariateFloatArray, h: UnivariateFloatArray, fixed: Mapping[str, float]) -> dict[str, float]:
-    """Inverse weighted mean of the points of the cluster.
-
-    A zero mean gives ``inf`` because the division is performed on numpy numbers before the conversion
-    to ``float``. ``fixed`` is unused: the single parameter of the family cannot be fixed.
-    """
+    """Return the inverse of the weighted mean."""
 
     return {"lambda_": float(1.0 / np.average(X, weights=h))}
 
@@ -57,10 +41,7 @@ def _exponential_rate(X: UnivariateFloatArray, h: UnivariateFloatArray, fixed: M
 def _continuous_uniform_standard(
     X: UnivariateFloatArray, h: UnivariateFloatArray, fixed: Mapping[str, float]
 ) -> dict[str, float]:
-    """Smallest and largest values of the points of the cluster.
-
-    The cluster is not empty.
-    """
+    """Return the smallest and the largest values of the cluster."""
 
     free = {}
     if "lower_bound" not in fixed:
@@ -70,18 +51,17 @@ def _continuous_uniform_standard(
     return free
 
 
+# Called instead of used as a decorator: mutmut does not mutate decorated functions.
 _formulas.register(FamilyName.NORMAL, "meanStd")(_normal_mean_std)
 _formulas.register(FamilyName.EXPONENTIAL, "rate")(_exponential_rate)
 _formulas.register(FamilyName.CONTINUOUS_UNIFORM, "standard")(_continuous_uniform_standard)
 
 
 class MLEComponentEstimator(ComponentEstimator):
-    """Estimates the free parameters of a component by closed-form maximum likelihood formulas, without optimization.
+    """Estimate the free parameters of a component by closed-form maximum likelihood formulas.
 
     The estimator supports ``Normal`` in the ``meanStd`` parametrization, ``Exponential`` in the ``rate``
-    parametrization and ``ContinuousUniform`` in the ``standard`` parametrization. Parameters fixed through
-    ``family.view(...)`` are taken into account and are not returned. The data are not checked: degenerate
-    values are rejected by the calling code.
+    parametrization and ``ContinuousUniform`` in the ``standard`` parametrization. No optimization is performed.
 
     Methods
     -------
@@ -93,14 +73,13 @@ class MLEComponentEstimator(ComponentEstimator):
     """
 
     def supports(self, family: ParametricFamily) -> bool:
-        """Whether a closed-form formula is registered for the family and its parametrization.
+        """Return whether a closed-form formula is registered for the family and its parametrization.
 
         Parameters fixed via ``family.view(...)`` do not affect the answer.
 
         Parameters
         ----------
         family : ParametricFamily
-            The family to check.
 
         Returns
         -------
@@ -111,7 +90,10 @@ class MLEComponentEstimator(ComponentEstimator):
         return _formulas.supports(family)
 
     def estimate(self, X: UnivariateFloatArray, h: UnivariateFloatArray, family: ParametricFamily) -> dict[str, float]:
-        """Estimate the free parameters of a component of the family by its closed-form formula.
+        """Return the free parameters of a component of the family by its closed-form formula.
+
+        The estimator does not raise :class:`~.ComponentEstimationError` and does not check the data: the calling
+        code checks the cluster and the result.
 
         Parameters
         ----------
@@ -119,9 +101,8 @@ class MLEComponentEstimator(ComponentEstimator):
             The whole sample.
         h : UnivariateFloatArray
             Column of the partition matrix as ``float64``: 1.0 for the points of the cluster and 0.0 for
-            the others; the points of the cluster are ``X[h > 0]``.
+            the others.
         family : ParametricFamily
-            The family of the component.
 
         Returns
         -------
@@ -132,12 +113,6 @@ class MLEComponentEstimator(ComponentEstimator):
         ------
         NotImplementedError
             If no formula is registered for the family and parametrization.
-
-        Notes
-        -----
-        The estimator does not raise :class:`~.ComponentEstimationError`: its formulas need no more data than
-        the common lower bound, as many distinct values in the cluster as free parameters, which the calling
-        code checks.
         """
 
         return _formulas.dispatch(family)(X, h, _components.family_fixed_parameters(family))

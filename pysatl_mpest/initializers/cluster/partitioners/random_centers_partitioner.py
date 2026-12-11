@@ -12,13 +12,11 @@ from .base import Partitioner
 
 
 class RandomCentersPartitioner(Partitioner):
-    """Draws centers from the distinct values of the sample and assigns points to the nearest center.
+    """Assign every point to the nearest of ``k`` centers drawn from the distinct values of the sample.
 
-    Without replacement, ``k`` distinct values of the sample become the centers. Every point belongs to the
-    center nearest by absolute distance; when distances are equal, the center with the smaller column number
-    is chosen. Unlike k-means, the centers are not refined. Every center is itself a point of the sample and
-    lies in its own cluster, so no cluster is empty. The method is a cheap source of different partitions for
-    a multistart.
+    The centers are drawn without replacement and are not refined. Each point goes to the nearest center by absolute
+    distance; ties go to the center with the smaller column number. Every center is a point of the sample in its own
+    cluster, so no cluster is empty.
 
     Methods
     -------
@@ -36,7 +34,6 @@ class RandomCentersPartitioner(Partitioner):
         X : UnivariateFloatArray
             One-dimensional sample of finite values; the caller ensures that it has at least ``k`` distinct values.
         k : int
-            Number of clusters.
         rng : numpy.random.Generator
             Generator from which the centers are drawn.
 
@@ -46,6 +43,7 @@ class RandomCentersPartitioner(Partitioner):
             Partition matrix of shape ``(n, k)``; column ``j`` is the cluster of the ``j``-th drawn center.
         """
 
+        # Centers are not refined, so every draw gives a different cheap partition for a multistart.
         centers = rng.choice(np.unique(X), size=k, replace=False)
         labels = np.abs(X[:, np.newaxis] - centers).argmin(axis=1)
 

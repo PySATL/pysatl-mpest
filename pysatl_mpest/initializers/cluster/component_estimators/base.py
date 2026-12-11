@@ -12,13 +12,10 @@ from ....typings import UnivariateFloatArray
 
 
 class ComponentEstimator(ABC):
-    """Estimates the free parameters of one component from the points of a cluster.
+    """Estimate the free parameters of one component from the points of a cluster.
 
-    It is not an estimator of the whole mixture such as :class:`~pysatl_mpest.estimators.EM`,
-    :class:`~pysatl_mpest.estimators.ECM` or :class:`~pysatl_mpest.estimators.ECME`: it only computes numbers.
-    The calling code builds the component from them and checks it in the same way for every estimator (keys of
-    the result, enough data, finiteness, constraints of the parametrization, numerical degeneracy), so an
-    estimator does not repeat these checks.
+    The result is checked by :func:`~pysatl_mpest.initializers.cluster._table._pair.evaluate_pair` for every estimator,
+    so an estimator does not repeat these checks.
 
     Methods
     -------
@@ -38,7 +35,6 @@ class ComponentEstimator(ABC):
         Parameters
         ----------
         family : ParametricFamily
-            The family to check.
 
         Returns
         -------
@@ -59,7 +55,6 @@ class ComponentEstimator(ABC):
             the others. Points of the cluster outside the support of a family whose support does not depend on
             its parameters have the value 0.0 as well, so the estimator does not see them.
         family : ParametricFamily
-            The family of the component.
 
         Returns
         -------

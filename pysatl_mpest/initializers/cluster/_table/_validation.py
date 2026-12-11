@@ -1,11 +1,4 @@
-"""
-Pure checks of the ``initializers`` package: partition structure, matcher permutation and thresholds.
-
-A partitioning method may be user-provided, so :func:`validate_partition` turns its output into a
-``float64`` matrix and separates structural errors (a bug in the method) from unlucky partitions
-(empty clusters). The thresholds are separate predicates so that each boundary can be tested exactly
-at the point of equality.
-"""
+"""Pure checks of the cluster scheme: partition structure, matcher permutation and thresholds."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
@@ -19,19 +12,9 @@ from ...exceptions import InitializationError
 
 
 def validate_partition(H: ArrayLike, n: int, k: int) -> MultivariateFloatArray:
-    """Check that a partitioning method returned a hard partition and convert it to ``float64``.
+    """Check that a partition matrix is hard and convert it to ``float64``.
 
-    A hard partition of ``n`` points into ``k`` clusters is an ``(n, k)`` matrix where row ``i``
-    holds a single 1 in the column of the cluster that point ``i`` belongs to and zeros elsewhere.
-
-    Parameters
-    ----------
-    H : ArrayLike
-        Partition matrix with elements of type ``bool``, integer or real.
-    n : int
-        Number of points in the sample.
-    k : int
-        Number of clusters.
+    A hard partition of ``n`` points into ``k`` clusters is an ``(n, k)`` matrix with exactly one 1 in every row.
 
     Returns
     -------
@@ -41,10 +24,10 @@ def validate_partition(H: ArrayLike, n: int, k: int) -> MultivariateFloatArray:
     Raises
     ------
     ValueError
-        The output has the wrong shape, values other than 0 and 1, or a row without exactly one 1.
-        This is a bug in the partitioning method; another partition will not fix it.
+        The output has the wrong shape, values other than 0 and 1, or a row without exactly one 1. This is a bug
+        in the partitioning method; another partition will not fix it.
     InitializationError
-        A cluster has no points. This partition is unlucky; another partition may succeed.
+        A cluster has no points. Another partition may succeed.
     """
 
     matrix = np.asarray(H)
@@ -63,21 +46,12 @@ def validate_partition(H: ArrayLike, n: int, k: int) -> MultivariateFloatArray:
 
 
 def validate_permutation(assignment: ArrayLike, k: int) -> None:
-    """Check that a matcher returned a permutation of cluster indices ``0…k-1``.
-
-    The matcher assigns clusters to families: family ``j`` receives cluster ``assignment[j]``.
-
-    Parameters
-    ----------
-    assignment : ArrayLike
-        One-dimensional integer array of length ``k``.
-    k : int
-        Number of clusters, equal to the number of families.
+    """Check that a matcher returned a permutation of ``0…k-1``.
 
     Raises
     ------
     ValueError
-        The value is not a permutation of ``0…k-1``; the message contains the received value.
+        The value is not a permutation of ``0…k-1``.
     """
 
     received = np.asarray(assignment)
@@ -88,23 +62,20 @@ def validate_permutation(assignment: ArrayLike, k: int) -> None:
         raise ValueError(f"The matcher must return a permutation of length {k}, got {received.tolist()}.")
 
 
+# Separate predicates, so that each boundary can be tested exactly at the point of equality.
 def cluster_is_large_enough(size: int, min_cluster_size: int) -> bool:
-    """Whether a cluster has at least ``min_cluster_size`` points (non-strict)."""
+    """Return whether a cluster has at least ``min_cluster_size`` points."""
 
     return size >= min_cluster_size
 
 
 def has_enough_distinct_values(n_distinct: int, n_free_parameters: int) -> bool:
-    """Whether a cluster has at least as many distinct values as the family has free parameters (non-strict)."""
+    """Return whether there are at least as many distinct values as free parameters."""
 
     return n_distinct >= n_free_parameters
 
 
 def component_is_wide_enough(width: float, scale: float, min_relative_width: float) -> bool:
-    """Whether the interquartile width of a component exceeds ``min_relative_width`` times ``scale`` (strict).
-
-    ``scale`` is the spread of the whole sample and ``min_relative_width`` is the coefficient ``c`` of the minimal
-    relative width. A ``NaN`` width does not pass.
-    """
+    """Return whether the interquartile width of a component exceeds ``min_relative_width`` times ``scale``."""
 
     return width > min_relative_width * scale

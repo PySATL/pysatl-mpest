@@ -12,13 +12,10 @@ from .base import Partitioner
 
 
 class QuantilePartitioner(Partitioner):
-    """Divides the sorted sample into consecutive segments with equal numbers of points.
+    """Divide the sorted sample into consecutive segments whose sizes differ by at most one point.
 
-    The sample is sorted in stable order, and the sorted order is cut into ``k`` consecutive segments. Segment
-    sizes follow ``numpy.array_split``: they differ by at most one point, and the first ``n mod k`` segments are
-    one point longer. Column ``c`` of the partition is the ``c``-th segment in ascending order of the values.
-    Equal values at a boundary fall into neighboring clusters; the boundary is not shifted. The method is
-    deterministic and does not use the generator, so repeating it in a multistart is useless.
+    Column ``c`` of the partition is the ``c``-th segment in ascending order of the values. Equal values at a boundary
+    may fall into neighboring clusters. The method is deterministic and ignores ``rng``.
 
     Methods
     -------
@@ -36,9 +33,7 @@ class QuantilePartitioner(Partitioner):
         X : UnivariateFloatArray
             One-dimensional sample of finite values; the caller ensures that it has at least ``k`` points.
         k : int
-            Number of clusters.
         rng : numpy.random.Generator
-            Not used.
 
         Returns
         -------
@@ -47,6 +42,7 @@ class QuantilePartitioner(Partitioner):
             order of the values.
         """
 
+        # The method ignores rng, so repeating it in a multistart gives the same partition.
         order = np.argsort(X, kind="stable")
         sizes = [len(part) for part in np.array_split(order, k)]
         sorted_labels = np.repeat(np.arange(k), sizes)

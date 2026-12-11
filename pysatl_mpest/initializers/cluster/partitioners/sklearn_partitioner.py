@@ -1,7 +1,4 @@
-"""Partitioning by a scikit-learn clusterer.
-
-scikit-learn is optional and is imported only when the partitioner is created.
-"""
+"""Partitioning by a scikit-learn clusterer."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
@@ -24,18 +21,16 @@ _SEED_BOUND = 2**32
 
 
 class SklearnPartitioner(Partitioner):
-    """Partitions a sample by a scikit-learn clusterer with an ``n_clusters`` parameter.
+    """Partition a sample by a scikit-learn clusterer that takes the number of clusters as ``n_clusters``.
 
-    Every partition is computed by an unfitted copy of the clusterer. The copy receives ``n_clusters=k`` and,
-    if the clusterer has a ``random_state`` parameter, an integer seed drawn from the generator of the call.
-    The object passed by the user is neither changed nor fitted. scikit-learn is an optional dependency and is
-    required to create this partitioner (``pip install pysatl-mpest[sklearn]``).
+    The clusterer passed by the user is neither changed nor fitted. scikit-learn is an optional dependency
+    (``pip install pysatl-mpest[sklearn]``).
 
     Parameters
     ----------
     clusterer : ClusterMixin
-        Clusterer inheriting ``ClusterMixin`` and taking the number of clusters as its ``n_clusters`` parameter.
-        Its values of ``n_clusters`` and ``random_state`` are replaced for every partition.
+        Clusterer with an ``n_clusters`` parameter. Its values of ``n_clusters`` and ``random_state`` are replaced
+        for every partition.
 
     Attributes
     ----------
@@ -55,13 +50,8 @@ class SklearnPartitioner(Partitioner):
     Warns
     -----
     UserWarning
-        The value of ``n_clusters`` or ``random_state`` differs from the default of the clusterer constructor.
-        The value is ignored because the partitioner sets its own value for every partition.
-
-    Notes
-    -----
-    Clusterers that choose the number of clusters themselves, such as ``DBSCAN``, are not supported. A
-    deterministic clusterer, such as ``AgglomerativeClustering``, gives the same partition for any generator.
+        The value of ``n_clusters`` or ``random_state`` differs from the default of the clusterer constructor
+        and is ignored.
 
     Methods
     -------
@@ -114,15 +104,14 @@ class SklearnPartitioner(Partitioner):
     def partition(self, X: UnivariateFloatArray, k: int, rng: np.random.Generator) -> MultivariateFloatArray:
         """Divide the sample into ``k`` clusters by the scikit-learn clusterer.
 
-        The method raises no errors of its own: errors of the clusterer pass through unchanged, and a cluster
-        without points gives an empty column.
+        Errors of the clusterer pass through unchanged, and a cluster without points gives an empty column.
+        A deterministic clusterer gives the same partition for any generator.
 
         Parameters
         ----------
         X : UnivariateFloatArray
             One-dimensional sample of finite values; it is passed to the clusterer as one feature column.
         k : int
-            Number of clusters.
         rng : numpy.random.Generator
             Generator from which an integer seed is drawn for a clusterer with a ``random_state`` parameter.
 

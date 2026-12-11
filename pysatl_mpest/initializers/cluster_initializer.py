@@ -22,48 +22,40 @@ from .initializer import Initializer
 class ClusterInitializer(Initializer):
     """Builds a starting mixture by clustering the sample and estimating one component per cluster.
 
-    The initializer performs five steps: it checks the input, partitions the sample into as many clusters as
-    there are families, creates a lazy component table, matches clusters to families and assembles the mixture.
-    The partitioning method is required; the component estimator and the matcher are optional and default to
-    new :class:`~.MLEComponentEstimator` and :class:`~.HungarianMatcher` objects for every initializer.
-
-    If the matcher finds no assignment, the initializer repeats the matching once on a soft component table: the
-    log-likelihood of a pair is then taken over the points of the cluster inside the fixed support of the family
-    only, so a cluster with a point outside that support can still be matched. This is a heuristic. It does not
-    change any result where the strict table gives an assignment, and when the soft matching fails too, the error
-    of the strict attempt is raised.
-
-    ``min_cluster_size`` protects the estimation from clusters that are too small. By default it is twice the
-    largest number of free parameters among the families; the value ``1`` turns the check into requiring only
-    non-empty clusters. All randomness comes from the generator passed by :meth:`initialize`. The initializer
-    has no state: every call creates a new component table and does not modify the roles or the threshold.
+    The partitioning method is required; the component estimator and the matcher default to new
+    :class:`~.MLEComponentEstimator` and :class:`~.HungarianMatcher` objects. If the matcher finds no assignment, it
+    runs once more on a relaxed component table, which compares a pair only over the points of its cluster that lie in
+    the support of the family; this is a heuristic. The retry does not change any result that the strict table gives,
+    and if it fails too, the error of the strict attempt is raised. A cluster smaller than ``min_cluster_size`` raises
+    :class:`~pysatl_mpest.initializers.InitializationError`, and a family that the component estimator does not support
+    raises ``NotImplementedError``. A sample too small for the clusters, with fewer distinct values than families, or
+    with a non-finite or degenerate standard deviation raises ``ValueError``. The initializer keeps no state, and all
+    its randomness comes from the generator passed to :meth:`initialize`.
 
     Parameters
     ----------
     partitioner : Partitioner
         Method that divides the sample into clusters.
     component_estimator : ComponentEstimator | None, optional
-        Estimator of the free parameters of one component. ``None`` creates a new
-        :class:`~.MLEComponentEstimator`.
+        Estimator of the free parameters of one component. ``None`` creates a new :class:`~.MLEComponentEstimator`.
     matcher : Matcher | None, optional
         Matcher of clusters to families. ``None`` creates a new :class:`~.HungarianMatcher`.
     min_cluster_size : int | numpy.integer | None, optional
-        Smallest allowed number of points in a cluster. ``None`` uses twice the largest number of free
-        parameters among the families on every call.
+        Smallest allowed number of points in a cluster; ``1`` requires only non-empty clusters. ``None`` means twice the
+        largest number of free parameters among the families, computed on every call.
     min_relative_width : float, optional
-        Smallest interquartile width of a component as a fraction of ``std(X)``; set the same value as in the
-        estimator.
+        Smallest interquartile width of a component as a fraction of ``std(X)``. Set the same value as in the estimator.
 
     Attributes
     ----------
     partitioner : Partitioner
-        The partitioning method, the same object that was passed to the constructor.
+        The partitioning method passed to the constructor.
     component_estimator : ComponentEstimator
-        The component estimator, the passed object or the created default one.
+        The component estimator passed to the constructor, or the created default one.
     matcher : Matcher
-        The matcher, the passed object or the created default one.
+        The matcher passed to the constructor, or the created default one.
     min_cluster_size : int | None
-        The explicit cluster size threshold as ``int``, or ``None`` when the default is computed per call.
+        The threshold as ``int``, or ``None`` when it is computed on every call.
     min_relative_width : float
         The validated ``min_relative_width``.
 
@@ -127,35 +119,7 @@ class ClusterInitializer(Initializer):
     def _initialize(
         self, X: UnivariateFloatArray, families: Sequence[ParametricFamily], rng: np.random.Generator
     ) -> MixtureModel:
-        """Build the starting mixture by the cluster scheme.
-
-        Parameters
-        ----------
-        X : UnivariateFloatArray
-            The checked sample.
-        families : Sequence[ParametricFamily]
-            One family per component of the mixture.
-        rng : numpy.random.Generator
-            The only source of randomness of the partitioning method.
-
-        Returns
-        -------
-        MixtureModel
-            The starting mixture assembled by the component table.
-
-        Raises
-        ------
-        ValueError
-            If the sample cannot provide clusters of the required size, has fewer distinct values than families,
-            or has a non-finite or vanishing scale because of the magnitude of its values. Also if the structure
-            of the partition is wrong or the matcher did not return a permutation.
-        NotImplementedError
-            If the component estimator does not support at least one family.
-        InitializationError
-            If a cluster is empty or smaller than the threshold, or no assignment gives every family a suitable
-            cluster, even with the relaxed table. Its subclass :class:`~.ComponentEstimationError` may be raised
-            while the mixture is assembled.
-        """
+        """Build the starting mixture by partitioning, matching clusters to families and estimating components."""
 
         n = len(X)
         k = len(families)

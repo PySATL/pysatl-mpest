@@ -14,21 +14,19 @@ from .base import Partitioner
 
 
 class KMeansPartitioner(Partitioner):
-    """Partitions a sample by one run of k-means with k-means++ initial centers.
+    """Partition a sample by one run of k-means with k-means++ initial centers.
 
-    The run is single rather than the best of several: repeated runs with different randomness are the
-    responsibility of a multistart.
+    Repeated runs with different randomness are done by :class:`~pysatl_mpest.initializers.MultiStartInitializer`.
 
     Parameters
     ----------
     max_iter : int or numpy.integer, default=100
-        Number of iterations. Exactly this many iterations are performed and convergence is not checked.
-        The default is 100 because the default ten iterations of ``kmeans2`` are often not enough.
+        Number of iterations. Exactly this many iterations are performed; convergence is not checked.
 
     Attributes
     ----------
     max_iter : int
-        Number of iterations passed to ``kmeans2``.
+        Number of iterations.
 
     Raises
     ------
@@ -43,6 +41,7 @@ class KMeansPartitioner(Partitioner):
         partition
     """
 
+    # The default is 100 because the default of ten iterations in kmeans2 is often not enough.
     def __init__(self, max_iter: int | np.integer = 100) -> None:
         if isinstance(max_iter, bool) or not isinstance(max_iter, (int, np.integer)) or max_iter < 1:
             raise ValueError(f"max_iter must be a positive integer, got {max_iter!r}.")
@@ -52,14 +51,14 @@ class KMeansPartitioner(Partitioner):
     def partition(self, X: UnivariateFloatArray, k: int, rng: np.random.Generator) -> MultivariateFloatArray:
         """Divide the sample into ``k`` clusters by one k-means run.
 
+        The generator is advanced by the call.
+
         Parameters
         ----------
         X : UnivariateFloatArray
             One-dimensional sample of finite values.
         k : int
-            Number of clusters.
         rng : numpy.random.Generator
-            Source of randomness; it is passed to ``kmeans2`` and is advanced.
 
         Returns
         -------
@@ -69,10 +68,8 @@ class KMeansPartitioner(Partitioner):
         Raises
         ------
         InitializationError
-            k-means left one of the clusters without points. Another run may succeed, except on a sample of a
-            tiny scale: with a range below about ``1e-162`` the squared distances vanish and every run fails, so the
-            data must be rescaled. NumPy warnings of ``kmeans2`` on such a sample are suppressed: the error explains
-            the failure.
+            k-means left one of the clusters without points. Another run may succeed, except on a sample with a
+            range below about ``1e-162``: there every run fails, and the data must be rescaled.
         ValueError
             The values of the sample are so large that squared distances overflow ``float64``; the data
             must be rescaled.

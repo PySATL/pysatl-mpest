@@ -10,10 +10,7 @@ from ...typings import UnivariateFloatArray
 
 
 class ComponentTable(Protocol):
-    """Everything a matcher may ask about the components estimated for pairs of a family and a cluster.
-
-    Matchers use only this protocol and see neither the sample, nor the partition, nor the component
-    estimator.
+    """Read-only view of the components estimated for pairs of a family and a cluster.
 
     Attributes
     ----------
@@ -38,20 +35,52 @@ class ComponentTable(Protocol):
     def groups(self) -> tuple[tuple[int, ...], ...]:
         """Return the groups of identical families as tuples of family indices.
 
-        Two families are identical when their keys ``family_key`` (name, parametrization and fixed
-        parameters) are equal, so ``normal.view(mu=0.0)`` and ``normal.view(mu=5.0)`` are in different
-        groups. Groups follow the order of the first occurrence, indices inside a group are ascending,
-        and every index belongs to exactly one group.
+        Families are identical when their keys (name, parametrization and fixed parameters) are equal.
+        Groups follow the order of the first occurrence; indices inside a group are ascending.
+
+        Returns
+        -------
+        tuple of tuple of int
+            Groups of family indices; every index belongs to exactly one group.
         """
 
     def cluster_means(self) -> UnivariateFloatArray:
-        """Means of the clusters, indexed by the column of the partition."""
+        """Return the means of the clusters, indexed by the column of the partition.
+
+        Returns
+        -------
+        UnivariateFloatArray
+            Mean of every cluster.
+        """
 
     def loglikelihood(self, j: int, c: int) -> float:
-        """Log-likelihood of cluster ``c`` under the component of family ``j`` estimated on that cluster.
+        """Return the log-likelihood of cluster ``c`` under the component of family ``j``.
 
-        It is a finite number or ``-inf``; ``NaN`` and ``+inf`` never occur.
+        Parameters
+        ----------
+        j : int
+            Index of the family.
+        c : int
+            Index of the cluster.
+
+        Returns
+        -------
+        float
+            Finite value, or ``-inf`` for a pair that does not cover the cluster or is not estimated.
         """
 
     def failure(self, j: int, c: int) -> str | None:
-        """Why the log-likelihood of the pair is not finite, or ``None`` exactly when it is finite."""
+        """Return why the log-likelihood of the pair is not finite, or ``None`` when it is finite.
+
+        Parameters
+        ----------
+        j : int
+            Index of the family.
+        c : int
+            Index of the cluster.
+
+        Returns
+        -------
+        str or None
+            Reason of the pair, or ``None``.
+        """
