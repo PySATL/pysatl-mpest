@@ -4,6 +4,7 @@ __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
 __license__ = "SPDX-License-Identifier: MIT"
 
+import inspect
 import sys
 import warnings
 from collections.abc import Callable
@@ -164,6 +165,7 @@ class TestReplacedParameters:
 
         assert len(record) == 1
         assert record[0].category is UserWarning
+        assert record[0].filename != inspect.getfile(SklearnPartitioner)
 
     def test_non_default_random_state_warns_once(self) -> None:
         with pytest.warns(
@@ -174,6 +176,7 @@ class TestReplacedParameters:
 
         assert len(record) == 1
         assert record[0].category is UserWarning
+        assert record[0].filename != inspect.getfile(SklearnPartitioner)
 
     def test_two_replaced_values_warn_once_each(self) -> None:
         with pytest.warns(UserWarning, match=r"of the clusterer is ignored") as record:
