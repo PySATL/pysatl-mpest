@@ -14,7 +14,6 @@ __license__ = "SPDX-License-Identifier: MIT"
 import numpy as np
 from numpy.typing import ArrayLike
 
-from ....core._numerics import RELATIVE_WIDTH_TOLERANCE
 from ....typings import MultivariateFloatArray
 from ...exceptions import InitializationError
 
@@ -101,10 +100,11 @@ def has_enough_distinct_values(n_distinct: int, n_free_parameters: int) -> bool:
     return n_distinct >= n_free_parameters
 
 
-def component_is_wide_enough(width: float, scale: float) -> bool:
-    """Whether the interquartile width of a component exceeds ``RELATIVE_WIDTH_TOLERANCE`` of ``scale`` (strict).
+def component_is_wide_enough(width: float, scale: float, min_relative_width: float) -> bool:
+    """Whether the interquartile width of a component exceeds ``min_relative_width`` times ``scale`` (strict).
 
-    ``scale`` is the spread of the whole sample. A ``NaN`` width does not pass.
+    ``scale`` is the spread of the whole sample and ``min_relative_width`` is the coefficient ``c`` of the minimal
+    relative width. A ``NaN`` width does not pass.
     """
 
-    return width > RELATIVE_WIDTH_TOLERANCE * scale
+    return width > min_relative_width * scale

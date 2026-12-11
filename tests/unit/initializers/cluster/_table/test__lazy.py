@@ -13,9 +13,10 @@ import pytest
 from pysatl_core.families import ParametricFamily, ParametricFamilyDistribution
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel, _components
+from pysatl_mpest.core._numerics import NORMAL_IQR
 from pysatl_mpest.initializers.cluster._table import _lazy
 from pysatl_mpest.initializers.cluster._table._lazy import LazyComponentTable
-from pysatl_mpest.initializers.cluster._table._pair import PairEvaluation
+from pysatl_mpest.initializers.cluster._table._pair import PairEvaluation, evaluate_pair
 from pysatl_mpest.initializers.cluster.component_estimators.base import ComponentEstimator
 from pysatl_mpest.initializers.exceptions import ComponentEstimationError
 from pysatl_mpest.typings import MultivariateFloatArray, UnivariateFloatArray
@@ -41,7 +42,7 @@ class ScriptedPairEvaluation:
     ) -> None:
         self.H = H
         self.results = dict(results or {})
-        self.calls: list[tuple[Any, Any, Any, Any, Any]] = []
+        self.calls: list[tuple[Any, Any, Any, Any, Any, Any]] = []
 
     def __call__(
         self,
@@ -50,14 +51,28 @@ class ScriptedPairEvaluation:
         family: ParametricFamily,
         component_estimator: ComponentEstimator,
         scale: float,
+        min_relative_width: float,
     ) -> PairEvaluation:
-        self.calls.append((X, h, family, component_estimator, scale))
+        self.calls.append((X, h, family, component_estimator, scale, min_relative_width))
 
         column = next(c for c in range(self.H.shape[1]) if np.array_equal(self.H[:, c], h))
         key = (_components.family_key(family), column)
         if key in self.results:
             return self.results[key]
         return PairEvaluation(scripted_component(), -1.0, None)
+
+
+class WidthEstimator(ComponentEstimator):
+    """Component estimator double that returns a Normal with the scripted ``sigma`` for every cluster."""
+
+    def __init__(self, sigma: float) -> None:
+        self.sigma = sigma
+
+    def supports(self, family: ParametricFamily) -> bool:
+        return True
+
+    def estimate(self, X: UnivariateFloatArray, h: UnivariateFloatArray, family: ParametricFamily) -> dict[str, float]:
+        return {"mu": 0.0, "sigma": self.sigma}
 
 
 class UnusedEstimator(ComponentEstimator):
@@ -117,6 +132,7 @@ def make_table(
     families: Sequence[ParametricFamily],
     results: dict[tuple[_components.FamilyKey, int], PairEvaluation] | None = None,
     estimator: ComponentEstimator | None = None,
+    min_relative_width: float = 1e-6,
 ) -> tuple[LazyComponentTable, ScriptedPairEvaluation]:
     """A table whose pair evaluation is the scripted double."""
 
@@ -124,7 +140,7 @@ def make_table(
     monkeypatch.setattr(_lazy, "evaluate_pair", pairs)
     if estimator is None:
         estimator = UnusedEstimator()
-    return LazyComponentTable(X, H, families, estimator), pairs
+    return LazyComponentTable(X, H, families, estimator, min_relative_width), pairs
 
 
 class TestStructure:
@@ -216,24 +232,46 @@ class TestStructure:
 class TestPairs:
     """Lazy evaluation, normalization and reading of the records of pairs."""
 
-    def test_first_request_passes_sample_column_family_estimator_and_scale(
+    def test_first_request_passes_sample_column_family_estimator_scale_and_coefficient(
         self, monkeypatch: pytest.MonkeyPatch, normal: ParametricFamily, expon: ParametricFamily
     ) -> None:
         X, H = standard_partition()
         families = [normal, expon, normal]
         estimator = UnusedEstimator()
 
-        table, pairs = make_table(monkeypatch, X, H, families, estimator=estimator)
+        table, pairs = make_table(monkeypatch, X, H, families, estimator=estimator, min_relative_width=0.1)
         table.loglikelihood(1, 2)
 
         assert len(pairs.calls) == 1
-        called_X, called_h, called_family, called_estimator, scale = pairs.calls[0]
+        called_X, called_h, called_family, called_estimator, scale, coefficient = pairs.calls[0]
         assert called_X is X
         assert np.array_equal(called_h, H[:, 2])
         assert called_family is families[1]
         assert called_estimator is estimator
         assert scale == float(np.std(X))
         assert type(scale) is float
+        assert coefficient == 0.1  # noqa: PLR2004
+
+    def test_pair_width_between_default_and_coefficient_is_rejected_by_the_table(
+        self, monkeypatch: pytest.MonkeyPatch, normal: ParametricFamily
+    ) -> None:
+        X = univariate([1.0, 2.0, 3.0, 4.0])
+        H = np.ones((4, 1), dtype=np.float64)
+        X.flags.writeable = False
+        H.flags.writeable = False
+        width = 0.05 * float(np.std(X))
+        estimator = WidthEstimator(sigma=width / NORMAL_IQR)
+        monkeypatch.setattr(_lazy, "evaluate_pair", evaluate_pair)
+
+        strict = LazyComponentTable(X, H, [normal], estimator, min_relative_width=0.1)
+        default = LazyComponentTable(X, H, [normal], estimator, min_relative_width=1e-6)
+
+        assert strict.loglikelihood(0, 0) == -np.inf
+        assert strict.failure(0, 0) is not None
+        with pytest.raises(ComponentEstimationError):
+            strict.component(0, 0)
+        assert default.failure(0, 0) is None
+        assert default.component(0, 0) is not None
 
     @pytest.mark.parametrize(
         "first",

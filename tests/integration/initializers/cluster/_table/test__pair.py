@@ -13,6 +13,7 @@ from hypothesis import given, settings
 from pysatl_core.families import ParametricFamily, ParametricFamilyDistribution
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import _components
+from pysatl_mpest.core._numerics import RELATIVE_WIDTH_TOLERANCE
 from pysatl_mpest.initializers.cluster._table._pair import PairEvaluation, evaluate_pair
 from pysatl_mpest.initializers.cluster.component_estimators.mle_component_estimator import MLEComponentEstimator
 from pysatl_mpest.typings import UnivariateFloatArray
@@ -51,7 +52,7 @@ def evaluate_with_mle(
 
     if scale is None:
         scale = float(np.std(X))
-    return evaluate_pair(X, h, tested_family, MLEComponentEstimator(), scale)
+    return evaluate_pair(X, h, tested_family, MLEComponentEstimator(), scale, RELATIVE_WIDTH_TOLERANCE)
 
 
 def assert_estimated(result: PairEvaluation) -> None:
@@ -326,7 +327,9 @@ def test_always_returns_one_of_the_three_pair_states(
     for c in range(k):
         with warnings.catch_warnings():
             warnings.simplefilter("error")
-            result = evaluate_pair(X, H[:, c], tested_family, MLEComponentEstimator(), float(np.std(X)))
+            result = evaluate_pair(
+                X, H[:, c], tested_family, MLEComponentEstimator(), float(np.std(X)), RELATIVE_WIDTH_TOLERANCE
+            )
 
         if result.component is None:
             assert result.loglikelihood == -np.inf

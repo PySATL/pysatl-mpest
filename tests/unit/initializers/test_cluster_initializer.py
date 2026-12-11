@@ -13,6 +13,7 @@ import pytest
 from pysatl_core.families import ParametricFamily
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel, _components
+from pysatl_mpest.core._numerics import NORMAL_IQR, RELATIVE_WIDTH_TOLERANCE
 from pysatl_mpest.initializers import cluster_initializer
 from pysatl_mpest.initializers.cluster.component_estimators.base import ComponentEstimator
 from pysatl_mpest.initializers.cluster.component_estimators.mle_component_estimator import MLEComponentEstimator
@@ -83,6 +84,19 @@ class ScriptedEstimator(ComponentEstimator):
 
     def estimate(self, X: UnivariateFloatArray, h: UnivariateFloatArray, family: ParametricFamily) -> dict[str, float]:
         raise AssertionError("The initializer must not estimate components directly.")
+
+
+class WidthEstimator(ComponentEstimator):
+    """Component estimator double that returns a Normal whose interquartile width is the scripted ``width``."""
+
+    def __init__(self, width: float) -> None:
+        self.width = width
+
+    def supports(self, family: ParametricFamily) -> bool:
+        return True
+
+    def estimate(self, X: UnivariateFloatArray, h: UnivariateFloatArray, family: ParametricFamily) -> dict[str, float]:
+        return {"mu": 0.0, "sigma": self.width / NORMAL_IQR}
 
 
 def quack_partitioner() -> object:
@@ -165,6 +179,7 @@ def install_table(monkeypatch: pytest.MonkeyPatch, events: list[str]) -> Callabl
                 H: MultivariateFloatArray,
                 families: Sequence[ParametricFamily],
                 component_estimator: ComponentEstimator,
+                min_relative_width: float,
             ) -> None:
                 events.append("table")
                 self.k = len(families)
@@ -172,6 +187,7 @@ def install_table(monkeypatch: pytest.MonkeyPatch, events: list[str]) -> Callabl
                 self.H = H
                 self.families = families
                 self.component_estimator = component_estimator
+                self.min_relative_width = min_relative_width
                 self.assignments: list[object] = []
                 self.returned_mixture = valid_mixture(families) if mixture is None else mixture
                 created.append(self)
@@ -252,6 +268,41 @@ class TestConstruction:
         assert initializer.component_estimator is estimator
         assert initializer.matcher is matcher
         assert initializer.min_cluster_size == 3  # noqa: PLR2004
+
+    def test_default_min_relative_width_is_the_core_constant(self, events: list[str]) -> None:
+        initializer = ClusterInitializer(ScriptedPartitioner(events, None))
+
+        assert initializer.min_relative_width == RELATIVE_WIDTH_TOLERANCE
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            pytest.param(0.1, 0.1, id="python-float"),
+            pytest.param(1, 1.0, id="python-int"),
+            pytest.param(np.float64(0.25), 0.25, id="numpy-float64"),
+            pytest.param(np.float32(0.5), 0.5, id="numpy-float32"),
+        ],
+    )
+    def test_stores_min_relative_width_as_float(self, events: list[str], value: object, expected: float) -> None:
+        initializer = ClusterInitializer(ScriptedPartitioner(events, None), min_relative_width=value)
+
+        assert initializer.min_relative_width == expected
+        assert type(initializer.min_relative_width) is float
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            pytest.param(0.0, id="zero"),
+            pytest.param(-0.1, id="negative"),
+            pytest.param(np.nan, id="nan"),
+            pytest.param(np.inf, id="infinity"),
+        ],
+    )
+    def test_rejects_min_relative_width_that_is_not_finite_positive(self, events: list[str], value: float) -> None:
+        expected = f"min_relative_width must be a finite positive number, got {value!r}."
+
+        with pytest.raises(ValueError, match=fullmatch(expected)):
+            ClusterInitializer(ScriptedPartitioner(events, None), min_relative_width=value)
 
     def test_creates_independent_default_roles(self, events: list[str]) -> None:
         first = ClusterInitializer(ScriptedPartitioner(events, None))
@@ -940,3 +991,32 @@ class TestAssembly:
         assert initializer.component_estimator is estimator
         assert initializer.matcher is matcher
         assert initializer.min_cluster_size == 3  # noqa: PLR2004
+
+
+class TestWidthBound:
+    """Rejection of a component narrower than the coefficient times the standard deviation of the sample."""
+
+    def test_component_between_default_and_coefficient_bounds_is_rejected_only_by_coefficient(
+        self, events: list[str], normal: ParametricFamily
+    ) -> None:
+        X = sample(8)
+        width = 0.05 * float(np.std(X))
+        labels = [0] * 4 + [1] * 4
+
+        strict = ClusterInitializer(
+            ScriptedPartitioner(events, partition_matrix(labels, 2)),
+            component_estimator=WidthEstimator(width),
+            matcher=ScriptedMatcher(events, [1, 0]),
+            min_relative_width=0.1,
+        )
+        default = ClusterInitializer(
+            ScriptedPartitioner(events, partition_matrix(labels, 2)),
+            component_estimator=WidthEstimator(width),
+            matcher=ScriptedMatcher(events, [1, 0]),
+        )
+
+        with pytest.raises(InitializationError, match=r"does not exceed 0\.1 of the sample standard deviation"):
+            strict.initialize(X, [normal, normal], random_state=42)
+        mixture = default.initialize(X, [normal, normal], random_state=42)
+
+        assert isinstance(mixture, MixtureModel)

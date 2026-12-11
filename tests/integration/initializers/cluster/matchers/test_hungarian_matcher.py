@@ -14,6 +14,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 from pysatl_core.families import ParametricFamily
 from pysatl_core.types import FamilyName
+from pysatl_mpest.core._numerics import RELATIVE_WIDTH_TOLERANCE
 from pysatl_mpest.initializers.cluster._table._lazy import LazyComponentTable
 from pysatl_mpest.initializers.cluster.component_estimators.mle_component_estimator import MLEComponentEstimator
 from pysatl_mpest.initializers.cluster.matchers.hungarian_matcher import HungarianMatcher
@@ -43,7 +44,7 @@ def make_table(
     H = np.eye(len(families))[np.asarray(labels)]
     X.flags.writeable = False
     H.flags.writeable = False
-    return LazyComponentTable(X, H, families, MLEComponentEstimator())
+    return LazyComponentTable(X, H, families, MLEComponentEstimator(), RELATIVE_WIDTH_TOLERANCE)
 
 
 def test_exponential_gets_the_cluster_it_covers() -> None:
@@ -133,7 +134,7 @@ def test_random_partitions_give_optimal_assignment_or_initialization_error(
     X, k, seed = inputs
     H = random_partition(len(X), k, seed)
     families = [FACTORIES[index]() for index in family_indices[:k]]
-    table = LazyComponentTable(X, H, families, MLEComponentEstimator())
+    table = LazyComponentTable(X, H, families, MLEComponentEstimator(), RELATIVE_WIDTH_TOLERANCE)
     loglikelihoods = np.array([[table.loglikelihood(j, c) for c in range(k)] for j in range(k)])
 
     groups = table.groups()

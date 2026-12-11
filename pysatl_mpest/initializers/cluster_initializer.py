@@ -10,6 +10,7 @@ import numpy as np
 from pysatl_core.families import ParametricFamily
 
 from ..core import MixtureModel, _components
+from ..core._numerics import RELATIVE_WIDTH_TOLERANCE, check_min_relative_width
 from ..typings import UnivariateFloatArray
 from .cluster import ComponentEstimator, HungarianMatcher, Matcher, MLEComponentEstimator, Partitioner
 from .cluster._table._lazy import LazyComponentTable
@@ -43,6 +44,11 @@ class ClusterInitializer(Initializer):
     min_cluster_size : int | numpy.integer | None, optional
         Smallest allowed number of points in a cluster. ``None`` uses twice the largest number of free
         parameters among the families on every call.
+    min_relative_width : float, optional
+        Coefficient ``c`` of the minimal relative width of a component: the interquartile width of every component
+        must exceed ``c`` times the standard deviation of the sample. The default ``1e-6`` only rejects degenerate
+        components. Set the same ``c`` as the estimator (``EM``, ``ECM`` or ``ECME``), otherwise the starting
+        mixture may lie outside the set of components the estimator admits.
 
     Attributes
     ----------
@@ -54,13 +60,16 @@ class ClusterInitializer(Initializer):
         The matcher, the passed object or the created default one.
     min_cluster_size : int | None
         The explicit cluster size threshold as ``int``, or ``None`` when the default is computed per call.
+    min_relative_width : float
+        The coefficient ``c`` of the minimal relative width as ``float``.
 
     Raises
     ------
     TypeError
-        If a role is not an instance of the base class of that role.
+        If a role is not an instance of the base class of that role, or ``min_relative_width`` is not a real number.
     ValueError
-        If ``min_cluster_size`` is not a positive integer or ``None``.
+        If ``min_cluster_size`` is not a positive integer or ``None``, or ``min_relative_width`` is not a finite
+        positive number.
 
     Methods
     -------
@@ -74,6 +83,7 @@ class ClusterInitializer(Initializer):
     component_estimator: ComponentEstimator
     matcher: Matcher
     min_cluster_size: int | None
+    min_relative_width: float
 
     def __init__(
         self,
@@ -82,6 +92,7 @@ class ClusterInitializer(Initializer):
         component_estimator: ComponentEstimator | None = None,
         matcher: Matcher | None = None,
         min_cluster_size: int | np.integer | None = None,
+        min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
     ) -> None:
         component_estimator = MLEComponentEstimator() if component_estimator is None else component_estimator
         matcher = HungarianMatcher() if matcher is None else matcher
@@ -101,10 +112,13 @@ class ClusterInitializer(Initializer):
         ):
             raise ValueError(f"min_cluster_size must be a positive integer or None, got {min_cluster_size!r}.")
 
+        min_relative_width = check_min_relative_width(min_relative_width)
+
         self.partitioner = partitioner
         self.component_estimator = component_estimator
         self.matcher = matcher
         self.min_cluster_size = None if min_cluster_size is None else int(min_cluster_size)
+        self.min_relative_width = min_relative_width
 
     def _initialize(
         self, X: UnivariateFloatArray, families: Sequence[ParametricFamily], rng: np.random.Generator
@@ -176,7 +190,7 @@ class ClusterInitializer(Initializer):
             items = ", ".join(f"cluster {c} has {sizes[c]}" for c in small_clusters)
             raise InitializationError(f"The partition has clusters with fewer than {m} points: {items}.")
 
-        table = LazyComponentTable(X, H, families, self.component_estimator)
+        table = LazyComponentTable(X, H, families, self.component_estimator, self.min_relative_width)
         assignment = self.matcher.match(table)
         validate_permutation(assignment, k)
         return table.mixture(np.asarray(assignment))
