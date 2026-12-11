@@ -288,6 +288,16 @@ class TestNotEstimated:
             "of the family.",
         )
 
+    def test_points_outside_support_but_outside_cluster_do_not_change_column(self, expon: ParametricFamily) -> None:
+        X = univariate([-2.0, 1.0, 3.0])
+        h = univariate([0.0, 1.0, 1.0])
+        estimator = ScriptedEstimator({"lambda_": 0.5})
+
+        evaluate_pair(X, h, expon, estimator, 1.0, 1e-6)
+
+        ((_, called_h, _),) = estimator.calls
+        assert called_h is h
+
     def test_estimator_gets_zero_weight_for_cluster_points_outside_exponential_support(
         self, expon: ParametricFamily, normal: ParametricFamily
     ) -> None:
