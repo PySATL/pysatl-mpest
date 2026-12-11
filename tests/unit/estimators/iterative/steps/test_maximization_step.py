@@ -12,6 +12,7 @@ from pysatl_core.families import ParametricFamilyDistribution
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
 from pysatl_mpest.core import _components as cc
+from pysatl_mpest.core._numerics import RELATIVE_WIDTH_TOLERANCE
 from pysatl_mpest.estimators.iterative import (
     ExpectationStep,
     MaximizationStep,
@@ -68,7 +69,12 @@ def make_scripted_step(
     returned = iter(updates)
 
     def scripted(
-        component: ParametricFamilyDistribution, state: PipelineState, block: OptimizationBlock, optimizer: Optimizer
+        component: ParametricFamilyDistribution,
+        state: PipelineState,
+        block: OptimizationBlock,
+        optimizer: Optimizer,
+        *,
+        min_relative_width: float,
     ) -> tuple[int, dict[str, float]]:
         return block.component_id, next(returned)
 
@@ -84,7 +90,12 @@ def make_recording_step(
     calls: list[RecordedCall] = []
 
     def scripted(
-        component: ParametricFamilyDistribution, state: PipelineState, block: OptimizationBlock, optimizer: Optimizer
+        component: ParametricFamilyDistribution,
+        state: PipelineState,
+        block: OptimizationBlock,
+        optimizer: Optimizer,
+        *,
+        min_relative_width: float,
     ) -> tuple[int, dict[str, float]]:
         calls.append((component, state, block, optimizer))
         return block.component_id, next(returned)
@@ -109,6 +120,15 @@ class TestConstruction:
         assert isinstance(step.blocks, tuple)
         assert step.optimizer == mock_optimizer
         assert isinstance(step, PipelineStep)
+
+    def test_min_relative_width_defaults_to_the_relative_width_tolerance(self, mock_optimizer: Optimizer):
+        step = MaximizationStep(blocks=[], optimizer=mock_optimizer)
+
+        assert step.min_relative_width == RELATIVE_WIDTH_TOLERANCE
+
+    def test_rejects_a_non_positive_min_relative_width(self, mock_optimizer: Optimizer):
+        with pytest.raises(ValueError, match="min_relative_width"):
+            MaximizationStep(blocks=[], optimizer=mock_optimizer, min_relative_width=0.0)
 
     def test_allows_expectation_as_the_next_step(self, mock_optimizer: Optimizer):
         step = MaximizationStep(blocks=[], optimizer=mock_optimizer)
@@ -213,6 +233,8 @@ class TestRun:
             state: PipelineState,
             block: OptimizationBlock,
             optimizer: Optimizer,
+            *,
+            min_relative_width: float,
         ) -> tuple[int, dict[str, float]]:
             seen_mixtures.append(state.curr_mixture)
             seen_mu.append(cc.all_parameters(state.curr_mixture[1])["mu"])
@@ -223,6 +245,8 @@ class TestRun:
             state: PipelineState,
             block: OptimizationBlock,
             optimizer: Optimizer,
+            *,
+            min_relative_width: float,
         ) -> tuple[int, dict[str, float]]:
             seen_mixtures.append(state.curr_mixture)
             return block.component_id, {"mu": new_mu}
@@ -262,6 +286,8 @@ class TestRun:
             state: PipelineState,
             block: OptimizationBlock,
             optimizer: Optimizer,
+            *,
+            min_relative_width: float,
         ) -> tuple[int, dict[str, float]]:
             return block.component_id, {"mu": 9.0}
 
@@ -270,6 +296,8 @@ class TestRun:
             state: PipelineState,
             block: OptimizationBlock,
             optimizer: Optimizer,
+            *,
+            min_relative_width: float,
         ) -> tuple[int, dict[str, float]]:
             seen_mu.append(cc.all_parameters(state.curr_mixture[0])["mu"])
             return block.component_id, {}
@@ -293,6 +321,24 @@ class TestRun:
         step.run(state)
 
         assert seen_mu == [9.0]
+
+    def test_passes_min_relative_width_to_each_strategy(
+        self, mocker: MockerFixture, normal_mixture: MixtureModel
+    ) -> None:
+        state = make_state(np.array([-1.0, 0.0, 0.5, 2.0]), uniform_responsibilities(normal_mixture), normal_mixture)
+        strategy = mocker.Mock(
+            side_effect=lambda component, state, block, optimizer, *, min_relative_width: (
+                block.component_id,
+                {},
+            )
+        )
+        mocker.patch.object(MaximizationStep, "_strategies", {MaximizationStrategy.QFUNCTION: strategy})
+        blocks = [OptimizationBlock(index, None, MaximizationStrategy.QFUNCTION) for index in range(2)]
+        step = MaximizationStep(blocks, mocker.MagicMock(spec=Optimizer), min_relative_width=0.5)
+
+        step.run(state)
+
+        assert [call.kwargs for call in strategy.call_args_list] == [{"min_relative_width": 0.5}] * 2
 
     def test_does_not_update_weights(self, mocker: MockerFixture, normal_mixture: MixtureModel) -> None:
         H = np.array([[0.8, 0.2], [0.7, 0.3], [0.1, 0.9], [0.2, 0.8]])

@@ -101,3 +101,17 @@ def test_does_not_narrow_a_uniform_component_below_the_width_bound_on_an_atom(
     fitted = uniform(**result)
     assert cc.interquartile_width(fitted) >= width_bound(X)
     assert result["lower_bound"] <= 5.0 <= result["upper_bound"]  # noqa: PLR2004
+
+
+@pytest.mark.parametrize("optimizer_class", [ScipyNelderMead, ScipyPowell], ids=["nelder-mead", "powell"])
+def test_keeps_an_explicit_width_bound_on_an_atom(optimizer_class: type[Optimizer]) -> None:
+    """An explicit coefficient 0.1 keeps the uniform component at least 0.1 * std(X) wide on an atom."""
+    X = sample_with_atom()
+    component = uniform(4.0, 6.0)
+    mixture = MixtureModel([normal(0.0, 1.0), component], weights=[0.5, 0.5])
+
+    _, result = observed_data_likelihood_strategy(
+        component, make_state(X, None, mixture), odl_block(), optimizer_class(), min_relative_width=0.1
+    )
+
+    assert cc.interquartile_width(uniform(**result)) >= 0.1 * float(np.std(X))

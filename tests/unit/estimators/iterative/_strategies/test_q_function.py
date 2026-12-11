@@ -15,7 +15,6 @@ from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
 from pysatl_mpest.core import _components as cc
 from pysatl_mpest.estimators.iterative import PipelineState
-from pysatl_mpest.estimators.iterative._strategies import q_function as q_function_module
 from pysatl_mpest.estimators.iterative._strategies import q_function_strategy
 from pysatl_mpest.optimizers import Optimizer
 from pytest_mock import MockerFixture
@@ -143,30 +142,25 @@ class TestObjective:
     )
     def test_is_infinite_for_a_candidate_narrower_than_the_width_bound(
         self,
-        monkeypatch: pytest.MonkeyPatch,
         optimizer: Optimizer,
         make_component: Callable[[], ParametricFamilyDistribution],
         candidate: list[float],
     ) -> None:
         """Is infinite for a candidate narrower than the width bound."""
-        monkeypatch.setattr(q_function_module, "RELATIVE_WIDTH_TOLERANCE", 0.125)
         component = make_component()
         state = make_state(X=np.array([0.25, 4.25]), H=np.array([[1.0], [0.0]]), mixture=MixtureModel([component]))
 
-        q_function_strategy(component, state, q_block(), optimizer)
+        q_function_strategy(component, state, q_block(), optimizer, min_relative_width=0.125)
         target, _ = optimizer.minimize.call_args.args  # type: ignore[attr-defined]
 
         assert target(candidate) == np.inf
 
-    def test_is_finite_for_a_candidate_exactly_at_the_width_bound(
-        self, monkeypatch: pytest.MonkeyPatch, optimizer: Optimizer
-    ) -> None:
+    def test_is_finite_for_a_candidate_exactly_at_the_width_bound(self, optimizer: Optimizer) -> None:
         """Is finite for a candidate exactly at the width bound."""
-        monkeypatch.setattr(q_function_module, "RELATIVE_WIDTH_TOLERANCE", 0.125)
         component = uniform(lower_bound=0.0, upper_bound=1.0)
         state = make_state(X=np.array([0.25, 4.25]), H=np.array([[1.0], [0.0]]), mixture=MixtureModel([component]))
 
-        q_function_strategy(component, state, q_block(), optimizer)
+        q_function_strategy(component, state, q_block(), optimizer, min_relative_width=0.125)
         target, _ = optimizer.minimize.call_args.args  # type: ignore[attr-defined]
 
         assert target([0.0, 0.5]) == pytest.approx(-np.log(2.0))

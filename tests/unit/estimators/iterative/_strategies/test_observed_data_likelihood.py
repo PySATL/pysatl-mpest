@@ -13,7 +13,6 @@ from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
 from pysatl_mpest.core import _components as cc
 from pysatl_mpest.estimators.iterative import MaximizationStrategy, OptimizationBlock
-from pysatl_mpest.estimators.iterative._strategies import observed_data_likelihood as odl_module
 from pysatl_mpest.estimators.iterative._strategies import observed_data_likelihood_strategy
 from pysatl_mpest.estimators.iterative._strategies.observed_data_likelihood import LOG_FLOOR
 from pysatl_mpest.optimizers import Optimizer
@@ -146,31 +145,30 @@ class TestObjective:
     )
     def test_is_infinite_for_a_candidate_narrower_than_the_width_bound(
         self,
-        monkeypatch: pytest.MonkeyPatch,
         optimizer: Optimizer,
         make_component: Callable[[], ParametricFamilyDistribution],
         candidate: list[float],
     ) -> None:
-        monkeypatch.setattr(odl_module, "RELATIVE_WIDTH_TOLERANCE", 0.125)
         component = make_component()
         mixture = MixtureModel([component])
 
         observed_data_likelihood_strategy(
-            component, make_state(np.array([0.25, 4.25]), None, mixture), odl_block(component_id=0), optimizer
+            component,
+            make_state(np.array([0.25, 4.25]), None, mixture),
+            odl_block(component_id=0),
+            optimizer,
+            min_relative_width=0.125,
         )
 
         assert captured_target(optimizer)(candidate) == np.inf
 
-    def test_is_finite_for_a_candidate_exactly_at_the_width_bound(
-        self, optimizer: Optimizer, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        monkeypatch.setattr(odl_module, "RELATIVE_WIDTH_TOLERANCE", 0.125)
+    def test_is_finite_for_a_candidate_exactly_at_the_width_bound(self, optimizer: Optimizer) -> None:
         data = np.array([0.25, 4.25])
         component = uniform(0.0, 1.0)
         mixture = MixtureModel([component])
 
         observed_data_likelihood_strategy(
-            component, make_state(data, None, mixture), odl_block(component_id=0), optimizer
+            component, make_state(data, None, mixture), odl_block(component_id=0), optimizer, min_relative_width=0.125
         )
 
         assert captured_target(optimizer)([0.0, 0.5]) == pytest.approx(-(np.log(2.0) + LOG_FLOOR))

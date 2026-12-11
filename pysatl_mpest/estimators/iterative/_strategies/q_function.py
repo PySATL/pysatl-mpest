@@ -34,12 +34,14 @@ def _numerical_q_function(
     state: PipelineState,
     block: OptimizationBlock,
     optimizer: Optimizer,
+    *,
+    min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
     """Default M-step strategy maximizing Q-function via numerical optimization.
 
     The target function evaluates to ``+inf`` in two cases: where the parameters
     violate the parametrization constraints, and where the interquartile width of the
-    candidate component is smaller than ``RELATIVE_WIDTH_TOLERANCE * std(X)``, so that
+    candidate component is smaller than ``min_relative_width * std(X)``, so that
     the optimizer cannot narrow a component below the width bound. A width exactly at
     the bound is admissible, as in the closed-form steps. On a sample without spread
     (``std(X) = 0``) the bound is zero and no positive-width candidate is cut off.
@@ -54,6 +56,9 @@ def _numerical_q_function(
         The block describing which parameters of ``component`` to update.
     optimizer : Optimizer
         The optimizer maximizing the Q-function.
+    min_relative_width : float
+        The coefficient ``c`` of the minimal relative width: the interquartile width of the component is kept at least
+        ``min_relative_width * std(X)``. Defaults to ``RELATIVE_WIDTH_TOLERANCE``.
 
     Returns
     -------
@@ -77,7 +82,7 @@ def _numerical_q_function(
         return component_id, {}
 
     current = _components.free_parameters(component)
-    min_width = RELATIVE_WIDTH_TOLERANCE * float(np.std(X))
+    min_width = min_relative_width * float(np.std(X))
 
     def target(vector_params: list[float]) -> float:
         try:
@@ -97,12 +102,17 @@ def _numerical_q_function(
 
 
 def _exponential_rate(
-    component: ParametricFamilyDistribution, state: PipelineState, block: OptimizationBlock, optimizer: Optimizer
+    component: ParametricFamilyDistribution,
+    state: PipelineState,
+    block: OptimizationBlock,
+    optimizer: Optimizer,
+    *,
+    min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
     """Analytical Q-function maximizer for Exponential distribution in rate parametrization.
 
     ``lambda_`` is bounded above so that the interquartile width of the component is at least
-    ``RELATIVE_WIDTH_TOLERANCE * std(X)``; a larger estimate is lowered to the bound. If no
+    ``min_relative_width * std(X)``; a larger estimate is lowered to the bound. If no
     admissible value exists (a sample without spread and a non-positive weighted mean), ``lambda_``
     is kept. A component whose total responsibility is at most NUMERICAL_TOLERANCE is not updated.
     """
@@ -128,7 +138,7 @@ def _exponential_rate(
         sample_spread = float(np.std(X))
 
         rate = 1.0 / weighted_mean if weighted_mean > 0 else np.inf
-        upper_bound = EXPONENTIAL_IQR / (RELATIVE_WIDTH_TOLERANCE * sample_spread) if sample_spread > 0 else np.inf
+        upper_bound = EXPONENTIAL_IQR / (min_relative_width * sample_spread) if sample_spread > 0 else np.inf
         lambda_j = min(rate, upper_bound)
 
         if np.isfinite(lambda_j):
@@ -147,12 +157,17 @@ def _exponential_rate(
 
 
 def _normal_mean_std(
-    component: ParametricFamilyDistribution, state: PipelineState, block: OptimizationBlock, optimizer: Optimizer
+    component: ParametricFamilyDistribution,
+    state: PipelineState,
+    block: OptimizationBlock,
+    optimizer: Optimizer,
+    *,
+    min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
     """Analytical Q-function maximizer for Normal distribution in meanStd parametrization.
 
     ``sigma`` is bounded below so that the interquartile width of the component is at least
-    ``RELATIVE_WIDTH_TOLERANCE * std(X)``; a narrower estimate is raised to the bound. If no
+    ``min_relative_width * std(X)``; a narrower estimate is raised to the bound. If no
     admissible value exists (a sample without spread and zero weighted variance), ``sigma`` is kept.
     A component whose total responsibility is at most NUMERICAL_TOLERANCE is not updated.
     """
@@ -190,7 +205,7 @@ def _normal_mean_std(
         new_variance = weighted_sum_sq_diff / N_j
 
         sample_spread = float(np.std(X))
-        sigma_j = max(float(np.sqrt(new_variance)), RELATIVE_WIDTH_TOLERANCE * sample_spread / NORMAL_IQR)
+        sigma_j = max(float(np.sqrt(new_variance)), min_relative_width * sample_spread / NORMAL_IQR)
 
         if sigma_j > 0:
             new_params["sigma"] = float(sigma_j)
@@ -217,7 +232,7 @@ Selects the implementation by the family and parametrization of the component.
 Analytical solutions are registered for the ``Normal`` family with the
 ``meanStd`` parametrization and the ``Exponential`` family with the ``rate``
 parametrization. Both the analytical updates and the numerical fallback keep the
-interquartile width of the component at least ``RELATIVE_WIDTH_TOLERANCE * std(X)``:
+interquartile width of the component at least ``min_relative_width * std(X)``:
 the numerical variant rejects narrower candidates with an infinite target value.
 For any other pair the parameters requested in ``block`` are maximized numerically
 by ``optimizer`` over the expected complete-data log-likelihood; points violating
@@ -233,6 +248,8 @@ block : OptimizationBlock
     The block describing which parameters of ``component`` to update.
 optimizer : Optimizer
     The optimizer used by the numerical fallback.
+min_relative_width : float
+    The coefficient ``c`` of the minimal relative width; the default is ``RELATIVE_WIDTH_TOLERANCE``.
 
 Returns
 -------

@@ -1,7 +1,7 @@
 """Observed data log-likelihood maximization strategy.
 
 The numerical objective keeps the interquartile width of a component at least
-``RELATIVE_WIDTH_TOLERANCE * std(X)`` by rejecting narrower candidates with an infinite value,
+``min_relative_width * std(X)`` by rejecting narrower candidates with an infinite value,
 so the optimizer cannot collapse a component onto a group of equal values of the sample.
 """
 
@@ -29,6 +29,8 @@ def observed_data_likelihood_strategy(
     state: PipelineState,
     block: OptimizationBlock,
     optimizer: Optimizer,
+    *,
+    min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
     """Maximize observed data log-likelihood for a component with fixed background.
 
@@ -36,9 +38,10 @@ def observed_data_likelihood_strategy(
     penalty to unsupported observations instead of freezing the objective. Parameter
     constraint violations or non-finite objectives evaluate to ``+inf``. The target function also evaluates to
     ``+inf`` where the interquartile width of the candidate component is smaller than
-    ``RELATIVE_WIDTH_TOLERANCE * std(X)``, so that the optimizer cannot narrow a component below the width bound.
-    A width exactly at the bound is admissible. On a sample without spread (``std(X) = 0``) the bound is zero and
-    no positive-width candidate is cut off. Only parameters specified by ``block`` are updated, preserving fixed
+    ``min_relative_width * std(X)``, so that the optimizer cannot narrow a component
+    below the width bound. A width exactly at the bound is admissible. On a sample without spread
+    (``std(X) = 0``) the bound is zero and no positive-width candidate is cut off. Only parameters specified
+    by ``block`` are updated, preserving fixed
     view parameters. Posterior responsibilities (``state.H``) are not used.
 
     Raises
@@ -64,7 +67,7 @@ def observed_data_likelihood_strategy(
 
     log_target_weight = log_weights[component_id]
     current = _components.free_parameters(component)
-    min_width = RELATIVE_WIDTH_TOLERANCE * float(np.std(X))
+    min_width = min_relative_width * float(np.std(X))
 
     def target(vector_params: list[float]) -> float:
         try:
