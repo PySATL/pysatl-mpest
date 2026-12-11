@@ -414,7 +414,7 @@ class TestErrors:
     """Failures of matching, component assembly, the result check and input validation."""
 
     def test_hungarian_matcher_reports_all_impossible_pairs_when_no_assignment_exists(self) -> None:
-        X = np.asarray([-9, -8, -7, -6, -3, 1, 2, 3], dtype=np.float64)
+        X = np.asarray([-9, -8, -7, -6, -3, -2, -1, -0.5], dtype=np.float64)
         families = [family(FamilyName.EXPONENTIAL), family(FamilyName.NORMAL)]
 
         with pytest.raises(
@@ -435,7 +435,13 @@ class TestErrors:
             )
             for line in text.splitlines()
         )
-        assert any(line.startswith("family 0 (Exponential), cluster 1: 1 of 4 points") for line in text.splitlines())
+        assert any(
+            line.startswith(
+                "family 0 (Exponential), cluster 1: the cluster has 0 distinct values in the support of the family, "
+                "fewer than the 1 free parameters of the family."
+            )
+            for line in text.splitlines()
+        )
 
     @pytest.mark.parametrize(
         ("make_matcher", "make_families"),
@@ -803,3 +809,42 @@ class TestMomentsEstimator:
         for cluster, reason in enumerate(reasons):
             prefix = f"family 0 (ContinuousUniform), cluster {cluster}: "
             assert any(line.startswith(prefix) and reason in line for line in lines)
+
+
+class TestRelaxedRetry:
+    """Start from the soft table after the strict matching fails, and the error of a failed retry."""
+
+    def test_soft_retry_builds_start_when_strict_matching_has_no_assignment(self) -> None:
+        X = np.asarray([-5, -4.5, -4, -3.5, -3, -0.5, 1, 2, 3, 4], dtype=np.float64)
+        families = [family(FamilyName.NORMAL), family(FamilyName.EXPONENTIAL)]
+
+        start = ClusterInitializer(QuantilePartitioner()).initialize(X, families, random_state=42)
+
+        # Independent check: the Normal cluster is [-5 ... -3], its MLE is mu = -4, sigma^2 = 1/2; the Exponential
+        # cluster has the points [-0.5, 1, 2, 3, 4], and only [1, 2, 3, 4] lie in its support, so lambda = 1 / 2.5.
+        assert start[0].parameters["mu"] == pytest.approx(-4.0, rel=1e-12)
+        assert start[0].parameters["sigma"] == pytest.approx(np.sqrt(0.5), rel=1e-12)
+        assert start[1].parameters["lambda_"] == pytest.approx(0.4, rel=1e-12)
+        assert list(start.weights) == pytest.approx([0.5, 0.5])
+        assert np.isfinite(start.loglikelihood(X))
+
+    def test_failed_soft_retry_raises_strict_error_with_its_reasons(self) -> None:
+        # The Exponential family has no point in the support of either cluster, so the soft attempt fails too.
+        X = np.asarray([-5, -4.5, -4, -3.5, -3, -0.5, -0.4, -0.3, -0.2, -0.1], dtype=np.float64)
+        families = [family(FamilyName.EXPONENTIAL), family(FamilyName.NORMAL)]
+
+        with pytest.raises(
+            InitializationError, match="^No assignment gives every family a suitable cluster. Impossible pairs:"
+        ) as exc_info:
+            ClusterInitializer(QuantilePartitioner()).initialize(X, families, random_state=42)
+
+        error = exc_info.value
+        assert type(error) is InitializationError
+        assert error.__cause__ is None
+        assert error.__suppress_context__ is True
+        lines = str(error).splitlines()
+        for cluster in (0, 1):
+            assert (
+                f"family 0 (Exponential), cluster {cluster}: the cluster has 0 distinct values in the support of "
+                "the family, fewer than the 1 free parameters of the family."
+            ) in lines

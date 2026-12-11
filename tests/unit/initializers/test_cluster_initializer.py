@@ -66,6 +66,26 @@ class ScriptedMatcher(Matcher):
         return assignment
 
 
+class SequencedMatcher(Matcher):
+    """Matcher double that answers its calls in turn: an exception is raised, any other value is returned."""
+
+    def __init__(self, events: list[str], outcomes: list[object]) -> None:
+        self.events = events
+        self.outcomes = outcomes
+        self.tables: list[ComponentTable] = []
+
+    def _match(self, table: ComponentTable) -> Any:
+        self.events.append("match")
+        self.tables.append(table)
+        outcome = self.outcomes[len(self.tables) - 1]
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+    def _order(self, assignment: Any, table: ComponentTable) -> Any:
+        return assignment
+
+
 class ScriptedEstimator(ComponentEstimator):
     """Component estimator double with scripted support keys; estimation itself is never used."""
 
@@ -180,8 +200,11 @@ def install_table(monkeypatch: pytest.MonkeyPatch, events: list[str]) -> Callabl
                 families: Sequence[ParametricFamily],
                 component_estimator: ComponentEstimator,
                 min_relative_width: float,
+                *,
+                relaxed: bool = False,
             ) -> None:
                 events.append("table")
+                self.relaxed = relaxed
                 self.k = len(families)
                 self.X = X
                 self.H = H
@@ -991,6 +1014,92 @@ class TestAssembly:
         assert initializer.component_estimator is estimator
         assert initializer.matcher is matcher
         assert initializer.min_cluster_size == 3  # noqa: PLR2004
+
+
+class TestRelaxedRetry:
+    """Second attempt of the matching on the soft table after a failed strict attempt."""
+
+    def test_retries_matching_on_soft_table_and_assembles_from_it(
+        self,
+        events: list[str],
+        install_table: Callable[..., list[Any]],
+        normal: ParametricFamily,
+        expon: ParametricFamily,
+    ) -> None:
+        partitioner = ScriptedPartitioner(events, partition_matrix([0] * 4 + [1] * 4, 2))
+        matcher = SequencedMatcher(events, [InitializationError("no assignment"), [1, 0]])
+        initializer = ClusterInitializer(partitioner, component_estimator=ScriptedEstimator(events), matcher=matcher)
+        tables = install_table()
+
+        result = initializer.initialize(sample(8), [normal, expon], random_state=42)
+
+        assert len(matcher.tables) == 2  # noqa: PLR2004
+        assert matcher.tables[0] is tables[0]
+        assert matcher.tables[1] is tables[1]
+        assert [table.relaxed for table in tables] == [False, True]
+        assert tables[0].assignments == []
+        assert len(tables[1].assignments) == 1
+        assert result is tables[1].returned_mixture
+        assert events == ["supports", "supports", "partition", "table", "match", "table", "match", "mixture"]
+
+    def test_failed_retry_raises_the_strict_error_object(
+        self,
+        events: list[str],
+        install_table: Callable[..., list[Any]],
+        normal: ParametricFamily,
+        expon: ParametricFamily,
+    ) -> None:
+        strict_error = InitializationError("strict")
+        partitioner = ScriptedPartitioner(events, partition_matrix([0] * 4 + [1] * 4, 2))
+        matcher = SequencedMatcher(events, [strict_error, InitializationError("relaxed")])
+        initializer = ClusterInitializer(partitioner, component_estimator=ScriptedEstimator(events), matcher=matcher)
+        tables = install_table()
+
+        with pytest.raises(InitializationError, match="^strict$") as exc_info:
+            initializer.initialize(sample(8), [normal, expon], random_state=42)
+
+        assert exc_info.value is strict_error
+        assert exc_info.value.__cause__ is None
+        assert exc_info.value.__suppress_context__ is True
+        assert len(matcher.tables) == 2  # noqa: PLR2004
+        assert [table.relaxed for table in tables] == [False, True]
+
+    def test_strict_success_matches_once_on_strict_table(
+        self,
+        events: list[str],
+        install_table: Callable[..., list[Any]],
+        normal: ParametricFamily,
+        expon: ParametricFamily,
+    ) -> None:
+        partitioner = ScriptedPartitioner(events, partition_matrix([0] * 4 + [1] * 4, 2))
+        matcher = SequencedMatcher(events, [[1, 0]])
+        initializer = ClusterInitializer(partitioner, component_estimator=ScriptedEstimator(events), matcher=matcher)
+        tables = install_table()
+
+        result = initializer.initialize(sample(8), [normal, expon], random_state=42)
+
+        assert len(matcher.tables) == 1
+        assert len(tables) == 1
+        assert tables[0].relaxed is False
+        assert result is tables[0].returned_mixture
+
+    def test_error_other_than_initialization_error_is_not_retried(
+        self,
+        events: list[str],
+        install_table: Callable[..., list[Any]],
+        normal: ParametricFamily,
+        expon: ParametricFamily,
+    ) -> None:
+        partitioner = ScriptedPartitioner(events, partition_matrix([0] * 4 + [1] * 4, 2))
+        matcher = SequencedMatcher(events, [ValueError("broken matcher"), [1, 0]])
+        initializer = ClusterInitializer(partitioner, component_estimator=ScriptedEstimator(events), matcher=matcher)
+        tables = install_table()
+
+        with pytest.raises(ValueError, match="^broken matcher$"):
+            initializer.initialize(sample(8), [normal, expon], random_state=42)
+
+        assert len(matcher.tables) == 1
+        assert len(tables) == 1
 
 
 class TestWidthBound:
