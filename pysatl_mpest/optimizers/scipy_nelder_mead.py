@@ -14,9 +14,7 @@ from .optimizer import Optimizer
 
 
 class ScipyNelderMead(Optimizer):
-    """Nelder-Mead simplex optimizer from SciPy.
-
-    Derivative-free search method suitable for non-differentiable or noisy functions.
+    """Nelder-Mead simplex optimizer from SciPy; it does not use derivatives.
 
     Methods
     -------
@@ -27,7 +25,7 @@ class ScipyNelderMead(Optimizer):
     """
 
     def minimize(self, target: Callable, params: list[float]) -> list[float]:
-        """Minimize target function using Nelder-Mead simplex algorithm.
+        """Minimize ``target`` with the Nelder-Mead simplex method.
 
         Parameters
         ----------
