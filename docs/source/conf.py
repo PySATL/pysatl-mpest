@@ -96,7 +96,7 @@ html_theme_options = {
         "alt_text": "pysatl-mpest — главная страница",
     },
 }
-html_css_files = ["navigation.css", "inline-code.css"]
+html_css_files = ["navigation.css", "inline-code.css", "landing.css"]
 html_js_files = ["navigation-early.js", ("navigation.js", {"defer": "defer"})]
 mermaid_init_js = """
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs'
