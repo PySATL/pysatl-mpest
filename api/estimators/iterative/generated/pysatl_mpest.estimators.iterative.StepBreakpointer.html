@@ -434,8 +434,6 @@
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">StepBreakpointer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_steps</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/breakpointers/step_breakpointer.html#StepBreakpointer"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.StepBreakpointer" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.estimators.iterative.Breakpointer.html#pysatl_mpest.estimators.iterative.Breakpointer" title="pysatl_mpest.estimators.iterative.breakpointer.Breakpointer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Breakpointer</span></code></a></p>
 <p>Stops the pipeline after a fixed number of iterations.</p>
-<p>The counter is reset by <a class="reference internal" href="pysatl_mpest.estimators.iterative.StepBreakpointer.reset.html#pysatl_mpest.estimators.iterative.StepBreakpointer.reset" title="pysatl_mpest.estimators.iterative.StepBreakpointer.reset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset()</span></code></a>, which <a class="reference internal" href="pysatl_mpest.estimators.iterative.Pipeline.fit.html#pysatl_mpest.estimators.iterative.Pipeline.fit" title="pysatl_mpest.estimators.iterative.Pipeline.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Pipeline.fit()</span></code></a> calls before every fitting run,
-so each <code class="docutils literal notranslate"><span class="pre">fit</span></code> starts counting from zero.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>max_steps</strong> (<em>int</em>) – Maximum number of iterations before stopping. Must be &gt;= 1.</p>
@@ -451,10 +449,10 @@ so each <code class="docutils literal notranslate"><span class="pre">fit</span><
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.StepBreakpointer.check.html#pysatl_mpest.estimators.iterative.StepBreakpointer.check" title="pysatl_mpest.estimators.iterative.StepBreakpointer.check"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check</span></code></a>(state)</p></td>
-<td><p>Evaluate if the iteration limit has been reached.</p></td>
+<td><p>Return True once the number of checks reaches <code class="docutils literal notranslate"><span class="pre">max_steps</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.StepBreakpointer.reset.html#pysatl_mpest.estimators.iterative.StepBreakpointer.reset" title="pysatl_mpest.estimators.iterative.StepBreakpointer.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reset</span></code></a>()</p></td>
-<td><p>Reset the iteration counter to zero.</p></td>
+<td><p>Reset the iteration counter.</p></td>
 </tr>
 </tbody>
 </table>

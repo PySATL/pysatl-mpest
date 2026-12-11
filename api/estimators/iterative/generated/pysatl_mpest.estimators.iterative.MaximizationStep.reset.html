@@ -352,9 +352,7 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="pysatl_mpest.estimators.iterative.MaximizationStep.reset">
 <span class="sig-prename descclassname"><span class="pre">MaximizationStep.</span></span><span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/steps/maximization_step.html#MaximizationStep.reset"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.MaximizationStep.reset" title="Ссылка на это определение">#</a></dt>
-<dd><p>Restore the working block list to the configured <code class="docutils literal notranslate"><span class="pre">blocks</span></code>.</p>
-<p><a class="reference internal" href="pysatl_mpest.estimators.iterative.Pipeline.fit.html#pysatl_mpest.estimators.iterative.Pipeline.fit" title="pysatl_mpest.estimators.iterative.Pipeline.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Pipeline.fit()</span></code></a> calls this method before the first iteration, so
-pruning changes of a previous fit do not carry over.</p>
+<dd><p>Restore the blocks given to the constructor, undoing the pruning of the previous fit.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Тип результата<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None</p>

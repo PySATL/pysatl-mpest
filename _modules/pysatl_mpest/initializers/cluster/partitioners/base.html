@@ -750,9 +750,7 @@ window.addEventListener("load", load);
                 <article class="bd-article">
                   
   <h1>Исходный код pysatl_mpest.initializers.cluster.partitioners.base</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""</span>
-<span class="sd">Contract of a partitioning method: how a sample is divided into clusters.</span>
-<span class="sd">"""</span>
+<span></span><span class="sd">"""Contract of a partitioning method: how a sample is divided into clusters."""</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s2">"Danil Totmyanin"</span>
 <span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"Copyright (c) 2026 PySATL project"</span>
@@ -768,12 +766,9 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="Partitioner">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.Partitioner.html#pysatl_mpest.initializers.Partitioner">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Partitioner</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Divides a sample into ``k`` clusters while the component parameters are still unknown.</span>
+<span class="w">    </span><span class="sd">"""Divide a sample into ``k`` clusters, without knowing the families of the mixture.</span>
 
-<span class="sd">    A partitioning method knows nothing about the families of the mixture, and the partition is hard:</span>
-<span class="sd">    every point belongs to exactly one cluster. A method that needs randomness takes it only from the</span>
-<span class="sd">    ``rng`` argument and does not store a generator in the object; a deterministic method ignores</span>
-<span class="sd">    ``rng``.</span>
+<span class="sd">    The partition is hard: every point belongs to exactly one cluster. The method takes randomness only from ``rng``.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -789,18 +784,14 @@ window.addEventListener("load", load);
     <span class="k">def</span><span class="w"> </span><span class="nf">partition</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MultivariateFloatArray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Divide the sample into ``k`` clusters.</span>
 
-<span class="sd">        The order of the columns is arbitrary: the number of a cluster means nothing until a matcher</span>
-<span class="sd">        assigns the cluster to a family. The caller checks the structure of the result: a wrong</span>
-<span class="sd">        structure is a :class:`ValueError`, an empty cluster an :class:`~.InitializationError`.</span>
+<span class="sd">        The order of the columns is arbitrary. The caller checks the structure of the result.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        X : UnivariateFloatArray</span>
 <span class="sd">            One-dimensional sample of finite values; the caller ensures that it has at least ``k`` points.</span>
 <span class="sd">        k : int</span>
-<span class="sd">            Number of clusters.</span>
 <span class="sd">        rng : numpy.random.Generator</span>
-<span class="sd">            The only source of randomness of the method.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>

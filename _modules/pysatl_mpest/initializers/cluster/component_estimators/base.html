@@ -750,9 +750,7 @@ window.addEventListener("load", load);
                 <article class="bd-article">
                   
   <h1>Исходный код pysatl_mpest.initializers.cluster.component_estimators.base</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""</span>
-<span class="sd">Contract of a component estimator: how the parameters of one component are estimated from a cluster.</span>
-<span class="sd">"""</span>
+<span></span><span class="sd">"""Contract of a component estimator: how the parameters of one component are estimated from a cluster."""</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s2">"Danil Totmyanin"</span>
 <span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"Copyright (c) 2026 PySATL project"</span>
@@ -768,13 +766,10 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="ComponentEstimator">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.ComponentEstimator.html#pysatl_mpest.initializers.ComponentEstimator">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ComponentEstimator</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Estimates the free parameters of one component from the points of a cluster.</span>
+<span class="w">    </span><span class="sd">"""Estimate the free parameters of one component from the points of a cluster.</span>
 
-<span class="sd">    It is not an estimator of the whole mixture such as :class:`~pysatl_mpest.estimators.EM`,</span>
-<span class="sd">    :class:`~pysatl_mpest.estimators.ECM` or :class:`~pysatl_mpest.estimators.ECME`: it only computes numbers.</span>
-<span class="sd">    The calling code builds the component from them and checks it in the same way for every estimator (keys of</span>
-<span class="sd">    the result, enough data, finiteness, constraints of the parametrization, numerical degeneracy), so an</span>
-<span class="sd">    estimator does not repeat these checks.</span>
+<span class="sd">    The result is checked by :func:`~pysatl_mpest.initializers.cluster._table._pair.evaluate_pair` for every estimator,</span>
+<span class="sd">    so an estimator does not repeat these checks.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -796,7 +791,6 @@ window.addEventListener("load", load);
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        family : ParametricFamily</span>
-<span class="sd">            The family to check.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -820,7 +814,6 @@ window.addEventListener("load", load);
 <span class="sd">            the others. Points of the cluster outside the support of a family whose support does not depend on</span>
 <span class="sd">            its parameters have the value 0.0 as well, so the estimator does not see them.</span>
 <span class="sd">        family : ParametricFamily</span>
-<span class="sd">            The family of the component.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>

@@ -423,19 +423,7 @@
                   
   <section id="module-pysatl_mpest.initializers">
 <span id="pysatl-mpest-initializers"></span><span id="api-initializers"></span><h1>pysatl_mpest.initializers<a class="headerlink" href="#module-pysatl_mpest.initializers" title="Ссылка на этот заголовок">#</a></h1>
-<p>Initializers build a starting <a class="reference internal" href="../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixtureModel</span></code></a> from a sample and a list of component families.</p>
-<p>The package exports the base <a class="reference internal" href="generated/pysatl_mpest.initializers.Initializer.html#pysatl_mpest.initializers.Initializer" title="pysatl_mpest.initializers.Initializer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Initializer</span></code></a>, the cluster initializer
-<a class="reference internal" href="generated/pysatl_mpest.initializers.ClusterInitializer.html#pysatl_mpest.initializers.ClusterInitializer" title="pysatl_mpest.initializers.ClusterInitializer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClusterInitializer</span></code></a> with its role contracts <a class="reference internal" href="generated/pysatl_mpest.initializers.Partitioner.html#pysatl_mpest.initializers.Partitioner" title="pysatl_mpest.initializers.Partitioner"><code class="xref py py-class docutils literal notranslate"><span class="pre">Partitioner</span></code></a>, <a class="reference internal" href="generated/pysatl_mpest.initializers.ComponentEstimator.html#pysatl_mpest.initializers.ComponentEstimator" title="pysatl_mpest.initializers.ComponentEstimator"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentEstimator</span></code></a> and
-<a class="reference internal" href="generated/pysatl_mpest.initializers.Matcher.html#pysatl_mpest.initializers.Matcher" title="pysatl_mpest.initializers.Matcher"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matcher</span></code></a> and the protocol <a class="reference internal" href="generated/pysatl_mpest.initializers.ComponentTable.html#pysatl_mpest.initializers.ComponentTable" title="pysatl_mpest.initializers.ComponentTable"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentTable</span></code></a>, the errors, the partitioning methods
-<a class="reference internal" href="generated/pysatl_mpest.initializers.KMeansPartitioner.html#pysatl_mpest.initializers.KMeansPartitioner" title="pysatl_mpest.initializers.KMeansPartitioner"><code class="xref py py-class docutils literal notranslate"><span class="pre">KMeansPartitioner</span></code></a>, <a class="reference internal" href="generated/pysatl_mpest.initializers.QuantilePartitioner.html#pysatl_mpest.initializers.QuantilePartitioner" title="pysatl_mpest.initializers.QuantilePartitioner"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantilePartitioner</span></code></a>, <a class="reference internal" href="generated/pysatl_mpest.initializers.RandomCentersPartitioner.html#pysatl_mpest.initializers.RandomCentersPartitioner" title="pysatl_mpest.initializers.RandomCentersPartitioner"><code class="xref py py-class docutils literal notranslate"><span class="pre">RandomCentersPartitioner</span></code></a> and
-<a class="reference internal" href="generated/pysatl_mpest.initializers.SklearnPartitioner.html#pysatl_mpest.initializers.SklearnPartitioner" title="pysatl_mpest.initializers.SklearnPartitioner"><code class="xref py py-class docutils literal notranslate"><span class="pre">SklearnPartitioner</span></code></a>, the component estimators <a class="reference internal" href="generated/pysatl_mpest.initializers.MLEComponentEstimator.html#pysatl_mpest.initializers.MLEComponentEstimator" title="pysatl_mpest.initializers.MLEComponentEstimator"><code class="xref py py-class docutils literal notranslate"><span class="pre">MLEComponentEstimator</span></code></a> and
-<a class="reference internal" href="generated/pysatl_mpest.initializers.MomentsComponentEstimator.html#pysatl_mpest.initializers.MomentsComponentEstimator" title="pysatl_mpest.initializers.MomentsComponentEstimator"><code class="xref py py-class docutils literal notranslate"><span class="pre">MomentsComponentEstimator</span></code></a>, and the matchers <a class="reference internal" href="generated/pysatl_mpest.initializers.HungarianMatcher.html#pysatl_mpest.initializers.HungarianMatcher" title="pysatl_mpest.initializers.HungarianMatcher"><code class="xref py py-class docutils literal notranslate"><span class="pre">HungarianMatcher</span></code></a> and <a class="reference internal" href="generated/pysatl_mpest.initializers.IdentityMatcher.html#pysatl_mpest.initializers.IdentityMatcher" title="pysatl_mpest.initializers.IdentityMatcher"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdentityMatcher</span></code></a>.
-<a class="reference internal" href="generated/pysatl_mpest.initializers.SklearnPartitioner.html#pysatl_mpest.initializers.SklearnPartitioner" title="pysatl_mpest.initializers.SklearnPartitioner"><code class="xref py py-class docutils literal notranslate"><span class="pre">SklearnPartitioner</span></code></a> needs scikit-learn, an optional dependency installed with
-<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pysatl-mpest[sklearn]</span></code>; the rest of the package works without it. The wrapper
-<a class="reference internal" href="generated/pysatl_mpest.initializers.MultiStartInitializer.html#pysatl_mpest.initializers.MultiStartInitializer" title="pysatl_mpest.initializers.MultiStartInitializer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiStartInitializer</span></code></a> repeats another initializer and keeps the best start, and
-<a class="reference internal" href="generated/pysatl_mpest.initializers.RefiningInitializer.html#pysatl_mpest.initializers.RefiningInitializer" title="pysatl_mpest.initializers.RefiningInitializer"><code class="xref py py-class docutils literal notranslate"><span class="pre">RefiningInitializer</span></code></a> improves a start with a mixture estimator of <a class="reference internal" href="../estimators/index.html#module-pysatl_mpest.estimators" title="pysatl_mpest.estimators"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pysatl_mpest.estimators</span></code></a>, the only
-dependency of the package on the estimators. The facade <a class="reference internal" href="generated/pysatl_mpest.initializers.MultiStartRefiningInitializer.html#pysatl_mpest.initializers.MultiStartRefiningInitializer" title="pysatl_mpest.initializers.MultiStartRefiningInitializer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiStartRefiningInitializer</span></code></a> combines both:
-every run of the multistart refines its start with the estimator.</p>
+<p>Initializers that build a starting <a class="reference internal" href="../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixtureModel</span></code></a> from a sample and component families.</p>
 <hr class="docutils" />
 <section id="initializers">
 <h2>Initializers<a class="headerlink" href="#initializers" title="Ссылка на этот заголовок">#</a></h2>
@@ -465,16 +453,16 @@ every run of the multistart refines its start with the estimator.</p>
 <td><p>Builds a starting <a class="reference internal" href="../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixtureModel</span></code></a> from a sample and component families.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/pysatl_mpest.initializers.Partitioner.html#pysatl_mpest.initializers.Partitioner" title="pysatl_mpest.initializers.Partitioner"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Partitioner</span></code></a></p></td>
-<td><p>Divides a sample into <code class="docutils literal notranslate"><span class="pre">k</span></code> clusters while the component parameters are still unknown.</p></td>
+<td><p>Divide a sample into <code class="docutils literal notranslate"><span class="pre">k</span></code> clusters, without knowing the families of the mixture.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/pysatl_mpest.initializers.ComponentEstimator.html#pysatl_mpest.initializers.ComponentEstimator" title="pysatl_mpest.initializers.ComponentEstimator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ComponentEstimator</span></code></a></p></td>
-<td><p>Estimates the free parameters of one component from the points of a cluster.</p></td>
+<td><p>Estimate the free parameters of one component from the points of a cluster.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/pysatl_mpest.initializers.Matcher.html#pysatl_mpest.initializers.Matcher" title="pysatl_mpest.initializers.Matcher"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Matcher</span></code></a></p></td>
-<td><p>Decides which cluster is assigned to which distribution family.</p></td>
+<td><p>Decide which cluster is assigned to which distribution family.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/pysatl_mpest.initializers.ComponentTable.html#pysatl_mpest.initializers.ComponentTable" title="pysatl_mpest.initializers.ComponentTable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ComponentTable</span></code></a></p></td>
-<td><p>Everything a matcher may ask about the components estimated for pairs of a family and a cluster.</p></td>
+<td><p>Read-only view of the components estimated for pairs of a family and a cluster.</p></td>
 </tr>
 </tbody>
 </table>
@@ -485,16 +473,16 @@ every run of the multistart refines its start with the estimator.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/pysatl_mpest.initializers.KMeansPartitioner.html#pysatl_mpest.initializers.KMeansPartitioner" title="pysatl_mpest.initializers.KMeansPartitioner"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KMeansPartitioner</span></code></a></p></td>
-<td><p>Partitions a sample by one run of k-means with k-means++ initial centers.</p></td>
+<td><p>Partition a sample by one run of k-means with k-means++ initial centers.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/pysatl_mpest.initializers.QuantilePartitioner.html#pysatl_mpest.initializers.QuantilePartitioner" title="pysatl_mpest.initializers.QuantilePartitioner"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QuantilePartitioner</span></code></a></p></td>
-<td><p>Divides the sorted sample into consecutive segments with equal numbers of points.</p></td>
+<td><p>Divide the sorted sample into consecutive segments whose sizes differ by at most one point.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/pysatl_mpest.initializers.RandomCentersPartitioner.html#pysatl_mpest.initializers.RandomCentersPartitioner" title="pysatl_mpest.initializers.RandomCentersPartitioner"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RandomCentersPartitioner</span></code></a></p></td>
-<td><p>Draws centers from the distinct values of the sample and assigns points to the nearest center.</p></td>
+<td><p>Assign every point to the nearest of <code class="docutils literal notranslate"><span class="pre">k</span></code> centers drawn from the distinct values of the sample.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/pysatl_mpest.initializers.SklearnPartitioner.html#pysatl_mpest.initializers.SklearnPartitioner" title="pysatl_mpest.initializers.SklearnPartitioner"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SklearnPartitioner</span></code></a></p></td>
-<td><p>Partitions a sample by a scikit-learn clusterer with an <code class="docutils literal notranslate"><span class="pre">n_clusters</span></code> parameter.</p></td>
+<td><p>Partition a sample by a scikit-learn clusterer that takes the number of clusters as <code class="docutils literal notranslate"><span class="pre">n_clusters</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -505,10 +493,10 @@ every run of the multistart refines its start with the estimator.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/pysatl_mpest.initializers.MLEComponentEstimator.html#pysatl_mpest.initializers.MLEComponentEstimator" title="pysatl_mpest.initializers.MLEComponentEstimator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MLEComponentEstimator</span></code></a></p></td>
-<td><p>Estimates the free parameters of a component by closed-form maximum likelihood formulas, without optimization.</p></td>
+<td><p>Estimate the free parameters of a component by closed-form maximum likelihood formulas.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/pysatl_mpest.initializers.MomentsComponentEstimator.html#pysatl_mpest.initializers.MomentsComponentEstimator" title="pysatl_mpest.initializers.MomentsComponentEstimator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MomentsComponentEstimator</span></code></a></p></td>
-<td><p>Estimates the free parameters of a component by the method of moments, without optimization.</p></td>
+<td><p>Estimate the free parameters of a component by the method of moments.</p></td>
 </tr>
 </tbody>
 </table>
@@ -519,10 +507,10 @@ every run of the multistart refines its start with the estimator.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/pysatl_mpest.initializers.HungarianMatcher.html#pysatl_mpest.initializers.HungarianMatcher" title="pysatl_mpest.initializers.HungarianMatcher"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HungarianMatcher</span></code></a></p></td>
-<td><p>Matches clusters to families by the maximum sum of the pair log-likelihoods.</p></td>
+<td><p>Match clusters to families by the maximum sum of the pair log-likelihoods.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/pysatl_mpest.initializers.IdentityMatcher.html#pysatl_mpest.initializers.IdentityMatcher" title="pysatl_mpest.initializers.IdentityMatcher"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IdentityMatcher</span></code></a></p></td>
-<td><p>Assigns every family the cluster with the same index.</p></td>
+<td><p>Assign family <code class="docutils literal notranslate"><span class="pre">j</span></code> the cluster <code class="docutils literal notranslate"><span class="pre">j</span></code> without comparing log-likelihoods.</p></td>
 </tr>
 </tbody>
 </table>

@@ -430,9 +430,7 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.ComponentTable">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ComponentTable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/table.html#ComponentTable"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.ComponentTable" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></p>
-<p>Everything a matcher may ask about the components estimated for pairs of a family and a cluster.</p>
-<p>Matchers use only this protocol and see neither the sample, nor the partition, nor the component
-estimator.</p>
+<p>Read-only view of the components estimated for pairs of a family and a cluster.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Переменные<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>k</strong> (<em>int</em>) – Number of families, equal to the number of clusters.</p>
@@ -442,16 +440,16 @@ estimator.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.initializers.ComponentTable.groups.html#pysatl_mpest.initializers.ComponentTable.groups" title="pysatl_mpest.initializers.ComponentTable.groups"><code class="xref py py-obj docutils literal notranslate"><span class="pre">groups</span></code></a>()</p></td>
-<td><p>Groups of identical families as tuples of family indices.</p></td>
+<td><p>Return the groups of identical families as tuples of family indices.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.initializers.ComponentTable.cluster_means.html#pysatl_mpest.initializers.ComponentTable.cluster_means" title="pysatl_mpest.initializers.ComponentTable.cluster_means"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cluster_means</span></code></a>()</p></td>
-<td><p>Means of the clusters, indexed by the column of the partition.</p></td>
+<td><p>Return the means of the clusters, indexed by the column of the partition.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.initializers.ComponentTable.loglikelihood.html#pysatl_mpest.initializers.ComponentTable.loglikelihood" title="pysatl_mpest.initializers.ComponentTable.loglikelihood"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loglikelihood</span></code></a>(j, c)</p></td>
-<td><p>Log-likelihood of cluster <code class="docutils literal notranslate"><span class="pre">c</span></code> under the component of family <code class="docutils literal notranslate"><span class="pre">j</span></code> estimated on that cluster.</p></td>
+<td><p>Return the log-likelihood of cluster <code class="docutils literal notranslate"><span class="pre">c</span></code> under the component of family <code class="docutils literal notranslate"><span class="pre">j</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.initializers.ComponentTable.failure.html#pysatl_mpest.initializers.ComponentTable.failure" title="pysatl_mpest.initializers.ComponentTable.failure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">failure</span></code></a>(j, c)</p></td>
-<td><p>Why the log-likelihood of the pair is not finite, or <code class="docutils literal notranslate"><span class="pre">None</span></code> exactly when it is finite.</p></td>
+<td><p>Return why the log-likelihood of the pair is not finite, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when it is finite.</p></td>
 </tr>
 </tbody>
 </table>

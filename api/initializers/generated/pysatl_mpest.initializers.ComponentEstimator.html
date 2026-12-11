@@ -430,12 +430,9 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.ComponentEstimator">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ComponentEstimator</span></span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/component_estimators/base.html#ComponentEstimator"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.ComponentEstimator" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
-<p>Estimates the free parameters of one component from the points of a cluster.</p>
-<p>It is not an estimator of the whole mixture such as <a class="reference internal" href="../../estimators/generated/pysatl_mpest.estimators.EM.html#pysatl_mpest.estimators.EM" title="pysatl_mpest.estimators.EM"><code class="xref py py-class docutils literal notranslate"><span class="pre">EM</span></code></a>,
-<a class="reference internal" href="../../estimators/generated/pysatl_mpest.estimators.ECM.html#pysatl_mpest.estimators.ECM" title="pysatl_mpest.estimators.ECM"><code class="xref py py-class docutils literal notranslate"><span class="pre">ECM</span></code></a> or <a class="reference internal" href="../../estimators/generated/pysatl_mpest.estimators.ECME.html#pysatl_mpest.estimators.ECME" title="pysatl_mpest.estimators.ECME"><code class="xref py py-class docutils literal notranslate"><span class="pre">ECME</span></code></a>: it only computes numbers.
-The calling code builds the component from them and checks it in the same way for every estimator (keys of
-the result, enough data, finiteness, constraints of the parametrization, numerical degeneracy), so an
-estimator does not repeat these checks.</p>
+<p>Estimate the free parameters of one component from the points of a cluster.</p>
+<p>The result is checked by <code class="xref py py-func docutils literal notranslate"><span class="pre">evaluate_pair()</span></code> for every estimator,
+so an estimator does not repeat these checks.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>

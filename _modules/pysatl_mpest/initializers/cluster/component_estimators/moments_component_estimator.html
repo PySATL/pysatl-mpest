@@ -750,19 +750,7 @@ window.addEventListener("load", load);
                 <article class="bd-article">
                   
   <h1>Исходный код pysatl_mpest.initializers.cluster.component_estimators.moments_component_estimator</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Method-of-moments estimation of a component from a cluster.</span>
-
-<span class="sd">The method of moments equates the weighted moments of the points of a cluster with the moments of a component</span>
-<span class="sd">distribution and solves the resulting equations for the free parameters. The weights are a column of the partition</span>
-<span class="sd">matrix: 1.0 for the points of the cluster and 0.0 for the others.</span>
-
-<span class="sd">The formulas live in their own :class:`~pysatl_mpest.core._dispatch.FamilyDispatch` registry keyed by the pair</span>
-<span class="sd">``(family name, parametrization name)``. The key is built from the family by</span>
-<span class="sd">:func:`~pysatl_mpest.core._dispatch.family_dispatch_key`, because a component does not exist yet when the initial</span>
-<span class="sd">mixture is being built, and the registry has no default implementation. The formulas are registered by calling the</span>
-<span class="sd">function returned by ``register`` instead of using it as a decorator, because ``mutmut`` does not mutate decorated</span>
-<span class="sd">functions.</span>
-<span class="sd">"""</span>
+<span></span><span class="sd">"""Method-of-moments estimation of a component from a cluster."""</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s2">"Danil Totmyanin"</span>
 <span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"Copyright (c) 2026 PySATL project"</span>
@@ -785,20 +773,7 @@ window.addEventListener("load", load);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_normal_mean_std</span><span class="p">(</span><span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">fixed</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">"""Weighted mean and standard deviation; the deviation is taken around the fixed ``mu`` when it is fixed.</span>
-
-<span class="sd">    .. math::</span>
-
-<span class="sd">        \bar{x} = \frac{\sum_i h_i x_i}{\sum_i h_i}, \qquad</span>
-<span class="sd">        \sigma = \sqrt{\frac{\sum_i h_i (x_i - m)^2}{\sum_i h_i}},</span>
-
-<span class="sd">    where :math:`m` is the fixed ``mu`` when it is fixed and :math:`\bar{x}` otherwise, and</span>
-<span class="sd">    :math:`\mu = \bar{x}` when ``mu`` is free.</span>
-
-<span class="sd">    The variance estimate uses the divisor :math:`n`; compared with the unbiased sample variance it is smaller by</span>
-<span class="sd">    the factor :math:`(n - 1) / n`, which is immaterial for a starting approximation. A degenerate cluster gives</span>
-<span class="sd">    ``sigma = 0.0``; this is the correct answer of the formula, not its error. The cluster is not empty.</span>
-<span class="sd">    """</span>
+<span class="w">    </span><span class="sd">"""Return the weighted mean and the standard deviation, around the fixed ``mu`` when it is fixed."""</span>
 
     <span class="n">free</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">if</span> <span class="s2">"mu"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">fixed</span><span class="p">:</span>
@@ -810,18 +785,7 @@ window.addEventListener("load", load);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_exponential_rate</span><span class="p">(</span><span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">fixed</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">"""Inverse weighted mean of the points of the cluster.</span>
-
-<span class="sd">    .. math::</span>
-
-<span class="sd">        \bar{x} = \frac{\sum_i h_i x_i}{\sum_i h_i}, \qquad</span>
-<span class="sd">        \lambda = \frac{1}{\bar{x}}.</span>
-
-<span class="sd">    ``fixed`` is unused: the single parameter of the family cannot be fixed. The result is not checked: points</span>
-<span class="sd">    outside the support are excluded by :func:`~pysatl_mpest.initializers.cluster._table._pair.evaluate_pair`</span>
-<span class="sd">    before the call, and a zero mean (all points at zero) still gives ``inf``; the checks of</span>
-<span class="sd">    :func:`~pysatl_mpest.initializers.cluster._table._pair.evaluate_pair` reject such values.</span>
-<span class="sd">    """</span>
+<span class="w">    </span><span class="sd">"""Return the inverse of the weighted mean."""</span>
 
     <span class="k">return</span> <span class="p">{</span><span class="s2">"lambda_"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">h</span><span class="p">))}</span>
 
@@ -829,24 +793,7 @@ window.addEventListener("load", load);
 <span class="k">def</span><span class="w"> </span><span class="nf">_continuous_uniform_standard</span><span class="p">(</span>
     <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">fixed</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">"""Interval from the weighted mean and standard deviation of the points of the cluster.</span>
-
-<span class="sd">    .. math::</span>
-
-<span class="sd">        \bar{x} = \frac{\sum_i h_i x_i}{\sum_i h_i}, \qquad</span>
-<span class="sd">        s = \sqrt{\frac{\sum_i h_i (x_i - \bar{x})^2}{\sum_i h_i}}, \qquad</span>
-<span class="sd">        a = \bar{x} - \sqrt{3} s, \qquad</span>
-<span class="sd">        b = \bar{x} + \sqrt{3} s.</span>
-
-<span class="sd">    When ``lower_bound`` is fixed to :math:`a`, the estimate is :math:`b = 2\bar{x} - a`; when ``upper_bound`` is</span>
-<span class="sd">    fixed to :math:`b`, the estimate is :math:`a = 2\bar{x} - b`.</span>
-
-<span class="sd">    The variance estimate uses the divisor :math:`n`, so :math:`s^2` is smaller than the unbiased sample variance by</span>
-<span class="sd">    the factor :math:`(n - 1) / n`; this is immaterial for a starting approximation. The interval may not cover all</span>
-<span class="sd">    points of the cluster, and then the pair has :math:`\ell = -\infty`. Impossible values, for example an empty</span>
-<span class="sd">    interval from a fixed bound on the other side of the mean, are returned as they are; the constraint check of</span>
-<span class="sd">    :func:`~pysatl_mpest.initializers.cluster._table._pair.evaluate_pair` rejects them. The cluster is not empty.</span>
-<span class="sd">    """</span>
+<span class="w">    </span><span class="sd">"""Return the interval centered at the weighted mean, with the half-width from the weighted deviation."""</span>
 
     <span class="n">mean</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">h</span><span class="p">))</span>
     <span class="n">half_width</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">3.0</span><span class="p">))</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">((</span><span class="n">X</span> <span class="o">-</span> <span class="n">mean</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">h</span><span class="p">)))</span>
@@ -860,6 +807,7 @@ window.addEventListener("load", load);
     <span class="k">return</span> <span class="n">free</span>
 
 
+<span class="c1"># Called instead of used as a decorator: mutmut does not mutate decorated functions.</span>
 <span class="n">_formulas</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">NORMAL</span><span class="p">,</span> <span class="s2">"meanStd"</span><span class="p">)(</span><span class="n">_normal_mean_std</span><span class="p">)</span>
 <span class="n">_formulas</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">EXPONENTIAL</span><span class="p">,</span> <span class="s2">"rate"</span><span class="p">)(</span><span class="n">_exponential_rate</span><span class="p">)</span>
 <span class="n">_formulas</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">CONTINUOUS_UNIFORM</span><span class="p">,</span> <span class="s2">"standard"</span><span class="p">)(</span><span class="n">_continuous_uniform_standard</span><span class="p">)</span>
@@ -868,19 +816,12 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MomentsComponentEstimator">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.MomentsComponentEstimator.html#pysatl_mpest.initializers.MomentsComponentEstimator">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MomentsComponentEstimator</span><span class="p">(</span><span class="n">ComponentEstimator</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">"""Estimates the free parameters of a component by the method of moments, without optimization.</span>
+<span class="w">    </span><span class="sd">"""Estimate the free parameters of a component by the method of moments.</span>
 
-<span class="sd">    The moments are weighted by a column of the partition matrix: 1.0 for the points of the cluster and 0.0 for</span>
-<span class="sd">    the others. The estimator supports ``Normal`` in the ``meanStd`` parametrization, ``Exponential`` in</span>
-<span class="sd">    the ``rate`` parametrization and ``ContinuousUniform`` in the ``standard`` parametrization. Parameters fixed through</span>
-<span class="sd">    ``family.view(...)`` are taken into account and are not returned. The data are not checked: degenerate</span>
-<span class="sd">    values are rejected by the calling code.</span>
-
-<span class="sd">    For ``Normal`` and ``Exponential`` the result coincides with :class:`~.MLEComponentEstimator`. For</span>
-<span class="sd">    ``ContinuousUniform`` the interval is centered at the mean of the cluster and its half-width is</span>
-<span class="sd">    :math:`\sqrt{3}` times its standard deviation, instead of the minimum and maximum used by</span>
-<span class="sd">    :class:`~.MLEComponentEstimator`: the method of moments is less sensitive to outliers, but the interval may</span>
-<span class="sd">    not cover the whole cluster.</span>
+<span class="sd">    The estimator supports ``Normal`` in the ``meanStd`` parametrization, ``Exponential`` in the ``rate``</span>
+<span class="sd">    parametrization and ``ContinuousUniform`` in the ``standard`` parametrization. For ``Normal`` and ``Exponential``</span>
+<span class="sd">    the result coincides with :class:`~.MLEComponentEstimator`. For ``ContinuousUniform`` the interval may not cover</span>
+<span class="sd">    the whole cluster, and then the pair does not cover it.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -902,14 +843,13 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MomentsComponentEstimator.supports">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.MomentsComponentEstimator.supports.html#pysatl_mpest.initializers.MomentsComponentEstimator.supports">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">supports</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">family</span><span class="p">:</span> <span class="n">ParametricFamily</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Whether a method-of-moments formula is registered for the family and its parametrization.</span>
+<span class="w">        </span><span class="sd">"""Return whether a method-of-moments formula is registered for the family and its parametrization.</span>
 
 <span class="sd">        Parameters fixed via ``family.view(...)`` do not affect the answer.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        family : ParametricFamily</span>
-<span class="sd">            The family to check.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -923,7 +863,10 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MomentsComponentEstimator.estimate">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.MomentsComponentEstimator.estimate.html#pysatl_mpest.initializers.MomentsComponentEstimator.estimate">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">estimate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">family</span><span class="p">:</span> <span class="n">ParametricFamily</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Estimate the free parameters of a component of the family by its method-of-moments formula.</span>
+<span class="w">        </span><span class="sd">"""Return the free parameters of a component of the family by its method-of-moments formula.</span>
+
+<span class="sd">        The estimator does not raise :class:`~.ComponentEstimationError` and does not check the data: the calling</span>
+<span class="sd">        code checks the cluster and the result.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -931,9 +874,8 @@ window.addEventListener("load", load);
 <span class="sd">            The whole sample.</span>
 <span class="sd">        h : UnivariateFloatArray</span>
 <span class="sd">            Column of the partition matrix as ``float64``: 1.0 for the points of the cluster and 0.0 for</span>
-<span class="sd">            the others; the points of the cluster are ``X[h &gt; 0]``.</span>
+<span class="sd">            the others.</span>
 <span class="sd">        family : ParametricFamily</span>
-<span class="sd">            The family of the component.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -944,12 +886,6 @@ window.addEventListener("load", load);
 <span class="sd">        ------</span>
 <span class="sd">        NotImplementedError</span>
 <span class="sd">            If no formula is registered for the family and parametrization.</span>
-
-<span class="sd">        Notes</span>
-<span class="sd">        -----</span>
-<span class="sd">        The estimator does not raise :class:`~.ComponentEstimationError`: its formulas need no more data than</span>
-<span class="sd">        the common lower bound, as many distinct values in the cluster as free parameters, which the calling</span>
-<span class="sd">        code checks.</span>
 <span class="sd">        """</span>
 
         <span class="k">return</span> <span class="n">_formulas</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span><span class="n">family</span><span class="p">)(</span><span class="n">X</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">_components</span><span class="o">.</span><span class="n">family_fixed_parameters</span><span class="p">(</span><span class="n">family</span><span class="p">))</span></div>

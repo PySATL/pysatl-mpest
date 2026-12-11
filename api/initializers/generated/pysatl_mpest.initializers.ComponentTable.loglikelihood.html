@@ -352,17 +352,19 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.ComponentTable.loglikelihood">
 <span class="sig-prename descclassname"><span class="pre">ComponentTable.</span></span><span class="sig-name descname"><span class="pre">loglikelihood</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">j</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/table.html#ComponentTable.loglikelihood"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.ComponentTable.loglikelihood" title="Ссылка на это определение">#</a></dt>
-<dd><p>Log-likelihood of cluster <code class="docutils literal notranslate"><span class="pre">c</span></code> under the component of family <code class="docutils literal notranslate"><span class="pre">j</span></code> estimated on that cluster.</p>
-<p>It is a finite number or <code class="docutils literal notranslate"><span class="pre">-inf</span></code>; <code class="docutils literal notranslate"><span class="pre">NaN</span></code> and <code class="docutils literal notranslate"><span class="pre">+inf</span></code> never occur.</p>
+<dd><p>Return the log-likelihood of cluster <code class="docutils literal notranslate"><span class="pre">c</span></code> under the component of family <code class="docutils literal notranslate"><span class="pre">j</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>j</strong> (<em>int</em>)</p></li>
-<li><p><strong>c</strong> (<em>int</em>)</p></li>
+<li><p><strong>j</strong> (<em>int</em>) – Index of the family.</p></li>
+<li><p><strong>c</strong> (<em>int</em>) – Index of the cluster.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Тип результата<span class="colon">:</span></dt>
-<dd class="field-even"><p>float</p>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Finite value, or <code class="docutils literal notranslate"><span class="pre">-inf</span></code> for a pair that does not cover the cluster or is not estimated.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
 </dd>
 </dl>
 </dd></dl>

@@ -430,12 +430,9 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.Matcher">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Matcher</span></span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/matchers/base.html#Matcher"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.Matcher" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
-<p>Decides which cluster is assigned to which distribution family.</p>
-<p>The result is a permutation of <code class="docutils literal notranslate"><span class="pre">0…k-1</span></code>: family <code class="docutils literal notranslate"><span class="pre">j</span></code> receives cluster <code class="docutils literal notranslate"><span class="pre">assignment[j]</span></code>.</p>
-<p>To write a matcher, implement <code class="docutils literal notranslate"><span class="pre">_match</span></code> and use only the component table: take the values and
-the reasons of impossible pairs from it instead of estimating anything again. The public
-<a class="reference internal" href="pysatl_mpest.initializers.Matcher.match.html#pysatl_mpest.initializers.Matcher.match" title="pysatl_mpest.initializers.Matcher.match"><code class="xref py py-meth docutils literal notranslate"><span class="pre">match()</span></code></a> orders identical families after the matching step. Override the hook <code class="docutils literal notranslate"><span class="pre">_order</span></code>
-only when this order is defined by someone else.</p>
+<p>Decide which cluster is assigned to which distribution family.</p>
+<p>Subclasses implement <code class="docutils literal notranslate"><span class="pre">_match</span></code> and take all values from the component table. Override the hook <code class="docutils literal notranslate"><span class="pre">_order</span></code>
+only to define the order of identical families in another way.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>

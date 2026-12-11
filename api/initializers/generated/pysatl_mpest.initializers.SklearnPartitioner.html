@@ -430,15 +430,13 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.SklearnPartitioner">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SklearnPartitioner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clusterer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/partitioners/sklearn_partitioner.html#SklearnPartitioner"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.SklearnPartitioner" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.initializers.Partitioner.html#pysatl_mpest.initializers.Partitioner" title="pysatl_mpest.initializers.cluster.partitioners.base.Partitioner"><code class="xref py py-class docutils literal notranslate"><span class="pre">Partitioner</span></code></a></p>
-<p>Partitions a sample by a scikit-learn clusterer with an <code class="docutils literal notranslate"><span class="pre">n_clusters</span></code> parameter.</p>
-<p>Every partition is computed by an unfitted copy of the clusterer. The copy receives <code class="docutils literal notranslate"><span class="pre">n_clusters=k</span></code> and,
-if the clusterer has a <code class="docutils literal notranslate"><span class="pre">random_state</span></code> parameter, an integer seed drawn from the generator of the call.
-The object passed by the user is neither changed nor fitted. scikit-learn is an optional dependency and is
-required to create this partitioner (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pysatl-mpest[sklearn]</span></code>).</p>
+<p>Partition a sample by a scikit-learn clusterer that takes the number of clusters as <code class="docutils literal notranslate"><span class="pre">n_clusters</span></code>.</p>
+<p>The clusterer passed by the user is neither changed nor fitted. scikit-learn is an optional dependency
+(<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pysatl-mpest[sklearn]</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>clusterer</strong> (<em>ClusterMixin</em>) – Clusterer inheriting <code class="docutils literal notranslate"><span class="pre">ClusterMixin</span></code> and taking the number of clusters as its <code class="docutils literal notranslate"><span class="pre">n_clusters</span></code> parameter.
-Its values of <code class="docutils literal notranslate"><span class="pre">n_clusters</span></code> and <code class="docutils literal notranslate"><span class="pre">random_state</span></code> are replaced for every partition.</p>
+<dd class="field-odd"><p><strong>clusterer</strong> (<em>ClusterMixin</em>) – Clusterer with an <code class="docutils literal notranslate"><span class="pre">n_clusters</span></code> parameter. Its values of <code class="docutils literal notranslate"><span class="pre">n_clusters</span></code> and <code class="docutils literal notranslate"><span class="pre">random_state</span></code> are replaced
+for every partition.</p>
 </dd>
 <dt class="field-even">Переменные<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>clusterer</strong> (<em>ClusterMixin</em>) – The clusterer passed by the user, unchanged.</p>
@@ -452,13 +450,10 @@ Its values of <code class="docutils literal notranslate"><span class="pre">n_clu
 </ul>
 </dd>
 <dt class="field-even">Предупрждения<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>UserWarning</strong> – The value of <code class="docutils literal notranslate"><span class="pre">n_clusters</span></code> or <code class="docutils literal notranslate"><span class="pre">random_state</span></code> differs from the default of the clusterer constructor.
-The value is ignored because the partitioner sets its own value for every partition.</p>
+<dd class="field-even"><p><strong>UserWarning</strong> – The value of <code class="docutils literal notranslate"><span class="pre">n_clusters</span></code> or <code class="docutils literal notranslate"><span class="pre">random_state</span></code> differs from the default of the clusterer constructor
+and is ignored.</p>
 </dd>
 </dl>
-<p class="rubric">Заметки</p>
-<p>Clusterers that choose the number of clusters themselves, such as <code class="docutils literal notranslate"><span class="pre">DBSCAN</span></code>, are not supported. A
-deterministic clusterer, such as <code class="docutils literal notranslate"><span class="pre">AgglomerativeClustering</span></code>, gives the same partition for any generator.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>

@@ -47,8 +47,6 @@
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/translations.js?v=cd1d70c9"></script>
-    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/initializers/generated/pysatl_mpest.initializers.MomentsComponentEstimator';</script>
     <script src="../../../_static/navigation-early.js?v=3315ea9b"></script>
     <script defer="defer" src="../../../_static/navigation.js?v=60fd207b"></script>
@@ -432,25 +430,19 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.MomentsComponentEstimator">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MomentsComponentEstimator</span></span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/component_estimators/moments_component_estimator.html#MomentsComponentEstimator"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.MomentsComponentEstimator" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.initializers.ComponentEstimator.html#pysatl_mpest.initializers.ComponentEstimator" title="pysatl_mpest.initializers.cluster.component_estimators.base.ComponentEstimator"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentEstimator</span></code></a></p>
-<p>Estimates the free parameters of a component by the method of moments, without optimization.</p>
-<p>The moments are weighted by a column of the partition matrix: 1.0 for the points of the cluster and 0.0 for
-the others. The estimator supports <code class="docutils literal notranslate"><span class="pre">Normal</span></code> in the <code class="docutils literal notranslate"><span class="pre">meanStd</span></code> parametrization, <code class="docutils literal notranslate"><span class="pre">Exponential</span></code> in
-the <code class="docutils literal notranslate"><span class="pre">rate</span></code> parametrization and <code class="docutils literal notranslate"><span class="pre">ContinuousUniform</span></code> in the <code class="docutils literal notranslate"><span class="pre">standard</span></code> parametrization. Parameters fixed through
-<code class="docutils literal notranslate"><span class="pre">family.view(...)</span></code> are taken into account and are not returned. The data are not checked: degenerate
-values are rejected by the calling code.</p>
-<p>For <code class="docutils literal notranslate"><span class="pre">Normal</span></code> and <code class="docutils literal notranslate"><span class="pre">Exponential</span></code> the result coincides with <a class="reference internal" href="pysatl_mpest.initializers.MLEComponentEstimator.html#pysatl_mpest.initializers.MLEComponentEstimator" title="pysatl_mpest.initializers.MLEComponentEstimator"><code class="xref py py-class docutils literal notranslate"><span class="pre">MLEComponentEstimator</span></code></a>. For
-<code class="docutils literal notranslate"><span class="pre">ContinuousUniform</span></code> the interval is centered at the mean of the cluster and its half-width is
-<span class="math notranslate nohighlight">\(\sqrt{3}\)</span> times its standard deviation, instead of the minimum and maximum used by
-<a class="reference internal" href="pysatl_mpest.initializers.MLEComponentEstimator.html#pysatl_mpest.initializers.MLEComponentEstimator" title="pysatl_mpest.initializers.MLEComponentEstimator"><code class="xref py py-class docutils literal notranslate"><span class="pre">MLEComponentEstimator</span></code></a>: the method of moments is less sensitive to outliers, but the interval may
-not cover the whole cluster.</p>
+<p>Estimate the free parameters of a component by the method of moments.</p>
+<p>The estimator supports <code class="docutils literal notranslate"><span class="pre">Normal</span></code> in the <code class="docutils literal notranslate"><span class="pre">meanStd</span></code> parametrization, <code class="docutils literal notranslate"><span class="pre">Exponential</span></code> in the <code class="docutils literal notranslate"><span class="pre">rate</span></code>
+parametrization and <code class="docutils literal notranslate"><span class="pre">ContinuousUniform</span></code> in the <code class="docutils literal notranslate"><span class="pre">standard</span></code> parametrization. For <code class="docutils literal notranslate"><span class="pre">Normal</span></code> and <code class="docutils literal notranslate"><span class="pre">Exponential</span></code>
+the result coincides with <a class="reference internal" href="pysatl_mpest.initializers.MLEComponentEstimator.html#pysatl_mpest.initializers.MLEComponentEstimator" title="pysatl_mpest.initializers.MLEComponentEstimator"><code class="xref py py-class docutils literal notranslate"><span class="pre">MLEComponentEstimator</span></code></a>. For <code class="docutils literal notranslate"><span class="pre">ContinuousUniform</span></code> the interval may not cover
+the whole cluster, and then the pair does not cover it.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.initializers.MomentsComponentEstimator.supports.html#pysatl_mpest.initializers.MomentsComponentEstimator.supports" title="pysatl_mpest.initializers.MomentsComponentEstimator.supports"><code class="xref py py-obj docutils literal notranslate"><span class="pre">supports</span></code></a>(family)</p></td>
-<td><p>Whether a method-of-moments formula is registered for the family and its parametrization.</p></td>
+<td><p>Return whether a method-of-moments formula is registered for the family and its parametrization.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.initializers.MomentsComponentEstimator.estimate.html#pysatl_mpest.initializers.MomentsComponentEstimator.estimate" title="pysatl_mpest.initializers.MomentsComponentEstimator.estimate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate</span></code></a>(X, h, family)</p></td>
-<td><p>Estimate the free parameters of a component of the family by its method-of-moments formula.</p></td>
+<td><p>Return the free parameters of a component of the family by its method-of-moments formula.</p></td>
 </tr>
 </tbody>
 </table>

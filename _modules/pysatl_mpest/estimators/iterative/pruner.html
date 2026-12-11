@@ -778,11 +778,9 @@ window.addEventListener("load", load);
 <a class="viewcode-back" href="../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.Pruner.prune.html#pysatl_mpest.estimators.iterative.Pruner.prune">[документация]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">prune</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">PipelineState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PipelineState</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""Identify and remove components from the mixture in pipeline state.</span>
+<span class="w">        </span><span class="sd">"""Remove components from the mixture in the pipeline state.</span>
 
-<span class="sd">        Implementations return the state to continue with and may build a new one instead of</span>
-<span class="sd">        modifying the given state. Removed indices refer to the mixture given to this call; the pipeline</span>
-<span class="sd">        drops the matching columns of ``state.H`` itself.</span>
+<span class="sd">        The removed indices refer to the mixture of the given state.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>

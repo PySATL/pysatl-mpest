@@ -775,13 +775,8 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">Initializer</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Builds a starting :class:`~pysatl_mpest.core.MixtureModel` from a sample and component families.</span>
 
-<span class="sd">    The initializer receives one family per component and returns the mixture from which EM starts. The common</span>
-<span class="sd">    template method :meth:`initialize` gives every implementation, including a user-provided one, the same</span>
-<span class="sd">    guarantees: the input is checked, ``random_state`` is handled in one way, and the returned mixture is checked</span>
-<span class="sd">    to be usable as the starting point of EM.</span>
-
-<span class="sd">    To write an initializer, inherit this class and implement ``_initialize``; do not override</span>
-<span class="sd">    :meth:`initialize`.</span>
+<span class="sd">    Subclasses implement ``_initialize``. The template method :meth:`initialize` is final: it checks the input and the</span>
+<span class="sd">    result, so every initializer, including a user-provided one, gives the same guarantees.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -802,21 +797,18 @@ window.addEventListener("load", load);
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MixtureModel</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Build a starting mixture from the sample.</span>
 
-<span class="sd">        The method checks the input, creates the random generator, calls ``_initialize``, checks its result</span>
-<span class="sd">        and returns that mixture unchanged. The method must not be overridden; type checkers flag an override.</span>
-
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        X : ArrayLike</span>
-<span class="sd">            The sample; a read-only one-dimensional ``float64`` copy of it is passed to the initializer step and</span>
-<span class="sd">            used to check the result, so the caller's array is never modified.</span>
+<span class="sd">            The sample. The caller's array is not modified: the initializer step gets a read-only one-dimensional</span>
+<span class="sd">            ``float64`` copy.</span>
 <span class="sd">        families : Sequence[ParametricFamily]</span>
-<span class="sd">            One family per component of the mixture. A parametrization is chosen and parameters are fixed through</span>
+<span class="sd">            One family per component of the mixture. The parametrization and the fixed parameters are chosen with</span>
 <span class="sd">            ``family.view(...)``.</span>
 <span class="sd">        random_state : int | numpy.random.Generator | None, optional</span>
-<span class="sd">            Source of randomness. An integer seed makes the same arguments produce the same mixture independently</span>
-<span class="sd">            of previous calls. A generator is used in place and advances, so two calls with the same generator</span>
-<span class="sd">            produce different mixtures. ``None`` uses fresh entropy.</span>
+<span class="sd">            Source of randomness. An integer seed gives the same mixture for the same arguments, independently of</span>
+<span class="sd">            previous calls. A generator is used in place and advances, so two calls with it give different mixtures.</span>
+<span class="sd">            ``None`` uses fresh entropy.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -826,21 +818,17 @@ window.addEventListener("load", load);
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If the input is invalid, or if the initializer step returned a number of components different from</span>
-<span class="sd">            the number of families or components not ordered as ``families``. The latter means an error in the</span>
-<span class="sd">            initializer implementation.</span>
+<span class="sd">            If the input is invalid, or if the initializer step returns a mixture whose components do not match</span>
+<span class="sd">            ``families`` one to one in order. The latter is an error of the initializer implementation.</span>
 <span class="sd">        TypeError</span>
-<span class="sd">            If an element of ``families`` is not a parametric family.</span>
+<span class="sd">            If an element of ``families`` is not a ``ParametricFamily``.</span>
 <span class="sd">        InitializationError</span>
-<span class="sd">            If the log-likelihood of the starting mixture on the sample is not finite. The message is</span>
-<span class="sd">            ``"The log-likelihood of the starting mixture on the sample is {value}."``, followed by</span>
-<span class="sd">            ``" {m} of {n} sample points are not covered by any component, for example {examples}."`` if some</span>
-<span class="sd">            points have the log-density ``-inf``, and by</span>
-<span class="sd">            ``" The density of the mixture is undefined at {m} of {n} sample points, for example {examples}."``</span>
-<span class="sd">            if some points have the log-density ``NaN`` or ``+inf``. ``examples`` are the values of at most the</span>
-<span class="sd">            first three such points, separated by ``", "``. NumPy warnings while the log-likelihood is computed</span>
-<span class="sd">            are suppressed: the error explains the failure. Exceptions raised by ``_initialize``, such as an</span>
-<span class="sd">            :class:`~pysatl_mpest.initializers.InitializationError` of an unlucky run, pass through unchanged.</span>
+<span class="sd">            If the log-likelihood of the starting mixture on the sample is not finite. The message is ``"The</span>
+<span class="sd">            log-likelihood of the starting mixture on the sample is {value}."``, followed by ``" {m} of {n} sample</span>
+<span class="sd">            points are not covered by any component, for example {examples}."`` if some points have the log-density</span>
+<span class="sd">            ``-inf``, and by ``" The density of the mixture is undefined at {m} of {n} sample points, for example</span>
+<span class="sd">            {examples}."`` if some points have the log-density ``NaN`` or ``+inf``. ``examples`` are the values of at</span>
+<span class="sd">            most the first three such points. Exceptions raised by the initializer step pass through unchanged.</span>
 <span class="sd">        """</span>
 
         <span class="n">sample</span> <span class="o">=</span> <span class="n">_validate_input</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">families</span><span class="p">)</span>
@@ -856,29 +844,9 @@ window.addEventListener("load", load);
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MixtureModel</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Build the starting mixture from the checked input.</span>
 
-<span class="sd">        The sample is a read-only one-dimensional ``float64`` array of finite values with at least as many points</span>
-<span class="sd">        as there are families; the result is checked on the same array, so copy it to change it. ``families`` is</span>
-<span class="sd">        the same object that was passed to :meth:`initialize`, and ``rng`` is a ready random generator. All</span>
-<span class="sd">        randomness of the implementation must come from ``rng``.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        X : UnivariateFloatArray</span>
-<span class="sd">            The checked sample.</span>
-<span class="sd">        families : Sequence[ParametricFamily]</span>
-<span class="sd">            One family per component of the mixture.</span>
-<span class="sd">        rng : numpy.random.Generator</span>
-<span class="sd">            The only source of randomness of the implementation.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        MixtureModel</span>
-<span class="sd">            A mixture with exactly ``len(families)`` components, component ``j`` belonging to ``families[j]``.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        InitializationError</span>
-<span class="sd">            If this run of the initializer fails and another run may succeed.</span>
+<span class="sd">        The sample is a read-only one-dimensional ``float64`` array of finite values, with at least ``len(families)``</span>
+<span class="sd">        points. The result is checked on the same array, so copy the sample before changing it. All randomness must come</span>
+<span class="sd">        from ``rng``. Raise :class:`~.InitializationError` if this run fails and another run may succeed.</span>
 <span class="sd">        """</span></div>
 
 
@@ -909,11 +877,7 @@ window.addEventListener("load", load);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_validate_result</span><span class="p">(</span><span class="n">mixture</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">families</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ParametricFamily</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Check the number and the families of the components and the finiteness of the log-likelihood.</span>
-
-<span class="sd">    The sample coverage is used only to explain a non-finite log-likelihood in the message. NumPy warnings of</span>
-<span class="sd">    both computations are suppressed: the error reports the failure.</span>
-<span class="sd">    """</span>
+<span class="w">    </span><span class="sd">"""Check the number and the families of the components and the finiteness of the log-likelihood."""</span>
 
     <span class="n">k</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">families</span><span class="p">)</span>
     <span class="n">m</span> <span class="o">=</span> <span class="n">mixture</span><span class="o">.</span><span class="n">n_components</span>
@@ -929,6 +893,7 @@ window.addEventListener("load", load);
                 <span class="sa">f</span><span class="s2">"expected </span><span class="si">{</span><span class="n">_format_family_key</span><span class="p">(</span><span class="n">expected</span><span class="p">)</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">_format_family_key</span><span class="p">(</span><span class="n">received</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
 
+    <span class="c1"># Warnings of both computations are suppressed: the InitializationError below reports the failure.</span>
     <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="nb">all</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
         <span class="n">loglikelihood</span> <span class="o">=</span> <span class="n">mixture</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">loglikelihood</span><span class="p">):</span>

@@ -353,15 +353,15 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.HungarianMatcher.match">
 <span class="sig-prename descclassname"><span class="pre">HungarianMatcher.</span></span><span class="sig-name descname"><span class="pre">match</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pysatl_mpest.initializers.HungarianMatcher.match" title="Ссылка на это определение">#</a></dt>
 <dd><p>Match clusters to families and order identical families.</p>
-<p>The template method calls <code class="docutils literal notranslate"><span class="pre">_match</span></code>, checks that it returned a permutation, and then calls the hook
-<code class="docutils literal notranslate"><span class="pre">_order</span></code> with the result as an integer array. It must not be overridden; type checkers flag an override.</p>
+<p>Calls <code class="docutils literal notranslate"><span class="pre">_match</span></code>, checks that it returned a permutation and passes the result to <code class="docutils literal notranslate"><span class="pre">_order</span></code>.
+Do not override this method.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>table</strong> (<a class="reference internal" href="pysatl_mpest.initializers.ComponentTable.html#pysatl_mpest.initializers.ComponentTable" title="pysatl_mpest.initializers.ComponentTable"><em>ComponentTable</em></a>) – Everything the matcher may ask about the pairs of families and clusters.</p>
+<dd class="field-odd"><p><strong>table</strong> (<a class="reference internal" href="pysatl_mpest.initializers.ComponentTable.html#pysatl_mpest.initializers.ComponentTable" title="pysatl_mpest.initializers.ComponentTable"><em>ComponentTable</em></a>)</p>
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>
 <dd class="field-even"><p>Permutation where <code class="docutils literal notranslate"><span class="pre">assignment[j]</span></code> is the cluster of family <code class="docutils literal notranslate"><span class="pre">j</span></code>; identical families are
-ordered by the hook.</p>
+ordered by <code class="docutils literal notranslate"><span class="pre">_order</span></code>.</p>
 </dd>
 <dt class="field-odd">Тип результата<span class="colon">:</span></dt>
 <dd class="field-odd"><p>UnivariateIntArray</p>

@@ -767,16 +767,13 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="ExpectationStep">
 <a class="viewcode-back" href="../../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.ExpectationStep.html#pysatl_mpest.estimators.iterative.ExpectationStep">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ExpectationStep</span><span class="p">(</span><span class="n">PipelineStep</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Expectation step computing component responsibility matrix H.</span>
-
-<span class="sd">    Supports soft (probabilistic) or hard (winner-takes-all) assignment.</span>
-<span class="sd">    Points outside the support of all components receive zero responsibilities.</span>
+<span class="w">    </span><span class="sd">"""Expectation step computing the responsibility matrix ``H``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    is_soft : bool, optional</span>
-<span class="sd">        If True (default), computes posterior probabilities.</span>
-<span class="sd">        If False, assigns 1.0 to the most likely component and 0.0 otherwise.</span>
+<span class="sd">        If True (default), ``H`` holds posterior probabilities. If False, each row of ``H`` is the indicator</span>
+<span class="sd">        of the most likely component.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -808,10 +805,9 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="ExpectationStep.run">
 <a class="viewcode-back" href="../../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.ExpectationStep.run.html#pysatl_mpest.estimators.iterative.ExpectationStep.run">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">PipelineState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PipelineState</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Compute responsibility matrix H and store it in pipeline state.</span>
+<span class="w">        </span><span class="sd">"""Compute the responsibility matrix ``H`` and store it in the pipeline state.</span>
 
-<span class="sd">        The state is modified in place. Rows of points outside the support of every component are zeros,</span>
-<span class="sd">        so they do not sum to 1.</span>
+<span class="sd">        The rows of the points outside the support of every component are zeros.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -821,7 +817,7 @@ window.addEventListener("load", load);
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        PipelineState</span>
-<span class="sd">            Updated state with computed responsibility matrix H.</span>
+<span class="sd">            The same state, with ``H`` set.</span>
 <span class="sd">        """</span>
 
         <span class="n">X</span><span class="p">,</span> <span class="n">mixture</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">curr_mixture</span>
@@ -854,7 +850,7 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="ExpectationStep.clear_after_prune">
 <a class="viewcode-back" href="../../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.ExpectationStep.clear_after_prune.html#pysatl_mpest.estimators.iterative.ExpectationStep.clear_after_prune">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">clear_after_prune</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">removed_components_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">pass</span></div>
+<span class="w">        </span><span class="sd">"""Do nothing: the step keeps no state per component."""</span></div>
 
 
 <div class="viewcode-block" id="ExpectationStep.reset">

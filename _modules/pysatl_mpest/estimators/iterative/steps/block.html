@@ -768,18 +768,17 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MaximizationStrategy">
 <a class="viewcode-back" href="../../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.MaximizationStrategy.html#pysatl_mpest.estimators.iterative.MaximizationStrategy">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MaximizationStrategy</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Available parameter update strategies for :class:`MaximizationStep`.</span>
+<span class="w">    </span><span class="sd">"""Parameter update strategies of :class:`MaximizationStep`.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
 <span class="sd">    QFUNCTION</span>
-<span class="sd">        Maximize conditional expectation of complete-data log-likelihood (Q-function).</span>
+<span class="sd">        Maximize the Q-function of the component.</span>
 <span class="sd">    OBSERVED_DATA_LIKELIHOOD</span>
-<span class="sd">        Directly maximize observed-data log-likelihood of the mixture.</span>
+<span class="sd">        Maximize the observed-data log-likelihood of the mixture with respect to the component.</span>
 <span class="sd">    MOMENTS</span>
-<span class="sd">        Method of Moments matching theoretical and empirical weighted moments. Implemented only for</span>
-<span class="sd">        the Normal (``meanStd``) and Exponential (``rate``) families; other components raise</span>
-<span class="sd">        ``NotImplementedError``.</span>
+<span class="sd">        Match the theoretical and the weighted empirical moments. Implemented only for the ``Normal``</span>
+<span class="sd">        (``meanStd``) and ``Exponential`` (``rate``) families.</span>
 <span class="sd">    """</span>
 
     <span class="n">QFUNCTION</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>
@@ -792,17 +791,17 @@ window.addEventListener("load", load);
 <a class="viewcode-back" href="../../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.OptimizationBlock.html#pysatl_mpest.estimators.iterative.OptimizationBlock">[документация]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">OptimizationBlock</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Configuration task for optimizing a mixture component in :class:`MaximizationStep`.</span>
+<span class="w">    </span><span class="sd">"""Optimization task of one mixture component in :class:`MaximizationStep`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    component_id : int</span>
 <span class="sd">        Zero-based index of the component to update.</span>
 <span class="sd">    params_to_optimize : set[str] | None</span>
-<span class="sd">        Parameter names to optimize, or None to optimize all free parameters.</span>
-<span class="sd">        Parameters fixed via ``family.view(...)`` cannot be listed here.</span>
+<span class="sd">        Names of the parameters to optimize, or None to optimize all free parameters. Parameters fixed via</span>
+<span class="sd">        ``family.view(...)`` cannot be listed.</span>
 <span class="sd">    maximization_strategy : MaximizationStrategy</span>
-<span class="sd">        Objective strategy to apply.</span>
+<span class="sd">        Strategy to apply.</span>
 <span class="sd">    """</span>
 
     <span class="n">component_id</span><span class="p">:</span> <span class="nb">int</span>
@@ -810,13 +809,15 @@ window.addEventListener("load", load);
     <span class="n">maximization_strategy</span><span class="p">:</span> <span class="n">MaximizationStrategy</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Check that ``component_id`` is non-negative."""</span>
+
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">component_id</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"component_id must be non-negative, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">component_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="OptimizationBlock.params_to_update">
 <a class="viewcode-back" href="../../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.OptimizationBlock.params_to_update.html#pysatl_mpest.estimators.iterative.OptimizationBlock.params_to_update">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">params_to_update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">component</span><span class="p">:</span> <span class="n">ParametricFamilyDistribution</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Return sorted names of free parameters to optimize for the component.</span>
+<span class="w">        </span><span class="sd">"""Return the sorted names of the free parameters to optimize in the component.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>

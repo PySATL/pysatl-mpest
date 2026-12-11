@@ -775,15 +775,13 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">RefiningInitializer</span><span class="p">(</span><span class="n">Initializer</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Refines the start of another initializer with a mixture estimator.</span>
 
-<span class="sd">    The start of ``initializer`` goes to ``estimator.fit(X, start, **fit_kwargs)``. Only the nested initializer gets</span>
-<span class="sd">    the generator.</span>
+<span class="sd">    The start of ``initializer`` goes to :meth:`~.BaseEstimator.fit` as ``fit(X, start, **fit_kwargs)``. Only the nested</span>
+<span class="sd">    initializer gets the generator. A mapping ``fit_kwargs`` is checked against the signature of ``fit`` at creation; a</span>
+<span class="sd">    function of the families of a call is called on every :meth:`initialize`, and a result that is not a mapping, or</span>
+<span class="sd">    does not fit the signature, raises ``TypeError``. The values are not checked.</span>
 
-<span class="sd">    ``fit_kwargs`` is a mapping checked against the signature of ``fit`` at creation, or a function of the families</span>
-<span class="sd">    of the call whose result is checked on every ``initialize``; for example, it can build the ECM parameter groups of</span>
-<span class="sd">    any mixture. The values are not checked.</span>
-
-<span class="sd">    If the estimator returns fewer components than families (a pruner removed one), the run fails with</span>
-<span class="sd">    :class:`~.InitializationError`, so a multistart skips it.</span>
+<span class="sd">    If the estimator returns fewer components than families, the run fails with :class:`~.InitializationError`</span>
+<span class="sd">    ``"The estimator returned {m} of {k} components."``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -792,8 +790,8 @@ window.addEventListener("load", load);
 <span class="sd">    estimator : BaseEstimator</span>
 <span class="sd">        The estimator that refines the start.</span>
 <span class="sd">    fit_kwargs : Mapping[str, Any] | Callable[[Sequence[ParametricFamily]], Mapping[str, Any]] | None, optional</span>
-<span class="sd">        Keyword arguments of every ``fit`` call after the sample and the mixture, or a function that computes them</span>
-<span class="sd">        from the families of each call.</span>
+<span class="sd">        Keyword arguments of every ``fit`` call after the sample and the mixture, or a function that computes them from</span>
+<span class="sd">        the families of each call.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -807,8 +805,8 @@ window.addEventListener("load", load);
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    TypeError</span>
-<span class="sd">        If a role has the wrong type, or ``fit_kwargs`` is not a mapping, a callable or None, or a mapping does not</span>
-<span class="sd">        fit the signature of ``fit`` (the error of the signature is the ``__cause__``).</span>
+<span class="sd">        If a role has the wrong type, or ``fit_kwargs`` is not a mapping, a callable or None, or a mapping does not fit</span>
+<span class="sd">        the signature of ``fit`` (the error of the signature is the ``__cause__``).</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -848,34 +846,7 @@ window.addEventListener("load", load);
     <span class="k">def</span><span class="w"> </span><span class="nf">_initialize</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">families</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ParametricFamily</span><span class="p">],</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MixtureModel</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Build the start with the nested initializer and refine it with the estimator.</span>
-
-<span class="sd">        If ``fit_kwargs`` is a function, it is called with ``tuple(families)`` before the nested initializer builds</span>
-<span class="sd">        the start, and its result is checked against the signature of ``fit``.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        X : UnivariateFloatArray</span>
-<span class="sd">            The checked sample.</span>
-<span class="sd">        families : Sequence[ParametricFamily]</span>
-<span class="sd">            One family per component of the mixture.</span>
-<span class="sd">        rng : numpy.random.Generator</span>
-<span class="sd">            The generator passed to the nested initializer.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        MixtureModel</span>
-<span class="sd">            The fitted mixture, the same object that ``fit`` returned.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        TypeError</span>
-<span class="sd">            If the ``fit_kwargs`` function does not return a mapping, or its result does not fit the signature of</span>
-<span class="sd">            ``fit`` (the error of the signature is the ``__cause__``). Errors of the function pass through unchanged.</span>
-<span class="sd">        InitializationError</span>
-<span class="sd">            ``"The estimator returned {m} of {k} components."`` if the estimator removed a component.</span>
-<span class="sd">            Errors of the nested initializer and the estimator pass through unchanged.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Build the start with the nested initializer and refine it with the estimator."""</span>
 
         <span class="n">kwargs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fit_kwargs</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>

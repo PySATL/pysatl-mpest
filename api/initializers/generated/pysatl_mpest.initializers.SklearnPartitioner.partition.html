@@ -353,13 +353,13 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.SklearnPartitioner.partition">
 <span class="sig-prename descclassname"><span class="pre">SklearnPartitioner.</span></span><span class="sig-name descname"><span class="pre">partition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/partitioners/sklearn_partitioner.html#SklearnPartitioner.partition"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.SklearnPartitioner.partition" title="Ссылка на это определение">#</a></dt>
 <dd><p>Divide the sample into <code class="docutils literal notranslate"><span class="pre">k</span></code> clusters by the scikit-learn clusterer.</p>
-<p>The method raises no errors of its own: errors of the clusterer pass through unchanged, and a cluster
-without points gives an empty column.</p>
+<p>Errors of the clusterer pass through unchanged, and a cluster without points gives an empty column.
+A deterministic clusterer gives the same partition for any generator.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>X</strong> (<em>UnivariateFloatArray</em>) – One-dimensional sample of finite values; it is passed to the clusterer as one feature column.</p></li>
-<li><p><strong>k</strong> (<em>int</em>) – Number of clusters.</p></li>
+<li><p><strong>k</strong> (<em>int</em>)</p></li>
 <li><p><strong>rng</strong> (<em>numpy.random.Generator</em>) – Generator from which an integer seed is drawn for a clusterer with a <code class="docutils literal notranslate"><span class="pre">random_state</span></code> parameter.</p></li>
 </ul>
 </dd>

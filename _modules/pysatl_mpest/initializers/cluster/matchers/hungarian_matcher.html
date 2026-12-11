@@ -768,17 +768,10 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="HungarianMatcher">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.HungarianMatcher.html#pysatl_mpest.initializers.HungarianMatcher">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HungarianMatcher</span><span class="p">(</span><span class="n">Matcher</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Matches clusters to families by the maximum sum of the pair log-likelihoods.</span>
+<span class="w">    </span><span class="sd">"""Match clusters to families by the maximum sum of the pair log-likelihoods.</span>
 
-<span class="sd">    The matcher solves the assignment problem exactly, so it can choose a locally worse pair when this makes</span>
-<span class="sd">    the total log-likelihood larger. A pair with log-likelihood ``-inf`` is impossible: it is never chosen</span>
-<span class="sd">    while an assignment without impossible pairs exists. If every assignment contains an impossible pair, the</span>
-<span class="sd">    error lists the reasons of all impossible pairs.</span>
-
-<span class="sd">    When all families form a single group of identical families, all assignments are equivalent. In this case</span>
-<span class="sd">    the pair log-likelihoods and failure reasons are not requested at all: the identity permutation is returned</span>
-<span class="sd">    and ``match`` orders the clusters by their means. For identical families among different families, the order</span>
-<span class="sd">    inside each group is also canonicalized by ``match`` after the exact assignment is found.</span>
+<span class="sd">    The sum is maximized exactly, so a family may receive a cluster with a lower log-likelihood than another</span>
+<span class="sd">    cluster would give it. A pair with log-likelihood ``-inf`` is chosen only when no assignment avoids it.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -794,7 +787,6 @@ window.addEventListener("load", load);
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        table : ComponentTable</span>
-<span class="sd">            Source of the pair log-likelihoods and the reasons of impossible pairs.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>

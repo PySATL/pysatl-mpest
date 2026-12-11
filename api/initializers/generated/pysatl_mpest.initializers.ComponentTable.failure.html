@@ -352,16 +352,19 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.ComponentTable.failure">
 <span class="sig-prename descclassname"><span class="pre">ComponentTable.</span></span><span class="sig-name descname"><span class="pre">failure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">j</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/table.html#ComponentTable.failure"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.ComponentTable.failure" title="Ссылка на это определение">#</a></dt>
-<dd><p>Why the log-likelihood of the pair is not finite, or <code class="docutils literal notranslate"><span class="pre">None</span></code> exactly when it is finite.</p>
+<dd><p>Return why the log-likelihood of the pair is not finite, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when it is finite.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>j</strong> (<em>int</em>)</p></li>
-<li><p><strong>c</strong> (<em>int</em>)</p></li>
+<li><p><strong>j</strong> (<em>int</em>) – Index of the family.</p></li>
+<li><p><strong>c</strong> (<em>int</em>) – Index of the cluster.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Тип результата<span class="colon">:</span></dt>
-<dd class="field-even"><p>str | None</p>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Reason of the pair, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str or None</p>
 </dd>
 </dl>
 </dd></dl>

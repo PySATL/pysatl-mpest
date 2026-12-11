@@ -352,15 +352,14 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="pysatl_mpest.estimators.iterative.ExpectationStep.run">
 <span class="sig-prename descclassname"><span class="pre">ExpectationStep.</span></span><span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/steps/expectation_step.html#ExpectationStep.run"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.ExpectationStep.run" title="Ссылка на это определение">#</a></dt>
-<dd><p>Compute responsibility matrix H and store it in pipeline state.</p>
-<p>The state is modified in place. Rows of points outside the support of every component are zeros,
-so they do not sum to 1.</p>
+<dd><p>Compute the responsibility matrix <code class="docutils literal notranslate"><span class="pre">H</span></code> and store it in the pipeline state.</p>
+<p>The rows of the points outside the support of every component are zeros.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>state</strong> (<a class="reference internal" href="pysatl_mpest.estimators.iterative.PipelineState.html#pysatl_mpest.estimators.iterative.PipelineState" title="pysatl_mpest.estimators.iterative.PipelineState"><em>PipelineState</em></a>) – Current state containing observations X and mixture model.</p>
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>
-<dd class="field-even"><p>Updated state with computed responsibility matrix H.</p>
+<dd class="field-even"><p>The same state, with <code class="docutils literal notranslate"><span class="pre">H</span></code> set.</p>
 </dd>
 <dt class="field-odd">Тип результата<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.PipelineState.html#pysatl_mpest.estimators.iterative.PipelineState" title="pysatl_mpest.estimators.iterative.PipelineState">PipelineState</a></p>

@@ -352,17 +352,14 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="pysatl_mpest.core.MixtureModel.component_lpdf_matrix">
 <span class="sig-prename descclassname"><span class="pre">MixtureModel.</span></span><span class="sig-name descname"><span class="pre">component_lpdf_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/core/mixture.html#MixtureModel.component_lpdf_matrix"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.core.MixtureModel.component_lpdf_matrix" title="Ссылка на это определение">#</a></dt>
-<dd><p>Log-densities of every component, without the mixture weights.</p>
+<dd><p>Return the log-densities of every component, without the mixture weights.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>X</strong> (<em>ArrayLike</em>) – The input data points.</p>
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>
 <dd class="field-even"><p>An array of shape <code class="docutils literal notranslate"><span class="pre">(*X.shape,</span> <span class="pre">n_components)</span></code> whose last axis indexes
-the components. For a sample of <code class="docutils literal notranslate"><span class="pre">n</span></code> points this is an <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">n_components)</span></code> matrix.
-The log-densities of one component are contiguous in memory (the matrix is a view of a
-<code class="docutils literal notranslate"><span class="pre">(n_components,</span> <span class="pre">*X.shape)</span></code> array), which makes reductions over the component axis,
-such as <code class="docutils literal notranslate"><span class="pre">logsumexp</span></code> in the E-step, several times faster than on a row-major matrix.</p>
+the components. For a sample of <code class="docutils literal notranslate"><span class="pre">n</span></code> points this is an <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">n_components)</span></code> matrix.</p>
 </dd>
 <dt class="field-odd">Тип результата<span class="colon">:</span></dt>
 <dd class="field-odd"><p>FloatArray</p>

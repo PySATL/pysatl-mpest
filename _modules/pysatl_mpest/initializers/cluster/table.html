@@ -750,9 +750,7 @@ window.addEventListener("load", load);
                 <article class="bd-article">
                   
   <h1>Исходный код pysatl_mpest.initializers.cluster.table</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""</span>
-<span class="sd">Contract of the component table: what a matcher may ask about the pairs of families and clusters.</span>
-<span class="sd">"""</span>
+<span></span><span class="sd">"""Contract of the component table: what a matcher may ask about the pairs of families and clusters."""</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s2">"Danil Totmyanin"</span>
 <span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"Copyright (c) 2026 PySATL project"</span>
@@ -766,10 +764,7 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="ComponentTable">
 <a class="viewcode-back" href="../../../../api/initializers/generated/pysatl_mpest.initializers.ComponentTable.html#pysatl_mpest.initializers.ComponentTable">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ComponentTable</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Everything a matcher may ask about the components estimated for pairs of a family and a cluster.</span>
-
-<span class="sd">    Matchers use only this protocol and see neither the sample, nor the partition, nor the component</span>
-<span class="sd">    estimator.</span>
+<span class="w">    </span><span class="sd">"""Read-only view of the components estimated for pairs of a family and a cluster.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -794,34 +789,66 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="ComponentTable.groups">
 <a class="viewcode-back" href="../../../../api/initializers/generated/pysatl_mpest.initializers.ComponentTable.groups.html#pysatl_mpest.initializers.ComponentTable.groups">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">groups</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Groups of identical families as tuples of family indices.</span>
+<span class="w">        </span><span class="sd">"""Return the groups of identical families as tuples of family indices.</span>
 
-<span class="sd">        Two families are identical when their keys ``family_key`` (name, parametrization and fixed</span>
-<span class="sd">        parameters) are equal, so ``normal.view(mu=0.0)`` and ``normal.view(mu=5.0)`` are in different</span>
-<span class="sd">        groups. Groups follow the order of the first occurrence, indices inside a group are ascending,</span>
-<span class="sd">        and every index belongs to exactly one group.</span>
+<span class="sd">        Families are identical when their keys (name, parametrization and fixed parameters) are equal.</span>
+<span class="sd">        Groups follow the order of the first occurrence; indices inside a group are ascending.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        tuple of tuple of int</span>
+<span class="sd">            Groups of family indices; every index belongs to exactly one group.</span>
 <span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="ComponentTable.cluster_means">
 <a class="viewcode-back" href="../../../../api/initializers/generated/pysatl_mpest.initializers.ComponentTable.cluster_means.html#pysatl_mpest.initializers.ComponentTable.cluster_means">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">cluster_means</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnivariateFloatArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Means of the clusters, indexed by the column of the partition."""</span></div>
+<span class="w">        </span><span class="sd">"""Return the means of the clusters, indexed by the column of the partition.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        UnivariateFloatArray</span>
+<span class="sd">            Mean of every cluster.</span>
+<span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="ComponentTable.loglikelihood">
 <a class="viewcode-back" href="../../../../api/initializers/generated/pysatl_mpest.initializers.ComponentTable.loglikelihood.html#pysatl_mpest.initializers.ComponentTable.loglikelihood">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">loglikelihood</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Log-likelihood of cluster ``c`` under the component of family ``j`` estimated on that cluster.</span>
+<span class="w">        </span><span class="sd">"""Return the log-likelihood of cluster ``c`` under the component of family ``j``.</span>
 
-<span class="sd">        It is a finite number or ``-inf``; ``NaN`` and ``+inf`` never occur.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        j : int</span>
+<span class="sd">            Index of the family.</span>
+<span class="sd">        c : int</span>
+<span class="sd">            Index of the cluster.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        float</span>
+<span class="sd">            Finite value, or ``-inf`` for a pair that does not cover the cluster or is not estimated.</span>
 <span class="sd">        """</span></div>
 
 
 <div class="viewcode-block" id="ComponentTable.failure">
 <a class="viewcode-back" href="../../../../api/initializers/generated/pysatl_mpest.initializers.ComponentTable.failure.html#pysatl_mpest.initializers.ComponentTable.failure">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">failure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Why the log-likelihood of the pair is not finite, or ``None`` exactly when it is finite."""</span></div>
+<span class="w">        </span><span class="sd">"""Return why the log-likelihood of the pair is not finite, or ``None`` when it is finite.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        j : int</span>
+<span class="sd">            Index of the family.</span>
+<span class="sd">        c : int</span>
+<span class="sd">            Index of the cluster.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str or None</span>
+<span class="sd">            Reason of the pair, or ``None``.</span>
+<span class="sd">        """</span></div>
 </div>
 
 </pre></div>

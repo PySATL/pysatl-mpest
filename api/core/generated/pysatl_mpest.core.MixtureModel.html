@@ -431,39 +431,27 @@
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MixtureModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">components</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/core/mixture.html#MixtureModel"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.core.MixtureModel" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Represents a finite mixture of continuous probability distributions.</p>
-<p>This class encapsulates a collection of distribution components and their
-corresponding weights.</p>
-<p>Instances of this class can be compared for equality (<code class="docutils literal notranslate"><span class="pre">==</span></code>) and
-inequality (<code class="docutils literal notranslate"><span class="pre">!=</span></code>). Two models are considered equal if they have the
-same set of components and weights, regardless of the order in which
-components were added.</p>
-<p>The model is immutable: its components and weights cannot be changed after
-creation. Every modification returns a new <code class="docutils literal notranslate"><span class="pre">MixtureModel</span></code> via one of the
-<code class="docutils literal notranslate"><span class="pre">with_*</span></code> methods or <a class="reference internal" href="pysatl_mpest.core.MixtureModel.without_component.html#pysatl_mpest.core.MixtureModel.without_component" title="pysatl_mpest.core.MixtureModel.without_component"><code class="xref py py-meth docutils literal notranslate"><span class="pre">without_component()</span></code></a>. Because the contents never
-change in place, instances are hashable and can safely be used as
-dictionary keys.</p>
+<p>Two models are equal (<code class="docutils literal notranslate"><span class="pre">==</span></code>) if they have the same components and weights, regardless of the order of the
+components. The model is immutable: every modification returns a new <code class="docutils literal notranslate"><span class="pre">MixtureModel</span></code> via one of the <code class="docutils literal notranslate"><span class="pre">with_*</span></code>
+methods or <a class="reference internal" href="pysatl_mpest.core.MixtureModel.without_component.html#pysatl_mpest.core.MixtureModel.without_component" title="pysatl_mpest.core.MixtureModel.without_component"><code class="xref py py-meth docutils literal notranslate"><span class="pre">without_component()</span></code></a>. Instances are hashable.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>components</strong> (<em>Sequence</em><em>[</em><em>ParametricFamilyDistribution</em><em>]</em>) – A sequence of distribution objects that will form the mixture.</p></li>
-<li><p><strong>weights</strong> (<em>ArrayLike</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – An array of initial weights for the components. The weights must be
-non-negative and sum to 1. If None, components are assigned equal
-weights. Defaults to None.</p></li>
+<li><p><strong>components</strong> (<em>Sequence</em><em>[</em><em>ParametricFamilyDistribution</em><em>]</em>) – The components of the mixture.</p></li>
+<li><p><strong>weights</strong> (<em>ArrayLike</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Non-negative weights summing to 1. If None, the components get equal weights.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Переменные<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>components</strong> (<em>tuple</em><em>[</em><em>ParametricFamilyDistribution</em><em>, </em><em>...</em><em>]</em>) – A tuple of the distribution objects that form the mixture.</p></li>
+<li><p><strong>components</strong> (<em>tuple</em><em>[</em><em>ParametricFamilyDistribution</em><em>, </em><em>...</em><em>]</em>) – The components of the mixture.</p></li>
 <li><p><strong>n_components</strong> (<em>int</em>) – The number of components in the mixture.</p></li>
-<li><p><strong>weights</strong> (<em>UnivariateFloatArray</em>) – A NumPy array of the normalized weights for each component. The sum
-of weights is always 1.</p></li>
-<li><p><strong>log_weights</strong> (<em>UnivariateFloatArray</em>) – A read-only NumPy array of normalized logarithmic component weights. New weights are set
+<li><p><strong>weights</strong> (<em>UnivariateFloatArray</em>) – The normalized weights of the components; they sum to 1.</p></li>
+<li><p><strong>log_weights</strong> (<em>UnivariateFloatArray</em>) – A read-only array of the normalized logarithmic weights. New weights are set
 via <a class="reference internal" href="pysatl_mpest.core.MixtureModel.with_log_weights.html#pysatl_mpest.core.MixtureModel.with_log_weights" title="pysatl_mpest.core.MixtureModel.with_log_weights"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_log_weights()</span></code></a>.</p></li>
 </ul>
 </dd>
 <dt class="field-odd">Исключение<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ValueError</strong> – If the list of components is empty, or if the provided weights are
-    invalid (e.g., negative, wrong number of elements, or do not sum to 1).</p>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the list of components is empty, or if the weights are invalid.</p>
 </dd>
 </dl>
 <p class="rubric">Methods</p>
@@ -485,16 +473,16 @@ via <a class="reference internal" href="pysatl_mpest.core.MixtureModel.with_log_
 <td><p>Return a new mixture without the component at <code class="docutils literal notranslate"><span class="pre">index</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.to_core_mixture.html#pysatl_mpest.core.MixtureModel.to_core_mixture" title="pysatl_mpest.core.MixtureModel.to_core_mixture"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_core_mixture</span></code></a>()</p></td>
-<td><p>Convert to a pysatl-core FiniteMixtureDistribution.</p></td>
+<td><p>Return the mixture as a pysatl-core <code class="docutils literal notranslate"><span class="pre">FiniteMixtureDistribution</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.pdf.html#pysatl_mpest.core.MixtureModel.pdf" title="pysatl_mpest.core.MixtureModel.pdf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pdf</span></code></a>(X)</p></td>
-<td><p>Probability Density Function of the mixture: <code class="docutils literal notranslate"><span class="pre">exp(lpdf(X))</span></code>.</p></td>
+<td><p>Return the probability density of the mixture: <code class="docutils literal notranslate"><span class="pre">exp(lpdf(X))</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.lpdf.html#pysatl_mpest.core.MixtureModel.lpdf" title="pysatl_mpest.core.MixtureModel.lpdf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lpdf</span></code></a>(X)</p></td>
-<td><p>Logarithm of the Probability Density Function of the mixture.</p></td>
+<td><p>Return the logarithm of the probability density of the mixture.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.component_lpdf_matrix.html#pysatl_mpest.core.MixtureModel.component_lpdf_matrix" title="pysatl_mpest.core.MixtureModel.component_lpdf_matrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">component_lpdf_matrix</span></code></a>(X)</p></td>
-<td><p>Log-densities of every component, without the mixture weights.</p></td>
+<td><p>Return the log-densities of every component, without the mixture weights.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.loglikelihood.html#pysatl_mpest.core.MixtureModel.loglikelihood" title="pysatl_mpest.core.MixtureModel.loglikelihood"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loglikelihood</span></code></a>(X)</p></td>
 <td><p>Sum of log-densities for all points in <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p></td>

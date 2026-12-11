@@ -776,48 +776,40 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">ClusterInitializer</span><span class="p">(</span><span class="n">Initializer</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Builds a starting mixture by clustering the sample and estimating one component per cluster.</span>
 
-<span class="sd">    The initializer performs five steps: it checks the input, partitions the sample into as many clusters as</span>
-<span class="sd">    there are families, creates a lazy component table, matches clusters to families and assembles the mixture.</span>
-<span class="sd">    The partitioning method is required; the component estimator and the matcher are optional and default to</span>
-<span class="sd">    new :class:`~.MLEComponentEstimator` and :class:`~.HungarianMatcher` objects for every initializer.</span>
-
-<span class="sd">    If the matcher finds no assignment, the initializer repeats the matching once on a soft component table: the</span>
-<span class="sd">    log-likelihood of a pair is then taken over the points of the cluster inside the fixed support of the family</span>
-<span class="sd">    only, so a cluster with a point outside that support can still be matched. This is a heuristic. It does not</span>
-<span class="sd">    change any result where the strict table gives an assignment, and when the soft matching fails too, the error</span>
-<span class="sd">    of the strict attempt is raised.</span>
-
-<span class="sd">    ``min_cluster_size`` protects the estimation from clusters that are too small. By default it is twice the</span>
-<span class="sd">    largest number of free parameters among the families; the value ``1`` turns the check into requiring only</span>
-<span class="sd">    non-empty clusters. All randomness comes from the generator passed by :meth:`initialize`. The initializer</span>
-<span class="sd">    has no state: every call creates a new component table and does not modify the roles or the threshold.</span>
+<span class="sd">    The partitioning method is required; the component estimator and the matcher default to new</span>
+<span class="sd">    :class:`~.MLEComponentEstimator` and :class:`~.HungarianMatcher` objects. If the matcher finds no assignment, it</span>
+<span class="sd">    runs once more on a relaxed component table, which compares a pair only over the points of its cluster that lie in</span>
+<span class="sd">    the support of the family; this is a heuristic. The retry does not change any result that the strict table gives,</span>
+<span class="sd">    and if it fails too, the error of the strict attempt is raised. A cluster smaller than ``min_cluster_size`` raises</span>
+<span class="sd">    :class:`~pysatl_mpest.initializers.InitializationError`, and a family that the component estimator does not support</span>
+<span class="sd">    raises ``NotImplementedError``. A sample too small for the clusters, with fewer distinct values than families, or</span>
+<span class="sd">    with a non-finite or degenerate standard deviation raises ``ValueError``. The initializer keeps no state, and all</span>
+<span class="sd">    its randomness comes from the generator passed to :meth:`initialize`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    partitioner : Partitioner</span>
 <span class="sd">        Method that divides the sample into clusters.</span>
 <span class="sd">    component_estimator : ComponentEstimator | None, optional</span>
-<span class="sd">        Estimator of the free parameters of one component. ``None`` creates a new</span>
-<span class="sd">        :class:`~.MLEComponentEstimator`.</span>
+<span class="sd">        Estimator of the free parameters of one component. ``None`` creates a new :class:`~.MLEComponentEstimator`.</span>
 <span class="sd">    matcher : Matcher | None, optional</span>
 <span class="sd">        Matcher of clusters to families. ``None`` creates a new :class:`~.HungarianMatcher`.</span>
 <span class="sd">    min_cluster_size : int | numpy.integer | None, optional</span>
-<span class="sd">        Smallest allowed number of points in a cluster. ``None`` uses twice the largest number of free</span>
-<span class="sd">        parameters among the families on every call.</span>
+<span class="sd">        Smallest allowed number of points in a cluster; ``1`` requires only non-empty clusters. ``None`` means twice the</span>
+<span class="sd">        largest number of free parameters among the families, computed on every call.</span>
 <span class="sd">    min_relative_width : float, optional</span>
-<span class="sd">        Smallest interquartile width of a component as a fraction of ``std(X)``; set the same value as in the</span>
-<span class="sd">        estimator.</span>
+<span class="sd">        Smallest interquartile width of a component as a fraction of ``std(X)``. Set the same value as in the estimator.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
 <span class="sd">    partitioner : Partitioner</span>
-<span class="sd">        The partitioning method, the same object that was passed to the constructor.</span>
+<span class="sd">        The partitioning method passed to the constructor.</span>
 <span class="sd">    component_estimator : ComponentEstimator</span>
-<span class="sd">        The component estimator, the passed object or the created default one.</span>
+<span class="sd">        The component estimator passed to the constructor, or the created default one.</span>
 <span class="sd">    matcher : Matcher</span>
-<span class="sd">        The matcher, the passed object or the created default one.</span>
+<span class="sd">        The matcher passed to the constructor, or the created default one.</span>
 <span class="sd">    min_cluster_size : int | None</span>
-<span class="sd">        The explicit cluster size threshold as ``int``, or ``None`` when the default is computed per call.</span>
+<span class="sd">        The threshold as ``int``, or ``None`` when it is computed on every call.</span>
 <span class="sd">    min_relative_width : float</span>
 <span class="sd">        The validated ``min_relative_width``.</span>
 
@@ -881,35 +873,7 @@ window.addEventListener("load", load);
     <span class="k">def</span><span class="w"> </span><span class="nf">_initialize</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">families</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ParametricFamily</span><span class="p">],</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MixtureModel</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Build the starting mixture by the cluster scheme.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        X : UnivariateFloatArray</span>
-<span class="sd">            The checked sample.</span>
-<span class="sd">        families : Sequence[ParametricFamily]</span>
-<span class="sd">            One family per component of the mixture.</span>
-<span class="sd">        rng : numpy.random.Generator</span>
-<span class="sd">            The only source of randomness of the partitioning method.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        MixtureModel</span>
-<span class="sd">            The starting mixture assembled by the component table.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If the sample cannot provide clusters of the required size, has fewer distinct values than families,</span>
-<span class="sd">            or has a non-finite or vanishing scale because of the magnitude of its values. Also if the structure</span>
-<span class="sd">            of the partition is wrong or the matcher did not return a permutation.</span>
-<span class="sd">        NotImplementedError</span>
-<span class="sd">            If the component estimator does not support at least one family.</span>
-<span class="sd">        InitializationError</span>
-<span class="sd">            If a cluster is empty or smaller than the threshold, or no assignment gives every family a suitable</span>
-<span class="sd">            cluster, even with the relaxed table. Its subclass :class:`~.ComponentEstimationError` may be raised</span>
-<span class="sd">            while the mixture is assembled.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Build the starting mixture by partitioning, matching clusters to families and estimating components."""</span>
 
         <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
         <span class="n">k</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">families</span><span class="p">)</span>

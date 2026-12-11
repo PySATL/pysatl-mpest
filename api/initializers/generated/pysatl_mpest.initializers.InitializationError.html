@@ -431,9 +431,8 @@
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">InitializationError</span></span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/exceptions.html#InitializationError"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.InitializationError" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
 <p>An initializer could not build a starting mixture from this partition of the sample.</p>
-<p>Another partition may succeed, so a multistart skips a run that raises this error. It does not
-inherit <code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code>, so that <code class="docutils literal notranslate"><span class="pre">except</span> <span class="pre">ValueError</span></code>, which catches errors of the input and
-the configuration, does not catch unlucky partitions.</p>
+<p>Another partition may succeed. This class is not a <code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code>: errors of the input and of the configuration
+are.</p>
 </dd></dl>
 
 </section>

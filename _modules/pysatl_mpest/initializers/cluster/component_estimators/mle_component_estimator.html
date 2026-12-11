@@ -750,15 +750,7 @@ window.addEventListener("load", load);
                 <article class="bd-article">
                   
   <h1>Исходный код pysatl_mpest.initializers.cluster.component_estimators.mle_component_estimator</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Closed-form maximum likelihood estimation of a component from a cluster.</span>
-
-<span class="sd">The formulas live in the shared :class:`~pysatl_mpest.core._dispatch.FamilyDispatch` registry keyed by the pair</span>
-<span class="sd">``(family name, parametrization name)``. The key is built from the family by</span>
-<span class="sd">:func:`~pysatl_mpest.core._dispatch.family_dispatch_key`, because a component does not exist yet when the initial</span>
-<span class="sd">mixture is being built, and the registry has no default implementation. The formulas are registered by calling the</span>
-<span class="sd">function returned by ``register`` instead of using it as a decorator, because ``mutmut`` does not mutate decorated</span>
-<span class="sd">functions.</span>
-<span class="sd">"""</span>
+<span></span><span class="sd">"""Closed-form maximum likelihood estimation of a component from a cluster."""</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s2">"Danil Totmyanin"</span>
 <span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"Copyright (c) 2026 PySATL project"</span>
@@ -781,11 +773,7 @@ window.addEventListener("load", load);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_normal_mean_std</span><span class="p">(</span><span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">fixed</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Weighted mean and standard deviation; the deviation is taken around the fixed ``mu`` when it is fixed.</span>
-
-<span class="sd">    A degenerate cluster gives ``sigma = 0.0``; this is the correct answer of the formula, not its error.</span>
-<span class="sd">    The cluster is not empty.</span>
-<span class="sd">    """</span>
+<span class="w">    </span><span class="sd">"""Return the weighted mean and the standard deviation, around the fixed ``mu`` when it is fixed."""</span>
 
     <span class="n">free</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">if</span> <span class="s2">"mu"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">fixed</span><span class="p">:</span>
@@ -797,11 +785,7 @@ window.addEventListener("load", load);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_exponential_rate</span><span class="p">(</span><span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">fixed</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Inverse weighted mean of the points of the cluster.</span>
-
-<span class="sd">    A zero mean gives ``inf`` because the division is performed on numpy numbers before the conversion</span>
-<span class="sd">    to ``float``. ``fixed`` is unused: the single parameter of the family cannot be fixed.</span>
-<span class="sd">    """</span>
+<span class="w">    </span><span class="sd">"""Return the inverse of the weighted mean."""</span>
 
     <span class="k">return</span> <span class="p">{</span><span class="s2">"lambda_"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">h</span><span class="p">))}</span>
 
@@ -809,10 +793,7 @@ window.addEventListener("load", load);
 <span class="k">def</span><span class="w"> </span><span class="nf">_continuous_uniform_standard</span><span class="p">(</span>
     <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">fixed</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Smallest and largest values of the points of the cluster.</span>
-
-<span class="sd">    The cluster is not empty.</span>
-<span class="sd">    """</span>
+<span class="w">    </span><span class="sd">"""Return the smallest and the largest values of the cluster."""</span>
 
     <span class="n">free</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">if</span> <span class="s2">"lower_bound"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">fixed</span><span class="p">:</span>
@@ -822,6 +803,7 @@ window.addEventListener("load", load);
     <span class="k">return</span> <span class="n">free</span>
 
 
+<span class="c1"># Called instead of used as a decorator: mutmut does not mutate decorated functions.</span>
 <span class="n">_formulas</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">NORMAL</span><span class="p">,</span> <span class="s2">"meanStd"</span><span class="p">)(</span><span class="n">_normal_mean_std</span><span class="p">)</span>
 <span class="n">_formulas</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">EXPONENTIAL</span><span class="p">,</span> <span class="s2">"rate"</span><span class="p">)(</span><span class="n">_exponential_rate</span><span class="p">)</span>
 <span class="n">_formulas</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">CONTINUOUS_UNIFORM</span><span class="p">,</span> <span class="s2">"standard"</span><span class="p">)(</span><span class="n">_continuous_uniform_standard</span><span class="p">)</span>
@@ -830,12 +812,10 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MLEComponentEstimator">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.MLEComponentEstimator.html#pysatl_mpest.initializers.MLEComponentEstimator">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MLEComponentEstimator</span><span class="p">(</span><span class="n">ComponentEstimator</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Estimates the free parameters of a component by closed-form maximum likelihood formulas, without optimization.</span>
+<span class="w">    </span><span class="sd">"""Estimate the free parameters of a component by closed-form maximum likelihood formulas.</span>
 
 <span class="sd">    The estimator supports ``Normal`` in the ``meanStd`` parametrization, ``Exponential`` in the ``rate``</span>
-<span class="sd">    parametrization and ``ContinuousUniform`` in the ``standard`` parametrization. Parameters fixed through</span>
-<span class="sd">    ``family.view(...)`` are taken into account and are not returned. The data are not checked: degenerate</span>
-<span class="sd">    values are rejected by the calling code.</span>
+<span class="sd">    parametrization and ``ContinuousUniform`` in the ``standard`` parametrization. No optimization is performed.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -849,14 +829,13 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MLEComponentEstimator.supports">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.MLEComponentEstimator.supports.html#pysatl_mpest.initializers.MLEComponentEstimator.supports">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">supports</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">family</span><span class="p">:</span> <span class="n">ParametricFamily</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Whether a closed-form formula is registered for the family and its parametrization.</span>
+<span class="w">        </span><span class="sd">"""Return whether a closed-form formula is registered for the family and its parametrization.</span>
 
 <span class="sd">        Parameters fixed via ``family.view(...)`` do not affect the answer.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        family : ParametricFamily</span>
-<span class="sd">            The family to check.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -870,7 +849,10 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MLEComponentEstimator.estimate">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.MLEComponentEstimator.estimate.html#pysatl_mpest.initializers.MLEComponentEstimator.estimate">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">estimate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">family</span><span class="p">:</span> <span class="n">ParametricFamily</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Estimate the free parameters of a component of the family by its closed-form formula.</span>
+<span class="w">        </span><span class="sd">"""Return the free parameters of a component of the family by its closed-form formula.</span>
+
+<span class="sd">        The estimator does not raise :class:`~.ComponentEstimationError` and does not check the data: the calling</span>
+<span class="sd">        code checks the cluster and the result.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -878,9 +860,8 @@ window.addEventListener("load", load);
 <span class="sd">            The whole sample.</span>
 <span class="sd">        h : UnivariateFloatArray</span>
 <span class="sd">            Column of the partition matrix as ``float64``: 1.0 for the points of the cluster and 0.0 for</span>
-<span class="sd">            the others; the points of the cluster are ``X[h &gt; 0]``.</span>
+<span class="sd">            the others.</span>
 <span class="sd">        family : ParametricFamily</span>
-<span class="sd">            The family of the component.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -891,12 +872,6 @@ window.addEventListener("load", load);
 <span class="sd">        ------</span>
 <span class="sd">        NotImplementedError</span>
 <span class="sd">            If no formula is registered for the family and parametrization.</span>
-
-<span class="sd">        Notes</span>
-<span class="sd">        -----</span>
-<span class="sd">        The estimator does not raise :class:`~.ComponentEstimationError`: its formulas need no more data than</span>
-<span class="sd">        the common lower bound, as many distinct values in the cluster as free parameters, which the calling</span>
-<span class="sd">        code checks.</span>
 <span class="sd">        """</span>
 
         <span class="k">return</span> <span class="n">_formulas</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span><span class="n">family</span><span class="p">)(</span><span class="n">X</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">_components</span><span class="o">.</span><span class="n">family_fixed_parameters</span><span class="p">(</span><span class="n">family</span><span class="p">))</span></div>

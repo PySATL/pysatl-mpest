@@ -769,9 +769,8 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">PriorThresholdPruner</span><span class="p">(</span><span class="n">Pruner</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Component pruner based on a prior weight threshold.</span>
 
-<span class="sd">    Removes components whose weight is strictly below ``threshold``. Guarantees</span>
-<span class="sd">    that at least one component remains in the mixture. Remaining weights are</span>
-<span class="sd">    renormalized.</span>
+<span class="sd">    Removes the components whose weight is strictly below ``threshold``, always keeping at least one component.</span>
+<span class="sd">    The weights of the remaining components are renormalized.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -804,13 +803,11 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="PriorThresholdPruner.prune">
 <a class="viewcode-back" href="../../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.PriorThresholdPruner.prune.html#pysatl_mpest.estimators.iterative.PriorThresholdPruner.prune">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">prune</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">PipelineState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PipelineState</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""Remove components with weights below threshold, retaining at least one component.</span>
+<span class="w">        </span><span class="sd">"""Remove the components whose weight is below the threshold, keeping at least one component.</span>
 
-<span class="sd">        All components whose weight is strictly below ``threshold`` are removal candidates. If at least</span>
-<span class="sd">        one weight is greater than or equal to the threshold, every candidate is removed. If every weight</span>
-<span class="sd">        falls below the threshold, all candidates except the component with the largest weight are</span>
-<span class="sd">        removed; ties are resolved in favor of the smallest index. The mixture in ``state`` is not</span>
-<span class="sd">        modified; the returned state holds a new mixture built with ``MixtureModel.without_component``.</span>
+<span class="sd">        If every weight is below the threshold, the component with the largest weight is kept; on a tie, the one with</span>
+<span class="sd">        the smallest index.</span>
+<span class="sd">        The mixture in ``state`` is not modified.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -820,7 +817,7 @@ window.addEventListener("load", load);
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        tuple[PipelineState, list[int]]</span>
-<span class="sd">            Tuple of updated pipeline state and sorted list of removed component indices.</span>
+<span class="sd">            The updated pipeline state and the sorted indices of the removed components.</span>
 <span class="sd">        """</span>
 
         <span class="n">mixture</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">curr_mixture</span>

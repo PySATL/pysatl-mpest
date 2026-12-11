@@ -433,14 +433,14 @@
 <dt class="sig sig-object py" id="pysatl_mpest.estimators.iterative.OptimizationBlock">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">OptimizationBlock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">component_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params_to_optimize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximization_strategy</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/steps/block.html#OptimizationBlock"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.OptimizationBlock" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Configuration task for optimizing a mixture component in <a class="reference internal" href="pysatl_mpest.estimators.iterative.MaximizationStep.html#pysatl_mpest.estimators.iterative.MaximizationStep" title="pysatl_mpest.estimators.iterative.MaximizationStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaximizationStep</span></code></a>.</p>
+<p>Optimization task of one mixture component in <a class="reference internal" href="pysatl_mpest.estimators.iterative.MaximizationStep.html#pysatl_mpest.estimators.iterative.MaximizationStep" title="pysatl_mpest.estimators.iterative.MaximizationStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaximizationStep</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>component_id</strong> (<em>int</em>) – Zero-based index of the component to update.</p></li>
-<li><p><strong>params_to_optimize</strong> (<em>set</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – Parameter names to optimize, or None to optimize all free parameters.
-Parameters fixed via <code class="docutils literal notranslate"><span class="pre">family.view(...)</span></code> cannot be listed here.</p></li>
-<li><p><strong>maximization_strategy</strong> (<a class="reference internal" href="pysatl_mpest.estimators.iterative.MaximizationStrategy.html#pysatl_mpest.estimators.iterative.MaximizationStrategy" title="pysatl_mpest.estimators.iterative.MaximizationStrategy"><em>MaximizationStrategy</em></a>) – Objective strategy to apply.</p></li>
+<li><p><strong>params_to_optimize</strong> (<em>set</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – Names of the parameters to optimize, or None to optimize all free parameters. Parameters fixed via
+<code class="docutils literal notranslate"><span class="pre">family.view(...)</span></code> cannot be listed.</p></li>
+<li><p><strong>maximization_strategy</strong> (<a class="reference internal" href="pysatl_mpest.estimators.iterative.MaximizationStrategy.html#pysatl_mpest.estimators.iterative.MaximizationStrategy" title="pysatl_mpest.estimators.iterative.MaximizationStrategy"><em>MaximizationStrategy</em></a>) – Strategy to apply.</p></li>
 </ul>
 </dd>
 </dl>

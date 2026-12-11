@@ -353,12 +353,13 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.KMeansPartitioner.partition">
 <span class="sig-prename descclassname"><span class="pre">KMeansPartitioner.</span></span><span class="sig-name descname"><span class="pre">partition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/partitioners/kmeans_partitioner.html#KMeansPartitioner.partition"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.KMeansPartitioner.partition" title="Ссылка на это определение">#</a></dt>
 <dd><p>Divide the sample into <code class="docutils literal notranslate"><span class="pre">k</span></code> clusters by one k-means run.</p>
+<p>The generator is advanced by the call.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>X</strong> (<em>UnivariateFloatArray</em>) – One-dimensional sample of finite values.</p></li>
-<li><p><strong>k</strong> (<em>int</em>) – Number of clusters.</p></li>
-<li><p><strong>rng</strong> (<em>numpy.random.Generator</em>) – Source of randomness; it is passed to <code class="docutils literal notranslate"><span class="pre">kmeans2</span></code> and is advanced.</p></li>
+<li><p><strong>k</strong> (<em>int</em>)</p></li>
+<li><p><strong>rng</strong> (<em>numpy.random.Generator</em>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>
@@ -369,10 +370,8 @@
 </dd>
 <dt class="field-even">Исключение<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><a class="reference internal" href="pysatl_mpest.initializers.InitializationError.html#pysatl_mpest.initializers.InitializationError" title="pysatl_mpest.initializers.InitializationError"><strong>InitializationError</strong></a> – k-means left one of the clusters without points. Another run may succeed, except on a sample of a
-    tiny scale: with a range below about <code class="docutils literal notranslate"><span class="pre">1e-162</span></code> the squared distances vanish and every run fails, so the
-    data must be rescaled. NumPy warnings of <code class="docutils literal notranslate"><span class="pre">kmeans2</span></code> on such a sample are suppressed: the error explains
-    the failure.</p></li>
+<li><p><a class="reference internal" href="pysatl_mpest.initializers.InitializationError.html#pysatl_mpest.initializers.InitializationError" title="pysatl_mpest.initializers.InitializationError"><strong>InitializationError</strong></a> – k-means left one of the clusters without points. Another run may succeed, except on a sample with a
+    range below about <code class="docutils literal notranslate"><span class="pre">1e-162</span></code>: there every run fails, and the data must be rescaled.</p></li>
 <li><p><strong>ValueError</strong> – The values of the sample are so large that squared distances overflow <code class="docutils literal notranslate"><span class="pre">float64</span></code>; the data
     must be rescaled.</p></li>
 </ul>

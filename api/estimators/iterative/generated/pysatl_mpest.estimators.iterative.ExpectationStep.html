@@ -433,13 +433,11 @@
 <dt class="sig sig-object py" id="pysatl_mpest.estimators.iterative.ExpectationStep">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ExpectationStep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">is_soft</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/steps/expectation_step.html#ExpectationStep"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.ExpectationStep" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.estimators.iterative.PipelineStep.html#pysatl_mpest.estimators.iterative.PipelineStep" title="pysatl_mpest.estimators.iterative.pipeline_step.PipelineStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">PipelineStep</span></code></a></p>
-<p>Expectation step computing component responsibility matrix H.</p>
-<p>Supports soft (probabilistic) or hard (winner-takes-all) assignment.
-Points outside the support of all components receive zero responsibilities.</p>
+<p>Expectation step computing the responsibility matrix <code class="docutils literal notranslate"><span class="pre">H</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>is_soft</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True (default), computes posterior probabilities.
-If False, assigns 1.0 to the most likely component and 0.0 otherwise.</p>
+<dd class="field-odd"><p><strong>is_soft</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True (default), <code class="docutils literal notranslate"><span class="pre">H</span></code> holds posterior probabilities. If False, each row of <code class="docutils literal notranslate"><span class="pre">H</span></code> is the indicator
+of the most likely component.</p>
 </dd>
 <dt class="field-even">Переменные<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>is_soft</strong> (<em>bool</em>) – Flag indicating soft or hard assignment.</p>
@@ -449,10 +447,10 @@ If False, assigns 1.0 to the most likely component and 0.0 otherwise.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.ExpectationStep.run.html#pysatl_mpest.estimators.iterative.ExpectationStep.run" title="pysatl_mpest.estimators.iterative.ExpectationStep.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a>(state)</p></td>
-<td><p>Compute responsibility matrix H and store it in pipeline state.</p></td>
+<td><p>Compute the responsibility matrix <code class="docutils literal notranslate"><span class="pre">H</span></code> and store it in the pipeline state.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.ExpectationStep.clear_after_prune.html#pysatl_mpest.estimators.iterative.ExpectationStep.clear_after_prune" title="pysatl_mpest.estimators.iterative.ExpectationStep.clear_after_prune"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clear_after_prune</span></code></a>(removed_components_indices)</p></td>
-<td><p>Clean up step internal state for components removed during pruning.</p></td>
+<td><p>Do nothing: the step keeps no state per component.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.ExpectationStep.reset.html#pysatl_mpest.estimators.iterative.ExpectationStep.reset" title="pysatl_mpest.estimators.iterative.ExpectationStep.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reset</span></code></a>()</p></td>
 <td><p>Return the step to its post-constructor state (no per-fit state).</p></td>

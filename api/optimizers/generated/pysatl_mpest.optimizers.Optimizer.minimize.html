@@ -353,9 +353,8 @@
 <dt class="sig sig-object py" id="pysatl_mpest.optimizers.Optimizer.minimize">
 <em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">Optimizer.</span></span><span class="sig-name descname"><span class="pre">minimize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/optimizers/optimizer.html#Optimizer.minimize"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.optimizers.Optimizer.minimize" title="Ссылка на это определение">#</a></dt>
 <dd><p>Find parameters that minimize a scalar objective function.</p>
-<p>The M-step strategies pass an unconstrained objective that returns <code class="docutils literal notranslate"><span class="pre">+inf</span></code> at infeasible
-parameters, so implementations must tolerate it. Failure to converge is not reported: the best
-point found is returned.</p>
+<p>The objective may return <code class="docutils literal notranslate"><span class="pre">+inf</span></code> at infeasible parameters; implementations must tolerate it.
+Failure to converge is not reported: the best point found is returned.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

@@ -430,16 +430,14 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.KMeansPartitioner">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">KMeansPartitioner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/partitioners/kmeans_partitioner.html#KMeansPartitioner"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.KMeansPartitioner" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.initializers.Partitioner.html#pysatl_mpest.initializers.Partitioner" title="pysatl_mpest.initializers.cluster.partitioners.base.Partitioner"><code class="xref py py-class docutils literal notranslate"><span class="pre">Partitioner</span></code></a></p>
-<p>Partitions a sample by one run of k-means with k-means++ initial centers.</p>
-<p>The run is single rather than the best of several: repeated runs with different randomness are the
-responsibility of a multistart.</p>
+<p>Partition a sample by one run of k-means with k-means++ initial centers.</p>
+<p>Repeated runs with different randomness are done by <a class="reference internal" href="pysatl_mpest.initializers.MultiStartInitializer.html#pysatl_mpest.initializers.MultiStartInitializer" title="pysatl_mpest.initializers.MultiStartInitializer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiStartInitializer</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>max_iter</strong> (<em>int</em><em> or </em><em>numpy.integer</em><em>, </em><em>default=100</em>) – Number of iterations. Exactly this many iterations are performed and convergence is not checked.
-The default is 100 because the default ten iterations of <code class="docutils literal notranslate"><span class="pre">kmeans2</span></code> are often not enough.</p>
+<dd class="field-odd"><p><strong>max_iter</strong> (<em>int</em><em> or </em><em>numpy.integer</em><em>, </em><em>default=100</em>) – Number of iterations. Exactly this many iterations are performed; convergence is not checked.</p>
 </dd>
 <dt class="field-even">Переменные<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>max_iter</strong> (<em>int</em>) – Number of iterations passed to <code class="docutils literal notranslate"><span class="pre">kmeans2</span></code>.</p>
+<dd class="field-even"><p><strong>max_iter</strong> (<em>int</em>) – Number of iterations.</p>
 </dd>
 <dt class="field-odd">Исключение<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> is not a positive integer.</p>

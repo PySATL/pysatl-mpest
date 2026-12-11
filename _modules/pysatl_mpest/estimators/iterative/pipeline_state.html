@@ -766,21 +766,21 @@ window.addEventListener("load", load);
 <a class="viewcode-back" href="../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.PipelineState.html#pysatl_mpest.estimators.iterative.PipelineState">[документация]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">PipelineState</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""State container passed between pipeline steps and pruners.</span>
+<span class="w">    </span><span class="sd">"""State container passed between pipeline steps, pruners and breakpointers.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    X : UnivariateFloatArray</span>
 <span class="sd">        Input data sample.</span>
 <span class="sd">    H : MultivariateFloatArray | None</span>
-<span class="sd">        Responsibility matrix (posterior probabilities), where ``H[i, j]`` is</span>
-<span class="sd">        the probability that observation `i` belongs to component `j`.</span>
+<span class="sd">        Responsibility matrix, where ``H[i, j]`` is the probability that observation ``i`` belongs to</span>
+<span class="sd">        component ``j``.</span>
 <span class="sd">    prev_mixture : MixtureModel | None</span>
-<span class="sd">        Mixture model snapshot from previous iteration for convergence evaluation.</span>
+<span class="sd">        Mixture model at the start of the current iteration.</span>
 <span class="sd">    curr_mixture : MixtureModel</span>
-<span class="sd">        Current mixture model being optimized.</span>
+<span class="sd">        Current mixture model.</span>
 <span class="sd">    error : Exception | None</span>
-<span class="sd">        Step failure indicator signaling premature termination.</span>
+<span class="sd">        Failure of a step; it stops the pipeline.</span>
 <span class="sd">    """</span>
 
     <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span>

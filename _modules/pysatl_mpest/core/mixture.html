@@ -778,47 +778,33 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">MixtureModel</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Represents a finite mixture of continuous probability distributions.</span>
 
-<span class="sd">    This class encapsulates a collection of distribution components and their</span>
-<span class="sd">    corresponding weights.</span>
-
-<span class="sd">    Instances of this class can be compared for equality (``==``) and</span>
-<span class="sd">    inequality (``!=``). Two models are considered equal if they have the</span>
-<span class="sd">    same set of components and weights, regardless of the order in which</span>
-<span class="sd">    components were added.</span>
-
-<span class="sd">    The model is immutable: its components and weights cannot be changed after</span>
-<span class="sd">    creation. Every modification returns a new ``MixtureModel`` via one of the</span>
-<span class="sd">    ``with_*`` methods or :meth:`without_component`. Because the contents never</span>
-<span class="sd">    change in place, instances are hashable and can safely be used as</span>
-<span class="sd">    dictionary keys.</span>
+<span class="sd">    Two models are equal (``==``) if they have the same components and weights, regardless of the order of the</span>
+<span class="sd">    components. The model is immutable: every modification returns a new ``MixtureModel`` via one of the ``with_*``</span>
+<span class="sd">    methods or :meth:`without_component`. Instances are hashable.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    components : Sequence[ParametricFamilyDistribution]</span>
-<span class="sd">        A sequence of distribution objects that will form the mixture.</span>
+<span class="sd">        The components of the mixture.</span>
 <span class="sd">    weights : ArrayLike | None, optional</span>
-<span class="sd">        An array of initial weights for the components. The weights must be</span>
-<span class="sd">        non-negative and sum to 1. If None, components are assigned equal</span>
-<span class="sd">        weights. Defaults to None.</span>
+<span class="sd">        Non-negative weights summing to 1. If None, the components get equal weights.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
 <span class="sd">    components : tuple[ParametricFamilyDistribution, ...]</span>
-<span class="sd">        A tuple of the distribution objects that form the mixture.</span>
+<span class="sd">        The components of the mixture.</span>
 <span class="sd">    n_components : int</span>
 <span class="sd">        The number of components in the mixture.</span>
 <span class="sd">    weights : UnivariateFloatArray</span>
-<span class="sd">        A NumPy array of the normalized weights for each component. The sum</span>
-<span class="sd">        of weights is always 1.</span>
+<span class="sd">        The normalized weights of the components; they sum to 1.</span>
 <span class="sd">    log_weights : UnivariateFloatArray</span>
-<span class="sd">        A read-only NumPy array of normalized logarithmic component weights. New weights are set</span>
+<span class="sd">        A read-only array of the normalized logarithmic weights. New weights are set</span>
 <span class="sd">        via :meth:`with_log_weights`.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If the list of components is empty, or if the provided weights are</span>
-<span class="sd">        invalid (e.g., negative, wrong number of elements, or do not sum to 1).</span>
+<span class="sd">        If the list of components is empty, or if the weights are invalid.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -891,19 +877,19 @@ window.addEventListener("load", load);
     <span class="k">def</span><span class="w"> </span><span class="nf">with_component</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">component</span><span class="p">:</span> <span class="n">ParametricFamilyDistribution</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"MixtureModel"</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return a new mixture with the component at ``index`` replaced.</span>
 
-<span class="sd">        The log-weights are unchanged and shared with this mixture.</span>
+<span class="sd">        The log-weights are unchanged.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        index : int</span>
-<span class="sd">            Index of the component to replace; negative indices are not supported.</span>
+<span class="sd">            Index of the component to replace.</span>
 <span class="sd">        component : ParametricFamilyDistribution</span>
 <span class="sd">            The replacement component.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        MixtureModel</span>
-<span class="sd">            A new mixture; this mixture is left unchanged.</span>
+<span class="sd">            A new mixture.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -924,8 +910,7 @@ window.addEventListener("load", load);
     <span class="k">def</span><span class="w"> </span><span class="nf">with_components</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">components</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ParametricFamilyDistribution</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">"MixtureModel"</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return a new mixture with all components replaced.</span>
 
-<span class="sd">        The already normalized log-weights are kept as is and shared with this</span>
-<span class="sd">        mixture; only the length is checked.</span>
+<span class="sd">        The log-weights are kept; only the number of components is checked.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -935,7 +920,7 @@ window.addEventListener("load", load);
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        MixtureModel</span>
-<span class="sd">            A new mixture; this mixture is left unchanged.</span>
+<span class="sd">            A new mixture.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -954,8 +939,7 @@ window.addEventListener("load", load);
     <span class="k">def</span><span class="w"> </span><span class="nf">with_log_weights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">log_weights</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"MixtureModel"</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return a new mixture with the given log-weights.</span>
 
-<span class="sd">        The input is copied and normalized via log-softmax, exactly as the</span>
-<span class="sd">        weights passed to the constructor.</span>
+<span class="sd">        The input is copied and normalized as in the constructor.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -966,7 +950,7 @@ window.addEventListener("load", load);
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        MixtureModel</span>
-<span class="sd">            A new mixture; this mixture is left unchanged.</span>
+<span class="sd">            A new mixture.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -997,7 +981,7 @@ window.addEventListener("load", load);
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        MixtureModel</span>
-<span class="sd">            A new mixture; this mixture is left unchanged.</span>
+<span class="sd">            A new mixture.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -1024,12 +1008,12 @@ window.addEventListener("load", load);
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        index : int</span>
-<span class="sd">            The index of the component to remove; negative indices are not supported.</span>
+<span class="sd">            The index of the component to remove.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        MixtureModel</span>
-<span class="sd">            A new mixture; this mixture is left unchanged.</span>
+<span class="sd">            A new mixture.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -1059,9 +1043,9 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MixtureModel.to_core_mixture">
 <a class="viewcode-back" href="../../../api/core/generated/pysatl_mpest.core.MixtureModel.to_core_mixture.html#pysatl_mpest.core.MixtureModel.to_core_mixture">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_core_mixture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FiniteMixtureDistribution</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Convert to a pysatl-core FiniteMixtureDistribution.</span>
+<span class="w">        </span><span class="sd">"""Return the mixture as a pysatl-core ``FiniteMixtureDistribution``.</span>
 
-<span class="sd">        The result is an independent pysatl-core mixture built from the current components and weights.</span>
+<span class="sd">        The result is built from the current components and weights.</span>
 <span class="sd">        """</span>
 
         <span class="n">weighted_components</span> <span class="o">=</span> <span class="p">[(</span><span class="nb">float</span><span class="p">(</span><span class="n">w</span><span class="p">),</span> <span class="n">comp</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">comp</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">components</span><span class="p">)]</span>
@@ -1071,7 +1055,7 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MixtureModel.pdf">
 <a class="viewcode-back" href="../../../api/core/generated/pysatl_mpest.core.MixtureModel.pdf.html#pysatl_mpest.core.MixtureModel.pdf">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">pdf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span> <span class="o">|</span> <span class="n">FloatArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Probability Density Function of the mixture: ``exp(lpdf(X))``.</span>
+<span class="w">        </span><span class="sd">"""Return the probability density of the mixture: ``exp(lpdf(X))``.</span>
 
 <span class="sd">        The shape of the result and the handling of scalar input follow :meth:`lpdf`.</span>
 <span class="sd">        """</span>
@@ -1082,7 +1066,7 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MixtureModel.lpdf">
 <a class="viewcode-back" href="../../../api/core/generated/pysatl_mpest.core.MixtureModel.lpdf.html#pysatl_mpest.core.MixtureModel.lpdf">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">lpdf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span> <span class="o">|</span> <span class="n">FloatArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Logarithm of the Probability Density Function of the mixture.</span>
+<span class="w">        </span><span class="sd">"""Return the logarithm of the probability density of the mixture.</span>
 
 <span class="sd">        The result has the shape of ``X``; a scalar ``X`` gives a ``np.float64``. Points outside the</span>
 <span class="sd">        support of every component evaluate to ``-inf``.</span>
@@ -1100,7 +1084,7 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MixtureModel.component_lpdf_matrix">
 <a class="viewcode-back" href="../../../api/core/generated/pysatl_mpest.core.MixtureModel.component_lpdf_matrix.html#pysatl_mpest.core.MixtureModel.component_lpdf_matrix">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">component_lpdf_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Log-densities of every component, without the mixture weights.</span>
+<span class="w">        </span><span class="sd">"""Return the log-densities of every component, without the mixture weights.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1112,13 +1096,12 @@ window.addEventListener("load", load);
 <span class="sd">        FloatArray</span>
 <span class="sd">            An array of shape ``(*X.shape, n_components)`` whose last axis indexes</span>
 <span class="sd">            the components. For a sample of ``n`` points this is an ``(n, n_components)`` matrix.</span>
-<span class="sd">            The log-densities of one component are contiguous in memory (the matrix is a view of a</span>
-<span class="sd">            ``(n_components, *X.shape)`` array), which makes reductions over the component axis,</span>
-<span class="sd">            such as ``logsumexp`` in the E-step, several times faster than on a row-major matrix.</span>
 <span class="sd">        """</span>
 
         <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
         <span class="n">stacked</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">_components</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="n">component</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span> <span class="k">for</span> <span class="n">component</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">components</span><span class="p">])</span>
+        <span class="c1"># The matrix is a view of the ``(n_components, *X.shape)`` array: the values of one component are</span>
+        <span class="c1"># contiguous in memory, which makes reductions over the component axis several times faster.</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">moveaxis</span><span class="p">(</span><span class="n">stacked</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span></div>
 
 
@@ -1202,7 +1185,7 @@ window.addEventListener("load", load);
         <span class="k">return</span> <span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">components</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__copy__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"MixtureModel"</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return ``self``: the mixture is immutable, so a copy would be identical."""</span>
+<span class="w">        </span><span class="sd">"""Return ``self``."""</span>
 
         <span class="k">return</span> <span class="bp">self</span>
 
@@ -1225,7 +1208,7 @@ window.addEventListener("load", load);
         <span class="k">return</span> <span class="kc">True</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Compute a hash from components only, ensuring consistency with tolerance-based equality."""</span>
+<span class="w">        </span><span class="sd">"""Return a hash consistent with ``==``, computed from the components only."""</span>
 
         <span class="k">return</span> <span class="nb">hash</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">key</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_sorted_pairs</span><span class="p">()))</span>
 
@@ -1235,11 +1218,7 @@ window.addEventListener("load", load);
         <span class="n">components</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ParametricFamilyDistribution</span><span class="p">],</span>
         <span class="n">log_weights</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"MixtureModel"</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Build a mixture from components and already normalized, read-only log-weights.</span>
-
-<span class="sd">        Skips the checks and normalization of ``__init__``: both inputs must come</span>
-<span class="sd">        from validated sources. The caches start empty.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Build a mixture from validated components and normalized log-weights, without checks."""</span>
 
         <span class="n">mixture</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
         <span class="n">mixture</span><span class="o">.</span><span class="n">_components</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">components</span><span class="p">)</span>
@@ -1269,19 +1248,7 @@ window.addEventListener("load", load);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_normalize_log_weights</span><span class="p">(</span><span class="n">log_weights</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">n_components</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnivariateFloatArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Copy log-weights and normalize them via log-softmax.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    log_weights : ArrayLike</span>
-<span class="sd">        Logarithmic component weights; they are normalized, so they need not sum to one in log space.</span>
-<span class="sd">    n_components : int</span>
-<span class="sd">        Expected number of weights.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    UnivariateFloatArray</span>
-<span class="sd">        A read-only normalized log-weights array of length ``n_components``.</span>
+<span class="w">    </span><span class="sd">"""Return a normalized read-only copy of ``log_weights``, a log-softmax of length ``n_components``.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>

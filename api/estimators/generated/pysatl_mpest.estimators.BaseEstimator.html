@@ -431,9 +431,8 @@
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">BaseEstimator</span></span><a class="reference internal" href="../../../_modules/pysatl_mpest/estimators/base_estimator.html#BaseEstimator"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.BaseEstimator" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
 <p>Abstract base class for mixture model parameter estimators.</p>
-<p>Every subclass that defines <code class="docutils literal notranslate"><span class="pre">fit</span></code> gets the check of the starting mixture automatically: before its
-<code class="docutils literal notranslate"><span class="pre">fit</span></code> runs, the start is checked on the sample. The signature and the docstring of <code class="docutils literal notranslate"><span class="pre">fit</span></code> stay those
-of the subclass.</p>
+<p>The starting mixture of every subclass’s <code class="docutils literal notranslate"><span class="pre">fit</span></code> is checked on the sample before the subclass’s <code class="docutils literal notranslate"><span class="pre">fit</span></code> runs.
+See <a class="reference internal" href="../../../design/modules/estimators/index.html#estimators-start-validation"><span class="std std-ref">Проверка старта</span></a>.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>

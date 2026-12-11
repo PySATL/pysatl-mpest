@@ -766,15 +766,8 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">Breakpointer</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Abstract base class for pipeline stopping conditions.</span>
 
-<span class="sd">    Evaluated after pruning in each iteration; implementations must account for</span>
-<span class="sd">    differing component counts between ``state.prev_mixture`` and ``state.curr_mixture``.</span>
-
-<span class="sd">    ``check`` may keep state between calls and is expected to be called once per iteration. The pipeline stops</span>
-<span class="sd">    at the first breakpointer that returns True, so the ones after it are not called in that iteration.</span>
-
-<span class="sd">    Any state accumulated by ``check`` lives only within a single ``Pipeline.fit`` call: ``Pipeline.fit``</span>
-<span class="sd">    invokes :meth:`reset` on every breakpointer before the first iteration, so reusing the estimator</span>
-<span class="sd">    across fits starts from a clean state.</span>
+<span class="sd">    :meth:`check` is called once per iteration, after pruning. The pipeline stops at the first breakpointer</span>
+<span class="sd">    that returns True, so the breakpointers after it are not called in that iteration.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -789,17 +782,18 @@ window.addEventListener("load", load);
 <a class="viewcode-back" href="../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.Breakpointer.check.html#pysatl_mpest.estimators.iterative.Breakpointer.check">[документация]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">PipelineState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Evaluate whether pipeline execution should terminate.</span>
+<span class="w">        </span><span class="sd">"""Evaluate whether the pipeline should stop.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        state : PipelineState</span>
-<span class="sd">            Current state after step execution and pruning.</span>
+<span class="sd">            Current state after step execution and pruning. The previous and the current mixture may have</span>
+<span class="sd">            different numbers of components.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        bool</span>
-<span class="sd">            True if stopping condition is satisfied, False otherwise.</span>
+<span class="sd">            True if the pipeline should stop, False otherwise.</span>
 <span class="sd">        """</span></div>
 
 
@@ -807,11 +801,9 @@ window.addEventListener("load", load);
 <a class="viewcode-back" href="../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.Breakpointer.reset.html#pysatl_mpest.estimators.iterative.Breakpointer.reset">[документация]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Reset all state accumulated by ``check`` between calls.</span>
+<span class="w">        </span><span class="sd">"""Reset the state accumulated by :meth:`check`.</span>
 
-<span class="sd">        Called by :meth:`Pipeline.fit` before the first iteration, so that</span>
-<span class="sd">        every ``fit`` call on the same estimator starts from a clean state.</span>
-<span class="sd">        Implementations without state may leave the body empty.</span>
+<span class="sd">        :meth:`Pipeline.fit` calls this method before the first iteration.</span>
 <span class="sd">        """</span></div>
 </div>
 

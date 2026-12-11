@@ -47,8 +47,6 @@
     <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../../_static/translations.js?v=cd1d70c9"></script>
-    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.LikelihoodBreakpointer';</script>
     <script src="../../../../_static/navigation-early.js?v=3315ea9b"></script>
     <script defer="defer" src="../../../../_static/navigation.js?v=60fd207b"></script>
@@ -436,23 +434,12 @@
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">LikelihoodBreakpointer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">threshold</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/breakpointers/likelihood_breakpointer.html#LikelihoodBreakpointer"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.LikelihoodBreakpointer" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.estimators.iterative.Breakpointer.html#pysatl_mpest.estimators.iterative.Breakpointer" title="pysatl_mpest.estimators.iterative.breakpointer.Breakpointer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Breakpointer</span></code></a></p>
 <p>Stops the pipeline when the log-likelihood of the mixture converges.</p>
-<p>This breakpointer terminates the iterative estimation process when the
-absolute difference between the current and previous log-likelihood values
-falls below a specified threshold:</p>
-<div class="math notranslate nohighlight">
-\[|L_{t+1} - L_t| &lt; threshold\]</div>
-<p>Only observations whose mixture log-density is not <code class="docutils literal notranslate"><span class="pre">-inf</span></code> contribute to
-the sum. Consecutive sums are compared only when the same observations
-contribute; a changed support mask establishes a new comparison baseline.
-Thus, this sum can be finite even when <code class="docutils literal notranslate"><span class="pre">mixture.loglikelihood(X)</span></code> is
-<code class="docutils literal notranslate"><span class="pre">-inf</span></code> because that method includes observations outside the support.</p>
-<p>An empty support or a non-finite sum emits a <code class="docutils literal notranslate"><span class="pre">RuntimeWarning</span></code> and stops
-the pipeline. The stored sum and support mask are cleared only by
-<a class="reference internal" href="pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.reset.html#pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.reset" title="pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.reset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset()</span></code></a>, which <a class="reference internal" href="pysatl_mpest.estimators.iterative.Pipeline.fit.html#pysatl_mpest.estimators.iterative.Pipeline.fit" title="pysatl_mpest.estimators.iterative.Pipeline.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Pipeline.fit()</span></code></a> calls before every fitting run.</p>
+<p>The pipeline stops when the change of the log-likelihood over the observations inside the support of
+the mixture is less than <code class="docutils literal notranslate"><span class="pre">threshold</span></code>. Observations outside the support are not summed, so the sum can
+be finite when <code class="docutils literal notranslate"><span class="pre">mixture.loglikelihood(X)</span></code> is <code class="docutils literal notranslate"><span class="pre">-inf</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>threshold</strong> (<em>Scalar</em>) – The convergence threshold for the log-likelihood difference.
-Must be a positive number.</p>
+<dd class="field-odd"><p><strong>threshold</strong> (<em>Scalar</em>) – The convergence threshold for the log-likelihood difference. Must be positive.</p>
 </dd>
 <dt class="field-even">Переменные<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>threshold</strong> (<em>Scalar</em>) – The convergence threshold.</p>
@@ -465,10 +452,10 @@ Must be a positive number.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.check.html#pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.check" title="pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.check"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check</span></code></a>(state)</p></td>
-<td><p>Check convergence of the log-likelihood over supported observations.</p></td>
+<td><p>Check the convergence of the log-likelihood over the supported observations.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.reset.html#pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.reset" title="pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reset</span></code></a>()</p></td>
-<td><p>Clear the stored likelihood baseline and support mask.</p></td>
+<td><p>Clear the stored log-likelihood and support mask.</p></td>
 </tr>
 </tbody>
 </table>

@@ -766,13 +766,10 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="QuantilePartitioner">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.QuantilePartitioner.html#pysatl_mpest.initializers.QuantilePartitioner">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QuantilePartitioner</span><span class="p">(</span><span class="n">Partitioner</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Divides the sorted sample into consecutive segments with equal numbers of points.</span>
+<span class="w">    </span><span class="sd">"""Divide the sorted sample into consecutive segments whose sizes differ by at most one point.</span>
 
-<span class="sd">    The sample is sorted in stable order, and the sorted order is cut into ``k`` consecutive segments. Segment</span>
-<span class="sd">    sizes follow ``numpy.array_split``: they differ by at most one point, and the first ``n mod k`` segments are</span>
-<span class="sd">    one point longer. Column ``c`` of the partition is the ``c``-th segment in ascending order of the values.</span>
-<span class="sd">    Equal values at a boundary fall into neighboring clusters; the boundary is not shifted. The method is</span>
-<span class="sd">    deterministic and does not use the generator, so repeating it in a multistart is useless.</span>
+<span class="sd">    Column ``c`` of the partition is the ``c``-th segment in ascending order of the values. Equal values at a boundary</span>
+<span class="sd">    may fall into neighboring clusters. The method is deterministic and ignores ``rng``.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -792,9 +789,7 @@ window.addEventListener("load", load);
 <span class="sd">        X : UnivariateFloatArray</span>
 <span class="sd">            One-dimensional sample of finite values; the caller ensures that it has at least ``k`` points.</span>
 <span class="sd">        k : int</span>
-<span class="sd">            Number of clusters.</span>
 <span class="sd">        rng : numpy.random.Generator</span>
-<span class="sd">            Not used.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -803,6 +798,7 @@ window.addEventListener("load", load);
 <span class="sd">            order of the values.</span>
 <span class="sd">        """</span>
 
+        <span class="c1"># The method ignores rng, so repeating it in a multistart gives the same partition.</span>
         <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
         <span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">part</span><span class="p">)</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">array_split</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">k</span><span class="p">)]</span>
         <span class="n">sorted_labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">sizes</span><span class="p">)</span>

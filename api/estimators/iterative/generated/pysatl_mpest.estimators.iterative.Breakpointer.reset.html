@@ -352,10 +352,8 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="pysatl_mpest.estimators.iterative.Breakpointer.reset">
 <em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">Breakpointer.</span></span><span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/breakpointer.html#Breakpointer.reset"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.Breakpointer.reset" title="Ссылка на это определение">#</a></dt>
-<dd><p>Reset all state accumulated by <code class="docutils literal notranslate"><span class="pre">check</span></code> between calls.</p>
-<p>Called by <a class="reference internal" href="pysatl_mpest.estimators.iterative.Pipeline.fit.html#pysatl_mpest.estimators.iterative.Pipeline.fit" title="pysatl_mpest.estimators.iterative.Pipeline.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Pipeline.fit()</span></code></a> before the first iteration, so that
-every <code class="docutils literal notranslate"><span class="pre">fit</span></code> call on the same estimator starts from a clean state.
-Implementations without state may leave the body empty.</p>
+<dd><p>Reset the state accumulated by <a class="reference internal" href="pysatl_mpest.estimators.iterative.Breakpointer.check.html#pysatl_mpest.estimators.iterative.Breakpointer.check" title="pysatl_mpest.estimators.iterative.Breakpointer.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a>.</p>
+<p><a class="reference internal" href="pysatl_mpest.estimators.iterative.Pipeline.fit.html#pysatl_mpest.estimators.iterative.Pipeline.fit" title="pysatl_mpest.estimators.iterative.Pipeline.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Pipeline.fit()</span></code></a> calls this method before the first iteration.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Тип результата<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None</p>

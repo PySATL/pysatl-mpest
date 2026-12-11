@@ -430,12 +430,10 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.RandomCentersPartitioner">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">RandomCentersPartitioner</span></span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/partitioners/random_centers_partitioner.html#RandomCentersPartitioner"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.RandomCentersPartitioner" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.initializers.Partitioner.html#pysatl_mpest.initializers.Partitioner" title="pysatl_mpest.initializers.cluster.partitioners.base.Partitioner"><code class="xref py py-class docutils literal notranslate"><span class="pre">Partitioner</span></code></a></p>
-<p>Draws centers from the distinct values of the sample and assigns points to the nearest center.</p>
-<p>Without replacement, <code class="docutils literal notranslate"><span class="pre">k</span></code> distinct values of the sample become the centers. Every point belongs to the
-center nearest by absolute distance; when distances are equal, the center with the smaller column number
-is chosen. Unlike k-means, the centers are not refined. Every center is itself a point of the sample and
-lies in its own cluster, so no cluster is empty. The method is a cheap source of different partitions for
-a multistart.</p>
+<p>Assign every point to the nearest of <code class="docutils literal notranslate"><span class="pre">k</span></code> centers drawn from the distinct values of the sample.</p>
+<p>The centers are drawn without replacement and are not refined. Each point goes to the nearest center by absolute
+distance; ties go to the center with the smaller column number. Every center is a point of the sample in its own
+cluster, so no cluster is empty.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>

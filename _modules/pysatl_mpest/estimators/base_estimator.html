@@ -774,9 +774,8 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">BaseEstimator</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Abstract base class for mixture model parameter estimators.</span>
 
-<span class="sd">    Every subclass that defines ``fit`` gets the check of the starting mixture automatically: before its</span>
-<span class="sd">    ``fit`` runs, the start is checked on the sample. The signature and the docstring of ``fit`` stay those</span>
-<span class="sd">    of the subclass.</span>
+<span class="sd">    The starting mixture of every subclass's ``fit`` is checked on the sample before the subclass's ``fit`` runs.</span>
+<span class="sd">    See :ref:`estimators-start-validation`.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -787,6 +786,8 @@ window.addEventListener("load", load);
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__init_subclass__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Wrap the ``fit`` of a subclass with the check of the starting mixture."""</span>
+
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__init_subclass__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="c1"># An abstract ``fit`` stays abstract after wrapping: ``functools.wraps`` copies ``__isabstractmethod__``.</span>
         <span class="n">fit</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fit"</span><span class="p">)</span>
@@ -804,19 +805,17 @@ window.addEventListener("load", load);
 <span class="sd">        X : ArrayLike</span>
 <span class="sd">            Input data sample.</span>
 <span class="sd">        mixture : MixtureModel</span>
-<span class="sd">            Initial mixture model to fit; not modified in-place.</span>
+<span class="sd">            Initial mixture model; it is not modified.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        MixtureModel</span>
-<span class="sd">            Fitted mixture model with estimated parameters.</span>
+<span class="sd">            Fitted mixture model.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If the starting mixture leaves a sample point uncovered, has a NaN or +inf log-density at a</span>
-<span class="sd">            sample point, or has a zero-weight component (checked in this order; the first violation is</span>
-<span class="sd">            reported).</span>
+<span class="sd">            If the starting mixture is invalid for the sample; see :ref:`estimators-start-validation`.</span>
 <span class="sd">        """</span></div>
 </div>
 
@@ -836,11 +835,7 @@ window.addEventListener("load", load);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_validate_start</span><span class="p">(</span><span class="n">mixture</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Raise ``ValueError`` on the first violation of the starting mixture found on the sample.</span>
-
-<span class="sd">    The checks run in the order "uncovered points, then points with NaN or +inf log-density, then</span>
-<span class="sd">    zero-weight components"; only the first violation is reported.</span>
-<span class="sd">    """</span>
+<span class="w">    </span><span class="sd">"""Raise ``ValueError`` on the first violation of the starting mixture found on the sample."""</span>
 
     <span class="n">coverage</span> <span class="o">=</span> <span class="n">sample_coverage</span><span class="p">(</span><span class="n">mixture</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
     <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
@@ -864,7 +859,7 @@ window.addEventListener("load", load);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_point_examples</span><span class="p">(</span><span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">indices</span><span class="p">:</span> <span class="n">UnivariateIntArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Values of the sample in the first three points with the given indices."""</span>
+<span class="w">    </span><span class="sd">"""Return the values of the sample at the first three of the given indices."""</span>
 
     <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">index</span><span class="p">]))</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">indices</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>
 </pre></div>

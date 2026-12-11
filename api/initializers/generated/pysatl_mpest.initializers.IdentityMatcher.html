@@ -430,11 +430,9 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.IdentityMatcher">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">IdentityMatcher</span></span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/matchers/identity_matcher.html#IdentityMatcher"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.IdentityMatcher" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.initializers.Matcher.html#pysatl_mpest.initializers.Matcher" title="pysatl_mpest.initializers.cluster.matchers.base.Matcher"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matcher</span></code></a></p>
-<p>Assigns every family the cluster with the same index.</p>
-<p>The matcher is appropriate when the user has already ordered the families consistently with the
-clusters: family <code class="docutils literal notranslate"><span class="pre">j</span></code> receives cluster <code class="docutils literal notranslate"><span class="pre">j</span></code> without comparing log-likelihoods. It neither reorders
-identical families nor avoids impossible pairs; an impossible pair is found later during the mixture
-assembly.</p>
+<p>Assign family <code class="docutils literal notranslate"><span class="pre">j</span></code> the cluster <code class="docutils literal notranslate"><span class="pre">j</span></code> without comparing log-likelihoods.</p>
+<p>Identical families are not reordered, and an impossible pair is not avoided: it is reported when the mixture
+is assembled.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>

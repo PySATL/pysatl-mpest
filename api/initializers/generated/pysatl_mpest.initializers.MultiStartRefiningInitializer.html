@@ -431,20 +431,18 @@
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MultiStartRefiningInitializer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">initializer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_init</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fit_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/multi_start_refining.html#MultiStartRefiningInitializer"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.MultiStartRefiningInitializer" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.initializers.Initializer.html#pysatl_mpest.initializers.Initializer" title="pysatl_mpest.initializers.initializer.Initializer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Initializer</span></code></a></p>
 <p>Runs several starts refined by an estimator and returns the refinement with the largest log-likelihood.</p>
-<p>Each of the <code class="docutils literal notranslate"><span class="pre">n_init</span></code> runs builds its start with the nested initializer and refines it with a short run of the
-estimator; the result is the run with the largest log-likelihood after the refinement. This is the emEM scheme
-with a short <code class="docutils literal notranslate"><span class="pre">EM</span></code>: the length of the run is controlled by the breakpointers of the estimator.</p>
-<p>The facade is equivalent to <code class="docutils literal notranslate"><span class="pre">MultiStartInitializer(RefiningInitializer(initializer,</span> <span class="pre">estimator,</span>
-<span class="pre">fit_kwargs=fit_kwargs),</span> <span class="pre">n_init)</span></code>. Note the difference from the reverse nesting
-<code class="docutils literal notranslate"><span class="pre">RefiningInitializer(MultiStartInitializer(...),</span> <span class="pre">estimator)</span></code>, where only the best start is refined.</p>
+<p>Each of the <code class="docutils literal notranslate"><span class="pre">n_init</span></code> runs builds its start with the nested initializer and refines it with the estimator; the
+breakpointers of the estimator set the length of the refinement. The facade is equivalent to
+<code class="docutils literal notranslate"><span class="pre">MultiStartInitializer(RefiningInitializer(initializer,</span> <span class="pre">estimator,</span> <span class="pre">fit_kwargs=fit_kwargs),</span> <span class="pre">n_init)</span></code>; the reverse
+nesting, <code class="docutils literal notranslate"><span class="pre">RefiningInitializer(MultiStartInitializer(...),</span> <span class="pre">estimator)</span></code>, refines only the best start.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>initializer</strong> (<a class="reference internal" href="pysatl_mpest.initializers.Initializer.html#pysatl_mpest.initializers.Initializer" title="pysatl_mpest.initializers.Initializer"><em>Initializer</em></a>) – The initializer that builds the starting mixture of every run.</p></li>
 <li><p><strong>estimator</strong> (<a class="reference internal" href="../../estimators/generated/pysatl_mpest.estimators.BaseEstimator.html#pysatl_mpest.estimators.BaseEstimator" title="pysatl_mpest.estimators.BaseEstimator"><em>BaseEstimator</em></a>) – The estimator that refines every start.</p></li>
 <li><p><strong>n_init</strong> (<em>int</em><em> | </em><em>numpy.integer</em>) – The positive number of independent runs.</p></li>
-<li><p><strong>fit_kwargs</strong> (<em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>] </em><em>| </em><em>Callable</em><em>[</em><em>[</em><em>Sequence</em><em>[</em><em>ParametricFamily</em><em>]</em><em>]</em><em>, </em><em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>] </em><em>| </em><em>None</em><em>, </em><em>optional</em>) – Keyword arguments of every <code class="docutils literal notranslate"><span class="pre">fit</span></code> call after the sample and the mixture, or a function that computes them
-from the families of each call.</p></li>
+<li><p><strong>fit_kwargs</strong> (<em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>] </em><em>| </em><em>Callable</em><em>[</em><em>[</em><em>Sequence</em><em>[</em><em>ParametricFamily</em><em>]</em><em>]</em><em>, </em><em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>] </em><em>| </em><em>None</em><em>, </em><em>optional</em>) – Keyword arguments of every <code class="docutils literal notranslate"><span class="pre">fit</span></code> call after the sample and the mixture, or a function that computes them from
+the families of each call.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Переменные<span class="colon">:</span></dt>
@@ -452,14 +450,13 @@ from the families of each call.</p></li>
 <li><p><strong>initializer</strong> (<a class="reference internal" href="pysatl_mpest.initializers.Initializer.html#pysatl_mpest.initializers.Initializer" title="pysatl_mpest.initializers.Initializer"><em>Initializer</em></a>) – The nested initializer, the same object that was passed to the constructor (read-only).</p></li>
 <li><p><strong>estimator</strong> (<a class="reference internal" href="../../estimators/generated/pysatl_mpest.estimators.BaseEstimator.html#pysatl_mpest.estimators.BaseEstimator" title="pysatl_mpest.estimators.BaseEstimator"><em>BaseEstimator</em></a>) – The estimator, the same object that was passed to the constructor (read-only).</p></li>
 <li><p><strong>n_init</strong> (<em>int</em>) – The number of runs as <code class="docutils literal notranslate"><span class="pre">int</span></code> (read-only).</p></li>
-<li><p><strong>fit_kwargs</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>] </em><em>| </em><em>Callable</em><em>[</em><em>[</em><em>Sequence</em><em>[</em><em>ParametricFamily</em><em>]</em><em>]</em><em>, </em><em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – A copy of the passed mapping; the values are shared. A passed function is stored as the same object
-(read-only).</p></li>
+<li><p><strong>fit_kwargs</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>] </em><em>| </em><em>Callable</em><em>[</em><em>[</em><em>Sequence</em><em>[</em><em>ParametricFamily</em><em>]</em><em>]</em><em>, </em><em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – A copy of the passed mapping; the values are shared. A passed function is stored as the same object (read-only).</p></li>
 </ul>
 </dd>
 <dt class="field-odd">Исключение<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>TypeError</strong> – If a role has the wrong type, or <code class="docutils literal notranslate"><span class="pre">fit_kwargs</span></code> is not a mapping, a callable or None, or a mapping does not
-    fit the signature of <code class="docutils literal notranslate"><span class="pre">fit</span></code> (the error of the signature is the <code class="docutils literal notranslate"><span class="pre">__cause__</span></code>).</p></li>
+<li><p><strong>TypeError</strong> – If a role has the wrong type, or <code class="docutils literal notranslate"><span class="pre">fit_kwargs</span></code> is not a mapping, a callable or None, or a mapping does not fit
+    the signature of <code class="docutils literal notranslate"><span class="pre">fit</span></code> (the error of the signature is the <code class="docutils literal notranslate"><span class="pre">__cause__</span></code>).</p></li>
 <li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">n_init</span></code> is not a positive integer.</p></li>
 </ul>
 </dd>

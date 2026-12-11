@@ -433,10 +433,9 @@
 <dt class="sig sig-object py" id="pysatl_mpest.estimators.iterative.MaximizationStep">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MaximizationStep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">blocks</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimizer</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_relative_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/steps/maximization_step.html#MaximizationStep"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.MaximizationStep" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.estimators.iterative.PipelineStep.html#pysatl_mpest.estimators.iterative.PipelineStep" title="pysatl_mpest.estimators.iterative.pipeline_step.PipelineStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">PipelineStep</span></code></a></p>
-<p>Maximization step updating mixture component parameters.</p>
-<p>Applies <a class="reference internal" href="pysatl_mpest.estimators.iterative.OptimizationBlock.html#pysatl_mpest.estimators.iterative.OptimizationBlock" title="pysatl_mpest.estimators.iterative.OptimizationBlock"><code class="xref py py-class docutils literal notranslate"><span class="pre">OptimizationBlock</span></code></a> tasks with sequential list-order semantics,
-grouping independent blocks into waves. Updates component parameters only;
-use <a class="reference internal" href="pysatl_mpest.estimators.iterative.WeightsStep.html#pysatl_mpest.estimators.iterative.WeightsStep" title="pysatl_mpest.estimators.iterative.WeightsStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">WeightsStep</span></code></a> to update mixture weights.</p>
+<p>Maximization step updating the parameters of the mixture components.</p>
+<p>Applies the <a class="reference internal" href="pysatl_mpest.estimators.iterative.OptimizationBlock.html#pysatl_mpest.estimators.iterative.OptimizationBlock" title="pysatl_mpest.estimators.iterative.OptimizationBlock"><code class="xref py py-class docutils literal notranslate"><span class="pre">OptimizationBlock</span></code></a> tasks in list order. Updates component parameters only;
+the weights are updated by <a class="reference internal" href="pysatl_mpest.estimators.iterative.WeightsStep.html#pysatl_mpest.estimators.iterative.WeightsStep" title="pysatl_mpest.estimators.iterative.WeightsStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">WeightsStep</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -447,8 +446,7 @@ use <a class="reference internal" href="pysatl_mpest.estimators.iterative.Weight
 </dd>
 <dt class="field-even">Переменные<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>blocks</strong> (<em>tuple</em><em>[</em><a class="reference internal" href="pysatl_mpest.estimators.iterative.OptimizationBlock.html#pysatl_mpest.estimators.iterative.OptimizationBlock" title="pysatl_mpest.estimators.iterative.OptimizationBlock"><em>OptimizationBlock</em></a><em>, </em><em>...</em><em>]</em>) – Optimization tasks as given to the constructor; never reassigned.
-Pruning renumbers a private working copy that <a class="reference internal" href="pysatl_mpest.estimators.iterative.MaximizationStep.reset.html#pysatl_mpest.estimators.iterative.MaximizationStep.reset" title="pysatl_mpest.estimators.iterative.MaximizationStep.reset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset()</span></code></a> restores.</p></li>
+<li><p><strong>blocks</strong> (<em>tuple</em><em>[</em><a class="reference internal" href="pysatl_mpest.estimators.iterative.OptimizationBlock.html#pysatl_mpest.estimators.iterative.OptimizationBlock" title="pysatl_mpest.estimators.iterative.OptimizationBlock"><em>OptimizationBlock</em></a><em>, </em><em>...</em><em>]</em>) – Optimization tasks as given to the constructor.</p></li>
 <li><p><strong>optimizer</strong> (<a class="reference internal" href="../../../optimizers/generated/pysatl_mpest.optimizers.Optimizer.html#pysatl_mpest.optimizers.Optimizer" title="pysatl_mpest.optimizers.Optimizer"><em>Optimizer</em></a>) – Numerical optimizer instance.</p></li>
 <li><p><strong>min_relative_width</strong> (<em>float</em>) – The validated <code class="docutils literal notranslate"><span class="pre">min_relative_width</span></code>.</p></li>
 </ul>
@@ -458,13 +456,13 @@ Pruning renumbers a private working copy that <a class="reference internal" href
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.MaximizationStep.run.html#pysatl_mpest.estimators.iterative.MaximizationStep.run" title="pysatl_mpest.estimators.iterative.MaximizationStep.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a>(state)</p></td>
-<td><p>Execute the M-step, updating component parameters.</p></td>
+<td><p>Execute the M-step, updating the component parameters.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.MaximizationStep.clear_after_prune.html#pysatl_mpest.estimators.iterative.MaximizationStep.clear_after_prune" title="pysatl_mpest.estimators.iterative.MaximizationStep.clear_after_prune"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clear_after_prune</span></code></a>(removed_components_indices)</p></td>
-<td><p>Update the working optimization blocks after component pruning.</p></td>
+<td><p>Remove the blocks of the pruned components and renumber the remaining blocks.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.MaximizationStep.reset.html#pysatl_mpest.estimators.iterative.MaximizationStep.reset" title="pysatl_mpest.estimators.iterative.MaximizationStep.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reset</span></code></a>()</p></td>
-<td><p>Restore the working block list to the configured <code class="docutils literal notranslate"><span class="pre">blocks</span></code>.</p></td>
+<td><p>Restore the blocks given to the constructor, undoing the pruning of the previous fit.</p></td>
 </tr>
 </tbody>
 </table>

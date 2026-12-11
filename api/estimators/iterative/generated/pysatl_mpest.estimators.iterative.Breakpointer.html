@@ -434,21 +434,16 @@
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Breakpointer</span></span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/breakpointer.html#Breakpointer"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.Breakpointer" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
 <p>Abstract base class for pipeline stopping conditions.</p>
-<p>Evaluated after pruning in each iteration; implementations must account for
-differing component counts between <code class="docutils literal notranslate"><span class="pre">state.prev_mixture</span></code> and <code class="docutils literal notranslate"><span class="pre">state.curr_mixture</span></code>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">check</span></code> may keep state between calls and is expected to be called once per iteration. The pipeline stops
-at the first breakpointer that returns True, so the ones after it are not called in that iteration.</p>
-<p>Any state accumulated by <code class="docutils literal notranslate"><span class="pre">check</span></code> lives only within a single <code class="docutils literal notranslate"><span class="pre">Pipeline.fit</span></code> call: <code class="docutils literal notranslate"><span class="pre">Pipeline.fit</span></code>
-invokes <a class="reference internal" href="pysatl_mpest.estimators.iterative.Breakpointer.reset.html#pysatl_mpest.estimators.iterative.Breakpointer.reset" title="pysatl_mpest.estimators.iterative.Breakpointer.reset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset()</span></code></a> on every breakpointer before the first iteration, so reusing the estimator
-across fits starts from a clean state.</p>
+<p><a class="reference internal" href="pysatl_mpest.estimators.iterative.Breakpointer.check.html#pysatl_mpest.estimators.iterative.Breakpointer.check" title="pysatl_mpest.estimators.iterative.Breakpointer.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a> is called once per iteration, after pruning. The pipeline stops at the first breakpointer
+that returns True, so the breakpointers after it are not called in that iteration.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.Breakpointer.check.html#pysatl_mpest.estimators.iterative.Breakpointer.check" title="pysatl_mpest.estimators.iterative.Breakpointer.check"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check</span></code></a>(state)</p></td>
-<td><p>Evaluate whether pipeline execution should terminate.</p></td>
+<td><p>Evaluate whether the pipeline should stop.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.Breakpointer.reset.html#pysatl_mpest.estimators.iterative.Breakpointer.reset" title="pysatl_mpest.estimators.iterative.Breakpointer.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reset</span></code></a>()</p></td>
-<td><p>Reset all state accumulated by <code class="docutils literal notranslate"><span class="pre">check</span></code> between calls.</p></td>
+<td><p>Reset the state accumulated by <a class="reference internal" href="pysatl_mpest.estimators.iterative.Breakpointer.check.html#pysatl_mpest.estimators.iterative.Breakpointer.check" title="pysatl_mpest.estimators.iterative.Breakpointer.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a>.</p></td>
 </tr>
 </tbody>
 </table>

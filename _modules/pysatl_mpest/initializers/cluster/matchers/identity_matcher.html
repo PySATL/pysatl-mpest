@@ -766,12 +766,10 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="IdentityMatcher">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.IdentityMatcher.html#pysatl_mpest.initializers.IdentityMatcher">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IdentityMatcher</span><span class="p">(</span><span class="n">Matcher</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Assigns every family the cluster with the same index.</span>
+<span class="w">    </span><span class="sd">"""Assign family ``j`` the cluster ``j`` without comparing log-likelihoods.</span>
 
-<span class="sd">    The matcher is appropriate when the user has already ordered the families consistently with the</span>
-<span class="sd">    clusters: family ``j`` receives cluster ``j`` without comparing log-likelihoods. It neither reorders</span>
-<span class="sd">    identical families nor avoids impossible pairs; an impossible pair is found later during the mixture</span>
-<span class="sd">    assembly.</span>
+<span class="sd">    Identical families are not reordered, and an impossible pair is not avoided: it is reported when the mixture</span>
+<span class="sd">    is assembled.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -782,36 +780,12 @@ window.addEventListener("load", load);
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">ComponentTable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnivariateIntArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the identity assignment.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        table : ComponentTable</span>
-<span class="sd">            Source of the number of families and clusters.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        UnivariateIntArray</span>
-<span class="sd">            Array ``[0, 1, ..., k - 1]``.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Return the identity assignment."""</span>
 
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">k</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">assignment</span><span class="p">:</span> <span class="n">UnivariateIntArray</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">ComponentTable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnivariateIntArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Keep the assignment unchanged because its order is chosen by the user.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        assignment : UnivariateIntArray</span>
-<span class="sd">            Identity assignment returned by ``_match``.</span>
-<span class="sd">        table : ComponentTable</span>
-<span class="sd">            Unused component table.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        UnivariateIntArray</span>
-<span class="sd">            The received assignment.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Return the assignment unchanged."""</span>
 
         <span class="k">return</span> <span class="n">assignment</span></div>
 

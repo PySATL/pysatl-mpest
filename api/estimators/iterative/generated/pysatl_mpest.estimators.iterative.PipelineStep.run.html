@@ -352,9 +352,8 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="pysatl_mpest.estimators.iterative.PipelineStep.run">
 <em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">PipelineStep.</span></span><span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/pipeline_step.html#PipelineStep.run"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.PipelineStep.run" title="Ссылка на это определение">#</a></dt>
-<dd><p>Execute the step on the given pipeline state and return the updated state.</p>
-<p>The built-in steps modify <code class="docutils literal notranslate"><span class="pre">state</span></code> in place and return it. A step may report a failure by setting
-<code class="docutils literal notranslate"><span class="pre">state.error</span></code>, which stops the pipeline with a warning.</p>
+<dd><p>Execute the step on the pipeline state and return the updated state.</p>
+<p>A step reports a failure by setting <code class="docutils literal notranslate"><span class="pre">state.error</span></code>, which stops the pipeline with a warning.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>state</strong> (<a class="reference internal" href="pysatl_mpest.estimators.iterative.PipelineState.html#pysatl_mpest.estimators.iterative.PipelineState" title="pysatl_mpest.estimators.iterative.PipelineState"><em>PipelineState</em></a>) – Current pipeline state.</p>

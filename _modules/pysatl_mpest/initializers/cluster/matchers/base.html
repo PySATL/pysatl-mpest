@@ -771,14 +771,10 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="Matcher">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.Matcher.html#pysatl_mpest.initializers.Matcher">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Matcher</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Decides which cluster is assigned to which distribution family.</span>
+<span class="w">    </span><span class="sd">"""Decide which cluster is assigned to which distribution family.</span>
 
-<span class="sd">    The result is a permutation of ``0…k-1``: family ``j`` receives cluster ``assignment[j]``.</span>
-
-<span class="sd">    To write a matcher, implement ``_match`` and use only the component table: take the values and</span>
-<span class="sd">    the reasons of impossible pairs from it instead of estimating anything again. The public</span>
-<span class="sd">    :meth:`match` orders identical families after the matching step. Override the hook ``_order``</span>
-<span class="sd">    only when this order is defined by someone else.</span>
+<span class="sd">    Subclasses implement ``_match`` and take all values from the component table. Override the hook ``_order``</span>
+<span class="sd">    only to define the order of identical families in another way.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -794,19 +790,18 @@ window.addEventListener("load", load);
     <span class="k">def</span><span class="w"> </span><span class="nf">match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">ComponentTable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnivariateIntArray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Match clusters to families and order identical families.</span>
 
-<span class="sd">        The template method calls ``_match``, checks that it returned a permutation, and then calls the hook</span>
-<span class="sd">        ``_order`` with the result as an integer array. It must not be overridden; type checkers flag an override.</span>
+<span class="sd">        Calls ``_match``, checks that it returned a permutation and passes the result to ``_order``.</span>
+<span class="sd">        Do not override this method.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        table : ComponentTable</span>
-<span class="sd">            Everything the matcher may ask about the pairs of families and clusters.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        UnivariateIntArray</span>
 <span class="sd">            Permutation where ``assignment[j]`` is the cluster of family ``j``; identical families are</span>
-<span class="sd">            ordered by the hook.</span>
+<span class="sd">            ordered by ``_order``.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -821,13 +816,11 @@ window.addEventListener("load", load);
     <span class="k">def</span><span class="w"> </span><span class="nf">_match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">ComponentTable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnivariateIntArray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the cluster assigned to every family.</span>
 
-<span class="sd">        The distribution of clusters within a group of identical families may be arbitrary when the</span>
-<span class="sd">        default ``_order`` is kept: :meth:`match` canonicalizes it afterwards.</span>
+<span class="sd">        The order of clusters within a group of identical families may be arbitrary: :meth:`match` orders it.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        table : ComponentTable</span>
-<span class="sd">            Everything the matcher may ask about the pairs of families and clusters.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -836,23 +829,18 @@ window.addEventListener("load", load);
 <span class="sd">        """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">assignment</span><span class="p">:</span> <span class="n">UnivariateIntArray</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">ComponentTable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnivariateIntArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Order clusters of identical families.</span>
-
-<span class="sd">        By default, within every group of identical families the clusters go by increasing mean, and</span>
-<span class="sd">        equal means are ordered by the column number. The function ``order_identical`` returns a new</span>
-<span class="sd">        array.</span>
+<span class="w">        </span><span class="sd">"""Order the clusters of identical families by increasing cluster mean.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        assignment : UnivariateIntArray</span>
 <span class="sd">            Assignment returned by ``_match``.</span>
 <span class="sd">        table : ComponentTable</span>
-<span class="sd">            Source of the groups of identical families and the cluster means.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        UnivariateIntArray</span>
-<span class="sd">            New array with canonicalized order inside groups of identical families.</span>
+<span class="sd">            New array with the order inside every group of identical families.</span>
 <span class="sd">        """</span>
 
         <span class="k">return</span> <span class="n">order_identical</span><span class="p">(</span><span class="n">assignment</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">groups</span><span class="p">(),</span> <span class="n">table</span><span class="o">.</span><span class="n">cluster_means</span><span class="p">())</span></div>
@@ -860,7 +848,7 @@ window.addEventListener("load", load);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_checked_assignment</span><span class="p">(</span><span class="n">assignment</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnivariateIntArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The result of ``_match`` as an array, checked to be a permutation before the identical families are ordered."""</span>
+<span class="w">    </span><span class="sd">"""Return the result of ``_match`` as an array after checking that it is a permutation."""</span>
 
     <span class="n">received</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">assignment</span><span class="p">)</span>
     <span class="n">validate_permutation</span><span class="p">(</span><span class="n">received</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>

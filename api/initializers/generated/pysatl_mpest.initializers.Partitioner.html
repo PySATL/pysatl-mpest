@@ -430,11 +430,8 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.Partitioner">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Partitioner</span></span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/partitioners/base.html#Partitioner"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.Partitioner" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
-<p>Divides a sample into <code class="docutils literal notranslate"><span class="pre">k</span></code> clusters while the component parameters are still unknown.</p>
-<p>A partitioning method knows nothing about the families of the mixture, and the partition is hard:
-every point belongs to exactly one cluster. A method that needs randomness takes it only from the
-<code class="docutils literal notranslate"><span class="pre">rng</span></code> argument and does not store a generator in the object; a deterministic method ignores
-<code class="docutils literal notranslate"><span class="pre">rng</span></code>.</p>
+<p>Divide a sample into <code class="docutils literal notranslate"><span class="pre">k</span></code> clusters, without knowing the families of the mixture.</p>
+<p>The partition is hard: every point belongs to exactly one cluster. The method takes randomness only from <code class="docutils literal notranslate"><span class="pre">rng</span></code>.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>

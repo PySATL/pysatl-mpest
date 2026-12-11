@@ -353,18 +353,16 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.RefiningInitializer.initialize">
 <span class="sig-prename descclassname"><span class="pre">RefiningInitializer.</span></span><span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">families</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pysatl_mpest.initializers.RefiningInitializer.initialize" title="Ссылка на это определение">#</a></dt>
 <dd><p>Build a starting mixture from the sample.</p>
-<p>The method checks the input, creates the random generator, calls <code class="docutils literal notranslate"><span class="pre">_initialize</span></code>, checks its result
-and returns that mixture unchanged. The method must not be overridden; type checkers flag an override.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>X</strong> (<em>ArrayLike</em>) – The sample; a read-only one-dimensional <code class="docutils literal notranslate"><span class="pre">float64</span></code> copy of it is passed to the initializer step and
-used to check the result, so the caller’s array is never modified.</p></li>
-<li><p><strong>families</strong> (<em>Sequence</em><em>[</em><em>ParametricFamily</em><em>]</em>) – One family per component of the mixture. A parametrization is chosen and parameters are fixed through
+<li><p><strong>X</strong> (<em>ArrayLike</em>) – The sample. The caller’s array is not modified: the initializer step gets a read-only one-dimensional
+<code class="docutils literal notranslate"><span class="pre">float64</span></code> copy.</p></li>
+<li><p><strong>families</strong> (<em>Sequence</em><em>[</em><em>ParametricFamily</em><em>]</em>) – One family per component of the mixture. The parametrization and the fixed parameters are chosen with
 <code class="docutils literal notranslate"><span class="pre">family.view(...)</span></code>.</p></li>
-<li><p><strong>random_state</strong> (<em>int</em><em> | </em><em>numpy.random.Generator</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Source of randomness. An integer seed makes the same arguments produce the same mixture independently
-of previous calls. A generator is used in place and advances, so two calls with the same generator
-produce different mixtures. <code class="docutils literal notranslate"><span class="pre">None</span></code> uses fresh entropy.</p></li>
+<li><p><strong>random_state</strong> (<em>int</em><em> | </em><em>numpy.random.Generator</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Source of randomness. An integer seed gives the same mixture for the same arguments, independently of
+previous calls. A generator is used in place and advances, so two calls with it give different mixtures.
+<code class="docutils literal notranslate"><span class="pre">None</span></code> uses fresh entropy.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>
@@ -375,19 +373,15 @@ produce different mixtures. <code class="docutils literal notranslate"><span cla
 </dd>
 <dt class="field-even">Исключение<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>ValueError</strong> – If the input is invalid, or if the initializer step returned a number of components different from
-    the number of families or components not ordered as <code class="docutils literal notranslate"><span class="pre">families</span></code>. The latter means an error in the
-    initializer implementation.</p></li>
-<li><p><strong>TypeError</strong> – If an element of <code class="docutils literal notranslate"><span class="pre">families</span></code> is not a parametric family.</p></li>
-<li><p><a class="reference internal" href="pysatl_mpest.initializers.InitializationError.html#pysatl_mpest.initializers.InitializationError" title="pysatl_mpest.initializers.InitializationError"><strong>InitializationError</strong></a> – If the log-likelihood of the starting mixture on the sample is not finite. The message is
-    <code class="docutils literal notranslate"><span class="pre">&quot;The</span> <span class="pre">log-likelihood</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">starting</span> <span class="pre">mixture</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">sample</span> <span class="pre">is</span> <span class="pre">{value}.&quot;</span></code>, followed by
-    <code class="docutils literal notranslate"><span class="pre">&quot;</span> <span class="pre">{m}</span> <span class="pre">of</span> <span class="pre">{n}</span> <span class="pre">sample</span> <span class="pre">points</span> <span class="pre">are</span> <span class="pre">not</span> <span class="pre">covered</span> <span class="pre">by</span> <span class="pre">any</span> <span class="pre">component,</span> <span class="pre">for</span> <span class="pre">example</span> <span class="pre">{examples}.&quot;</span></code> if some
-    points have the log-density <code class="docutils literal notranslate"><span class="pre">-inf</span></code>, and by
-    <code class="docutils literal notranslate"><span class="pre">&quot;</span> <span class="pre">The</span> <span class="pre">density</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">mixture</span> <span class="pre">is</span> <span class="pre">undefined</span> <span class="pre">at</span> <span class="pre">{m}</span> <span class="pre">of</span> <span class="pre">{n}</span> <span class="pre">sample</span> <span class="pre">points,</span> <span class="pre">for</span> <span class="pre">example</span> <span class="pre">{examples}.&quot;</span></code>
-    if some points have the log-density <code class="docutils literal notranslate"><span class="pre">NaN</span></code> or <code class="docutils literal notranslate"><span class="pre">+inf</span></code>. <code class="docutils literal notranslate"><span class="pre">examples</span></code> are the values of at most the
-    first three such points, separated by <code class="docutils literal notranslate"><span class="pre">&quot;,</span> <span class="pre">&quot;</span></code>. NumPy warnings while the log-likelihood is computed
-    are suppressed: the error explains the failure. Exceptions raised by <code class="docutils literal notranslate"><span class="pre">_initialize</span></code>, such as an
-    <a class="reference internal" href="pysatl_mpest.initializers.InitializationError.html#pysatl_mpest.initializers.InitializationError" title="pysatl_mpest.initializers.InitializationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">InitializationError</span></code></a> of an unlucky run, pass through unchanged.</p></li>
+<li><p><strong>ValueError</strong> – If the input is invalid, or if the initializer step returns a mixture whose components do not match
+    <code class="docutils literal notranslate"><span class="pre">families</span></code> one to one in order. The latter is an error of the initializer implementation.</p></li>
+<li><p><strong>TypeError</strong> – If an element of <code class="docutils literal notranslate"><span class="pre">families</span></code> is not a <code class="docutils literal notranslate"><span class="pre">ParametricFamily</span></code>.</p></li>
+<li><p><a class="reference internal" href="pysatl_mpest.initializers.InitializationError.html#pysatl_mpest.initializers.InitializationError" title="pysatl_mpest.initializers.InitializationError"><strong>InitializationError</strong></a> – If the log-likelihood of the starting mixture on the sample is not finite. The message is <code class="docutils literal notranslate"><span class="pre">&quot;The</span>
+&#160;&#160;&#160; <span class="pre">log-likelihood</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">starting</span> <span class="pre">mixture</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">sample</span> <span class="pre">is</span> <span class="pre">{value}.&quot;</span></code>, followed by <code class="docutils literal notranslate"><span class="pre">&quot;</span> <span class="pre">{m}</span> <span class="pre">of</span> <span class="pre">{n}</span> <span class="pre">sample</span>
+&#160;&#160;&#160; <span class="pre">points</span> <span class="pre">are</span> <span class="pre">not</span> <span class="pre">covered</span> <span class="pre">by</span> <span class="pre">any</span> <span class="pre">component,</span> <span class="pre">for</span> <span class="pre">example</span> <span class="pre">{examples}.&quot;</span></code> if some points have the log-density
+    <code class="docutils literal notranslate"><span class="pre">-inf</span></code>, and by <code class="docutils literal notranslate"><span class="pre">&quot;</span> <span class="pre">The</span> <span class="pre">density</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">mixture</span> <span class="pre">is</span> <span class="pre">undefined</span> <span class="pre">at</span> <span class="pre">{m}</span> <span class="pre">of</span> <span class="pre">{n}</span> <span class="pre">sample</span> <span class="pre">points,</span> <span class="pre">for</span> <span class="pre">example</span>
+&#160;&#160;&#160; <span class="pre">{examples}.&quot;</span></code> if some points have the log-density <code class="docutils literal notranslate"><span class="pre">NaN</span></code> or <code class="docutils literal notranslate"><span class="pre">+inf</span></code>. <code class="docutils literal notranslate"><span class="pre">examples</span></code> are the values of at
+    most the first three such points. Exceptions raised by the initializer step pass through unchanged.</p></li>
 </ul>
 </dd>
 </dl>

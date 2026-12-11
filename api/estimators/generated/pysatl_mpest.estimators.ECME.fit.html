@@ -357,25 +357,24 @@
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>X</strong> (<em>ArrayLike</em>) – Input data sample.</p></li>
-<li><p><strong>mixture</strong> (<a class="reference internal" href="../../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><em>MixtureModel</em></a>) – Initial mixture model to fit; not modified in-place.</p></li>
-<li><p><strong>q_indices_raw</strong> (<em>Sequence</em><em>[</em><em>int</em><em>] </em><em>| </em><em>int</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Component indices to optimize via Q-function maximization. Must be non-negative.</p></li>
-<li><p><strong>odl_indices_raw</strong> (<em>Sequence</em><em>[</em><em>int</em><em>] </em><em>| </em><em>int</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Component indices to optimize via ODL maximization. Must be non-negative.</p></li>
-<li><p><strong>once_in_iterations</strong> (<em>int</em><em>, </em><em>optional</em>) – Iteration recording frequency in history. Defaults to 1.</p></li>
-<li><p><strong>parameter_groups</strong> (<em>Mapping</em><em>[</em><em>int</em><em>, </em><em>Sequence</em><em>[</em><em>set</em><em>[</em><em>str</em><em>]</em><em>]</em><em>] </em><em>| </em><em>None</em><em>, </em><em>optional</em>) – Component indices mapped to ordered, non-empty, disjoint groups covering
-all free parameters. Groups are optimized sequentially with the component’s
-strategy; omitted components use one joint step. Defaults to None.</p></li>
+<li><p><strong>mixture</strong> (<a class="reference internal" href="../../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><em>MixtureModel</em></a>) – Initial mixture model; it is not modified.</p></li>
+<li><p><strong>q_indices_raw</strong> (<em>Sequence</em><em>[</em><em>int</em><em>] </em><em>| </em><em>int</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Component indices optimized by the Q-function.</p></li>
+<li><p><strong>odl_indices_raw</strong> (<em>Sequence</em><em>[</em><em>int</em><em>] </em><em>| </em><em>int</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Component indices optimized by the observed-data likelihood.</p></li>
+<li><p><strong>once_in_iterations</strong> (<em>int</em><em>, </em><em>optional</em>) – Iteration recording frequency in <code class="xref py py-attr docutils literal notranslate"><span class="pre">history</span></code>. Defaults to 1.</p></li>
+<li><p><strong>parameter_groups</strong> (<em>Mapping</em><em>[</em><em>int</em><em>, </em><em>Sequence</em><em>[</em><em>set</em><em>[</em><em>str</em><em>]</em><em>]</em><em>] </em><em>| </em><em>None</em><em>, </em><em>optional</em>) – Component indices mapped to ordered groups of free parameter names, as in
+<a class="reference internal" href="pysatl_mpest.estimators.ECM.fit.html#pysatl_mpest.estimators.ECM.fit" title="pysatl_mpest.estimators.ECM.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ECM.fit</span></code></a>. Groups use the strategy of their component.
+Defaults to None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>
-<dd class="field-even"><p>Fitted mixture model with estimated parameters.</p>
+<dd class="field-even"><p>Fitted mixture model.</p>
 </dd>
 <dt class="field-odd">Тип результата<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel">MixtureModel</a></p>
 </dd>
 <dt class="field-even">Исключение<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>ValueError</strong> – If a component index is invalid or assigned both strategies, or its
-    groups do not partition its free parameters into non-empty, disjoint sets.
-    Also if the starting mixture is invalid for the sample; see
+<dd class="field-even"><p><strong>ValueError</strong> – If a component index is invalid or is listed for both strategies, or if its groups do not
+    partition its free parameters. Also if the starting mixture is invalid for the sample; see
     <a class="reference internal" href="pysatl_mpest.estimators.BaseEstimator.fit.html#pysatl_mpest.estimators.BaseEstimator.fit" title="pysatl_mpest.estimators.BaseEstimator.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BaseEstimator.fit</span></code></a>.</p>
 </dd>
 </dl>

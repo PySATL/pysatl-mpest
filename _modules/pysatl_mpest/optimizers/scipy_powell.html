@@ -768,9 +768,7 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="ScipyPowell">
 <a class="viewcode-back" href="../../../api/optimizers/generated/pysatl_mpest.optimizers.ScipyPowell.html#pysatl_mpest.optimizers.ScipyPowell">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ScipyPowell</span><span class="p">(</span><span class="n">Optimizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Powell's conjugate direction optimizer from SciPy.</span>
-
-<span class="sd">    Derivative-free search method suitable for functions without available gradients.</span>
+<span class="w">    </span><span class="sd">"""Powell's conjugate direction optimizer from SciPy; it does not use derivatives.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -783,9 +781,9 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="ScipyPowell.minimize">
 <a class="viewcode-back" href="../../../api/optimizers/generated/pysatl_mpest.optimizers.ScipyPowell.minimize.html#pysatl_mpest.optimizers.ScipyPowell.minimize">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">minimize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Minimize target function using Powell's method.</span>
+<span class="w">        </span><span class="sd">"""Minimize ``target`` with Powell's method.</span>
 
-<span class="sd">        NumPy invalid-value warnings are suppressed during optimization.</span>
+<span class="sd">        NumPy invalid-value warnings raised during the optimization are suppressed.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>

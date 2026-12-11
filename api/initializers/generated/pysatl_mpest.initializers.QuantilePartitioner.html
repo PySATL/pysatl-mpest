@@ -430,12 +430,9 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.QuantilePartitioner">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">QuantilePartitioner</span></span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/partitioners/quantile_partitioner.html#QuantilePartitioner"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.QuantilePartitioner" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.initializers.Partitioner.html#pysatl_mpest.initializers.Partitioner" title="pysatl_mpest.initializers.cluster.partitioners.base.Partitioner"><code class="xref py py-class docutils literal notranslate"><span class="pre">Partitioner</span></code></a></p>
-<p>Divides the sorted sample into consecutive segments with equal numbers of points.</p>
-<p>The sample is sorted in stable order, and the sorted order is cut into <code class="docutils literal notranslate"><span class="pre">k</span></code> consecutive segments. Segment
-sizes follow <code class="docutils literal notranslate"><span class="pre">numpy.array_split</span></code>: they differ by at most one point, and the first <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">mod</span> <span class="pre">k</span></code> segments are
-one point longer. Column <code class="docutils literal notranslate"><span class="pre">c</span></code> of the partition is the <code class="docutils literal notranslate"><span class="pre">c</span></code>-th segment in ascending order of the values.
-Equal values at a boundary fall into neighboring clusters; the boundary is not shifted. The method is
-deterministic and does not use the generator, so repeating it in a multistart is useless.</p>
+<p>Divide the sorted sample into consecutive segments whose sizes differ by at most one point.</p>
+<p>Column <code class="docutils literal notranslate"><span class="pre">c</span></code> of the partition is the <code class="docutils literal notranslate"><span class="pre">c</span></code>-th segment in ascending order of the values. Equal values at a boundary
+may fall into neighboring clusters. The method is deterministic and ignores <code class="docutils literal notranslate"><span class="pre">rng</span></code>.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>

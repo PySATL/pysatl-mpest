@@ -769,7 +769,7 @@ window.addEventListener("load", load);
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
 <span class="sd">    available_next_steps : list[type[PipelineStep]]</span>
-<span class="sd">        Valid step types that may immediately follow this step.</span>
+<span class="sd">        Step types that may immediately follow this step.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -784,16 +784,15 @@ window.addEventListener("load", load);
     <span class="nd">@property</span>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">available_next_steps</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="s2">"PipelineStep"</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""list[type[PipelineStep]]: Step types permitted to immediately follow this step."""</span>
+<span class="w">        </span><span class="sd">"""list[type[PipelineStep]]: Step types that may immediately follow this step."""</span>
 
 <div class="viewcode-block" id="PipelineStep.run">
 <a class="viewcode-back" href="../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.PipelineStep.run.html#pysatl_mpest.estimators.iterative.PipelineStep.run">[документация]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">PipelineState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PipelineState</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Execute the step on the given pipeline state and return the updated state.</span>
+<span class="w">        </span><span class="sd">"""Execute the step on the pipeline state and return the updated state.</span>
 
-<span class="sd">        The built-in steps modify ``state`` in place and return it. A step may report a failure by setting</span>
-<span class="sd">        ``state.error``, which stops the pipeline with a warning.</span>
+<span class="sd">        A step reports a failure by setting ``state.error``, which stops the pipeline with a warning.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -811,11 +810,9 @@ window.addEventListener("load", load);
 <a class="viewcode-back" href="../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.PipelineStep.clear_after_prune.html#pysatl_mpest.estimators.iterative.PipelineStep.clear_after_prune">[документация]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">clear_after_prune</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">removed_components_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Clean up step internal state for components removed during pruning.</span>
+<span class="w">        </span><span class="sd">"""Clean up the step state for the components removed during pruning.</span>
 
-<span class="sd">        Surviving components are renumbered contiguously starting from 0; step</span>
-<span class="sd">        state indexed by component must be re-indexed accordingly. The</span>
-<span class="sd">        re-indexed state stays in effect until :meth:`reset` is called.</span>
+<span class="sd">        The surviving components are renumbered from 0; the state indexed by component is re-indexed accordingly.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -828,11 +825,9 @@ window.addEventListener("load", load);
 <a class="viewcode-back" href="../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.PipelineStep.reset.html#pysatl_mpest.estimators.iterative.PipelineStep.reset">[документация]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the step to its post-constructor state.</span>
+<span class="w">        </span><span class="sd">"""Return the step to its state after construction.</span>
 
-<span class="sd">        :meth:`Pipeline.fit` calls this method on every step before the first</span>
-<span class="sd">        iteration, so no per-fit state carries over between fits. Steps without</span>
-<span class="sd">        such state may leave the body empty.</span>
+<span class="sd">        :meth:`Pipeline.fit` calls this method on every step before the first iteration.</span>
 <span class="sd">        """</span></div>
 </div>
 

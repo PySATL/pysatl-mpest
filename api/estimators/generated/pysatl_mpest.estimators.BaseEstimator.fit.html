@@ -357,19 +357,17 @@
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>X</strong> (<em>ArrayLike</em>) – Input data sample.</p></li>
-<li><p><strong>mixture</strong> (<a class="reference internal" href="../../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><em>MixtureModel</em></a>) – Initial mixture model to fit; not modified in-place.</p></li>
+<li><p><strong>mixture</strong> (<a class="reference internal" href="../../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><em>MixtureModel</em></a>) – Initial mixture model; it is not modified.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>
-<dd class="field-even"><p>Fitted mixture model with estimated parameters.</p>
+<dd class="field-even"><p>Fitted mixture model.</p>
 </dd>
 <dt class="field-odd">Тип результата<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel">MixtureModel</a></p>
 </dd>
 <dt class="field-even">Исключение<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>ValueError</strong> – If the starting mixture leaves a sample point uncovered, has a NaN or +inf log-density at a
-    sample point, or has a zero-weight component (checked in this order; the first violation is
-    reported).</p>
+<dd class="field-even"><p><strong>ValueError</strong> – If the starting mixture is invalid for the sample; see <a class="reference internal" href="../../../design/modules/estimators/index.html#estimators-start-validation"><span class="std std-ref">Проверка старта</span></a>.</p>
 </dd>
 </dl>
 </dd></dl>

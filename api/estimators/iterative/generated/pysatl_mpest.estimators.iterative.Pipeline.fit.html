@@ -353,13 +353,11 @@
 <dt class="sig sig-object py" id="pysatl_mpest.estimators.iterative.Pipeline.fit">
 <span class="sig-prename descclassname"><span class="pre">Pipeline.</span></span><span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mixture</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/pipeline.html#Pipeline.fit"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.Pipeline.fit" title="Ссылка на это определение">#</a></dt>
 <dd><p>Fit mixture model parameters using the iterative pipeline.</p>
-<p>Pruned components are immediately removed from responsibilities and notified
-to steps via <a class="reference internal" href="pysatl_mpest.estimators.iterative.PipelineStep.clear_after_prune.html#pysatl_mpest.estimators.iterative.PipelineStep.clear_after_prune" title="pysatl_mpest.estimators.iterative.PipelineStep.clear_after_prune"><code class="xref py py-meth docutils literal notranslate"><span class="pre">clear_after_prune()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>X</strong> (<em>ArrayLike</em>) – Input data sample.</p></li>
-<li><p><strong>mixture</strong> (<a class="reference internal" href="../../../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><em>MixtureModel</em></a>) – Initial mixture model to fit (not modified in-place).</p></li>
+<li><p><strong>mixture</strong> (<a class="reference internal" href="../../../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><em>MixtureModel</em></a>) – Initial mixture model; it is not modified.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>
@@ -377,8 +375,7 @@ to steps via <a class="reference internal" href="pysatl_mpest.estimators.iterati
 </ul>
 </dd>
 <dt class="field-odd">Предупрждения<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>RuntimeWarning</strong> – If a step sets <code class="xref py py-attr docutils literal notranslate"><span class="pre">PipelineState.error</span></code>, stopping fitting prematurely
-and returning the current mixture.</p>
+<dd class="field-odd"><p><strong>RuntimeWarning</strong> – If a step sets <code class="xref py py-attr docutils literal notranslate"><span class="pre">PipelineState.error</span></code>; the fit stops and returns the current mixture.</p>
 </dd>
 </dl>
 </dd></dl>

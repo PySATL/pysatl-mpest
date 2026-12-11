@@ -431,12 +431,8 @@
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Initializer</span></span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/initializer.html#Initializer"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.Initializer" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
 <p>Builds a starting <a class="reference internal" href="../../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixtureModel</span></code></a> from a sample and component families.</p>
-<p>The initializer receives one family per component and returns the mixture from which EM starts. The common
-template method <a class="reference internal" href="pysatl_mpest.initializers.Initializer.initialize.html#pysatl_mpest.initializers.Initializer.initialize" title="pysatl_mpest.initializers.Initializer.initialize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">initialize()</span></code></a> gives every implementation, including a user-provided one, the same
-guarantees: the input is checked, <code class="docutils literal notranslate"><span class="pre">random_state</span></code> is handled in one way, and the returned mixture is checked
-to be usable as the starting point of EM.</p>
-<p>To write an initializer, inherit this class and implement <code class="docutils literal notranslate"><span class="pre">_initialize</span></code>; do not override
-<a class="reference internal" href="pysatl_mpest.initializers.Initializer.initialize.html#pysatl_mpest.initializers.Initializer.initialize" title="pysatl_mpest.initializers.Initializer.initialize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">initialize()</span></code></a>.</p>
+<p>Subclasses implement <code class="docutils literal notranslate"><span class="pre">_initialize</span></code>. The template method <a class="reference internal" href="pysatl_mpest.initializers.Initializer.initialize.html#pysatl_mpest.initializers.Initializer.initialize" title="pysatl_mpest.initializers.Initializer.initialize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">initialize()</span></code></a> is final: it checks the input and the
+result, so every initializer, including a user-provided one, gives the same guarantees.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>

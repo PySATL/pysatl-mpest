@@ -353,14 +353,13 @@
 <dt class="sig sig-object py" id="pysatl_mpest.core.MixtureModel.with_components">
 <span class="sig-prename descclassname"><span class="pre">MixtureModel.</span></span><span class="sig-name descname"><span class="pre">with_components</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">components</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/core/mixture.html#MixtureModel.with_components"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.core.MixtureModel.with_components" title="Ссылка на это определение">#</a></dt>
 <dd><p>Return a new mixture with all components replaced.</p>
-<p>The already normalized log-weights are kept as is and shared with this
-mixture; only the length is checked.</p>
+<p>The log-weights are kept; only the number of components is checked.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>components</strong> (<em>Sequence</em><em>[</em><em>ParametricFamilyDistribution</em><em>]</em>) – The new components; must be as many as in this mixture.</p>
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>
-<dd class="field-even"><p>A new mixture; this mixture is left unchanged.</p>
+<dd class="field-even"><p>A new mixture.</p>
 </dd>
 <dt class="field-odd">Тип результата<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel">MixtureModel</a></p>

@@ -434,9 +434,8 @@
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">PriorThresholdPruner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">threshold</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/pruners/prior_threshold_pruner.html#PriorThresholdPruner"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.PriorThresholdPruner" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.estimators.iterative.Pruner.html#pysatl_mpest.estimators.iterative.Pruner" title="pysatl_mpest.estimators.iterative.pruner.Pruner"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pruner</span></code></a></p>
 <p>Component pruner based on a prior weight threshold.</p>
-<p>Removes components whose weight is strictly below <code class="docutils literal notranslate"><span class="pre">threshold</span></code>. Guarantees
-that at least one component remains in the mixture. Remaining weights are
-renormalized.</p>
+<p>Removes the components whose weight is strictly below <code class="docutils literal notranslate"><span class="pre">threshold</span></code>, always keeping at least one component.
+The weights of the remaining components are renormalized.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>threshold</strong> (<em>Scalar</em>) – Minimum weight to retain a component. Must be strictly between 0 and 1.</p>
@@ -452,7 +451,7 @@ renormalized.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.PriorThresholdPruner.prune.html#pysatl_mpest.estimators.iterative.PriorThresholdPruner.prune" title="pysatl_mpest.estimators.iterative.PriorThresholdPruner.prune"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prune</span></code></a>(state)</p></td>
-<td><p>Remove components with weights below threshold, retaining at least one component.</p></td>
+<td><p>Remove the components whose weight is below the threshold, keeping at least one component.</p></td>
 </tr>
 </tbody>
 </table>

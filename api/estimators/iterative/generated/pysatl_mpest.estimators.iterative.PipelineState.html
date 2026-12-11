@@ -433,16 +433,16 @@
 <dt class="sig sig-object py" id="pysatl_mpest.estimators.iterative.PipelineState">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">PipelineState</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prev_mixture</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">curr_mixture</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/pipeline_state.html#PipelineState"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.PipelineState" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>State container passed between pipeline steps and pruners.</p>
+<p>State container passed between pipeline steps, pruners and breakpointers.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>X</strong> (<em>UnivariateFloatArray</em>) – Input data sample.</p></li>
-<li><p><strong>H</strong> (<em>MultivariateFloatArray</em><em> | </em><em>None</em>) – Responsibility matrix (posterior probabilities), where <code class="docutils literal notranslate"><span class="pre">H[i,</span> <span class="pre">j]</span></code> is
-the probability that observation <cite>i</cite> belongs to component <cite>j</cite>.</p></li>
-<li><p><strong>prev_mixture</strong> (<a class="reference internal" href="../../../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><em>MixtureModel</em></a><em> | </em><em>None</em>) – Mixture model snapshot from previous iteration for convergence evaluation.</p></li>
-<li><p><strong>curr_mixture</strong> (<a class="reference internal" href="../../../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><em>MixtureModel</em></a>) – Current mixture model being optimized.</p></li>
-<li><p><strong>error</strong> (<em>Exception</em><em> | </em><em>None</em>) – Step failure indicator signaling premature termination.</p></li>
+<li><p><strong>H</strong> (<em>MultivariateFloatArray</em><em> | </em><em>None</em>) – Responsibility matrix, where <code class="docutils literal notranslate"><span class="pre">H[i,</span> <span class="pre">j]</span></code> is the probability that observation <code class="docutils literal notranslate"><span class="pre">i</span></code> belongs to
+component <code class="docutils literal notranslate"><span class="pre">j</span></code>.</p></li>
+<li><p><strong>prev_mixture</strong> (<a class="reference internal" href="../../../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><em>MixtureModel</em></a><em> | </em><em>None</em>) – Mixture model at the start of the current iteration.</p></li>
+<li><p><strong>curr_mixture</strong> (<a class="reference internal" href="../../../core/generated/pysatl_mpest.core.MixtureModel.html#pysatl_mpest.core.MixtureModel" title="pysatl_mpest.core.MixtureModel"><em>MixtureModel</em></a>) – Current mixture model.</p></li>
+<li><p><strong>error</strong> (<em>Exception</em><em> | </em><em>None</em>) – Failure of a step; it stops the pipeline.</p></li>
 </ul>
 </dd>
 </dl>

@@ -783,8 +783,8 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">ECM</span><span class="p">(</span><span class="n">BaseEstimator</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Expectation-Conditional Maximization (ECM) estimator.</span>
 
-<span class="sd">    Maximizes the Q-function over ordered parameter groups supplied to :meth:`fit`.</span>
-<span class="sd">    Without groups, jointly optimizes each component's free parameters, as in EM.</span>
+<span class="sd">    Maximizes the Q-function over the parameter groups given to :meth:`fit`. Without groups, the free</span>
+<span class="sd">    parameters of each component are optimized jointly, as in :class:`EM`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -795,8 +795,8 @@ window.addEventListener("load", load);
 <span class="sd">    optimizer : Optimizer</span>
 <span class="sd">        Numerical optimizer used in maximization steps.</span>
 <span class="sd">    min_relative_width : float, default RELATIVE_WIDTH_TOLERANCE</span>
-<span class="sd">        Smallest interquartile width of a component as a fraction of ``std(X)``. Raise it to about ``0.1`` for</span>
-<span class="sd">        data with repeated values; see :ref:`user-guide-width-bound`.</span>
+<span class="sd">        Smallest interquartile width of a component as a fraction of ``std(X)``; see</span>
+<span class="sd">        :ref:`user-guide-width-bound`.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -809,14 +809,14 @@ window.addEventListener("load", load);
 <span class="sd">    min_relative_width : float</span>
 <span class="sd">        The validated ``min_relative_width``.</span>
 <span class="sd">    history : IterationsHistory</span>
-<span class="sd">        Recorded iteration snapshots, accessible after calling :meth:`fit`.</span>
+<span class="sd">        Recorded iteration snapshots of the last :meth:`fit`.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    TypeError</span>
 <span class="sd">        If ``min_relative_width`` is a ``bool`` or not a real number.</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If ``min_relative_width`` is NaN, infinite, or less than or equal to zero.</span>
+<span class="sd">        If ``min_relative_width`` is NaN, infinite, or not positive.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -842,7 +842,7 @@ window.addEventListener("load", load);
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">history</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IterationsHistory</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""IterationsHistory: Recorded history of pipeline iterations after fitting.</span>
+<span class="w">        </span><span class="sd">"""IterationsHistory: Recorded history of the last :meth:`fit`.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -871,24 +871,23 @@ window.addEventListener("load", load);
 <span class="sd">        X : ArrayLike</span>
 <span class="sd">            Input data sample.</span>
 <span class="sd">        mixture : MixtureModel</span>
-<span class="sd">            Initial mixture model to fit; not modified in-place.</span>
+<span class="sd">            Initial mixture model; it is not modified.</span>
 <span class="sd">        once_in_iterations : int, optional</span>
-<span class="sd">            Iteration recording frequency in history. Defaults to 1.</span>
+<span class="sd">            Iteration recording frequency in :attr:`history`. Defaults to 1.</span>
 <span class="sd">        parameter_groups : Mapping[int, Sequence[set[str]]] | None, optional</span>
-<span class="sd">            Component indices mapped to ordered, non-empty, disjoint groups covering</span>
-<span class="sd">            all free parameters. Groups are optimized sequentially; omitted components</span>
-<span class="sd">            use one joint step. Defaults to None.</span>
+<span class="sd">            Component indices mapped to ordered groups of free parameter names. Each component's groups</span>
+<span class="sd">            must partition its free parameters. Components without an entry are optimized jointly.</span>
+<span class="sd">            Defaults to None.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        MixtureModel</span>
-<span class="sd">            Fitted mixture model with estimated parameters.</span>
+<span class="sd">            Fitted mixture model.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If a component index is invalid or its groups do not partition its</span>
-<span class="sd">            free parameters into non-empty, disjoint sets.</span>
+<span class="sd">            If a component index is invalid or its groups do not partition its free parameters.</span>
 <span class="sd">            Also if the starting mixture is invalid for the sample; see</span>
 <span class="sd">            :meth:`BaseEstimator.fit &lt;pysatl_mpest.estimators.BaseEstimator.fit&gt;`.</span>
 <span class="sd">        """</span>

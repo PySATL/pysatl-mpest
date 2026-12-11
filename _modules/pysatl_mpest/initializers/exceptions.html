@@ -750,9 +750,7 @@ window.addEventListener("load", load);
                 <article class="bd-article">
                   
   <h1>Исходный код pysatl_mpest.initializers.exceptions</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""</span>
-<span class="sd">Errors of the initializers.</span>
-<span class="sd">"""</span>
+<span></span><span class="sd">"""Errors of the initializers."""</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s2">"Danil Totmyanin"</span>
 <span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"Copyright (c) 2026 PySATL project"</span>
@@ -764,9 +762,8 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">InitializationError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""An initializer could not build a starting mixture from this partition of the sample.</span>
 
-<span class="sd">    Another partition may succeed, so a multistart skips a run that raises this error. It does not</span>
-<span class="sd">    inherit :class:`ValueError`, so that ``except ValueError``, which catches errors of the input and</span>
-<span class="sd">    the configuration, does not catch unlucky partitions.</span>
+<span class="sd">    Another partition may succeed. This class is not a :class:`ValueError`: errors of the input and of the configuration</span>
+<span class="sd">    are.</span>
 <span class="sd">    """</span></div>
 
 
@@ -776,8 +773,8 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">ComponentEstimationError</span><span class="p">(</span><span class="n">InitializationError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The parameters of a component cannot be estimated from a cluster.</span>
 
-<span class="sd">    The cluster has too little data, or the estimate is invalid or degenerate. When clusters are</span>
-<span class="sd">    matched to families, such a pair of a family and a cluster becomes impossible.</span>
+<span class="sd">    The cluster is too small, or the estimate is invalid or degenerate. When clusters are matched to families, the pair</span>
+<span class="sd">    of that family and that cluster becomes impossible.</span>
 <span class="sd">    """</span></div>
 
 </pre></div>

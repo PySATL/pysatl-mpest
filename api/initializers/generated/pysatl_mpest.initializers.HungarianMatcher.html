@@ -430,15 +430,9 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.HungarianMatcher">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">HungarianMatcher</span></span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/matchers/hungarian_matcher.html#HungarianMatcher"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.HungarianMatcher" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.initializers.Matcher.html#pysatl_mpest.initializers.Matcher" title="pysatl_mpest.initializers.cluster.matchers.base.Matcher"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matcher</span></code></a></p>
-<p>Matches clusters to families by the maximum sum of the pair log-likelihoods.</p>
-<p>The matcher solves the assignment problem exactly, so it can choose a locally worse pair when this makes
-the total log-likelihood larger. A pair with log-likelihood <code class="docutils literal notranslate"><span class="pre">-inf</span></code> is impossible: it is never chosen
-while an assignment without impossible pairs exists. If every assignment contains an impossible pair, the
-error lists the reasons of all impossible pairs.</p>
-<p>When all families form a single group of identical families, all assignments are equivalent. In this case
-the pair log-likelihoods and failure reasons are not requested at all: the identity permutation is returned
-and <code class="docutils literal notranslate"><span class="pre">match</span></code> orders the clusters by their means. For identical families among different families, the order
-inside each group is also canonicalized by <code class="docutils literal notranslate"><span class="pre">match</span></code> after the exact assignment is found.</p>
+<p>Match clusters to families by the maximum sum of the pair log-likelihoods.</p>
+<p>The sum is maximized exactly, so a family may receive a cluster with a lower log-likelihood than another
+cluster would give it. A pair with log-likelihood <code class="docutils literal notranslate"><span class="pre">-inf</span></code> is chosen only when no assignment avoids it.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>

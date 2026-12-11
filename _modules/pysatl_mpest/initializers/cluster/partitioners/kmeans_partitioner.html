@@ -768,21 +768,19 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="KMeansPartitioner">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.KMeansPartitioner.html#pysatl_mpest.initializers.KMeansPartitioner">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KMeansPartitioner</span><span class="p">(</span><span class="n">Partitioner</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Partitions a sample by one run of k-means with k-means++ initial centers.</span>
+<span class="w">    </span><span class="sd">"""Partition a sample by one run of k-means with k-means++ initial centers.</span>
 
-<span class="sd">    The run is single rather than the best of several: repeated runs with different randomness are the</span>
-<span class="sd">    responsibility of a multistart.</span>
+<span class="sd">    Repeated runs with different randomness are done by :class:`~pysatl_mpest.initializers.MultiStartInitializer`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    max_iter : int or numpy.integer, default=100</span>
-<span class="sd">        Number of iterations. Exactly this many iterations are performed and convergence is not checked.</span>
-<span class="sd">        The default is 100 because the default ten iterations of ``kmeans2`` are often not enough.</span>
+<span class="sd">        Number of iterations. Exactly this many iterations are performed; convergence is not checked.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
 <span class="sd">    max_iter : int</span>
-<span class="sd">        Number of iterations passed to ``kmeans2``.</span>
+<span class="sd">        Number of iterations.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -797,6 +795,7 @@ window.addEventListener("load", load);
 <span class="sd">        partition</span>
 <span class="sd">    """</span>
 
+    <span class="c1"># The default is 100 because the default of ten iterations in kmeans2 is often not enough.</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_iter</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_iter</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="ow">or</span> <span class="n">max_iter</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"max_iter must be a positive integer, got </span><span class="si">{</span><span class="n">max_iter</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
@@ -808,14 +807,14 @@ window.addEventListener("load", load);
     <span class="k">def</span><span class="w"> </span><span class="nf">partition</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MultivariateFloatArray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Divide the sample into ``k`` clusters by one k-means run.</span>
 
+<span class="sd">        The generator is advanced by the call.</span>
+
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        X : UnivariateFloatArray</span>
 <span class="sd">            One-dimensional sample of finite values.</span>
 <span class="sd">        k : int</span>
-<span class="sd">            Number of clusters.</span>
 <span class="sd">        rng : numpy.random.Generator</span>
-<span class="sd">            Source of randomness; it is passed to ``kmeans2`` and is advanced.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -825,10 +824,8 @@ window.addEventListener("load", load);
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        InitializationError</span>
-<span class="sd">            k-means left one of the clusters without points. Another run may succeed, except on a sample of a</span>
-<span class="sd">            tiny scale: with a range below about ``1e-162`` the squared distances vanish and every run fails, so the</span>
-<span class="sd">            data must be rescaled. NumPy warnings of ``kmeans2`` on such a sample are suppressed: the error explains</span>
-<span class="sd">            the failure.</span>
+<span class="sd">            k-means left one of the clusters without points. Another run may succeed, except on a sample with a</span>
+<span class="sd">            range below about ``1e-162``: there every run fails, and the data must be rescaled.</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            The values of the sample are so large that squared distances overflow ``float64``; the data</span>
 <span class="sd">            must be rescaled.</span>

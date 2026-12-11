@@ -766,13 +766,11 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="RandomCentersPartitioner">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.RandomCentersPartitioner.html#pysatl_mpest.initializers.RandomCentersPartitioner">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RandomCentersPartitioner</span><span class="p">(</span><span class="n">Partitioner</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Draws centers from the distinct values of the sample and assigns points to the nearest center.</span>
+<span class="w">    </span><span class="sd">"""Assign every point to the nearest of ``k`` centers drawn from the distinct values of the sample.</span>
 
-<span class="sd">    Without replacement, ``k`` distinct values of the sample become the centers. Every point belongs to the</span>
-<span class="sd">    center nearest by absolute distance; when distances are equal, the center with the smaller column number</span>
-<span class="sd">    is chosen. Unlike k-means, the centers are not refined. Every center is itself a point of the sample and</span>
-<span class="sd">    lies in its own cluster, so no cluster is empty. The method is a cheap source of different partitions for</span>
-<span class="sd">    a multistart.</span>
+<span class="sd">    The centers are drawn without replacement and are not refined. Each point goes to the nearest center by absolute</span>
+<span class="sd">    distance; ties go to the center with the smaller column number. Every center is a point of the sample in its own</span>
+<span class="sd">    cluster, so no cluster is empty.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -792,7 +790,6 @@ window.addEventListener("load", load);
 <span class="sd">        X : UnivariateFloatArray</span>
 <span class="sd">            One-dimensional sample of finite values; the caller ensures that it has at least ``k`` distinct values.</span>
 <span class="sd">        k : int</span>
-<span class="sd">            Number of clusters.</span>
 <span class="sd">        rng : numpy.random.Generator</span>
 <span class="sd">            Generator from which the centers are drawn.</span>
 
@@ -802,6 +799,7 @@ window.addEventListener("load", load);
 <span class="sd">            Partition matrix of shape ``(n, k)``; column ``j`` is the cluster of the ``j``-th drawn center.</span>
 <span class="sd">        """</span>
 
+        <span class="c1"># Centers are not refined, so every draw gives a different cheap partition for a multistart.</span>
         <span class="n">centers</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">-</span> <span class="n">centers</span><span class="p">)</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 

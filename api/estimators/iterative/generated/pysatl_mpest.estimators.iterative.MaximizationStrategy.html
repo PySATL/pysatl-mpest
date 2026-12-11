@@ -433,15 +433,14 @@
 <dt class="sig sig-object py" id="pysatl_mpest.estimators.iterative.MaximizationStrategy">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MaximizationStrategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/steps/block.html#MaximizationStrategy"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.MaximizationStrategy" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
-<p>Available parameter update strategies for <a class="reference internal" href="pysatl_mpest.estimators.iterative.MaximizationStep.html#pysatl_mpest.estimators.iterative.MaximizationStep" title="pysatl_mpest.estimators.iterative.MaximizationStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaximizationStep</span></code></a>.</p>
+<p>Parameter update strategies of <a class="reference internal" href="pysatl_mpest.estimators.iterative.MaximizationStep.html#pysatl_mpest.estimators.iterative.MaximizationStep" title="pysatl_mpest.estimators.iterative.MaximizationStep"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaximizationStep</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Переменные<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>QFUNCTION</strong> – Maximize conditional expectation of complete-data log-likelihood (Q-function).</p></li>
-<li><p><strong>OBSERVED_DATA_LIKELIHOOD</strong> – Directly maximize observed-data log-likelihood of the mixture.</p></li>
-<li><p><strong>MOMENTS</strong> – Method of Moments matching theoretical and empirical weighted moments. Implemented only for
-the Normal (<code class="docutils literal notranslate"><span class="pre">meanStd</span></code>) and Exponential (<code class="docutils literal notranslate"><span class="pre">rate</span></code>) families; other components raise
-<code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>.</p></li>
+<li><p><strong>QFUNCTION</strong> – Maximize the Q-function of the component.</p></li>
+<li><p><strong>OBSERVED_DATA_LIKELIHOOD</strong> – Maximize the observed-data log-likelihood of the mixture with respect to the component.</p></li>
+<li><p><strong>MOMENTS</strong> – Match the theoretical and the weighted empirical moments. Implemented only for the <code class="docutils literal notranslate"><span class="pre">Normal</span></code>
+(<code class="docutils literal notranslate"><span class="pre">meanStd</span></code>) and <code class="docutils literal notranslate"><span class="pre">Exponential</span></code> (<code class="docutils literal notranslate"><span class="pre">rate</span></code>) families.</p></li>
 </ul>
 </dd>
 </dl>

@@ -776,16 +776,9 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">Pipeline</span><span class="p">(</span><span class="n">BaseEstimator</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Iterative mixture model parameter estimator.</span>
 
-<span class="sd">    Sequentially executes configured processing steps, applies pruners,</span>
-<span class="sd">    and checks stopping criteria on each iteration until convergence.</span>
-
-<span class="sd">    Steps and breakpointers may keep state between iterations. They are reused by every call of</span>
-<span class="sd">    :meth:`fit`, which calls :meth:`PipelineStep.reset` and :meth:`Breakpointer.reset` on each of them</span>
-<span class="sd">    before the first iteration, so no per-fit state carries over between fits. Pruners are reused as is.</span>
-<span class="sd">    ``history`` is not cleared between calls, so records of repeated fits accumulate.</span>
-
-<span class="sd">    Steps and pruners must replace ``state.curr_mixture`` with a new mixture object instead of</span>
-<span class="sd">    modifying it in place, because ``prev_mixture`` and the history records hold references to it.</span>
+<span class="sd">    Runs the steps in order in each iteration, then the pruners, and stops when a breakpointer fires.</span>
+<span class="sd">    The steps and the breakpointers are reset before every :meth:`fit`; ``history`` is not cleared</span>
+<span class="sd">    between calls.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -849,15 +842,12 @@ window.addEventListener("load", load);
     <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">mixture</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MixtureModel</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Fit mixture model parameters using the iterative pipeline.</span>
 
-<span class="sd">        Pruned components are immediately removed from responsibilities and notified</span>
-<span class="sd">        to steps via :meth:`~PipelineStep.clear_after_prune`.</span>
-
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        X : ArrayLike</span>
 <span class="sd">            Input data sample.</span>
 <span class="sd">        mixture : MixtureModel</span>
-<span class="sd">            Initial mixture model to fit (not modified in-place).</span>
+<span class="sd">            Initial mixture model; it is not modified.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -878,8 +868,7 @@ window.addEventListener("load", load);
 <span class="sd">        Warns</span>
 <span class="sd">        -----</span>
 <span class="sd">        RuntimeWarning</span>
-<span class="sd">            If a step sets :attr:`PipelineState.error`, stopping fitting prematurely</span>
-<span class="sd">            and returning the current mixture.</span>
+<span class="sd">            If a step sets :attr:`PipelineState.error`; the fit stops and returns the current mixture.</span>
 <span class="sd">        """</span>
 
         <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
@@ -892,6 +881,8 @@ window.addEventListener("load", load);
             <span class="n">step</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
 
         <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="c1"># Steps and pruners replace state.curr_mixture instead of modifying it: prev_mixture and the</span>
+            <span class="c1"># history records keep references to the previous mixtures.</span>
             <span class="n">state</span><span class="o">.</span><span class="n">prev_mixture</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">curr_mixture</span>
 
             <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
@@ -943,7 +934,7 @@ window.addEventListener("load", load);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_validate_steps</span><span class="p">(</span><span class="n">steps</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PipelineStep</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Check that the steps are not empty and that every step may follow the previous one, cyclically."""</span>
+<span class="w">    </span><span class="sd">"""Check that the steps are not empty and that each step may be followed by the next one, cyclically."""</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">steps</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The 'steps' list cannot be empty for a Pipeline."</span><span class="p">)</span>

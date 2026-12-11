@@ -352,24 +352,19 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.check">
 <span class="sig-prename descclassname"><span class="pre">LikelihoodBreakpointer.</span></span><span class="sig-name descname"><span class="pre">check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/breakpointers/likelihood_breakpointer.html#LikelihoodBreakpointer.check"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.check" title="Ссылка на это определение">#</a></dt>
-<dd><p>Check convergence of the log-likelihood over supported observations.</p>
-<p>See the class description for how the support mask and the baseline are handled.</p>
+<dd><p>Check the convergence of the log-likelihood over the supported observations.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>state</strong> (<a class="reference internal" href="pysatl_mpest.estimators.iterative.PipelineState.html#pysatl_mpest.estimators.iterative.PipelineState" title="pysatl_mpest.estimators.iterative.PipelineState"><em>PipelineState</em></a>) – The current state of the pipeline, which must contain a valid
-<cite>curr_mixture</cite> and data <cite>X</cite>.</p>
+<dd class="field-odd"><p><strong>state</strong> (<a class="reference internal" href="pysatl_mpest.estimators.iterative.PipelineState.html#pysatl_mpest.estimators.iterative.PipelineState" title="pysatl_mpest.estimators.iterative.PipelineState"><em>PipelineState</em></a>) – The current state of the pipeline, with <code class="docutils literal notranslate"><span class="pre">curr_mixture</span></code> and <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p>
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>
-<dd class="field-even"><p>True when comparable sums differ by less than <code class="docutils literal notranslate"><span class="pre">threshold</span></code>, or
-when the sum is non-finite or has no contributing observations.
-The first call and any change of support return False.</p>
+<dd class="field-even"><p>True when the log-likelihood has converged or cannot be evaluated; False otherwise.</p>
 </dd>
 <dt class="field-odd">Тип результата<span class="colon">:</span></dt>
 <dd class="field-odd"><p>bool</p>
 </dd>
 <dt class="field-even">Предупрждения<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>RuntimeWarning</strong> – If no observation is inside the support or the sum is non-finite,
-including log-densities containing NaN or positive infinity.</p>
+<dd class="field-even"><p><strong>RuntimeWarning</strong> – If no observation is inside the support or the sum is non-finite.</p>
 </dd>
 </dl>
 </dd></dl>

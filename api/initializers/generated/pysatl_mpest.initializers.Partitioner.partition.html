@@ -353,15 +353,13 @@
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.Partitioner.partition">
 <em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">Partitioner.</span></span><span class="sig-name descname"><span class="pre">partition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/partitioners/base.html#Partitioner.partition"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.Partitioner.partition" title="Ссылка на это определение">#</a></dt>
 <dd><p>Divide the sample into <code class="docutils literal notranslate"><span class="pre">k</span></code> clusters.</p>
-<p>The order of the columns is arbitrary: the number of a cluster means nothing until a matcher
-assigns the cluster to a family. The caller checks the structure of the result: a wrong
-structure is a <code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code>, an empty cluster an <a class="reference internal" href="pysatl_mpest.initializers.InitializationError.html#pysatl_mpest.initializers.InitializationError" title="pysatl_mpest.initializers.InitializationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">InitializationError</span></code></a>.</p>
+<p>The order of the columns is arbitrary. The caller checks the structure of the result.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>X</strong> (<em>UnivariateFloatArray</em>) – One-dimensional sample of finite values; the caller ensures that it has at least <code class="docutils literal notranslate"><span class="pre">k</span></code> points.</p></li>
-<li><p><strong>k</strong> (<em>int</em>) – Number of clusters.</p></li>
-<li><p><strong>rng</strong> (<em>numpy.random.Generator</em>) – The only source of randomness of the method.</p></li>
+<li><p><strong>k</strong> (<em>int</em>)</p></li>
+<li><p><strong>rng</strong> (<em>numpy.random.Generator</em>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>

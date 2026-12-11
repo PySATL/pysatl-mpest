@@ -775,13 +775,10 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">MultiStartRefiningInitializer</span><span class="p">(</span><span class="n">Initializer</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Runs several starts refined by an estimator and returns the refinement with the largest log-likelihood.</span>
 
-<span class="sd">    Each of the ``n_init`` runs builds its start with the nested initializer and refines it with a short run of the</span>
-<span class="sd">    estimator; the result is the run with the largest log-likelihood after the refinement. This is the emEM scheme</span>
-<span class="sd">    with a short ``EM``: the length of the run is controlled by the breakpointers of the estimator.</span>
-
-<span class="sd">    The facade is equivalent to ``MultiStartInitializer(RefiningInitializer(initializer, estimator,</span>
-<span class="sd">    fit_kwargs=fit_kwargs), n_init)``. Note the difference from the reverse nesting</span>
-<span class="sd">    ``RefiningInitializer(MultiStartInitializer(...), estimator)``, where only the best start is refined.</span>
+<span class="sd">    Each of the ``n_init`` runs builds its start with the nested initializer and refines it with the estimator; the</span>
+<span class="sd">    breakpointers of the estimator set the length of the refinement. The facade is equivalent to</span>
+<span class="sd">    ``MultiStartInitializer(RefiningInitializer(initializer, estimator, fit_kwargs=fit_kwargs), n_init)``; the reverse</span>
+<span class="sd">    nesting, ``RefiningInitializer(MultiStartInitializer(...), estimator)``, refines only the best start.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -792,8 +789,8 @@ window.addEventListener("load", load);
 <span class="sd">    n_init : int | numpy.integer</span>
 <span class="sd">        The positive number of independent runs.</span>
 <span class="sd">    fit_kwargs : Mapping[str, Any] | Callable[[Sequence[ParametricFamily]], Mapping[str, Any]] | None, optional</span>
-<span class="sd">        Keyword arguments of every ``fit`` call after the sample and the mixture, or a function that computes them</span>
-<span class="sd">        from the families of each call.</span>
+<span class="sd">        Keyword arguments of every ``fit`` call after the sample and the mixture, or a function that computes them from</span>
+<span class="sd">        the families of each call.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -804,14 +801,13 @@ window.addEventListener("load", load);
 <span class="sd">    n_init : int</span>
 <span class="sd">        The number of runs as ``int`` (read-only).</span>
 <span class="sd">    fit_kwargs : dict[str, Any] | Callable[[Sequence[ParametricFamily]], Mapping[str, Any]]</span>
-<span class="sd">        A copy of the passed mapping; the values are shared. A passed function is stored as the same object</span>
-<span class="sd">        (read-only).</span>
+<span class="sd">        A copy of the passed mapping; the values are shared. A passed function is stored as the same object (read-only).</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    TypeError</span>
-<span class="sd">        If a role has the wrong type, or ``fit_kwargs`` is not a mapping, a callable or None, or a mapping does not</span>
-<span class="sd">        fit the signature of ``fit`` (the error of the signature is the ``__cause__``).</span>
+<span class="sd">        If a role has the wrong type, or ``fit_kwargs`` is not a mapping, a callable or None, or a mapping does not fit</span>
+<span class="sd">        the signature of ``fit`` (the error of the signature is the ``__cause__``).</span>
 <span class="sd">    ValueError</span>
 <span class="sd">        If ``n_init`` is not a positive integer.</span>
 
@@ -836,13 +832,13 @@ window.addEventListener("load", load);
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">initializer</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Initializer</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Initializer: The nested initializer, the same object that was passed to the constructor."""</span>
+<span class="w">        </span><span class="sd">"""Initializer: The nested initializer."""</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refining</span><span class="o">.</span><span class="n">initializer</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">estimator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BaseEstimator</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""BaseEstimator: The estimator, the same object that was passed to the constructor."""</span>
+<span class="w">        </span><span class="sd">"""BaseEstimator: The estimator."""</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refining</span><span class="o">.</span><span class="n">estimator</span>
 
@@ -854,17 +850,14 @@ window.addEventListener("load", load);
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">fit_kwargs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">ParametricFamily</span><span class="p">]],</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""The keyword arguments of every ``fit`` call: a copy of the passed mapping or the same function."""</span>
+<span class="w">        </span><span class="sd">"""The keyword arguments of every ``fit`` call."""</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refining</span><span class="o">.</span><span class="n">fit_kwargs</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_initialize</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">families</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ParametricFamily</span><span class="p">],</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MixtureModel</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Delegate to the nested ``MultiStartInitializer`` over ``RefiningInitializer``.</span>
-
-<span class="sd">        The results, warnings and errors are theirs.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Delegate to the nested ``MultiStartInitializer``; its results and errors are returned unchanged."""</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_multi_start</span><span class="o">.</span><span class="n">_initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">families</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span></div>
 

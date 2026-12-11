@@ -750,10 +750,7 @@ window.addEventListener("load", load);
                 <article class="bd-article">
                   
   <h1>Исходный код pysatl_mpest.initializers.cluster.partitioners.sklearn_partitioner</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Partitioning by a scikit-learn clusterer.</span>
-
-<span class="sd">scikit-learn is optional and is imported only when the partitioner is created.</span>
-<span class="sd">"""</span>
+<span></span><span class="sd">"""Partitioning by a scikit-learn clusterer."""</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s2">"Danil Totmyanin"</span>
 <span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"Copyright (c) 2026 PySATL project"</span>
@@ -778,18 +775,16 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="SklearnPartitioner">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/pysatl_mpest.initializers.SklearnPartitioner.html#pysatl_mpest.initializers.SklearnPartitioner">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SklearnPartitioner</span><span class="p">(</span><span class="n">Partitioner</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Partitions a sample by a scikit-learn clusterer with an ``n_clusters`` parameter.</span>
+<span class="w">    </span><span class="sd">"""Partition a sample by a scikit-learn clusterer that takes the number of clusters as ``n_clusters``.</span>
 
-<span class="sd">    Every partition is computed by an unfitted copy of the clusterer. The copy receives ``n_clusters=k`` and,</span>
-<span class="sd">    if the clusterer has a ``random_state`` parameter, an integer seed drawn from the generator of the call.</span>
-<span class="sd">    The object passed by the user is neither changed nor fitted. scikit-learn is an optional dependency and is</span>
-<span class="sd">    required to create this partitioner (``pip install pysatl-mpest[sklearn]``).</span>
+<span class="sd">    The clusterer passed by the user is neither changed nor fitted. scikit-learn is an optional dependency</span>
+<span class="sd">    (``pip install pysatl-mpest[sklearn]``).</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    clusterer : ClusterMixin</span>
-<span class="sd">        Clusterer inheriting ``ClusterMixin`` and taking the number of clusters as its ``n_clusters`` parameter.</span>
-<span class="sd">        Its values of ``n_clusters`` and ``random_state`` are replaced for every partition.</span>
+<span class="sd">        Clusterer with an ``n_clusters`` parameter. Its values of ``n_clusters`` and ``random_state`` are replaced</span>
+<span class="sd">        for every partition.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -809,13 +804,8 @@ window.addEventListener("load", load);
 <span class="sd">    Warns</span>
 <span class="sd">    -----</span>
 <span class="sd">    UserWarning</span>
-<span class="sd">        The value of ``n_clusters`` or ``random_state`` differs from the default of the clusterer constructor.</span>
-<span class="sd">        The value is ignored because the partitioner sets its own value for every partition.</span>
-
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    Clusterers that choose the number of clusters themselves, such as ``DBSCAN``, are not supported. A</span>
-<span class="sd">    deterministic clusterer, such as ``AgglomerativeClustering``, gives the same partition for any generator.</span>
+<span class="sd">        The value of ``n_clusters`` or ``random_state`` differs from the default of the clusterer constructor</span>
+<span class="sd">        and is ignored.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -870,15 +860,14 @@ window.addEventListener("load", load);
     <span class="k">def</span><span class="w"> </span><span class="nf">partition</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MultivariateFloatArray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Divide the sample into ``k`` clusters by the scikit-learn clusterer.</span>
 
-<span class="sd">        The method raises no errors of its own: errors of the clusterer pass through unchanged, and a cluster</span>
-<span class="sd">        without points gives an empty column.</span>
+<span class="sd">        Errors of the clusterer pass through unchanged, and a cluster without points gives an empty column.</span>
+<span class="sd">        A deterministic clusterer gives the same partition for any generator.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        X : UnivariateFloatArray</span>
 <span class="sd">            One-dimensional sample of finite values; it is passed to the clusterer as one feature column.</span>
 <span class="sd">        k : int</span>
-<span class="sd">            Number of clusters.</span>
 <span class="sd">        rng : numpy.random.Generator</span>
 <span class="sd">            Generator from which an integer seed is drawn for a clusterer with a ``random_state`` parameter.</span>
 

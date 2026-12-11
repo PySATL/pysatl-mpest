@@ -773,13 +773,14 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">MultiStartInitializer</span><span class="p">(</span><span class="n">Initializer</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Runs another initializer several times and returns the start with the largest log-likelihood.</span>
 
-<span class="sd">    Run ``i`` gets child ``i`` of ``rng.spawn(n_init)``: an integer seed reproduces the whole multistart, and</span>
-<span class="sd">    ``numpy.random.default_rng(seed).spawn(i + 1)[i]`` reproduces one run. A passed generator advances only its</span>
-<span class="sd">    counter of children, not its stream of numbers. Ties go to the earlier run.</span>
+<span class="sd">    Run ``i`` uses child ``i`` of ``rng.spawn(n_init)``: an integer seed reproduces the whole multistart, and</span>
+<span class="sd">    ``numpy.random.default_rng(seed).spawn(i + 1)[i]`` reproduces one run. A passed generator advances only its counter</span>
+<span class="sd">    of children, not its stream of numbers. On a tie the earlier run wins.</span>
 
-<span class="sd">    A run that raises :class:`~.InitializationError` is skipped. If some runs fail, a ``RuntimeWarning`` reports</span>
-<span class="sd">    how many and the last reason; if all fail, :class:`~.InitializationError` is raised with the last reason as</span>
-<span class="sd">    its cause. Other exceptions pass through at once.</span>
+<span class="sd">    A run that raises :class:`~.InitializationError` is skipped. If some runs fail, a ``RuntimeWarning``</span>
+<span class="sd">    ``"{m} of {n_init} runs failed; the last reason: {reason}"`` is issued; if all fail,</span>
+<span class="sd">    :class:`~.InitializationError` ``"All {n_init} runs failed; the last reason: {reason}"`` is raised with the last</span>
+<span class="sd">    error as its cause. Other exceptions pass through at once.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -825,33 +826,7 @@ window.addEventListener("load", load);
     <span class="k">def</span><span class="w"> </span><span class="nf">_initialize</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">UnivariateFloatArray</span><span class="p">,</span> <span class="n">families</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ParametricFamily</span><span class="p">],</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MixtureModel</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Run the nested initializer for every child generator and return the best mixture.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        X : UnivariateFloatArray</span>
-<span class="sd">            The checked sample.</span>
-<span class="sd">        families : Sequence[ParametricFamily]</span>
-<span class="sd">            One family per component of the mixture.</span>
-<span class="sd">        rng : numpy.random.Generator</span>
-<span class="sd">            The parent generator of the independent run generators.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        MixtureModel</span>
-<span class="sd">            The best successful mixture, the same object that its run returned.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        InitializationError</span>
-<span class="sd">            ``"All {n_init} runs failed; the last reason: {reason}"`` if every run failed; the last error is the</span>
-<span class="sd">            ``__cause__``.</span>
-
-<span class="sd">        Warns</span>
-<span class="sd">        -----</span>
-<span class="sd">        RuntimeWarning</span>
-<span class="sd">            ``"{m} of {n_init} runs failed; the last reason: {reason}"`` if some runs failed.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Run the nested initializer for every child generator and return the best mixture."""</span>
 
         <span class="n">children</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_init</span><span class="p">)</span>
         <span class="n">best</span><span class="p">:</span> <span class="n">MixtureModel</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>

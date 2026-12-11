@@ -352,14 +352,16 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.MomentsComponentEstimator.estimate">
 <span class="sig-prename descclassname"><span class="pre">MomentsComponentEstimator.</span></span><span class="sig-name descname"><span class="pre">estimate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">family</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/component_estimators/moments_component_estimator.html#MomentsComponentEstimator.estimate"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.MomentsComponentEstimator.estimate" title="Ссылка на это определение">#</a></dt>
-<dd><p>Estimate the free parameters of a component of the family by its method-of-moments formula.</p>
+<dd><p>Return the free parameters of a component of the family by its method-of-moments formula.</p>
+<p>The estimator does not raise <a class="reference internal" href="pysatl_mpest.initializers.ComponentEstimationError.html#pysatl_mpest.initializers.ComponentEstimationError" title="pysatl_mpest.initializers.ComponentEstimationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentEstimationError</span></code></a> and does not check the data: the calling
+code checks the cluster and the result.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>X</strong> (<em>UnivariateFloatArray</em>) – The whole sample.</p></li>
 <li><p><strong>h</strong> (<em>UnivariateFloatArray</em>) – Column of the partition matrix as <code class="docutils literal notranslate"><span class="pre">float64</span></code>: 1.0 for the points of the cluster and 0.0 for
-the others; the points of the cluster are <code class="docutils literal notranslate"><span class="pre">X[h</span> <span class="pre">&gt;</span> <span class="pre">0]</span></code>.</p></li>
-<li><p><strong>family</strong> (<em>ParametricFamily</em>) – The family of the component.</p></li>
+the others.</p></li>
+<li><p><strong>family</strong> (<em>ParametricFamily</em>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>
@@ -372,10 +374,6 @@ the others; the points of the cluster are <code class="docutils literal notransl
 <dd class="field-even"><p><strong>NotImplementedError</strong> – If no formula is registered for the family and parametrization.</p>
 </dd>
 </dl>
-<p class="rubric">Заметки</p>
-<p>The estimator does not raise <a class="reference internal" href="pysatl_mpest.initializers.ComponentEstimationError.html#pysatl_mpest.initializers.ComponentEstimationError" title="pysatl_mpest.initializers.ComponentEstimationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentEstimationError</span></code></a>: its formulas need no more data than
-the common lower bound, as many distinct values in the cluster as free parameters, which the calling
-code checks.</p>
 </dd></dl>
 
 </section>

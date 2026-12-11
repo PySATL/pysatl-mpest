@@ -772,28 +772,14 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">LikelihoodBreakpointer</span><span class="p">(</span><span class="n">Breakpointer</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Stops the pipeline when the log-likelihood of the mixture converges.</span>
 
-<span class="sd">    This breakpointer terminates the iterative estimation process when the</span>
-<span class="sd">    absolute difference between the current and previous log-likelihood values</span>
-<span class="sd">    falls below a specified threshold:</span>
-
-<span class="sd">    .. math::</span>
-<span class="sd">        |L_{t+1} - L_t| &lt; threshold</span>
-
-<span class="sd">    Only observations whose mixture log-density is not ``-inf`` contribute to</span>
-<span class="sd">    the sum. Consecutive sums are compared only when the same observations</span>
-<span class="sd">    contribute; a changed support mask establishes a new comparison baseline.</span>
-<span class="sd">    Thus, this sum can be finite even when ``mixture.loglikelihood(X)`` is</span>
-<span class="sd">    ``-inf`` because that method includes observations outside the support.</span>
-
-<span class="sd">    An empty support or a non-finite sum emits a ``RuntimeWarning`` and stops</span>
-<span class="sd">    the pipeline. The stored sum and support mask are cleared only by</span>
-<span class="sd">    :meth:`reset`, which :meth:`Pipeline.fit` calls before every fitting run.</span>
+<span class="sd">    The pipeline stops when the change of the log-likelihood over the observations inside the support of</span>
+<span class="sd">    the mixture is less than ``threshold``. Observations outside the support are not summed, so the sum can</span>
+<span class="sd">    be finite when ``mixture.loglikelihood(X)`` is ``-inf``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    threshold : Scalar</span>
-<span class="sd">        The convergence threshold for the log-likelihood difference.</span>
-<span class="sd">        Must be a positive number.</span>
+<span class="sd">        The convergence threshold for the log-likelihood difference. Must be positive.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -829,28 +815,22 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="LikelihoodBreakpointer.check">
 <a class="viewcode-back" href="../../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.check.html#pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.check">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">PipelineState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Check convergence of the log-likelihood over supported observations.</span>
-
-<span class="sd">        See the class description for how the support mask and the baseline are handled.</span>
+<span class="w">        </span><span class="sd">"""Check the convergence of the log-likelihood over the supported observations.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        state : PipelineState</span>
-<span class="sd">            The current state of the pipeline, which must contain a valid</span>
-<span class="sd">            `curr_mixture` and data `X`.</span>
+<span class="sd">            The current state of the pipeline, with ``curr_mixture`` and ``X``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        bool</span>
-<span class="sd">            True when comparable sums differ by less than ``threshold``, or</span>
-<span class="sd">            when the sum is non-finite or has no contributing observations.</span>
-<span class="sd">            The first call and any change of support return False.</span>
+<span class="sd">            True when the log-likelihood has converged or cannot be evaluated; False otherwise.</span>
 
 <span class="sd">        Warns</span>
 <span class="sd">        -----</span>
 <span class="sd">        RuntimeWarning</span>
-<span class="sd">            If no observation is inside the support or the sum is non-finite,</span>
-<span class="sd">            including log-densities containing NaN or positive infinity.</span>
+<span class="sd">            If no observation is inside the support or the sum is non-finite.</span>
 <span class="sd">        """</span>
         <span class="n">lpdf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">curr_mixture</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">X</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
         <span class="c1"># Zero-density observations have no E-step responsibilities and do not contribute here.</span>
@@ -886,7 +866,7 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="LikelihoodBreakpointer.reset">
 <a class="viewcode-back" href="../../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.reset.html#pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.reset">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Clear the stored likelihood baseline and support mask."""</span>
+<span class="w">        </span><span class="sd">"""Clear the stored log-likelihood and support mask."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_likelihood_old</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_support_mask_old</span> <span class="o">=</span> <span class="kc">None</span></div>
 </div>

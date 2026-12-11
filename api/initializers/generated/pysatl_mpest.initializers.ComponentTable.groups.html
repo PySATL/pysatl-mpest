@@ -352,14 +352,15 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="pysatl_mpest.initializers.ComponentTable.groups">
 <span class="sig-prename descclassname"><span class="pre">ComponentTable.</span></span><span class="sig-name descname"><span class="pre">groups</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/initializers/cluster/table.html#ComponentTable.groups"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.initializers.ComponentTable.groups" title="Ссылка на это определение">#</a></dt>
-<dd><p>Groups of identical families as tuples of family indices.</p>
-<p>Two families are identical when their keys <code class="docutils literal notranslate"><span class="pre">family_key</span></code> (name, parametrization and fixed
-parameters) are equal, so <code class="docutils literal notranslate"><span class="pre">normal.view(mu=0.0)</span></code> and <code class="docutils literal notranslate"><span class="pre">normal.view(mu=5.0)</span></code> are in different
-groups. Groups follow the order of the first occurrence, indices inside a group are ascending,
-and every index belongs to exactly one group.</p>
+<dd><p>Return the groups of identical families as tuples of family indices.</p>
+<p>Families are identical when their keys (name, parametrization and fixed parameters) are equal.
+Groups follow the order of the first occurrence; indices inside a group are ascending.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
-<dd class="field-odd"><p>tuple[tuple[int, …], …]</p>
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Groups of family indices; every index belongs to exactly one group.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple of tuple of int</p>
 </dd>
 </dl>
 </dd></dl>

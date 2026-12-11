@@ -352,16 +352,14 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="pysatl_mpest.estimators.iterative.WeightsStep.run">
 <span class="sig-prename descclassname"><span class="pre">WeightsStep.</span></span><span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/pysatl_mpest/estimators/iterative/steps/weights_step.html#WeightsStep.run"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.iterative.WeightsStep.run" title="Ссылка на это определение">#</a></dt>
-<dd><p>Update mixture weights from responsibilities.</p>
-<p>Replaces <code class="docutils literal notranslate"><span class="pre">state.curr_mixture</span></code> with a new mixture carrying the updated
-weights; the mixture passed in the state is not modified. Missing
-responsibilities set <code class="docutils literal notranslate"><span class="pre">state.error</span></code> instead of raising.</p>
+<dd><p>Update the mixture weights from the responsibilities.</p>
+<p>Missing responsibilities set <code class="docutils literal notranslate"><span class="pre">state.error</span></code> instead of raising.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>state</strong> (<a class="reference internal" href="pysatl_mpest.estimators.iterative.PipelineState.html#pysatl_mpest.estimators.iterative.PipelineState" title="pysatl_mpest.estimators.iterative.PipelineState"><em>PipelineState</em></a>) – Current state containing responsibility matrix H and current mixture.</p>
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>
-<dd class="field-even"><p>Updated state with a new mixture carrying the updated weights.</p>
+<dd class="field-even"><p>The same state, with <code class="docutils literal notranslate"><span class="pre">curr_mixture</span></code> replaced by a mixture with the updated weights.</p>
 </dd>
 <dt class="field-odd">Тип результата<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.PipelineState.html#pysatl_mpest.estimators.iterative.PipelineState" title="pysatl_mpest.estimators.iterative.PipelineState">PipelineState</a></p>

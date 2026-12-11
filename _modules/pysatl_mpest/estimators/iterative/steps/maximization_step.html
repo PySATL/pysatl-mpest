@@ -778,11 +778,10 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MaximizationStep">
 <a class="viewcode-back" href="../../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.MaximizationStep.html#pysatl_mpest.estimators.iterative.MaximizationStep">[документация]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MaximizationStep</span><span class="p">(</span><span class="n">PipelineStep</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Maximization step updating mixture component parameters.</span>
+<span class="w">    </span><span class="sd">"""Maximization step updating the parameters of the mixture components.</span>
 
-<span class="sd">    Applies :class:`OptimizationBlock` tasks with sequential list-order semantics,</span>
-<span class="sd">    grouping independent blocks into waves. Updates component parameters only;</span>
-<span class="sd">    use :class:`WeightsStep` to update mixture weights.</span>
+<span class="sd">    Applies the :class:`OptimizationBlock` tasks in list order. Updates component parameters only;</span>
+<span class="sd">    the weights are updated by :class:`WeightsStep`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -796,8 +795,7 @@ window.addEventListener("load", load);
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
 <span class="sd">    blocks : tuple[OptimizationBlock, ...]</span>
-<span class="sd">        Optimization tasks as given to the constructor; never reassigned.</span>
-<span class="sd">        Pruning renumbers a private working copy that :meth:`reset` restores.</span>
+<span class="sd">        Optimization tasks as given to the constructor.</span>
 <span class="sd">    optimizer : Optimizer</span>
 <span class="sd">        Numerical optimizer instance.</span>
 <span class="sd">    min_relative_width : float</span>
@@ -849,15 +847,11 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MaximizationStep.run">
 <a class="viewcode-back" href="../../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.MaximizationStep.run.html#pysatl_mpest.estimators.iterative.MaximizationStep.run">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">PipelineState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PipelineState</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Execute the M-step, updating component parameters.</span>
+<span class="w">        </span><span class="sd">"""Execute the M-step, updating the component parameters.</span>
 
-<span class="sd">        Applies the blocks of the working list, which reflects pruning done by</span>
-<span class="sd">        :meth:`clear_after_prune` until the next :meth:`reset`. All blocks are</span>
-<span class="sd">        applied atomically: the results are collected in a working list of</span>
-<span class="sd">        components, and ``state.curr_mixture`` is replaced by a new mixture</span>
-<span class="sd">        with the updated components and the same weights. The mixture</span>
-<span class="sd">        passed in the state is not modified. Strategy exceptions propagate</span>
-<span class="sd">        without changing ``state.curr_mixture``. Missing responsibilities set</span>
+<span class="sd">        The blocks are applied atomically: ``state.curr_mixture`` is replaced by a mixture with the updated</span>
+<span class="sd">        components and the same weights only after the last block. If a strategy raises an exception,</span>
+<span class="sd">        the state is not changed. Missing responsibilities set</span>
 <span class="sd">        :attr:`~pysatl_mpest.estimators.iterative.pipeline_state.PipelineState.error` instead.</span>
 
 <span class="sd">        Parameters</span>
@@ -909,14 +903,7 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MaximizationStep.clear_after_prune">
 <a class="viewcode-back" href="../../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.MaximizationStep.clear_after_prune.html#pysatl_mpest.estimators.iterative.MaximizationStep.clear_after_prune">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">clear_after_prune</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">removed_components_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Update the working optimization blocks after component pruning.</span>
-
-<span class="sd">        Removes blocks associated with pruned components and shifts component_id</span>
-<span class="sd">        for remaining blocks by the number of removed components before them.</span>
-<span class="sd">        Surviving blocks are replaced with updated copies, so the block objects</span>
-<span class="sd">        given to the constructor are not modified. The ``blocks`` attribute is</span>
-<span class="sd">        left unchanged; the renumbering applies to the working list until the</span>
-<span class="sd">        next :meth:`reset`.</span>
+<span class="w">        </span><span class="sd">"""Remove the blocks of the pruned components and renumber the remaining blocks.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -938,11 +925,7 @@ window.addEventListener("load", load);
 <div class="viewcode-block" id="MaximizationStep.reset">
 <a class="viewcode-back" href="../../../../../api/estimators/iterative/generated/pysatl_mpest.estimators.iterative.MaximizationStep.reset.html#pysatl_mpest.estimators.iterative.MaximizationStep.reset">[документация]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Restore the working block list to the configured ``blocks``.</span>
-
-<span class="sd">        :meth:`Pipeline.fit` calls this method before the first iteration, so</span>
-<span class="sd">        pruning changes of a previous fit do not carry over.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Restore the blocks given to the constructor, undoing the pruning of the previous fit."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_working_blocks</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="p">)</span></div>
 </div>
 

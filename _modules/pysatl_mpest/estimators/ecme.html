@@ -784,14 +784,8 @@ window.addEventListener("load", load);
 <span class="k">class</span><span class="w"> </span><span class="nc">ECME</span><span class="p">(</span><span class="n">BaseEstimator</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Expectation-Conditional Maximization Either (ECME) estimator.</span>
 
-<span class="sd">    Optimizes free parameters using the Q-function or observed-data likelihood</span>
-<span class="sd">    (ODL), preserving fixed parameters. Executes Q-function blocks before ODL</span>
-<span class="sd">    blocks, each in ascending component order.</span>
-
-<span class="sd">    With soft expectations, no pruning, and an optimizer that never worsens its</span>
-<span class="sd">    objective, observed-data log-likelihood is non-decreasing across iterations.</span>
-<span class="sd">    :class:`~pysatl_mpest.optimizers.ScipyNelderMead` meets this optimizer condition;</span>
-<span class="sd">    the base :class:`~pysatl_mpest.optimizers.Optimizer` contract does not require it.</span>
+<span class="sd">    Optimizes the free parameters of each component by the Q-function or by the observed-data likelihood</span>
+<span class="sd">    (ODL), keeping fixed parameters. The Q-function blocks run before the ODL blocks.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -802,10 +796,10 @@ window.addEventListener("load", load);
 <span class="sd">    optimizer : Optimizer</span>
 <span class="sd">        Numerical optimizer used in maximization steps.</span>
 <span class="sd">    default_strategy : Literal["q-func", "odl"], optional</span>
-<span class="sd">        Default strategy for components not specified in :meth:`fit`. Defaults to "odl".</span>
+<span class="sd">        Strategy for components not listed in :meth:`fit`. Defaults to "odl".</span>
 <span class="sd">    min_relative_width : float, default RELATIVE_WIDTH_TOLERANCE</span>
-<span class="sd">        Smallest interquartile width of a component as a fraction of ``std(X)``. Raise it to about ``0.1`` for</span>
-<span class="sd">        data with repeated values; see :ref:`user-guide-width-bound`.</span>
+<span class="sd">        Smallest interquartile width of a component as a fraction of ``std(X)``; see</span>
+<span class="sd">        :ref:`user-guide-width-bound`.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -820,13 +814,13 @@ window.addEventListener("load", load);
 <span class="sd">    min_relative_width : float</span>
 <span class="sd">        The validated ``min_relative_width``.</span>
 <span class="sd">    history : IterationsHistory</span>
-<span class="sd">        Recorded iteration snapshots, accessible after calling :meth:`fit`.</span>
+<span class="sd">        Recorded iteration snapshots of the last :meth:`fit`.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If ``default_strategy`` is not ``'odl'`` or ``'q-func'``, or if ``min_relative_width`` is NaN, infinite,</span>
-<span class="sd">        or less than or equal to zero.</span>
+<span class="sd">        If ``default_strategy`` is neither ``'odl'`` nor ``'q-func'``, or if ``min_relative_width`` is NaN,</span>
+<span class="sd">        infinite, or not positive.</span>
 <span class="sd">    TypeError</span>
 <span class="sd">        If ``min_relative_width`` is a ``bool`` or not a real number.</span>
 
@@ -861,7 +855,7 @@ window.addEventListener("load", load);
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">history</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IterationsHistory</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""IterationsHistory: Recorded history of pipeline iterations after fitting.</span>
+<span class="w">        </span><span class="sd">"""IterationsHistory: Recorded history of the last :meth:`fit`.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -906,29 +900,28 @@ window.addEventListener("load", load);
 <span class="sd">        X : ArrayLike</span>
 <span class="sd">            Input data sample.</span>
 <span class="sd">        mixture : MixtureModel</span>
-<span class="sd">            Initial mixture model to fit; not modified in-place.</span>
+<span class="sd">            Initial mixture model; it is not modified.</span>
 <span class="sd">        q_indices_raw : Sequence[int] | int | None, optional</span>
-<span class="sd">            Component indices to optimize via Q-function maximization. Must be non-negative.</span>
+<span class="sd">            Component indices optimized by the Q-function.</span>
 <span class="sd">        odl_indices_raw : Sequence[int] | int | None, optional</span>
-<span class="sd">            Component indices to optimize via ODL maximization. Must be non-negative.</span>
+<span class="sd">            Component indices optimized by the observed-data likelihood.</span>
 <span class="sd">        once_in_iterations : int, optional</span>
-<span class="sd">            Iteration recording frequency in history. Defaults to 1.</span>
+<span class="sd">            Iteration recording frequency in :attr:`history`. Defaults to 1.</span>
 <span class="sd">        parameter_groups : Mapping[int, Sequence[set[str]]] | None, optional</span>
-<span class="sd">            Component indices mapped to ordered, non-empty, disjoint groups covering</span>
-<span class="sd">            all free parameters. Groups are optimized sequentially with the component's</span>
-<span class="sd">            strategy; omitted components use one joint step. Defaults to None.</span>
+<span class="sd">            Component indices mapped to ordered groups of free parameter names, as in</span>
+<span class="sd">            :meth:`ECM.fit &lt;pysatl_mpest.estimators.ECM.fit&gt;`. Groups use the strategy of their component.</span>
+<span class="sd">            Defaults to None.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        MixtureModel</span>
-<span class="sd">            Fitted mixture model with estimated parameters.</span>
+<span class="sd">            Fitted mixture model.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If a component index is invalid or assigned both strategies, or its</span>
-<span class="sd">            groups do not partition its free parameters into non-empty, disjoint sets.</span>
-<span class="sd">            Also if the starting mixture is invalid for the sample; see</span>
+<span class="sd">            If a component index is invalid or is listed for both strategies, or if its groups do not</span>
+<span class="sd">            partition its free parameters. Also if the starting mixture is invalid for the sample; see</span>
 <span class="sd">            :meth:`BaseEstimator.fit &lt;pysatl_mpest.estimators.BaseEstimator.fit&gt;`.</span>
 <span class="sd">        """</span>
 

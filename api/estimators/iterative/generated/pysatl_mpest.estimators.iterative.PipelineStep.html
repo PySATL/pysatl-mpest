@@ -436,20 +436,20 @@
 <p>Abstract base class for a single processing step in an iterative pipeline.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Переменные<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>available_next_steps</strong> (<em>list</em><em>[</em><em>type</em><em>[</em><a class="reference internal" href="#pysatl_mpest.estimators.iterative.PipelineStep" title="pysatl_mpest.estimators.iterative.PipelineStep"><em>PipelineStep</em></a><em>]</em><em>]</em>) – Valid step types that may immediately follow this step.</p>
+<dd class="field-odd"><p><strong>available_next_steps</strong> (<em>list</em><em>[</em><em>type</em><em>[</em><a class="reference internal" href="#pysatl_mpest.estimators.iterative.PipelineStep" title="pysatl_mpest.estimators.iterative.PipelineStep"><em>PipelineStep</em></a><em>]</em><em>]</em>) – Step types that may immediately follow this step.</p>
 </dd>
 </dl>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.PipelineStep.run.html#pysatl_mpest.estimators.iterative.PipelineStep.run" title="pysatl_mpest.estimators.iterative.PipelineStep.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a>(state)</p></td>
-<td><p>Execute the step on the given pipeline state and return the updated state.</p></td>
+<td><p>Execute the step on the pipeline state and return the updated state.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.PipelineStep.clear_after_prune.html#pysatl_mpest.estimators.iterative.PipelineStep.clear_after_prune" title="pysatl_mpest.estimators.iterative.PipelineStep.clear_after_prune"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clear_after_prune</span></code></a>(removed_components_indices)</p></td>
-<td><p>Clean up step internal state for components removed during pruning.</p></td>
+<td><p>Clean up the step state for the components removed during pruning.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.estimators.iterative.PipelineStep.reset.html#pysatl_mpest.estimators.iterative.PipelineStep.reset" title="pysatl_mpest.estimators.iterative.PipelineStep.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reset</span></code></a>()</p></td>
-<td><p>Return the step to its post-constructor state.</p></td>
+<td><p>Return the step to its state after construction.</p></td>
 </tr>
 </tbody>
 </table>
