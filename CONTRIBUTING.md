@@ -121,7 +121,7 @@ __license__ = "SPDX-License-Identifier: MIT"
 
 #### Docstring Style and Content
 
-We use the **NumPy docstring standard** as our base format. All public modules, classes, methods, and functions must have comprehensive docstrings that are compatible with **Sphinx** for automatic documentation generation.
+We use the **NumPy docstring standard** as our base format. All public modules, classes, methods, and functions must have docstrings that are compatible with **Sphinx** for automatic documentation generation and complete for the caller: everything needed to call the code correctly and use its result.
 
 **Key Requirements:**
 
@@ -139,6 +139,10 @@ We use the **NumPy docstring standard** as our base format. All public modules, 
 3. **Structure and Detail:**
    - **Classes:** The docstring should clearly describe the class's purpose, followed by Parameters (for the constructor), Attributes, Methods (via autosummary), and Notes or Examples where applicable.
    - **Methods/Functions:** Must include a description, Parameters with types, Returns with type, and Raises for any exceptions thrown.
+4. **Keep It to What the Caller Needs:**
+   - Do not restate the signature or the tests.
+   - Explain why the code is built this way in a comment next to the code or in the pull request, not in the docstring. Do not describe what the code does not have.
+   - Check every sentence: if it were removed, would a caller make a mistake? If not, remove it.
 
 **Comprehensive Example of a Class Docstring:**
 
@@ -292,7 +296,7 @@ Contracts that depend on the support or the tails of a distribution are parametr
 
 #### Contested Contracts
 
-If the behaviour of the code looks doubtful or is not documented, do not fix your assumption in a test. Describe it in an issue or in the description of your pull request and agree on it with the maintainers first. When a test checks an error, assert the exception class and a substring of the message (`pytest.raises(ValueError, match="...")`); assert the exact text only if the docstring declares it. For example, what a repeated `fit` of the same estimator must reset (the history, the optimization blocks, the state of the breakpointers) is not settled; check only the parts that are documented.
+If the behaviour of the code looks doubtful or is not documented, do not fix your assumption in a test. Describe it in an issue or in the description of your pull request and agree on it with the maintainers first. When a test checks an error, assert the exception class and a substring of the message (`pytest.raises(ValueError, match="...")`); assert the exact text only if the docstring declares it. For example, what a repeated `fit` of the same estimator must reset (the history, the optimization blocks, the state of the breakpointers) is not settled; check only the parts that are documented. A behaviour counts as documented when the docstring states it or when it is agreed with the maintainers in an issue or a pull request; a docstring does not have to list every property that the tests check.
 
 #### Running Tests and Checking Coverage
 
