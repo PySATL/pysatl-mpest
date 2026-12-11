@@ -20,40 +20,40 @@
           <mxGeometry height="25" width="260" y="40" as="geometry" />
         </mxCell>
         <mxCell id="em" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="EM" vertex="1">
-          <mxGeometry height="148" width="280" x="10" y="175" as="geometry" />
+          <mxGeometry height="163" width="280" x="10" y="175" as="geometry" />
         </mxCell>
-        <mxCell id="em-members0" parent="em" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ breakpointers: list[Breakpointer]&lt;br&gt;+ pruners: list[Pruner]&lt;br&gt;+ optimizer: Optimizer&lt;br&gt;+ history: IterationsHistory" vertex="1">
-          <mxGeometry height="70" width="280" y="30" as="geometry" />
-        </mxCell>
-        <mxCell id="em-sep1" parent="em" style="line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;" value="" vertex="1">
-          <mxGeometry height="8" width="280" y="100" as="geometry" />
-        </mxCell>
-        <mxCell id="em-members1" parent="em" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ fit(X, mixture, once_in_iterations):&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MixtureModel" vertex="1">
-          <mxGeometry height="40" width="280" y="108" as="geometry" />
-        </mxCell>
-        <mxCell id="ecm" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="ECM" vertex="1">
-          <mxGeometry height="148" width="280" x="305" y="175" as="geometry" />
-        </mxCell>
-        <mxCell id="ecm-members0" parent="ecm" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ breakpointers: list[Breakpointer]&lt;br&gt;+ pruners: list[Pruner]&lt;br&gt;+ optimizer: Optimizer&lt;br&gt;+ history: IterationsHistory" vertex="1">
-          <mxGeometry height="70" width="280" y="30" as="geometry" />
-        </mxCell>
-        <mxCell id="ecm-sep1" parent="ecm" style="line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;" value="" vertex="1">
-          <mxGeometry height="8" width="280" y="100" as="geometry" />
-        </mxCell>
-        <mxCell id="ecm-members1" parent="ecm" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ fit(X, mixture, once_in_iterations,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;*, parameter_groups): MixtureModel" vertex="1">
-          <mxGeometry height="40" width="280" y="108" as="geometry" />
-        </mxCell>
-        <mxCell id="ecme" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="ECME" vertex="1">
-          <mxGeometry height="178" width="280" x="600" y="175" as="geometry" />
-        </mxCell>
-        <mxCell id="ecme-members0" parent="ecme" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ breakpointers: list[Breakpointer]&lt;br&gt;+ pruners: list[Pruner]&lt;br&gt;+ optimizer: Optimizer&lt;br&gt;+ history: IterationsHistory&lt;br&gt;+ default_strategy_name: str" vertex="1">
+        <mxCell id="em-members0" parent="em" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ breakpointers: list[Breakpointer]&lt;br&gt;+ pruners: list[Pruner]&lt;br&gt;+ optimizer: Optimizer&lt;br&gt;+ history: IterationsHistory&lt;br&gt;+ min_relative_width: float" vertex="1">
           <mxGeometry height="85" width="280" y="30" as="geometry" />
         </mxCell>
-        <mxCell id="ecme-sep1" parent="ecme" style="line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;" value="" vertex="1">
+        <mxCell id="em-sep1" parent="em" style="line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;" value="" vertex="1">
           <mxGeometry height="8" width="280" y="115" as="geometry" />
         </mxCell>
+        <mxCell id="em-members1" parent="em" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ fit(X, mixture, once_in_iterations):&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MixtureModel" vertex="1">
+          <mxGeometry height="40" width="280" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="ecm" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="ECM" vertex="1">
+          <mxGeometry height="163" width="280" x="305" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="ecm-members0" parent="ecm" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ breakpointers: list[Breakpointer]&lt;br&gt;+ pruners: list[Pruner]&lt;br&gt;+ optimizer: Optimizer&lt;br&gt;+ history: IterationsHistory&lt;br&gt;+ min_relative_width: float" vertex="1">
+          <mxGeometry height="85" width="280" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ecm-sep1" parent="ecm" style="line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="280" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="ecm-members1" parent="ecm" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ fit(X, mixture, once_in_iterations,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;*, parameter_groups): MixtureModel" vertex="1">
+          <mxGeometry height="40" width="280" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="ecme" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="ECME" vertex="1">
+          <mxGeometry height="193" width="280" x="600" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="ecme-members0" parent="ecme" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ breakpointers: list[Breakpointer]&lt;br&gt;+ pruners: list[Pruner]&lt;br&gt;+ optimizer: Optimizer&lt;br&gt;+ history: IterationsHistory&lt;br&gt;+ default_strategy_name: str&lt;br&gt;+ min_relative_width: float" vertex="1">
+          <mxGeometry height="100" width="280" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ecme-sep1" parent="ecme" style="line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="280" y="130" as="geometry" />
+        </mxCell>
         <mxCell id="ecme-members1" parent="ecme" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ fit(X, mixture, q_indices_raw,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;odl_indices_raw, once_in_iterations,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;*, parameter_groups): MixtureModel" vertex="1">
-          <mxGeometry height="55" width="280" y="123" as="geometry" />
+          <mxGeometry height="55" width="280" y="138" as="geometry" />
         </mxCell>
         <mxCell id="groups" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=40;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="«module»&lt;br&gt;_parameter_groups" vertex="1">
           <mxGeometry height="80" width="330" x="430" y="379" as="geometry" />
