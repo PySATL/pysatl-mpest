@@ -15,7 +15,11 @@ from pysatl_core.types import FamilyName
 from pysatl_mpest.core import _components
 from pysatl_mpest.core._numerics import RELATIVE_WIDTH_TOLERANCE
 from pysatl_mpest.initializers.cluster._table._pair import PairEvaluation, evaluate_pair
+from pysatl_mpest.initializers.cluster.component_estimators.base import ComponentEstimator
 from pysatl_mpest.initializers.cluster.component_estimators.mle_component_estimator import MLEComponentEstimator
+from pysatl_mpest.initializers.cluster.component_estimators.moments_component_estimator import (
+    MomentsComponentEstimator,
+)
 from pysatl_mpest.typings import UnivariateFloatArray
 
 from tests.helpers.families import family
@@ -190,7 +194,7 @@ class TestDoesNotCover:
             pytest.param(
                 lambda: family(FamilyName.EXPONENTIAL),
                 [-1.0, 5.0, 20.0],
-                lambda component: _components.free_parameters(component)["lambda_"] == pytest.approx(0.5),
+                lambda component: _components.free_parameters(component)["lambda_"] == pytest.approx(0.2),
                 "for example -1.0.",
                 id="exponential",
             ),
@@ -221,19 +225,40 @@ class TestDoesNotCover:
         assert result.reason is not None
         assert result.reason.endswith(example)
 
+    @pytest.mark.parametrize(
+        "component_estimator",
+        [
+            pytest.param(MLEComponentEstimator(), id="mle"),
+            pytest.param(MomentsComponentEstimator(), id="moments"),
+        ],
+    )
+    def test_estimate_leaves_out_points_outside_support_and_names_them(
+        self, expon: ParametricFamily, component_estimator: ComponentEstimator
+    ) -> None:
+        X = univariate([-1.0, -3.0, 2.0, 4.0, 5.0])
+        h = univariate([1.0, 1.0, 1.0, 1.0, 0.0])
+
+        result = evaluate_pair(X, h, expon, component_estimator, float(np.std(X)), RELATIVE_WIDTH_TOLERANCE)
+
+        assert result.component is not None
+        assert _components.free_parameters(result.component)["lambda_"] == pytest.approx(1 / 3, rel=1e-12)
+        assert result.loglikelihood == -np.inf
+        assert result.reason is not None
+        assert result.reason.startswith("2 of 4 points of the cluster are outside the support of the component")
+
 
 class TestNotEstimated:
     """Pairs rejected before a component or a finite log-likelihood can be produced."""
 
-    def test_constraint_violation_is_rejected(self, expon: ParametricFamily) -> None:
-        X = univariate([-5.0, 1.0, 20.0])
-        h = univariate([1.0, 1.0, 0.0])
+    def test_constraint_violation_is_rejected(self) -> None:
+        X = univariate([1.0, 2.0])
+        h = univariate([1.0, 1.0])
 
-        result = evaluate_with_mle(X, h, expon)
+        result = evaluate_with_mle(X, h, family(FamilyName.CONTINUOUS_UNIFORM).view(lower_bound=3.0))
 
         reason = not_estimated_reason(result)
         assert reason.startswith(
-            "the estimated parameters {'lambda_': -0.5} violate the constraints of the parametrization: "
+            "the estimated parameters {'upper_bound': 2.0} violate the constraints of the parametrization: "
         )
 
     @pytest.mark.parametrize(
@@ -293,8 +318,19 @@ class TestNotEstimated:
 
         assert not_estimated_reason(result).startswith("the interquartile width of the component ")
 
+    def test_cluster_without_points_in_support_is_not_estimated(self, expon: ParametricFamily) -> None:
+        X = univariate([-2.0, -1.0])
+        h = univariate([1.0, 1.0])
+
+        result = evaluate_with_mle(X, h, expon)
+
+        assert not_estimated_reason(result) == (
+            "the cluster has 0 distinct values in the support of the family, fewer than the 1 free parameters "
+            "of the family."
+        )
+
     def test_zero_cluster_mean_gives_non_finite_estimate_without_warnings(self, expon: ParametricFamily) -> None:
-        X = univariate([-1.0, 1.0, 5.0])
+        X = univariate([0.0, 0.0, 5.0])
         h = univariate([1.0, 1.0, 0.0])
 
         with warnings.catch_warnings():

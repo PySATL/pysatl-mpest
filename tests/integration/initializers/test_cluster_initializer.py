@@ -428,7 +428,13 @@ class TestErrors:
         text = str(error)
         assert type(error) is InitializationError
         assert text.startswith("No assignment gives every family a suitable cluster. Impossible pairs:\n")
-        assert any(line.startswith("family 0 (Exponential), cluster 0: ") for line in text.splitlines())
+        assert any(
+            line.startswith(
+                "family 0 (Exponential), cluster 0: the cluster has 0 distinct values in the support of the family, "
+                "fewer than the 1 free parameters of the family."
+            )
+            for line in text.splitlines()
+        )
         assert any(line.startswith("family 0 (Exponential), cluster 1: 1 of 4 points") for line in text.splitlines())
 
     @pytest.mark.parametrize(
@@ -478,7 +484,7 @@ class TestErrors:
             X, families, random_state=42
         )
 
-        assert mixture.loglikelihood(X) == pytest.approx(-223.74, abs=0.01)
+        assert mixture.loglikelihood(X) == pytest.approx(-223.48, abs=0.01)
 
     def test_unsupported_parametrizations_are_listed_before_partitioning(self) -> None:
         families = [

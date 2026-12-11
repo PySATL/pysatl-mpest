@@ -368,3 +368,19 @@ def test_fixed_value_contradicted_by_data_is_a_failed_run() -> None:
         ClusterInitializer(KMeansPartitioner()).initialize(X, families, random_state=42)
 
     assert "outside the support" in str(error.value)
+
+
+@pytest.mark.filterwarnings("error")
+def test_exponential_cluster_with_negative_point_starts_from_its_support() -> None:
+    """A start whose exponential cluster has a negative point is finite and its rate uses the points in the support."""
+
+    X = np.array([-5, -4, 1, 2, 30, 31, 32, 33], dtype=np.float64)
+    families = [family(FamilyName.EXPONENTIAL), family(FamilyName.NORMAL)]
+
+    start = ClusterInitializer(QuantilePartitioner(), matcher=IdentityMatcher()).initialize(
+        X, families, random_state=42
+    )
+
+    assert start[0].parameters["lambda_"] == pytest.approx(1 / 1.5)
+    assert list(start.weights) == pytest.approx([0.5, 0.5])
+    assert np.isfinite(start.loglikelihood(X))

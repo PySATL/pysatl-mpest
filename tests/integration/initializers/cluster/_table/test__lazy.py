@@ -111,7 +111,7 @@ class TestPairs:
     def test_not_estimated_pair_has_minus_infinity_prefixed_failure_and_component_error(
         self, normal: ParametricFamily, expon: ParametricFamily
     ) -> None:
-        table = make_table([-5.0, 1.0, 4.0, 6.0], [0, 0, 1, 1], [normal, expon])
+        table = make_table([-5.0, -4.0, 1.0, 6.0], [0, 0, 1, 1], [normal, expon])
 
         assert table.loglikelihood(1, 0) == -np.inf
 
@@ -137,7 +137,7 @@ class TestPairs:
     ) -> None:
         table = design_example_table(normal, expon)
 
-        assert _components.free_parameters(table.component(1, 1)) == {"lambda_": pytest.approx(0.5)}
+        assert _components.free_parameters(table.component(1, 1)) == {"lambda_": pytest.approx(0.2)}
         failure = table.failure(1, 1)
         assert failure is not None
         assert failure.startswith("family 1 (Exponential), cluster 1: ")
@@ -276,7 +276,7 @@ class TestMixture:
     def test_assignment_with_not_estimated_pair_interrupts_assembly(
         self, normal: ParametricFamily, expon: ParametricFamily
     ) -> None:
-        table = make_table([-5.0, 1.0, 4.0, 6.0], [0, 0, 1, 1], [normal, expon])
+        table = make_table([-5.0, -4.0, 1.0, 6.0], [0, 0, 1, 1], [normal, expon])
 
         with pytest.raises(ComponentEstimationError, match=r"^family 1 \(Exponential\), cluster 0: "):
             table.mixture(np.array([1, 0]))

@@ -58,7 +58,8 @@ class ComponentEstimator(ABC):
             The whole sample.
         h : UnivariateFloatArray
             Column of the partition matrix as ``float64``: 1.0 for the points of the cluster and 0.0 for
-            the others; the points of the cluster are ``X[h > 0]``.
+            the others. Points of the cluster outside the support of a family whose support does not depend on
+            its parameters have the value 0.0 as well, so the estimator does not see them.
         family : ParametricFamily
             The family of the component.
 
