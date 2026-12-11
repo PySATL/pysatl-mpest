@@ -169,4 +169,15 @@ class TestClear:
         history.reset()
         assert len(history) == 0
         assert history._counter == 0
-        assert history.once_in_iterations == 1
+
+    def test_reset_keeps_recording_frequency(self, sample_record_0):
+        history = IterationsHistory(once_in_iterations=3)
+        for _ in range(2):
+            history.save_record(sample_record_0)
+
+        history.reset()
+        for _ in range(4):
+            history.save_record(sample_record_0)
+
+        assert history.once_in_iterations == 3  # noqa: PLR2004
+        assert len(history) == 2  # noqa: PLR2004

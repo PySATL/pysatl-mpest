@@ -84,11 +84,10 @@ class IterationsHistory:
         self._counter += 1
 
     def reset(self) -> None:
-        """Clear recorded history, reset the counter and set the recording frequency back to 1."""
+        """Clear the records and the counter; the recording frequency is kept."""
 
         self._history.clear()
         self._counter = 0
-        self.once_in_iterations = 1
 
     def __len__(self) -> int:
         """Return the number of recorded iteration snapshots."""
