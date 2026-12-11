@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PySATL/pysatl-mpest/main/docs/source/_static/logo-dark.svg">
+    <img alt="pysatl-mpest" src="https://raw.githubusercontent.com/PySATL/pysatl-mpest/main/docs/source/_static/logo-light.svg" width="480">
+  </picture>
+</p>
+
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 ![CI](https://github.com/PySATL/pysatl-mpest/actions/workflows/check.yml/badge.svg)
 <a href="https://github.com/PySATL/pysatl-mpest/blob/main/LICENSE"><img alt="License: MIT" src="https://black.readthedocs.io/en/stable/_static/license.svg"></a>
