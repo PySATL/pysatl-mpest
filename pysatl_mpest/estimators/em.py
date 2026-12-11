@@ -29,9 +29,8 @@ from .iterative._iteration_history import IterationsHistory
 class EM(BaseEstimator):
     """Expectation-Maximization (EM) estimator.
 
-    Executes an iterative pipeline of Expectation and Maximization steps.
-    Maximization is partitioned component-wise, updating all free parameters
-    of each component by maximizing the Q-function.
+    Runs an iterative pipeline of Expectation and Maximization steps, in which every free parameter of
+    each component is updated by maximizing the Q-function.
 
     Parameters
     ----------
@@ -42,8 +41,8 @@ class EM(BaseEstimator):
     optimizer : Optimizer
         Numerical optimizer used in maximization steps.
     min_relative_width : float, default RELATIVE_WIDTH_TOLERANCE
-        Smallest interquartile width of a component as a fraction of ``std(X)``. Raise it to about ``0.1`` for
-        data with repeated values; see :ref:`user-guide-width-bound`.
+        Smallest interquartile width of a component as a fraction of ``std(X)``; see
+        :ref:`user-guide-width-bound`.
 
     Attributes
     ----------
@@ -56,15 +55,14 @@ class EM(BaseEstimator):
     min_relative_width : float
         The validated ``min_relative_width``.
     history : IterationsHistory
-        Recorded iteration snapshots, accessible after calling :meth:`fit`.
+        Recorded iteration snapshots of the last :meth:`fit`.
 
     Raises
     ------
     TypeError
         If ``min_relative_width`` is a ``bool`` or not a real number.
     ValueError
-        If ``min_relative_width`` is NaN, infinite, or less than or equal to zero.
-
+        If ``min_relative_width`` is NaN, infinite, or not positive.
     """
 
     def __init__(
@@ -83,7 +81,7 @@ class EM(BaseEstimator):
 
     @property
     def history(self) -> IterationsHistory:
-        """IterationsHistory: Recorded history of pipeline iterations after fitting.
+        """IterationsHistory: Recorded history of the last :meth:`fit`.
 
         Raises
         ------
@@ -103,14 +101,14 @@ class EM(BaseEstimator):
         X : ArrayLike
             Input data sample.
         mixture : MixtureModel
-            Initial mixture model to fit; not modified in-place.
+            Initial mixture model; it is not modified.
         once_in_iterations : int, optional
-            Iteration recording frequency in history. Defaults to 1.
+            Iteration recording frequency in :attr:`history`. Defaults to 1.
 
         Returns
         -------
         MixtureModel
-            Fitted mixture model with estimated parameters.
+            Fitted mixture model.
 
         Raises
         ------
@@ -119,8 +117,7 @@ class EM(BaseEstimator):
             :meth:`BaseEstimator.fit <pysatl_mpest.estimators.BaseEstimator.fit>`.
         """
 
-        # No parameter names: every free parameter of a component is optimized, and the parameters
-        # fixed with ``family.view(...)`` keep their values.
+        # No parameter names: every free parameter of a component is optimized; fixed parameters keep their values.
         blocks = [OptimizationBlock(i, None, MaximizationStrategy.QFUNCTION) for i in range(mixture.n_components)]
 
         pipeline: Pipeline = Pipeline(

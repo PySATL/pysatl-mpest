@@ -20,9 +20,8 @@ from ..typings import UnivariateFloatArray, UnivariateIntArray
 class BaseEstimator(ABC):
     """Abstract base class for mixture model parameter estimators.
 
-    Every subclass that defines ``fit`` gets the check of the starting mixture automatically: before its
-    ``fit`` runs, the start is checked on the sample. The signature and the docstring of ``fit`` stay those
-    of the subclass.
+    The starting mixture of every subclass's ``fit`` is checked on the sample before the subclass's ``fit`` runs.
+    See :ref:`estimators-start-validation`.
 
     Methods
     -------
@@ -33,7 +32,7 @@ class BaseEstimator(ABC):
     """
 
     def __init_subclass__(cls, **kwargs: Any) -> None:
-        """Wrap ``fit`` of a subclass with the check of the starting mixture against the sample."""
+        """Wrap the ``fit`` of a subclass with the check of the starting mixture."""
 
         super().__init_subclass__(**kwargs)
         # An abstract ``fit`` stays abstract after wrapping: ``functools.wraps`` copies ``__isabstractmethod__``.
@@ -50,19 +49,17 @@ class BaseEstimator(ABC):
         X : ArrayLike
             Input data sample.
         mixture : MixtureModel
-            Initial mixture model to fit; not modified in-place.
+            Initial mixture model; it is not modified.
 
         Returns
         -------
         MixtureModel
-            Fitted mixture model with estimated parameters.
+            Fitted mixture model.
 
         Raises
         ------
         ValueError
-            If the starting mixture leaves a sample point uncovered, has a NaN or +inf log-density at a
-            sample point, or has a zero-weight component (checked in this order; the first violation is
-            reported).
+            If the starting mixture is invalid for the sample; see :ref:`estimators-start-validation`.
         """
 
 
@@ -80,11 +77,7 @@ def _with_start_check(fit: Callable[..., MixtureModel]) -> Callable[..., Mixture
 
 
 def _validate_start(mixture: MixtureModel, X: UnivariateFloatArray) -> None:
-    """Raise ``ValueError`` on the first violation of the starting mixture found on the sample.
-
-    The checks run in the order "uncovered points, then points with NaN or +inf log-density, then
-    zero-weight components"; only the first violation is reported.
-    """
+    """Raise ``ValueError`` on the first violation of the starting mixture found on the sample."""
 
     coverage = sample_coverage(mixture, X)
     n = len(X)
@@ -108,6 +101,6 @@ def _validate_start(mixture: MixtureModel, X: UnivariateFloatArray) -> None:
 
 
 def _point_examples(X: UnivariateFloatArray, indices: UnivariateIntArray) -> str:
-    """Values of the sample in the first three points with the given indices."""
+    """Return the values of the sample at the first three of the given indices."""
 
     return ", ".join(str(float(X[index])) for index in indices[:3])

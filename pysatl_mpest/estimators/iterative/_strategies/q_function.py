@@ -1,12 +1,4 @@
-"""Provides strategies for the Maximization-step based on the Q-function.
-
-This module implements the logic for updating component parameters by
-maximizing the Q-function (the expected complete-data log-likelihood).
-It dispatches on the family and parametrization of the component to provide a generic,
-optimization-based approach for any component, as well as specialized, more efficient
-analytical solutions for specific ones: the `Normal` family with the ``meanStd``
-parametrization and the `Exponential` family with the ``rate`` parametrization.
-"""
+"""Q-function maximization strategies for the M-step."""
 
 __author__ = "Danil Totmyanin, Maksim Pastukhov, Aleksandra Ri"
 __copyright__ = "Copyright (c) 2025 PySATL project"
@@ -37,14 +29,7 @@ def _numerical_q_function(
     *,
     min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
-    """Maximize the Q-function of a component numerically; the default M-step strategy.
-
-    The target function evaluates to ``+inf`` in two cases: where the parameters
-    violate the parametrization constraints, and where the interquartile width of the
-    candidate component is smaller than ``min_relative_width * std(X)``, so that
-    the optimizer cannot narrow a component below the width bound. A width exactly at
-    the bound is admissible, as in the closed-form steps. On a sample without spread
-    (``std(X) = 0``) the bound is zero and no positive-width candidate is cut off.
+    """Maximize the Q-function of a component numerically.
 
     Parameters
     ----------
@@ -57,8 +42,8 @@ def _numerical_q_function(
     optimizer : Optimizer
         The optimizer maximizing the Q-function.
     min_relative_width : float
-        The coefficient ``c`` of the minimal relative width: the interquartile width of the component is kept at least
-        ``min_relative_width * std(X)``. Defaults to ``RELATIVE_WIDTH_TOLERANCE``.
+        The coefficient ``c`` of the minimal relative width: the interquartile width of the component is kept at
+        least ``min_relative_width * std(X)``. Defaults to ``RELATIVE_WIDTH_TOLERANCE``.
 
     Returns
     -------
@@ -109,12 +94,10 @@ def _exponential_rate(
     *,
     min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
-    """Analytical Q-function maximizer for Exponential distribution in rate parametrization.
+    """Maximize the Q-function of an Exponential component in the rate parametrization analytically.
 
     ``lambda_`` is bounded above so that the interquartile width of the component is at least
-    ``min_relative_width * std(X)``; a larger estimate is lowered to the bound. If no
-    admissible value exists (a sample without spread and a non-positive weighted mean), ``lambda_``
-    is kept. A component whose total responsibility is at most NUMERICAL_TOLERANCE is not updated.
+    ``min_relative_width * std(X)``.
     """
 
     if state.H is None:
@@ -164,12 +147,10 @@ def _normal_mean_std(
     *,
     min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
-    """Analytical Q-function maximizer for Normal distribution in meanStd parametrization.
+    """Maximize the Q-function of a Normal component in the meanStd parametrization analytically.
 
     ``sigma`` is bounded below so that the interquartile width of the component is at least
-    ``min_relative_width * std(X)``; a narrower estimate is raised to the bound. If no
-    admissible value exists (a sample without spread and zero weighted variance), ``sigma`` is kept.
-    A component whose total responsibility is at most NUMERICAL_TOLERANCE is not updated.
+    ``min_relative_width * std(X)``.
     """
 
     if state.H is None:
@@ -228,15 +209,10 @@ q_function_strategy = StrategyDispatch(
     name="q_function_strategy",
     doc="""M-step strategy based on maximizing the Q-function.
 
-Selects the implementation by the family and parametrization of the component.
-Analytical solutions are registered for the ``Normal`` family with the
-``meanStd`` parametrization and the ``Exponential`` family with the ``rate``
-parametrization. Both the analytical updates and the numerical fallback keep the
-interquartile width of the component at least ``min_relative_width * std(X)``:
-the numerical variant rejects narrower candidates with an infinite target value.
-For any other pair the parameters requested in ``block`` are maximized numerically
-by ``optimizer`` over the expected complete-data log-likelihood; points violating
-parametrization constraints are rejected with an infinite target value.
+Selects the implementation by the family and parametrization of the component. Analytical solutions are
+registered for ``Normal`` (``meanStd``) and ``Exponential`` (``rate``); for other pairs the requested
+parameters are maximized numerically by ``optimizer``. Both variants keep the interquartile width of the
+component at least ``min_relative_width * std(X)``.
 
 Parameters
 ----------

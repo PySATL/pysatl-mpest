@@ -18,28 +18,14 @@ from ..pipeline_state import PipelineState
 class LikelihoodBreakpointer(Breakpointer):
     """Stops the pipeline when the log-likelihood of the mixture converges.
 
-    This breakpointer terminates the iterative estimation process when the
-    absolute difference between the current and previous log-likelihood values
-    falls below a specified threshold:
-
-    .. math::
-        |L_{t+1} - L_t| < threshold
-
-    Only observations whose mixture log-density is not ``-inf`` contribute to
-    the sum. Consecutive sums are compared only when the same observations
-    contribute; a changed support mask establishes a new comparison baseline.
-    Thus, this sum can be finite even when ``mixture.loglikelihood(X)`` is
-    ``-inf`` because that method includes observations outside the support.
-
-    An empty support or a non-finite sum emits a ``RuntimeWarning`` and stops
-    the pipeline. The stored sum and support mask are cleared only by
-    :meth:`reset`, which :meth:`Pipeline.fit` calls before every fitting run.
+    The pipeline stops when the change of the log-likelihood over the observations inside the support of
+    the mixture is less than ``threshold``. Observations outside the support are not summed, so the sum can
+    be finite when ``mixture.loglikelihood(X)`` is ``-inf``.
 
     Parameters
     ----------
     threshold : Scalar
-        The convergence threshold for the log-likelihood difference.
-        Must be a positive number.
+        The convergence threshold for the log-likelihood difference. Must be positive.
 
     Attributes
     ----------
@@ -73,28 +59,22 @@ class LikelihoodBreakpointer(Breakpointer):
             raise ValueError("The threshold must be greater than 0")
 
     def check(self, state: PipelineState) -> bool:
-        """Check convergence of the log-likelihood over supported observations.
-
-        See the class description for how the support mask and the baseline are handled.
+        """Check the convergence of the log-likelihood over the supported observations.
 
         Parameters
         ----------
         state : PipelineState
-            The current state of the pipeline, which must contain a valid
-            `curr_mixture` and data `X`.
+            The current state of the pipeline, with ``curr_mixture`` and ``X``.
 
         Returns
         -------
         bool
-            True when comparable sums differ by less than ``threshold``, or
-            when the sum is non-finite or has no contributing observations.
-            The first call and any change of support return False.
+            True when the log-likelihood has converged or cannot be evaluated; False otherwise.
 
         Warns
         -----
         RuntimeWarning
-            If no observation is inside the support or the sum is non-finite,
-            including log-densities containing NaN or positive infinity.
+            If no observation is inside the support or the sum is non-finite.
         """
         lpdf = np.asarray(state.curr_mixture.lpdf(state.X), dtype=np.float64)
         # Zero-density observations have no E-step responsibilities and do not contribute here.
@@ -127,6 +107,6 @@ class LikelihoodBreakpointer(Breakpointer):
         return False
 
     def reset(self) -> None:
-        """Clear the stored likelihood baseline and support mask."""
+        """Clear the stored log-likelihood and support mask."""
         self._likelihood_old = None
         self._support_mask_old = None

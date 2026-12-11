@@ -29,8 +29,8 @@ from .iterative._iteration_history import IterationsHistory
 class ECM(BaseEstimator):
     """Expectation-Conditional Maximization (ECM) estimator.
 
-    Maximizes the Q-function over ordered parameter groups supplied to :meth:`fit`.
-    Without groups, jointly optimizes each component's free parameters, as in EM.
+    Maximizes the Q-function over the parameter groups given to :meth:`fit`. Without groups, the free
+    parameters of each component are optimized jointly, as in :class:`EM`.
 
     Parameters
     ----------
@@ -41,8 +41,8 @@ class ECM(BaseEstimator):
     optimizer : Optimizer
         Numerical optimizer used in maximization steps.
     min_relative_width : float, default RELATIVE_WIDTH_TOLERANCE
-        Smallest interquartile width of a component as a fraction of ``std(X)``. Raise it to about ``0.1`` for
-        data with repeated values; see :ref:`user-guide-width-bound`.
+        Smallest interquartile width of a component as a fraction of ``std(X)``; see
+        :ref:`user-guide-width-bound`.
 
     Attributes
     ----------
@@ -55,14 +55,14 @@ class ECM(BaseEstimator):
     min_relative_width : float
         The validated ``min_relative_width``.
     history : IterationsHistory
-        Recorded iteration snapshots, accessible after calling :meth:`fit`.
+        Recorded iteration snapshots of the last :meth:`fit`.
 
     Raises
     ------
     TypeError
         If ``min_relative_width`` is a ``bool`` or not a real number.
     ValueError
-        If ``min_relative_width`` is NaN, infinite, or less than or equal to zero.
+        If ``min_relative_width`` is NaN, infinite, or not positive.
 
     Methods
     -------
@@ -88,7 +88,7 @@ class ECM(BaseEstimator):
 
     @property
     def history(self) -> IterationsHistory:
-        """IterationsHistory: Recorded history of pipeline iterations after fitting.
+        """IterationsHistory: Recorded history of the last :meth:`fit`.
 
         Raises
         ------
@@ -115,24 +115,23 @@ class ECM(BaseEstimator):
         X : ArrayLike
             Input data sample.
         mixture : MixtureModel
-            Initial mixture model to fit; not modified in-place.
+            Initial mixture model; it is not modified.
         once_in_iterations : int, optional
-            Iteration recording frequency in history. Defaults to 1.
+            Iteration recording frequency in :attr:`history`. Defaults to 1.
         parameter_groups : Mapping[int, Sequence[set[str]]] | None, optional
-            Component indices mapped to ordered, non-empty, disjoint groups covering
-            all free parameters. Groups are optimized sequentially; omitted components
-            use one joint step. Defaults to None.
+            Component indices mapped to ordered groups of free parameter names. Each component's groups
+            must partition its free parameters. Components without an entry are optimized jointly.
+            Defaults to None.
 
         Returns
         -------
         MixtureModel
-            Fitted mixture model with estimated parameters.
+            Fitted mixture model.
 
         Raises
         ------
         ValueError
-            If a component index is invalid or its groups do not partition its
-            free parameters into non-empty, disjoint sets.
+            If a component index is invalid or its groups do not partition its free parameters.
             Also if the starting mixture is invalid for the sample; see
             :meth:`BaseEstimator.fit <pysatl_mpest.estimators.BaseEstimator.fit>`.
         """

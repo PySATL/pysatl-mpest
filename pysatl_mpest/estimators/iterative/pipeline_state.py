@@ -12,21 +12,21 @@ from ...typings import MultivariateFloatArray, UnivariateFloatArray
 
 @dataclass
 class PipelineState:
-    """State container passed between pipeline steps and pruners.
+    """State container passed between pipeline steps, pruners and breakpointers.
 
     Parameters
     ----------
     X : UnivariateFloatArray
         Input data sample.
     H : MultivariateFloatArray | None
-        Responsibility matrix (posterior probabilities), where ``H[i, j]`` is
-        the probability that observation `i` belongs to component `j`.
+        Responsibility matrix, where ``H[i, j]`` is the probability that observation ``i`` belongs to
+        component ``j``.
     prev_mixture : MixtureModel | None
-        Mixture model snapshot from previous iteration for convergence evaluation.
+        Mixture model at the start of the current iteration.
     curr_mixture : MixtureModel
-        Current mixture model being optimized.
+        Current mixture model.
     error : Exception | None
-        Step failure indicator signaling premature termination.
+        Failure of a step; it stops the pipeline.
     """
 
     X: UnivariateFloatArray

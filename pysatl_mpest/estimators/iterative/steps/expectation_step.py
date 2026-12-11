@@ -13,16 +13,13 @@ from ..pipeline_step import PipelineStep
 
 
 class ExpectationStep(PipelineStep):
-    """Expectation step computing component responsibility matrix H.
-
-    Supports soft (probabilistic) or hard (winner-takes-all) assignment.
-    Points outside the support of all components receive zero responsibilities.
+    """Expectation step computing the responsibility matrix ``H``.
 
     Parameters
     ----------
     is_soft : bool, optional
-        If True (default), computes posterior probabilities.
-        If False, assigns 1.0 to the most likely component and 0.0 otherwise.
+        If True (default), ``H`` holds posterior probabilities. If False, each row of ``H`` is the indicator
+        of the most likely component.
 
     Attributes
     ----------
@@ -52,10 +49,9 @@ class ExpectationStep(PipelineStep):
         return [WeightsStep, MaximizationStep]
 
     def run(self, state: PipelineState) -> PipelineState:
-        """Compute responsibility matrix H and store it in pipeline state.
+        """Compute the responsibility matrix ``H`` and store it in the pipeline state.
 
-        The state is modified in place. Rows of points outside the support of every component are zeros,
-        so they do not sum to 1.
+        The rows of the points outside the support of every component are zeros.
 
         Parameters
         ----------
@@ -65,7 +61,7 @@ class ExpectationStep(PipelineStep):
         Returns
         -------
         PipelineState
-            Updated state with computed responsibility matrix H.
+            The same state, with ``H`` set.
         """
 
         X, mixture = state.X, state.curr_mixture

@@ -24,11 +24,10 @@ from .block import MaximizationStrategy, OptimizationBlock
 
 
 class MaximizationStep(PipelineStep):
-    """Maximization step updating mixture component parameters.
+    """Maximization step updating the parameters of the mixture components.
 
-    Applies :class:`OptimizationBlock` tasks with sequential list-order semantics,
-    grouping independent blocks into waves. Updates component parameters only;
-    use :class:`WeightsStep` to update mixture weights.
+    Applies the :class:`OptimizationBlock` tasks in list order. Updates component parameters only;
+    the weights are updated by :class:`WeightsStep`.
 
     Parameters
     ----------
@@ -42,8 +41,7 @@ class MaximizationStep(PipelineStep):
     Attributes
     ----------
     blocks : tuple[OptimizationBlock, ...]
-        Optimization tasks as given to the constructor; never reassigned.
-        Pruning renumbers a private working copy that :meth:`reset` restores.
+        Optimization tasks as given to the constructor.
     optimizer : Optimizer
         Numerical optimizer instance.
     min_relative_width : float
@@ -93,15 +91,11 @@ class MaximizationStep(PipelineStep):
         return _components.with_parameters(component, **params)
 
     def run(self, state: PipelineState) -> PipelineState:
-        """Execute the M-step, updating component parameters.
+        """Execute the M-step, updating the component parameters.
 
-        Applies the blocks of the working list, which reflects pruning done by
-        :meth:`clear_after_prune` until the next :meth:`reset`. All blocks are
-        applied atomically: the results are collected in a working list of
-        components, and ``state.curr_mixture`` is replaced by a new mixture
-        with the updated components and the same weights. The mixture
-        passed in the state is not modified. Strategy exceptions propagate
-        without changing ``state.curr_mixture``. Missing responsibilities set
+        The blocks are applied atomically: ``state.curr_mixture`` is replaced by a mixture with the updated
+        components and the same weights only after the last block. If a strategy raises an exception,
+        the state is not changed. Missing responsibilities set
         :attr:`~pysatl_mpest.estimators.iterative.pipeline_state.PipelineState.error` instead.
 
         Parameters
@@ -150,14 +144,7 @@ class MaximizationStep(PipelineStep):
         return state
 
     def clear_after_prune(self, removed_components_indices: list[int]) -> None:
-        """Update the working optimization blocks after component pruning.
-
-        Removes blocks associated with pruned components and shifts component_id
-        for remaining blocks by the number of removed components before them.
-        Surviving blocks are replaced with updated copies, so the block objects
-        given to the constructor are not modified. The ``blocks`` attribute is
-        left unchanged; the renumbering applies to the working list until the
-        next :meth:`reset`.
+        """Remove the blocks of the pruned components and renumber the remaining blocks.
 
         Parameters
         ----------
@@ -176,9 +163,5 @@ class MaximizationStep(PipelineStep):
         ]
 
     def reset(self) -> None:
-        """Restore the working block list to the configured ``blocks``.
-
-        :meth:`Pipeline.fit` calls this method before the first iteration, so
-        pruning changes of a previous fit do not carry over.
-        """
+        """Restore the blocks given to the constructor, undoing the pruning of the previous fit."""
         self._working_blocks = list(self.blocks)

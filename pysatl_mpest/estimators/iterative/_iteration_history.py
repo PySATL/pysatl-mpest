@@ -20,16 +20,15 @@ class IterationRecord:
     iteration : int
         Zero-based iteration index.
     mixture : MixtureModel
-        State of the mixture model after pruning in this iteration.
+        Mixture model after pruning in this iteration.
     X : UnivariateFloatArray
         Input data sample.
     H : MultivariateFloatArray | None
-        Responsibility matrix (posterior probabilities) if computed.
+        Responsibility matrix, if computed.
     pruners_used : list[Pruner] | None
         Pruners executed during this iteration, or None if none were applied.
     error : Exception | None
-        Exception raised by a step. The failed iteration has no record of its own unless it is the first
-        one, so an error from a later iteration is set on the last recorded one.
+        Error set by a step; see :meth:`Pipeline.fit`.
     """
 
     iteration: int
@@ -41,10 +40,9 @@ class IterationRecord:
 
 
 class IterationsHistory:
-    """Container for recorded pipeline iteration snapshots.
+    """Container for the recorded pipeline iteration snapshots.
 
-    Stores an :class:`IterationRecord` every ``once_in_iterations`` steps.
-    The *i*-th element corresponds to iteration `i * once_in_iterations`.
+    Stores an :class:`IterationRecord` once in every ``once_in_iterations`` iterations.
 
     Parameters
     ----------
@@ -59,7 +57,7 @@ class IterationsHistory:
     Raises
     ------
     ValueError
-        If `once_in_iterations` is not a positive integer.
+        If ``once_in_iterations`` is not a positive integer.
 
     Methods
     -------
@@ -79,7 +77,7 @@ class IterationsHistory:
         self.once_in_iterations = once_in_iterations
 
     def save_record(self, record: IterationRecord) -> None:
-        """Store an iteration record if the iteration counter matches the recording frequency."""
+        """Store the record if the iteration is one of the recorded iterations."""
 
         if self._counter % self.once_in_iterations == 0:
             self._history.append(record)

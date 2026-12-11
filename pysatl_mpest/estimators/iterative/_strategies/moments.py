@@ -1,10 +1,4 @@
-"""Provides strategies for the Maximization-step based on the Method of Moments.
-
-This module implements the logic for updating component parameters by
-equating theoretical moments of the distribution to the empirical weighted
-moments of the data. It dispatches on the family and parametrization of the component to provide a generic
-interface that can be specialized for specific distribution types.
-"""
+"""Method-of-moments strategies for the M-step."""
 
 __author__ = "Aleksandra Ri"
 __copyright__ = "Copyright (c) 2025 PySATL project"
@@ -49,12 +43,10 @@ def _exponential_rate(
     *,
     min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
-    """Update Exponential rate parameter using weighted first moment.
+    """Update the rate of an Exponential component from the weighted mean.
 
     ``lambda_`` is bounded above so that the interquartile width of the component is at least
-    ``min_relative_width * std(X)``; a larger estimate is lowered to the bound. If no
-    admissible value exists (a sample without spread and a non-positive weighted mean), ``lambda_``
-    is kept. A component whose total responsibility is within NUMERICAL_TOLERANCE of zero is not updated.
+    ``min_relative_width * std(X)``.
     """
 
     if state.H is None:
@@ -104,12 +96,10 @@ def _normal_mean_std(
     *,
     min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
-    """Update Normal parameters (mu, sigma) using weighted moments.
+    """Update the parameters of a Normal component from the weighted mean and variance.
 
     ``sigma`` is bounded below so that the interquartile width of the component is at least
-    ``min_relative_width * std(X)``; a narrower estimate is raised to the bound. If no
-    admissible value exists (a sample without spread and zero weighted variance), ``sigma`` is kept.
-    A component whose total responsibility is within NUMERICAL_TOLERANCE of zero is not updated.
+    ``min_relative_width * std(X)``.
     """
 
     if state.H is None:

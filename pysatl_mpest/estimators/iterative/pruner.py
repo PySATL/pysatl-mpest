@@ -22,11 +22,9 @@ class Pruner(ABC):
 
     @abstractmethod
     def prune(self, state: PipelineState) -> tuple[PipelineState, list[int]]:
-        """Identify and remove components from the mixture in pipeline state.
+        """Remove components from the mixture in the pipeline state.
 
-        Implementations return the state to continue with and may build a new one instead of
-        modifying the given state. Removed indices refer to the mixture given to this call; the pipeline
-        drops the matching columns of ``state.H`` itself.
+        The removed indices refer to the mixture of the given state.
 
         Parameters
         ----------
