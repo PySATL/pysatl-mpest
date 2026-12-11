@@ -772,13 +772,15 @@ partition may succeed, so a multistart skips such runs. It is deliberately not a
 <li><p>Everything else is an error of the input, of the configuration or of the code — an empty <code class="docutils literal notranslate"><span class="pre">families</span></code>, too few points,
 an unsupported family — and another run would not fix it.</p></li>
 </ul>
-<p>Random centers on the running example sometimes give a partition in which the exponential family fits no cluster.</p>
+<p>Random centers give a valid start on the running example for every seed below, so the example raises
+<code class="docutils literal notranslate"><span class="pre">min_cluster_size</span></code> to 100 points: then some partitions have a cluster that is too small.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">failures</span> <span class="o">=</span> <span class="p">[]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">strict_initializer</span> <span class="o">=</span> <span class="n">ClusterInitializer</span><span class="p">(</span><span class="n">RandomCentersPartitioner</span><span class="p">(),</span> <span class="n">min_cluster_size</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">failures</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">):</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">random_initializer</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">families</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
+        <span class="n">strict_initializer</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">families</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">InitializationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
         <span class="n">failures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
         <span class="n">last_error</span> <span class="o">=</span> <span class="n">error</span>
@@ -786,7 +788,7 @@ an unsupported family — and another run would not fix it.</p></li>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"reason:"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">last_error</span><span class="p">)[:</span><span class="mi">300</span><span class="p">])</span>
 
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">random_initializer</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="p">[],</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">strict_initializer</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="p">[],</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"input error:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 
@@ -795,10 +797,8 @@ an unsupported family — and another run would not fix it.</p></li>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>failed seeds: [2, 3, 6, 8, 11, 19]
-reason: No assignment gives every family a suitable cluster. Impossible pairs:
-family 2 (Exponential), cluster 0: the estimated parameters {'lambda_': -0.3933534264714775} violate the constraints of the parametrization: Constraint "lambda_ &gt; 0" does not hold
-family 2 (Exponential), cluster 1: 3 of 315 point
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>failed seeds: [1, 3, 4, 6, 7, 9, 10, 11, 12, 13, 15]
+reason: The partition has clusters with fewer than 100 points: cluster 1 has 96.
 input error: families must not be empty.
 </pre></div>
 </div>
@@ -817,7 +817,7 @@ skipped; if some of them failed, one <code class="docutils literal notranslate">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
     <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
-    <span class="n">best</span> <span class="o">=</span> <span class="n">MultiStartInitializer</span><span class="p">(</span><span class="n">random_initializer</span><span class="p">,</span> <span class="n">n_init</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">families</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="n">MultiStartInitializer</span><span class="p">(</span><span class="n">strict_initializer</span><span class="p">,</span> <span class="n">n_init</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">families</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">warning</span> <span class="ow">in</span> <span class="n">caught</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"warning:"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">warning</span><span class="o">.</span><span class="n">message</span><span class="p">)[:</span><span class="mi">200</span><span class="p">])</span>
 <span class="n">show</span><span class="p">(</span><span class="n">best</span><span class="p">)</span>
@@ -825,7 +825,7 @@ skipped; if some of them failed, one <code class="docutils literal notranslate">
 <span class="n">single_scores</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">single_scores</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">random_initializer</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">families</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">child</span><span class="p">)</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">))</span>
+        <span class="n">single_scores</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">strict_initializer</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">families</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">child</span><span class="p">)</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">))</span>
     <span class="k">except</span> <span class="n">InitializationError</span><span class="p">:</span>
         <span class="k">pass</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"best single run:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">single_scores</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">" multistart:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">best</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
@@ -835,14 +835,13 @@ skipped; if some of them failed, one <code class="docutils literal notranslate">
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>warning: 5 of 10 runs failed; the last reason: No assignment gives every family a suitable cluster. Impossible pairs:
-family 2 (Exponential), cluster 0: the estimated parameters {'lambda_': -0.1322567205253219
-weight=0.291  Normal {'mu': -7.932, 'sigma': 1.307}
-weight=0.444  Normal {'mu': -1.517, 'sigma': 1.713}
-weight=0.264  Exponential {'lambda_': 0.324}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>warning: 4 of 10 runs failed; the last reason: The partition has clusters with fewer than 100 points: cluster 2 has 68.
+weight=0.264  Normal {'mu': -8.216, 'sigma': 0.97}
+weight=0.280  Normal {'mu': -3.147, 'sigma': 0.893}
+weight=0.456  Exponential {'lambda_': 0.497}
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>best single run: -1921.21  multistart: -1921.21
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>best single run: -1787.82  multistart: -1787.82
 </pre></div>
 </div>
 </div>
@@ -928,8 +927,9 @@ initializer then serves any mixture.</p>
 weight=0.275  Normal {'mu': -2.936, 'sigma': 0.675}
 weight=0.446  Exponential {'lambda_': 0.497}
 checked at creation: fit_kwargs do not match the signature of EM.fit: got an unexpected keyword argument 'parameter_groups'.
-
-weight=0.279  Normal {'mu': -8.09, 'sigma': 1.085}
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>weight=0.279  Normal {'mu': -8.09, 'sigma': 1.085}
 weight=0.275  Normal {'mu': -2.936, 'sigma': 0.675}
 weight=0.446  Exponential {'lambda_': 0.497}
 </pre></div>

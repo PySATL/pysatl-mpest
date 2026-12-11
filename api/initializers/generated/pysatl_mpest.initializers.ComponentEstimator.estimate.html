@@ -358,7 +358,8 @@
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>X</strong> (<em>UnivariateFloatArray</em>) – The whole sample.</p></li>
 <li><p><strong>h</strong> (<em>UnivariateFloatArray</em>) – Column of the partition matrix as <code class="docutils literal notranslate"><span class="pre">float64</span></code>: 1.0 for the points of the cluster and 0.0 for
-the others; the points of the cluster are <code class="docutils literal notranslate"><span class="pre">X[h</span> <span class="pre">&gt;</span> <span class="pre">0]</span></code>.</p></li>
+the others. Points of the cluster outside the support of a family whose support does not depend on
+its parameters have the value 0.0 as well, so the estimator does not see them.</p></li>
 <li><p><strong>family</strong> (<em>ParametricFamily</em>) – The family of the component.</p></li>
 </ul>
 </dd>

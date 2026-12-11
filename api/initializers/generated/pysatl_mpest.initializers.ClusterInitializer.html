@@ -435,6 +435,11 @@
 there are families, creates a lazy component table, matches clusters to families and assembles the mixture.
 The partitioning method is required; the component estimator and the matcher are optional and default to
 new <a class="reference internal" href="pysatl_mpest.initializers.MLEComponentEstimator.html#pysatl_mpest.initializers.MLEComponentEstimator" title="pysatl_mpest.initializers.MLEComponentEstimator"><code class="xref py py-class docutils literal notranslate"><span class="pre">MLEComponentEstimator</span></code></a> and <a class="reference internal" href="pysatl_mpest.initializers.HungarianMatcher.html#pysatl_mpest.initializers.HungarianMatcher" title="pysatl_mpest.initializers.HungarianMatcher"><code class="xref py py-class docutils literal notranslate"><span class="pre">HungarianMatcher</span></code></a> objects for every initializer.</p>
+<p>If the matcher finds no assignment, the initializer repeats the matching once on a soft component table: the
+log-likelihood of a pair is then taken over the points of the cluster inside the fixed support of the family
+only, so a cluster with a point outside that support can still be matched. This is a heuristic. It does not
+change any result where the strict table gives an assignment, and when the soft matching fails too, the error
+of the strict attempt is raised.</p>
 <p><code class="docutils literal notranslate"><span class="pre">min_cluster_size</span></code> protects the estimation from clusters that are too small. By default it is twice the
 largest number of free parameters among the families; the value <code class="docutils literal notranslate"><span class="pre">1</span></code> turns the check into requiring only
 non-empty clusters. All randomness comes from the generator passed by <a class="reference internal" href="pysatl_mpest.initializers.ClusterInitializer.initialize.html#pysatl_mpest.initializers.ClusterInitializer.initialize" title="pysatl_mpest.initializers.ClusterInitializer.initialize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">initialize()</span></code></a>. The initializer

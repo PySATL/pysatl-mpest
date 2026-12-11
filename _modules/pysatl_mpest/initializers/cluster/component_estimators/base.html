@@ -817,7 +817,8 @@ window.addEventListener("load", load);
 <span class="sd">            The whole sample.</span>
 <span class="sd">        h : UnivariateFloatArray</span>
 <span class="sd">            Column of the partition matrix as ``float64``: 1.0 for the points of the cluster and 0.0 for</span>
-<span class="sd">            the others; the points of the cluster are ``X[h &gt; 0]``.</span>
+<span class="sd">            the others. Points of the cluster outside the support of a family whose support does not depend on</span>
+<span class="sd">            its parameters have the value 0.0 as well, so the estimator does not see them.</span>
 <span class="sd">        family : ParametricFamily</span>
 <span class="sd">            The family of the component.</span>
 

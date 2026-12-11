@@ -817,9 +817,10 @@ window.addEventListener("load", load);
 <span class="sd">        \bar{x} = \frac{\sum_i h_i x_i}{\sum_i h_i}, \qquad</span>
 <span class="sd">        \lambda = \frac{1}{\bar{x}}.</span>
 
-<span class="sd">    ``fixed`` is unused: the single parameter of the family cannot be fixed. The points and the result are not</span>
-<span class="sd">    checked: points outside the support are used, a negative mean gives a negative rate and a zero mean gives ``inf``;</span>
-<span class="sd">    the checks of :func:`~pysatl_mpest.initializers.cluster._table._pair.evaluate_pair` reject such values.</span>
+<span class="sd">    ``fixed`` is unused: the single parameter of the family cannot be fixed. The result is not checked: points</span>
+<span class="sd">    outside the support are excluded by :func:`~pysatl_mpest.initializers.cluster._table._pair.evaluate_pair`</span>
+<span class="sd">    before the call, and a zero mean (all points at zero) still gives ``inf``; the checks of</span>
+<span class="sd">    :func:`~pysatl_mpest.initializers.cluster._table._pair.evaluate_pair` reject such values.</span>
 <span class="sd">    """</span>
 
     <span class="k">return</span> <span class="p">{</span><span class="s2">"lambda_"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">h</span><span class="p">))}</span>
