@@ -1,10 +1,4 @@
-"""Provides the registry of implementations selected by the family and parametrization of an argument.
-
-The registry is shared by the M-step strategies of ``estimators`` and the component estimators of
-``initializers``, so it lives in ``core``, their common dependency. `functools.singledispatch` does
-not fit: all components are of one class
-:class:`~pysatl_core.families.ParametricFamilyDistribution`, so the class does not tell the family.
-"""
+"""Registry of implementations selected by the family and parametrization of an argument."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
@@ -24,19 +18,13 @@ type DispatchKey = tuple[str, str]
 class FamilyDispatch[Argument, Implementation]:
     """A registry of implementations keyed by ``(family name, parametrization name)``.
 
-    :meth:`dispatch` builds the key of its argument with the ``key`` function and returns the
-    implementation registered for that key.
-
-    ``Argument`` is the type of the argument of :meth:`dispatch`: a component for the M-step
-    strategies, a family for the component estimators, which have no component yet.
-    ``Implementation`` is the type of the stored implementations: M-step strategies or estimation
-    formulas of a component estimator.
+    :meth:`dispatch` returns the implementation registered for the key of its argument.
 
     Parameters
     ----------
     key : Callable[[Argument], DispatchKey]
-        Builds the key of an argument: :func:`component_dispatch_key` or :func:`family_dispatch_key`.
-    default : Implementation | None
+        Builds the key of an argument, for example :func:`component_dispatch_key` or :func:`family_dispatch_key`.
+    default : Implementation | None, optional
         Returned by :meth:`dispatch` when nothing is registered for the key. Without it an
         unregistered key raises :class:`NotImplementedError`.
 
@@ -64,9 +52,6 @@ class FamilyDispatch[Argument, Implementation]:
     def register(self, family: FamilyName | str, parametrization: str) -> Callable[[Implementation], Implementation]:
         """Register an implementation for a family and parametrization.
 
-        Called as ``formulas.register(FamilyName.NORMAL, "meanStd")(implementation)``, not as a
-        decorator: ``mutmut`` does not mutate decorated functions.
-
         Parameters
         ----------
         family : FamilyName | str
@@ -77,12 +62,18 @@ class FamilyDispatch[Argument, Implementation]:
         Returns
         -------
         Callable[[Implementation], Implementation]
-            Registers the implementation and returns it unchanged. Raises :class:`ValueError` if the
-            pair is already registered; the earlier implementation is kept.
+            Registers the implementation and returns it unchanged.
+
+        Raises
+        ------
+        ValueError
+            If the pair is already registered; the earlier implementation is kept.
         """
 
         key = (str(family), parametrization)
 
+        # Used as ``formulas.register(FamilyName.NORMAL, "meanStd")(implementation)``, not as a decorator:
+        # mutmut does not mutate decorated functions.
         def add(implementation: Implementation) -> Implementation:
             if key in self._registry:
                 raise ValueError(
@@ -140,10 +131,7 @@ class FamilyDispatch[Argument, Implementation]:
 
 
 def component_dispatch_key(component: ParametricFamilyDistribution) -> DispatchKey:
-    """Build the dispatch key of a component.
-
-    The parametrization is the component's own: a ``Normal`` component created in ``meanVar`` gets
-    ``("Normal", "meanVar")``.
+    """Build the dispatch key of a component from its family and its own parametrization.
 
     Parameters
     ----------

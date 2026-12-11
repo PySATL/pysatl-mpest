@@ -1,15 +1,4 @@
-"""
-Internal module with numerical constants shared by `estimators` and `initializers`.
-
-`NUMERICAL_TOLERANCE` is an absolute threshold at or below which the M-step treats the total
-responsibility of a component as zero and does not update the component. `RELATIVE_WIDTH_TOLERANCE`
-is a fraction of the standard deviation of the sample: the degeneracy check of the initializer
-rejects a component whose interquartile width is not wider than this fraction of it, and the
-closed-form M-step does not let a component become narrower than it. `NORMAL_IQR` and
-`EXPONENTIAL_IQR` convert the interquartile width into the parameter of the closed-form M-step.
-Modules import the names themselves so that tests can replace a constant on a single module.
-`check_positive_float` validates a positive coefficient given by the user, such as that of the width bound.
-"""
+"""Numerical constants shared by `estimators` and `initializers`, and validation of a positive coefficient."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
@@ -20,7 +9,9 @@ import math
 import numpy as np
 from scipy import stats
 
+# Modules import these names themselves, so that tests can replace a constant on a single module.
 NUMERICAL_TOLERANCE = 1e-9
+"""Absolute total responsibility at or below which the M-step does not update a component."""
 
 RELATIVE_WIDTH_TOLERANCE = 1e-6
 """Fraction of the standard deviation of the sample at or below which the interquartile width of a component counts
@@ -35,7 +26,7 @@ EXPONENTIAL_IQR = float(np.log(3))
 
 
 def check_positive_float(value: float, name: str) -> float:
-    """Return ``value`` as ``float`` if it is a finite positive real number; ``name`` goes into the error message.
+    """Return ``value`` as ``float`` if it is a finite positive real number, else raise.
 
     Raises
     ------

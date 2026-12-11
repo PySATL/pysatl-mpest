@@ -1,8 +1,4 @@
-"""
-Checks of a mixture: which sample points it does not cover and which components have zero weight.
-
-The functions here only report what they find; the caller chooses the exception and its message.
-"""
+"""Checks of a mixture: sample points it does not cover and components of zero weight."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
@@ -15,6 +11,7 @@ import numpy as np
 from ..typings import UnivariateFloatArray, UnivariateIntArray
 from .mixture import MixtureModel
 
+# A zero weight is stored as about ``tiny``: ``MixtureModel`` adds ``tiny`` before taking the logarithm.
 _ZERO_WEIGHT_LOG_THRESHOLD = np.log(2.0 * np.finfo(np.float64).tiny)
 
 
@@ -39,18 +36,12 @@ class SampleCoverage:
 def sample_coverage(mixture: MixtureModel, X: UnivariateFloatArray) -> SampleCoverage:
     """Find the sample points where the log-density of the mixture is not finite.
 
-    A point is *uncovered* when the log-density of the mixture there is ``-inf``, and *undefined*
-    when it is ``NaN`` or ``+inf`` — for example when a component has a ``NaN`` parameter or its
-    density has a pole at the point. The criterion is the log-density of the mixture with its
-    weights, so a component whose log-weight is ``-inf`` covers nothing.
-
     Parameters
     ----------
     mixture : MixtureModel
-        Mixture whose weighted log-density is checked at every point of ``X``.
+        Mixture whose log-density is checked at every point of ``X``.
     X : UnivariateFloatArray
-        A one-dimensional sample; its dimensionality and finiteness are the caller's
-        responsibility and are not checked here.
+        A one-dimensional sample; it is not checked for dimensionality or finiteness.
 
     Returns
     -------
@@ -70,8 +61,8 @@ def sample_coverage(mixture: MixtureModel, X: UnivariateFloatArray) -> SampleCov
 def zero_weight_components(mixture: MixtureModel) -> UnivariateIntArray:
     """Find the components of a mixture whose weight is zero.
 
-    ``MixtureModel`` stores a weight of ``0.0`` as a number of the order of ``np.finfo(np.float64).tiny``, so a
-    weight counts as zero when its log-weight is at most ``log(2 * tiny)``.
+    A weight of ``0.0`` given to :class:`~pysatl_mpest.core.mixture.MixtureModel` is stored as a tiny number,
+    and it counts as zero here.
 
     Parameters
     ----------
