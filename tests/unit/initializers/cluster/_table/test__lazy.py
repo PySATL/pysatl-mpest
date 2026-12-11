@@ -42,7 +42,7 @@ class ScriptedPairEvaluation:
     ) -> None:
         self.H = H
         self.results = dict(results or {})
-        self.calls: list[tuple[Any, Any, Any, Any, Any, Any]] = []
+        self.calls: list[tuple[Any, Any, Any, Any, Any, Any, Any]] = []
 
     def __call__(
         self,
@@ -52,8 +52,10 @@ class ScriptedPairEvaluation:
         component_estimator: ComponentEstimator,
         scale: float,
         min_relative_width: float,
+        *,
+        relaxed: bool = False,
     ) -> PairEvaluation:
-        self.calls.append((X, h, family, component_estimator, scale, min_relative_width))
+        self.calls.append((X, h, family, component_estimator, scale, min_relative_width, relaxed))
 
         column = next(c for c in range(self.H.shape[1]) if np.array_equal(self.H[:, c], h))
         key = (_components.family_key(family), column)
@@ -243,7 +245,7 @@ class TestPairs:
         table.loglikelihood(1, 2)
 
         assert len(pairs.calls) == 1
-        called_X, called_h, called_family, called_estimator, scale, coefficient = pairs.calls[0]
+        called_X, called_h, called_family, called_estimator, scale, coefficient, _ = pairs.calls[0]
         assert called_X is X
         assert np.array_equal(called_h, H[:, 2])
         assert called_family is families[1]
@@ -438,6 +440,36 @@ class TestPairs:
         assert first.value is not second.value
         assert str(first.value) == table.failure(2, 1)
         assert len(pairs.calls) == 1
+
+    def test_evaluates_every_pair_in_strict_mode_by_default(
+        self, monkeypatch: pytest.MonkeyPatch, normal: ParametricFamily, expon: ParametricFamily
+    ) -> None:
+        X, H = standard_partition()
+        pairs = ScriptedPairEvaluation(H)
+        monkeypatch.setattr(_lazy, "evaluate_pair", pairs)
+        table = LazyComponentTable(X, H, [normal, expon, normal], UnusedEstimator(), 1e-6)
+
+        for j in range(table.k):
+            for c in range(table.k):
+                table.loglikelihood(j, c)
+
+        assert pairs.calls
+        assert all(call[6] is False for call in pairs.calls)
+
+    def test_evaluates_every_pair_in_soft_mode_when_relaxed(
+        self, monkeypatch: pytest.MonkeyPatch, normal: ParametricFamily, expon: ParametricFamily
+    ) -> None:
+        X, H = standard_partition()
+        pairs = ScriptedPairEvaluation(H)
+        monkeypatch.setattr(_lazy, "evaluate_pair", pairs)
+        table = LazyComponentTable(X, H, [normal, expon, normal], UnusedEstimator(), 1e-6, relaxed=True)
+
+        for j in range(table.k):
+            for c in range(table.k):
+                table.loglikelihood(j, c)
+
+        assert pairs.calls
+        assert all(call[6] is True for call in pairs.calls)
 
 
 class TestMixture:

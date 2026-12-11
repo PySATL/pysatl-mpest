@@ -280,3 +280,33 @@ class TestMixture:
 
         with pytest.raises(ComponentEstimationError, match=r"^family 1 \(Exponential\), cluster 0: "):
             table.mixture(np.array([1, 0]))
+
+
+class TestRelaxed:
+    """Records of the soft table, which takes the log-likelihood over the points inside the support only."""
+
+    def test_pair_not_covering_cluster_in_strict_table_has_finite_loglikelihood_in_soft_table(
+        self, normal: ParametricFamily, expon: ParametricFamily
+    ) -> None:
+        X = np.asarray([4.0, 5.0, 6.0, -1.0, 5.0], dtype=np.float64)
+        H = np.eye(2, dtype=np.float64)[np.asarray([0, 0, 0, 1, 1])]
+        families = [normal.view(mu=0), expon]
+        strict = LazyComponentTable(X, H, families, MLEComponentEstimator(), RELATIVE_WIDTH_TOLERANCE)
+        soft = LazyComponentTable(X, H, families, MLEComponentEstimator(), RELATIVE_WIDTH_TOLERANCE, relaxed=True)
+
+        assert strict.loglikelihood(1, 1) == -np.inf
+        assert strict.failure(1, 1) is not None
+        # Independent check: the cluster {5} is the only point inside the support, so lambda = 1 / 5.
+        assert soft.loglikelihood(1, 1) == pytest.approx(np.log(1 / 5) - 1 / 5 * 5.0, rel=1e-12)
+        assert soft.failure(1, 1) is None
+
+    def test_other_pairs_match_strict_table(self, normal: ParametricFamily, expon: ParametricFamily) -> None:
+        X = np.asarray([4.0, 5.0, 6.0, -1.0, 5.0], dtype=np.float64)
+        H = np.eye(2, dtype=np.float64)[np.asarray([0, 0, 0, 1, 1])]
+        families = [normal.view(mu=0), expon]
+        strict = LazyComponentTable(X, H, families, MLEComponentEstimator(), RELATIVE_WIDTH_TOLERANCE)
+        soft = LazyComponentTable(X, H, families, MLEComponentEstimator(), RELATIVE_WIDTH_TOLERANCE, relaxed=True)
+
+        for j, c in [(0, 0), (0, 1), (1, 0)]:
+            assert soft.loglikelihood(j, c) == strict.loglikelihood(j, c)
+            assert soft.failure(j, c) == strict.failure(j, c)

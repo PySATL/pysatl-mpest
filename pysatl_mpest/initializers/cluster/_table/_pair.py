@@ -55,6 +55,8 @@ def evaluate_pair(
     component_estimator: ComponentEstimator,
     scale: float,
     min_relative_width: float,
+    *,
+    relaxed: bool = False,
 ) -> PairEvaluation:
     """Estimate the component of one family on one cluster and evaluate the result.
 
@@ -77,6 +79,11 @@ def evaluate_pair(
     min_relative_width : float
         Coefficient ``c`` of the minimal relative width: the interquartile width of the component must exceed
         ``c`` times ``scale``.
+    relaxed : bool, optional
+        If ``True``, the log-likelihood and the reason about points outside the support are taken over
+        the points of the cluster inside the fixed support of the family only; a heuristic fallback of
+        :class:`~pysatl_mpest.initializers.ClusterInitializer` when the strict table gives no assignment.
+        The estimate and the other checks are the same in both modes.
 
     Returns
     -------
@@ -98,6 +105,7 @@ def evaluate_pair(
     points for ``Exponential``) are excluded from the check of distinct values and from the estimate, but not from
     the log-likelihood. When no point of the cluster is outside that support, the column ``h`` is passed to the
     estimator unchanged, as the same object; otherwise a new column with zeros at the excluded points is passed.
+    In the soft mode (``relaxed=True``) the excluded points are excluded from the log-likelihood as well.
 
     The checks are performed in this order:
 
@@ -113,10 +121,10 @@ def evaluate_pair(
     """
 
     with np.errstate(all="ignore"):
-        points = X[h > 0]
         inside = _components.in_fixed_support(family, X)
         dropped = np.any((h > 0) & ~inside)
         h_inside = h * inside if dropped else h
+        points = X[h_inside > 0] if relaxed else X[h > 0]
 
         names = _components.family_free_parameter_names(family)
         n_distinct = len(np.unique(X[h_inside > 0]))
