@@ -130,37 +130,3 @@ let body = document.getElementsByTagName("body")[0];
 theme_observer.observe(body, {attributes: true});
 window.theme_observer = theme_observer;
 """
-
-import os
-import re
-
-from sphinx.ext.autosummary import generate as autosummary
-
-
-def autosummary_from_docstrings(app):
-    """
-    Ищет .. autosummary:: в докстрингах и генерит .rst-страницы.
-    """
-    # Паттерн для поиска блока autosummary
-    pattern = re.compile(r"^\s*\.\. autosummary::.*?(?=^\S|\Z)", re.S | re.M)
-
-    sources = []
-
-    # Проходим по объектам из автодока
-    for name, obj in list(app.env.domains["py"].data["objects"].items()):
-        doc = app.env.doc2path(obj[0], base=None)
-        if not os.path.isfile(doc):
-            continue
-        with open(doc, encoding="utf-8") as f:
-            text = f.read()
-        for match in pattern.finditer(text):
-            sources.append(doc)
-
-    if sources:
-        autosummary.generate_autosummary_docs(
-            sources, suffix=".rst", base_path=app.srcdir, imported_members=True, app=app
-        )
-
-
-def setup(app):
-    app.connect("builder-inited", autosummary_from_docstrings)
