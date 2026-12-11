@@ -27,6 +27,12 @@ class ClusterInitializer(Initializer):
     The partitioning method is required; the component estimator and the matcher are optional and default to
     new :class:`~.MLEComponentEstimator` and :class:`~.HungarianMatcher` objects for every initializer.
 
+    If the matcher finds no assignment, the initializer repeats the matching once on a soft component table: the
+    log-likelihood of a pair is then taken over the points of the cluster inside the fixed support of the family
+    only, so a cluster with a point outside that support can still be matched. This is a heuristic. It does not
+    change any result where the strict table gives an assignment, and when the soft matching fails too, the error
+    of the strict attempt is raised.
+
     ``min_cluster_size`` protects the estimation from clusters that are too small. By default it is twice the
     largest number of free parameters among the families; the value ``1`` turns the check into requiring only
     non-empty clusters. All randomness comes from the generator passed by :meth:`initialize`. The initializer
@@ -147,7 +153,8 @@ class ClusterInitializer(Initializer):
             If the component estimator does not support at least one family.
         InitializationError
             If a cluster is empty or smaller than the threshold, or no assignment gives every family a suitable
-            cluster. Its subclass :class:`~.ComponentEstimationError` may be raised while the mixture is assembled.
+            cluster, even with the relaxed table. Its subclass :class:`~.ComponentEstimationError` may be raised
+            while the mixture is assembled.
         """
 
         n = len(X)
@@ -189,7 +196,14 @@ class ClusterInitializer(Initializer):
             raise InitializationError(f"The partition has clusters with fewer than {m} points: {items}.")
 
         table = LazyComponentTable(X, H, families, self.component_estimator, self.min_relative_width)
-        assignment = self.matcher.match(table)
+        try:
+            assignment = self.matcher.match(table)
+        except InitializationError as error:
+            table = LazyComponentTable(X, H, families, self.component_estimator, self.min_relative_width, relaxed=True)
+            try:
+                assignment = self.matcher.match(table)
+            except InitializationError:
+                raise error from None
         validate_permutation(assignment, k)
         return table.mixture(np.asarray(assignment))
 

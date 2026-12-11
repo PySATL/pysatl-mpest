@@ -289,7 +289,12 @@ class TestFailedRuns:
 
     def test_partial_failures_warn_once_and_keep_best_success(self) -> None:
         X = example_sample()
-        families = example_families()
+        # Random centers often put negative points into the cluster of the uniform component bounded at zero.
+        families = [
+            family(FamilyName.NORMAL),
+            family(FamilyName.NORMAL),
+            family(FamilyName.CONTINUOUS_UNIFORM).view(lower_bound=0),
+        ]
         inner = ClusterInitializer(RandomCentersPartitioner())
         expected, failed = manual_best(inner, X, families, 42, 10)
 
@@ -330,7 +335,7 @@ class TestFailedRuns:
         cause_type: type[InitializationError],
         reason_start: str | None,
     ) -> None:
-        X = np.asarray([-9, -8, -7, -6, -3, 1, 2, 3], dtype=np.float64)
+        X = np.asarray([-9, -8, -7, -6, -3, -2, -1, -0.5], dtype=np.float64)
         families = [family(FamilyName.EXPONENTIAL), family(FamilyName.NORMAL)]
 
         with pytest.raises(InitializationError, match="^All 3 runs failed; the last reason: ") as exc_info:

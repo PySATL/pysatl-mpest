@@ -384,3 +384,18 @@ def test_exponential_cluster_with_negative_point_starts_from_its_support() -> No
     assert start[0].parameters["lambda_"] == pytest.approx(1 / 1.5)
     assert list(start.weights) == pytest.approx([0.5, 0.5])
     assert np.isfinite(start.loglikelihood(X))
+
+
+@pytest.mark.filterwarnings("error")
+def test_normal_and_exponential_sample_starts_and_em_keeps_exponential_rate_in_range() -> None:
+    """The start of a Normal and an Exponential sample builds with the default matcher, and EM runs from it."""
+
+    rng = np.random.default_rng(42)
+    X = np.concatenate([rng.normal(-3, 1, 300), rng.exponential(1, 300)])
+    families = [family(FamilyName.NORMAL), family(FamilyName.EXPONENTIAL)]
+
+    start = ClusterInitializer(KMeansPartitioner()).initialize(X, families, random_state=42)
+    result = make_em(20).fit(X, start)
+
+    assert np.isfinite(result.loglikelihood(X))
+    assert 0.5 <= result[1].parameters["lambda_"] <= 2  # noqa: PLR2004
