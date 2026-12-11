@@ -24,47 +24,33 @@ _SAMPLING = DeterministicSampling()
 class MixtureModel:
     """Represents a finite mixture of continuous probability distributions.
 
-    This class encapsulates a collection of distribution components and their
-    corresponding weights.
-
-    Instances of this class can be compared for equality (``==``) and
-    inequality (``!=``). Two models are considered equal if they have the
-    same set of components and weights, regardless of the order in which
-    components were added.
-
-    The model is immutable: its components and weights cannot be changed after
-    creation. Every modification returns a new ``MixtureModel`` via one of the
-    ``with_*`` methods or :meth:`without_component`. Because the contents never
-    change in place, instances are hashable and can safely be used as
-    dictionary keys.
+    Two models are equal (``==``) if they have the same components and weights, regardless of the order of the
+    components. The model is immutable: every modification returns a new ``MixtureModel`` via one of the ``with_*``
+    methods or :meth:`without_component`. Instances are hashable.
 
     Parameters
     ----------
     components : Sequence[ParametricFamilyDistribution]
-        A sequence of distribution objects that will form the mixture.
+        The components of the mixture.
     weights : ArrayLike | None, optional
-        An array of initial weights for the components. The weights must be
-        non-negative and sum to 1. If None, components are assigned equal
-        weights. Defaults to None.
+        Non-negative weights summing to 1. If None, the components get equal weights.
 
     Attributes
     ----------
     components : tuple[ParametricFamilyDistribution, ...]
-        A tuple of the distribution objects that form the mixture.
+        The components of the mixture.
     n_components : int
         The number of components in the mixture.
     weights : UnivariateFloatArray
-        A NumPy array of the normalized weights for each component. The sum
-        of weights is always 1.
+        The normalized weights of the components; they sum to 1.
     log_weights : UnivariateFloatArray
-        A read-only NumPy array of normalized logarithmic component weights. New weights are set
+        A read-only array of the normalized logarithmic weights. New weights are set
         via :meth:`with_log_weights`.
 
     Raises
     ------
     ValueError
-        If the list of components is empty, or if the provided weights are
-        invalid (e.g., negative, wrong number of elements, or do not sum to 1).
+        If the list of components is empty, or if the weights are invalid.
 
     Methods
     -------
@@ -135,19 +121,19 @@ class MixtureModel:
     def with_component(self, index: int, component: ParametricFamilyDistribution) -> "MixtureModel":
         """Return a new mixture with the component at ``index`` replaced.
 
-        The log-weights are unchanged and shared with this mixture.
+        The log-weights are unchanged.
 
         Parameters
         ----------
         index : int
-            Index of the component to replace; negative indices are not supported.
+            Index of the component to replace.
         component : ParametricFamilyDistribution
             The replacement component.
 
         Returns
         -------
         MixtureModel
-            A new mixture; this mixture is left unchanged.
+            A new mixture.
 
         Raises
         ------
@@ -165,8 +151,7 @@ class MixtureModel:
     def with_components(self, components: Sequence[ParametricFamilyDistribution]) -> "MixtureModel":
         """Return a new mixture with all components replaced.
 
-        The already normalized log-weights are kept as is and shared with this
-        mixture; only the length is checked.
+        The log-weights are kept; only the number of components is checked.
 
         Parameters
         ----------
@@ -176,7 +161,7 @@ class MixtureModel:
         Returns
         -------
         MixtureModel
-            A new mixture; this mixture is left unchanged.
+            A new mixture.
 
         Raises
         ------
@@ -192,8 +177,7 @@ class MixtureModel:
     def with_log_weights(self, log_weights: ArrayLike) -> "MixtureModel":
         """Return a new mixture with the given log-weights.
 
-        The input is copied and normalized via log-softmax, exactly as the
-        weights passed to the constructor.
+        The input is copied and normalized as in the constructor.
 
         Parameters
         ----------
@@ -204,7 +188,7 @@ class MixtureModel:
         Returns
         -------
         MixtureModel
-            A new mixture; this mixture is left unchanged.
+            A new mixture.
 
         Raises
         ------
@@ -232,7 +216,7 @@ class MixtureModel:
         Returns
         -------
         MixtureModel
-            A new mixture; this mixture is left unchanged.
+            A new mixture.
 
         Raises
         ------
@@ -256,12 +240,12 @@ class MixtureModel:
         Parameters
         ----------
         index : int
-            The index of the component to remove; negative indices are not supported.
+            The index of the component to remove.
 
         Returns
         -------
         MixtureModel
-            A new mixture; this mixture is left unchanged.
+            A new mixture.
 
         Raises
         ------
@@ -288,16 +272,16 @@ class MixtureModel:
         return self._from_normalized(components, normalized)
 
     def to_core_mixture(self) -> FiniteMixtureDistribution:
-        """Convert to a pysatl-core FiniteMixtureDistribution.
+        """Return the mixture as a pysatl-core ``FiniteMixtureDistribution``.
 
-        The result is an independent pysatl-core mixture built from the current components and weights.
+        The result is built from the current components and weights.
         """
 
         weighted_components = [(float(w), comp) for w, comp in zip(self.weights, self.components)]
         return finite_mixture(weighted_components)
 
     def pdf(self, X: ArrayLike) -> np.float64 | FloatArray:
-        """Probability Density Function of the mixture: ``exp(lpdf(X))``.
+        """Return the probability density of the mixture: ``exp(lpdf(X))``.
 
         The shape of the result and the handling of scalar input follow :meth:`lpdf`.
         """
@@ -305,7 +289,7 @@ class MixtureModel:
         return np.exp(self.lpdf(X))
 
     def lpdf(self, X: ArrayLike) -> np.float64 | FloatArray:
-        """Logarithm of the Probability Density Function of the mixture.
+        """Return the logarithm of the probability density of the mixture.
 
         The result has the shape of ``X``; a scalar ``X`` gives a ``np.float64``. Points outside the
         support of every component evaluate to ``-inf``.
@@ -320,7 +304,7 @@ class MixtureModel:
         return np.asarray(result, dtype=np.float64)
 
     def component_lpdf_matrix(self, X: ArrayLike) -> FloatArray:
-        """Log-densities of every component, without the mixture weights.
+        """Return the log-densities of every component, without the mixture weights.
 
         Parameters
         ----------
@@ -332,13 +316,12 @@ class MixtureModel:
         FloatArray
             An array of shape ``(*X.shape, n_components)`` whose last axis indexes
             the components. For a sample of ``n`` points this is an ``(n, n_components)`` matrix.
-            The log-densities of one component are contiguous in memory (the matrix is a view of a
-            ``(n_components, *X.shape)`` array), which makes reductions over the component axis,
-            such as ``logsumexp`` in the E-step, several times faster than on a row-major matrix.
         """
 
         X = np.asarray(X, dtype=np.float64)
         stacked = np.stack([_components.lpdf(component, X) for component in self.components])
+        # The matrix is a view of the ``(n_components, *X.shape)`` array: the values of one component are
+        # contiguous in memory, which makes reductions over the component axis several times faster.
         return np.moveaxis(stacked, 0, -1)
 
     def loglikelihood(self, X: ArrayLike) -> float:
@@ -415,7 +398,7 @@ class MixtureModel:
         return iter(self.components)
 
     def __copy__(self) -> "MixtureModel":
-        """Return ``self``: the mixture is immutable, so a copy would be identical."""
+        """Return ``self``."""
 
         return self
 
@@ -438,7 +421,7 @@ class MixtureModel:
         return True
 
     def __hash__(self) -> int:
-        """Compute a hash from components only, ensuring consistency with tolerance-based equality."""
+        """Return a hash consistent with ``==``, computed from the components only."""
 
         return hash(tuple(key for key, _ in self._get_sorted_pairs()))
 
@@ -448,11 +431,7 @@ class MixtureModel:
         components: Sequence[ParametricFamilyDistribution],
         log_weights: UnivariateFloatArray,
     ) -> "MixtureModel":
-        """Build a mixture from components and already normalized, read-only log-weights.
-
-        Skips the checks and normalization of ``__init__``: both inputs must come
-        from validated sources. The caches start empty.
-        """
+        """Build a mixture from validated components and normalized log-weights, without checks."""
 
         mixture = cls.__new__(cls)
         mixture._components = tuple(components)
@@ -481,19 +460,7 @@ class MixtureModel:
 
 
 def _normalize_log_weights(log_weights: ArrayLike, n_components: int) -> UnivariateFloatArray:
-    """Copy log-weights and normalize them via log-softmax.
-
-    Parameters
-    ----------
-    log_weights : ArrayLike
-        Logarithmic component weights; they are normalized, so they need not sum to one in log space.
-    n_components : int
-        Expected number of weights.
-
-    Returns
-    -------
-    UnivariateFloatArray
-        A read-only normalized log-weights array of length ``n_components``.
+    """Return a normalized read-only copy of ``log_weights``, a log-softmax of length ``n_components``.
 
     Raises
     ------

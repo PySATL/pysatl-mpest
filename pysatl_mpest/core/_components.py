@@ -1,14 +1,4 @@
-"""Internal helpers for mixture components and the `pysatl-core` families they are created from.
-
-All access to `pysatl-core` distribution and family internals is kept in this module so that a change
-of the `pysatl-core` API affects a single place.
-
-A component created from ``family.view(...)`` stores only its free parameters; the fixed ones live in the
-view. `pysatl-core` has no public way to get from such a component to its view
-(``component.family`` returns the base family from the registry), so ``_family`` reads it from the
-parametrization class. Supports of families whose support does not depend on parameters are kept in a table
-of predicates in this module, see :func:`in_fixed_support`.
-"""
+"""Internal helpers for mixture components and the `pysatl-core` families they are created from."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
@@ -47,24 +37,13 @@ def pdf(component: ParametricFamilyDistribution, X: ArrayLike) -> np.float64 | F
 
 
 def ppf(component: ParametricFamilyDistribution, q: ArrayLike) -> np.float64 | FloatArray:
-    """Quantile function of a component; the probabilities are not checked here."""
+    """Quantile function of a component."""
 
     return _evaluate(component, CharacteristicName.PPF, q)
 
 
 def interquartile_width(component: ParametricFamilyDistribution) -> float:
-    """Interquartile width ``ppf(0.75) - ppf(0.25)`` of a component.
-
-    Parameters
-    ----------
-    component : ParametricFamilyDistribution
-        The component.
-
-    Returns
-    -------
-    float
-        The difference of the upper and the lower quartile, as computed; ``NaN`` is not replaced.
-    """
+    """Return the interquartile width ``ppf(0.75) - ppf(0.25)`` of a component; ``NaN`` is not replaced."""
 
     lower, upper = np.asarray(ppf(component, (0.25, 0.75)))
     return float(upper - lower)
@@ -89,7 +68,7 @@ def all_parameters(component: ParametricFamilyDistribution) -> dict[str, float]:
 
 
 def with_parameters(component: ParametricFamilyDistribution, **updates: float) -> ParametricFamilyDistribution:
-    """Rebuild component with updated free parameter values, leaving the original unchanged.
+    """Return a new component with updated free parameter values; the original is unchanged.
 
     The new component gets the default sampling and computation strategies, so custom ones of the original
     are not carried over.
@@ -98,7 +77,7 @@ def with_parameters(component: ParametricFamilyDistribution, **updates: float) -
     ------
     ValueError
         If a name in ``updates`` is not a free parameter of the component, or if the new values violate the
-        constraints of the parametrization. The M-step strategies treat the latter as an infeasible point.
+        constraints of the parametrization.
     """
 
     free = free_parameters(component)
@@ -126,8 +105,7 @@ def component_key(component: ParametricFamilyDistribution) -> ComponentKey:
 def family_fixed_parameters(family: ParametricFamily) -> dict[str, float]:
     """Parameters fixed via ``family.view(...)``, or empty for a family that is not a view.
 
-    The values are returned as passed to ``view`` and the result is a new dictionary, so changing it
-    does not affect the family.
+    The result is a new dictionary; changing it does not affect the family.
     """
 
     if isinstance(family, PartialParametricFamily):
@@ -162,11 +140,9 @@ def family_key(family: ParametricFamily) -> FamilyKey:
 
 
 def component_family_key(component: ParametricFamilyDistribution) -> FamilyKey:
-    """Family key of a component, in the form of :func:`family_key`.
+    """Return the family key of a component, in the form of :func:`family_key`.
 
-    The parametrization is taken from the component itself, so a component of a plain family in a
-    non-base parametrization gets the key of a view in that parametrization. Unlike
-    :func:`component_key`, it does not depend on the values of the free parameters.
+    Unlike :func:`component_key`, it does not depend on the values of the free parameters.
     """
 
     return (
@@ -210,6 +186,8 @@ def _evaluate(
 
 
 def _family(component: ParametricFamilyDistribution) -> ParametricFamily:
-    """For a component created from ``view`` this is the view itself, otherwise the base family."""
+    """Return the view of a component created from one, otherwise the base family."""
 
+    # ``component.family`` gives the base family from the registry, not the view, so the view is read
+    # from the parametrization class.
     return type(component.parametrization).__family__
