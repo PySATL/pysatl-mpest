@@ -4,12 +4,14 @@ __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
 __license__ = "SPDX-License-Identifier: MIT"
 
+import math
 from typing import Literal
 
 import numpy as np
 import pytest
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
+from pysatl_mpest.core._numerics import RELATIVE_WIDTH_TOLERANCE
 from pysatl_mpest.estimators import ECME
 from pysatl_mpest.estimators.iterative import (
     Breakpointer,
@@ -95,6 +97,27 @@ class TestInitialization:
     def test_rejects_an_unknown_default_strategy(self, mock_optimizer: Optimizer):
         with pytest.raises(ValueError, match="Unknown default_strategy"):
             ECME(breakpointers=[StopOnSecondCheck()], pruners=[], optimizer=mock_optimizer, default_strategy="bad")
+
+    def test_defaults_min_relative_width_to_relative_width_tolerance(
+        self, mock_optimizer: Optimizer, mock_breakpointers: list[Breakpointer]
+    ):
+        ecme = ECME(breakpointers=mock_breakpointers, pruners=[], optimizer=mock_optimizer)
+
+        assert ecme.min_relative_width == RELATIVE_WIDTH_TOLERANCE
+
+    def test_stores_the_given_min_relative_width(
+        self, mock_optimizer: Optimizer, mock_breakpointers: list[Breakpointer]
+    ):
+        ecme = ECME(breakpointers=mock_breakpointers, pruners=[], optimizer=mock_optimizer, min_relative_width=0.1)
+
+        assert ecme.min_relative_width == 0.1  # noqa: PLR2004
+
+    @pytest.mark.parametrize("value", [0.0, -0.1, math.nan, math.inf], ids=["zero", "negative", "nan", "inf"])
+    def test_rejects_a_non_positive_or_non_finite_min_relative_width(
+        self, mock_optimizer: Optimizer, mock_breakpointers: list[Breakpointer], value: float
+    ):
+        with pytest.raises(ValueError, match="min_relative_width"):
+            ECME(breakpointers=mock_breakpointers, pruners=[], optimizer=mock_optimizer, min_relative_width=value)
 
 
 class TestStrategyIndices:
@@ -263,6 +286,23 @@ class TestPipeline:
         assert isinstance(pipeline_steps[1], WeightsStep)
         assert isinstance(pipeline_steps[2], MaximizationStep)
         assert pipeline_steps[2].optimizer is mock_optimizer
+
+    def test_passes_min_relative_width_to_maximization_step(
+        self,
+        mocker: MockerFixture,
+        mock_optimizer: Optimizer,
+        mock_breakpointers: list[Breakpointer],
+        three_normal_mixture: MixtureModel,
+        sample_data: np.ndarray,
+    ):
+        mocker.patch("pysatl_mpest.estimators.ecme.build_optimization_blocks", return_value=[])
+        MockMaximizationStep = mocker.patch("pysatl_mpest.estimators.ecme.MaximizationStep", autospec=True)
+        mocker.patch("pysatl_mpest.estimators.ecme.Pipeline")
+        ecme = ECME(mock_breakpointers, [], mock_optimizer, min_relative_width=0.1)
+
+        ecme.fit(sample_data, three_normal_mixture)
+
+        assert MockMaximizationStep.call_args.kwargs["min_relative_width"] == 0.1  # noqa: PLR2004
 
 
 class TestParameterGroups:

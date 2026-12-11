@@ -11,6 +11,7 @@ from typing import Literal
 from numpy.typing import ArrayLike
 
 from ..core import MixtureModel
+from ..core._numerics import RELATIVE_WIDTH_TOLERANCE, check_min_relative_width
 from ..optimizers import Optimizer
 from ._parameter_groups import build_optimization_blocks
 from .base_estimator import BaseEstimator
@@ -48,6 +49,14 @@ class ECME(BaseEstimator):
         Numerical optimizer used in maximization steps.
     default_strategy : Literal["q-func", "odl"], optional
         Default strategy for components not specified in :meth:`fit`. Defaults to "odl".
+    min_relative_width : float, default RELATIVE_WIDTH_TOLERANCE
+        The coefficient ``c`` of the minimal relative width of a component: the interquartile width of a
+        component is kept not below ``c * std(X)``, where ``std(X)`` is the standard deviation of the sample.
+        The default ``1e-6`` only rejects degenerate solutions. Raise it to about ``0.1`` when the data contain
+        repeated values (rounding, stuck sensor readings) and the number of components may exceed the true one:
+        a component then cannot collapse onto an atom. The price is that a true component already narrower than
+        the bound is widened to it. Pass the same value to
+        :class:`~pysatl_mpest.initializers.ClusterInitializer`. Must be a finite positive number.
 
     Attributes
     ----------
@@ -59,13 +68,18 @@ class ECME(BaseEstimator):
         Numerical optimizer instance.
     default_strategy_name : str
         Name of the default strategy ("q-func" or "odl").
+    min_relative_width : float
+        The validated coefficient ``c`` of the minimal relative width of a component.
     history : IterationsHistory
         Recorded iteration snapshots, accessible after calling :meth:`fit`.
 
     Raises
     ------
     ValueError
-        If ``default_strategy`` is not ``'odl'`` or ``'q-func'``.
+        If ``default_strategy`` is not ``'odl'`` or ``'q-func'``, or if ``min_relative_width`` is NaN, infinite,
+        or less than or equal to zero.
+    TypeError
+        If ``min_relative_width`` is a ``bool`` or not a real number.
 
     Methods
     -------
@@ -81,6 +95,8 @@ class ECME(BaseEstimator):
         pruners: Sequence[Pruner],
         optimizer: Optimizer,
         default_strategy: Literal["q-func", "odl"] = "odl",
+        *,
+        min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
     ):
         self.breakpointers = list(breakpointers)
         self.pruners = list(pruners)
@@ -90,6 +106,7 @@ class ECME(BaseEstimator):
             raise ValueError(f"Unknown default_strategy '{default_strategy}'. Expected 'odl' or 'q-func'.")
 
         self.default_strategy_name = default_strategy
+        self.min_relative_width: float = check_min_relative_width(min_relative_width)
 
         self._history: IterationsHistory | None = None
 
@@ -191,7 +208,11 @@ class ECME(BaseEstimator):
         blocks.sort(key=lambda block: block.maximization_strategy is not MaximizationStrategy.QFUNCTION)
 
         pipeline: Pipeline = Pipeline(
-            [ExpectationStep(), WeightsStep(), MaximizationStep(blocks, self.optimizer)],
+            [
+                ExpectationStep(),
+                WeightsStep(),
+                MaximizationStep(blocks, self.optimizer, min_relative_width=self.min_relative_width),
+            ],
             self.breakpointers,
             self.pruners,
             once_in_iterations,
