@@ -35,6 +35,8 @@ class LazyComponentTable(ComponentTable):
         The ``k`` families of the components, stored as a tuple.
     component_estimator : ComponentEstimator
         Estimator passed to the evaluation of every pair.
+    min_relative_width : float
+        Coefficient ``c`` of the minimal relative width passed to the evaluation of every pair.
 
     Attributes
     ----------
@@ -70,11 +72,13 @@ class LazyComponentTable(ComponentTable):
         H: MultivariateFloatArray,
         families: Sequence[ParametricFamily],
         component_estimator: ComponentEstimator,
+        min_relative_width: float,
     ) -> None:
         self.X = X
         self.H = H
         self.families = tuple(families)
         self._component_estimator = component_estimator
+        self._min_relative_width = min_relative_width
         self._scale = float(np.std(X))
         self._evaluations: dict[tuple[_components.FamilyKey, int], PairEvaluation] = {}
 
@@ -169,6 +173,11 @@ class LazyComponentTable(ComponentTable):
         key = (_components.family_key(self.families[j]), c)
         if key not in self._evaluations:
             self._evaluations[key] = evaluate_pair(
-                self.X, self.H[:, c], self.families[j], self._component_estimator, self._scale
+                self.X,
+                self.H[:, c],
+                self.families[j],
+                self._component_estimator,
+                self._scale,
+                self._min_relative_width,
             )
         return self._evaluations[key]

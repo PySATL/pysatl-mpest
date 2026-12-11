@@ -11,8 +11,6 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 from numpy.typing import ArrayLike
-from pysatl_mpest.core import _numerics
-from pysatl_mpest.initializers.cluster._table import _validation
 from pysatl_mpest.initializers.cluster._table._validation import (
     cluster_is_large_enough,
     component_is_wide_enough,
@@ -183,20 +181,24 @@ class TestThresholds:
         assert has_enough_distinct_values(n_distinct, n_free_parameters) == expected
 
     @pytest.mark.parametrize(
-        ("width", "scale", "expected"),
+        ("width", "scale", "min_relative_width", "expected"),
         [
-            pytest.param(1e-6, 1.0, False, id="equal-to-relative-threshold"),
-            pytest.param(np.nextafter(1e-6, 1.0), 1.0, True, id="just-above-relative-threshold"),
-            pytest.param(2e-6, 2.0, False, id="scaled-equal-to-threshold"),
-            pytest.param(np.nextafter(2e-6, 1.0), 2.0, True, id="scaled-just-above-threshold"),
-            pytest.param(0.0, 0.03, False, id="zero-width"),
-            pytest.param(2.70, 3.0, True, id="wide-component"),
-            pytest.param(np.nan, 1.0, False, id="nan-width"),
+            pytest.param(1e-6, 1.0, 1e-6, False, id="equal-to-relative-threshold"),
+            pytest.param(np.nextafter(1e-6, 1.0), 1.0, 1e-6, True, id="just-above-relative-threshold"),
+            pytest.param(2e-6, 2.0, 1e-6, False, id="scaled-equal-to-threshold"),
+            pytest.param(np.nextafter(2e-6, 1.0), 2.0, 1e-6, True, id="scaled-just-above-threshold"),
+            pytest.param(0.0, 0.03, 1e-6, False, id="zero-width"),
+            pytest.param(2.70, 3.0, 1e-6, True, id="wide-component"),
+            pytest.param(np.nan, 1.0, 1e-6, False, id="nan-width"),
+            pytest.param(0.1, 1.0, 0.1, False, id="equal-to-coefficient"),
+            pytest.param(np.nextafter(0.1, 1.0), 1.0, 0.1, True, id="just-above-coefficient"),
+            pytest.param(0.2, 2.0, 0.1, False, id="scaled-equal-to-coefficient"),
+            pytest.param(0.05, 1.0, 0.1, False, id="narrower-than-coefficient"),
+            pytest.param(0.05, 1.0, 1e-6, True, id="narrower-than-coefficient-but-wider-than-default"),
+            pytest.param(np.nan, 1.0, 0.1, False, id="nan-width-with-coefficient"),
         ],
     )
-    def test_width_must_strictly_exceed_relative_threshold(self, width: float, scale: float, expected: bool) -> None:
-        assert component_is_wide_enough(width, scale) == expected
-
-    def test_width_threshold_is_the_shared_core_constant(self) -> None:
-        assert _validation.RELATIVE_WIDTH_TOLERANCE is _numerics.RELATIVE_WIDTH_TOLERANCE
-        assert _validation.RELATIVE_WIDTH_TOLERANCE == 1e-6  # noqa: PLR2004
+    def test_width_must_strictly_exceed_coefficient_times_scale(
+        self, width: float, scale: float, min_relative_width: float, expected: bool
+    ) -> None:
+        assert component_is_wide_enough(width, scale, min_relative_width) == expected

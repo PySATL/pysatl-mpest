@@ -14,6 +14,7 @@ from hypothesis import strategies as st
 from pysatl_core.families import ParametricFamily
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel, _components
+from pysatl_mpest.core._numerics import RELATIVE_WIDTH_TOLERANCE
 from pysatl_mpest.initializers.cluster._table._lazy import LazyComponentTable
 from pysatl_mpest.initializers.cluster.component_estimators.mle_component_estimator import MLEComponentEstimator
 from pysatl_mpest.initializers.exceptions import ComponentEstimationError
@@ -57,7 +58,7 @@ def make_table(
     H = np.eye(len(families), dtype=np.float64)[np.asarray(labels)]
     X.flags.writeable = False
     H.flags.writeable = False
-    return LazyComponentTable(X, H, families, MLEComponentEstimator())
+    return LazyComponentTable(X, H, families, MLEComponentEstimator(), RELATIVE_WIDTH_TOLERANCE)
 
 
 def design_example_table(normal: ParametricFamily, expon: ParametricFamily) -> LazyComponentTable:
@@ -71,7 +72,9 @@ def random_table(inputs: tuple[UnivariateFloatArray, int, int], names: list[Fami
 
     X, k, seed = inputs
     H = random_partition(len(X), k, seed)
-    return LazyComponentTable(X, H, [family(name) for name in names[:k]], MLEComponentEstimator())
+    return LazyComponentTable(
+        X, H, [family(name) for name in names[:k]], MLEComponentEstimator(), RELATIVE_WIDTH_TOLERANCE
+    )
 
 
 class TestPairs:

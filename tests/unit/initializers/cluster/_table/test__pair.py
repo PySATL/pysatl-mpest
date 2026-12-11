@@ -116,7 +116,7 @@ class TestEstimatorOutput:
         h_before = h.copy()
         estimator = ScriptedEstimator({"mu": 5.0, "sigma": 2.0})
 
-        evaluate_pair(X, h, normal, estimator, 1.0)
+        evaluate_pair(X, h, normal, estimator, 1.0, 1e-6)
 
         assert len(estimator.calls) == 1
         called_X, called_h, called_family = estimator.calls[0]
@@ -138,7 +138,7 @@ class TestEstimatorOutput:
     ) -> None:
         X, h = standard_sample()
 
-        result = evaluate_pair(X, h, normal, ScriptedEstimator(error=error), 1.0)
+        result = evaluate_pair(X, h, normal, ScriptedEstimator(error=error), 1.0, 1e-6)
 
         assert_not_estimated(result, "scripted reason")
 
@@ -154,7 +154,7 @@ class TestEstimatorOutput:
         X, h = standard_sample()
 
         with pytest.raises(type(error), match="^scripted failure$") as excinfo:
-            evaluate_pair(X, h, normal, ScriptedEstimator(error=error), 1.0)
+            evaluate_pair(X, h, normal, ScriptedEstimator(error=error), 1.0, 1e-6)
 
         assert excinfo.value is error
 
@@ -200,7 +200,7 @@ class TestEstimatorOutput:
         X, h = standard_sample()
 
         with pytest.raises(TypeError, match=rf"^{re.escape(message)}$"):
-            evaluate_pair(X, h, make_family(), ScriptedEstimator(answer), 1.0)
+            evaluate_pair(X, h, make_family(), ScriptedEstimator(answer), 1.0, 1e-6)
 
     @pytest.mark.parametrize(
         "value",
@@ -224,7 +224,7 @@ class TestEstimatorOutput:
         )
 
         with pytest.raises(TypeError, match=rf"^{re.escape(message)}$"):
-            evaluate_pair(X, h, normal, ScriptedEstimator({"mu": value, "sigma": 2.0}), 1.0)
+            evaluate_pair(X, h, normal, ScriptedEstimator({"mu": value, "sigma": 2.0}), 1.0, 1e-6)
 
     @pytest.mark.parametrize(
         "value",
@@ -236,7 +236,7 @@ class TestEstimatorOutput:
         X = univariate([1.0, 2.0, 3.0])
         h = univariate([1.0, 1.0, 1.0])
 
-        result = evaluate_pair(X, h, normal, ScriptedEstimator({"mu": value, "sigma": 2.0}), 1.0)
+        result = evaluate_pair(X, h, normal, ScriptedEstimator({"mu": value, "sigma": 2.0}), 1.0, 1e-6)
 
         assert_estimated(result)
         assert result.component is not None
@@ -252,7 +252,7 @@ class TestNotEstimated:
         X = univariate([0.1] * 7 + [5.0, 6.0])
         h = univariate([1.0] * 7 + [0.0, 0.0])
 
-        result = evaluate_pair(X, h, normal, ScriptedEstimator({"mu": 0.1, "sigma": 1.0}), 1.0)
+        result = evaluate_pair(X, h, normal, ScriptedEstimator({"mu": 0.1, "sigma": 1.0}), 1.0, 1e-6)
 
         assert_not_estimated(
             result,
@@ -266,7 +266,7 @@ class TestNotEstimated:
         h = univariate([1.0] * 7 + [0.0, 0.0])
         estimator = ScriptedEstimator(error=ZeroDivisionError("float division by zero"))
 
-        result = evaluate_pair(X, h, normal, estimator, 1.0)
+        result = evaluate_pair(X, h, normal, estimator, 1.0, 1e-6)
 
         assert estimator.calls == []
         assert_not_estimated(
@@ -310,7 +310,7 @@ class TestNotEstimated:
         X = univariate(X_values)
         h = univariate(h_values)
 
-        result = evaluate_pair(X, h, make_family(), ScriptedEstimator(answer), 1.0)
+        result = evaluate_pair(X, h, make_family(), ScriptedEstimator(answer), 1.0, 1e-6)
 
         assert_estimated(result)
 
@@ -381,7 +381,7 @@ class TestNotEstimated:
     ) -> None:
         X, h = standard_sample()
 
-        result = evaluate_pair(X, h, make_family(), ScriptedEstimator(answer), 1.0)
+        result = evaluate_pair(X, h, make_family(), ScriptedEstimator(answer), 1.0, 1e-6)
 
         assert_not_estimated(result, f"the estimated parameters are not finite: {expected}.")
 
@@ -407,7 +407,7 @@ class TestNotEstimated:
     ) -> None:
         X, h = standard_sample()
 
-        result = evaluate_pair(X, h, make_family(), ScriptedEstimator(answer), 1.0)
+        result = evaluate_pair(X, h, make_family(), ScriptedEstimator(answer), 1.0, 1e-6)
 
         assert result.component is None
         assert result.loglikelihood == -np.inf
@@ -420,7 +420,7 @@ class TestNotEstimated:
         X = univariate([0.1, 0.2, 0.3])
         h = univariate([1.0, 1.0, 1.0])
 
-        result = evaluate_pair(X, h, normal, ScriptedEstimator({"mu": 0.1, "sigma": 1e-17}), 1.0)
+        result = evaluate_pair(X, h, normal, ScriptedEstimator({"mu": 0.1, "sigma": 1e-17}), 1.0, 1e-6)
 
         assert_not_estimated(
             result,
@@ -431,7 +431,7 @@ class TestNotEstimated:
         X = univariate([1.0, 2.0, 3.0, 100.0])
         h = univariate([1.0, 1.0, 1.0, 0.0])
 
-        result = evaluate_pair(X, h, uniform, ScriptedEstimator({"lower_bound": 0.0, "upper_bound": 4.0}), 2e6)
+        result = evaluate_pair(X, h, uniform, ScriptedEstimator({"lower_bound": 0.0, "upper_bound": 4.0}), 2e6, 1e-6)
 
         assert_not_estimated(
             result,
@@ -439,12 +439,33 @@ class TestNotEstimated:
             "of the sample standard deviation 2000000.0.",
         )
 
+    def test_rejection_message_prints_the_passed_coefficient(self, uniform: ParametricFamily) -> None:
+        X = univariate([1.0, 2.0, 3.0, 100.0])
+        h = univariate([1.0, 1.0, 1.0, 0.0])
+
+        result = evaluate_pair(X, h, uniform, ScriptedEstimator({"lower_bound": 0.0, "upper_bound": 0.4}), 1.0, 0.25)
+
+        assert result.component is None
+        assert result.reason is not None
+        assert result.reason.endswith("does not exceed 0.25 of the sample standard deviation 1.0.")
+
+    def test_rejects_width_between_default_and_passed_coefficient(self, uniform: ParametricFamily) -> None:
+        X = univariate([1.0, 2.0, 3.0, 100.0])
+        h = univariate([1.0, 1.0, 1.0, 0.0])
+        estimator = ScriptedEstimator({"lower_bound": 0.0, "upper_bound": 0.1})
+
+        rejected = evaluate_pair(X, h, uniform, estimator, 1.0, 0.1)
+        accepted = evaluate_pair(X, h, uniform, estimator, 1.0, 1e-6)
+
+        assert rejected.component is None
+        assert accepted.component is not None
+
     def test_accepts_width_one_float_step_above_the_relative_threshold(self, uniform: ParametricFamily) -> None:
         X = univariate([1.0, 2.0, 3.0, 100.0])
         h = univariate([1.0, 1.0, 1.0, 0.0])
         scale = float(np.nextafter(2e6, 0))
 
-        result = evaluate_pair(X, h, uniform, ScriptedEstimator({"lower_bound": 0.0, "upper_bound": 4.0}), scale)
+        result = evaluate_pair(X, h, uniform, ScriptedEstimator({"lower_bound": 0.0, "upper_bound": 4.0}), scale, 1e-6)
 
         assert_estimated(result)
 
@@ -477,7 +498,7 @@ class TestNotEstimated:
         X = univariate(X_values)
         h = univariate([1.0, 1.0, 1.0])
 
-        result = evaluate_pair(X, h, make_family(), ScriptedEstimator(answer), scale)
+        result = evaluate_pair(X, h, make_family(), ScriptedEstimator(answer), scale, 1e-6)
 
         assert_estimated(result)
 
@@ -490,7 +511,7 @@ class TestLoglikelihood:
     ) -> None:
         X, h = standard_sample()
 
-        result = evaluate_pair(X, h, normal, ScriptedEstimator({"mu": 5.0, "sigma": 2.0}), 1.0)
+        result = evaluate_pair(X, h, normal, ScriptedEstimator({"mu": 5.0, "sigma": 2.0}), 1.0, 1e-6)
 
         assert isinstance(result, PairEvaluation)
         assert result.component is not None
@@ -504,7 +525,7 @@ class TestLoglikelihood:
         X = univariate([-7.0, 1.0, 2.0])
         h = univariate([0.0, 1.0, 1.0])
 
-        result = evaluate_pair(X, h, expon, ScriptedEstimator({"lambda_": 0.5}), 1.0)
+        result = evaluate_pair(X, h, expon, ScriptedEstimator({"lambda_": 0.5}), 1.0, 1e-6)
 
         assert result.loglikelihood == pytest.approx(-2.886294361119891, rel=1e-12)
         assert result.reason is None
@@ -515,7 +536,7 @@ class TestLoglikelihood:
         X = univariate([-1.0, 5.0, 100.0])
         h = univariate([1.0, 1.0, 0.0])
 
-        result = evaluate_pair(X, h, expon, ScriptedEstimator({"lambda_": 0.5}), 1.0)
+        result = evaluate_pair(X, h, expon, ScriptedEstimator({"lambda_": 0.5}), 1.0, 1e-6)
 
         assert result.component is not None
         assert _components.free_parameters(result.component) == {"lambda_": 0.5}
@@ -528,7 +549,7 @@ class TestLoglikelihood:
         X = univariate([-9.0, -3.0, 2.0, -1.0, -5.0, -4.0, -2.0])
         h = univariate([0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
 
-        result = evaluate_pair(X, h, expon, ScriptedEstimator({"lambda_": 0.5}), 1.0)
+        result = evaluate_pair(X, h, expon, ScriptedEstimator({"lambda_": 0.5}), 1.0, 1e-6)
 
         assert result.reason == (
             "5 of 6 points of the cluster are outside the support of the component, for example -3.0, -1.0, -5.0."
@@ -538,7 +559,7 @@ class TestLoglikelihood:
         X = univariate([-1.0, 2.0, 5.0, 100.0])
         h = univariate([1.0, 1.0, 1.0, 0.0])
 
-        result = evaluate_pair(X, h, uniform, ScriptedEstimator({"lower_bound": 0.0, "upper_bound": 4.0}), 1.0)
+        result = evaluate_pair(X, h, uniform, ScriptedEstimator({"lower_bound": 0.0, "upper_bound": 4.0}), 1.0, 1e-6)
 
         assert result.component is not None
         assert result.loglikelihood == -np.inf
@@ -550,7 +571,7 @@ class TestLoglikelihood:
         X = univariate([1e154, -1e154, 1.1e154, -1.1e154])
         h = univariate([1.0, 1.0, 1.0, 1.0])
 
-        result = evaluate_pair(X, h, normal, ScriptedEstimator({"mu": 0.0, "sigma": 1.0}), 1.0)
+        result = evaluate_pair(X, h, normal, ScriptedEstimator({"mu": 0.0, "sigma": 1.0}), 1.0, 1e-6)
 
         assert result.component is not None
         assert result.loglikelihood == -np.inf
@@ -571,12 +592,12 @@ class TestLoglikelihood:
                 X = univariate([1e154, -1e154, 1.1e154, -1.1e154])
                 h = univariate([1.0, 1.0, 1.0, 1.0])
 
-                result = evaluate_pair(X, h, normal, ScriptedEstimator({"mu": 0.0, "sigma": 1.0}), 1.0)
+                result = evaluate_pair(X, h, normal, ScriptedEstimator({"mu": 0.0, "sigma": 1.0}), 1.0, 1e-6)
 
                 assert result.component is not None
             else:
                 X, h = standard_sample()
 
-                result = evaluate_pair(X, h, expon, NumpyDivisionEstimator(), 1.0)
+                result = evaluate_pair(X, h, expon, NumpyDivisionEstimator(), 1.0, 1e-6)
 
                 assert_not_estimated(result, "the estimated parameters are not finite: {'lambda_': inf}.")

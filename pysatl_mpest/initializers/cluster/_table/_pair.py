@@ -52,6 +52,7 @@ def evaluate_pair(
     family: ParametricFamily,
     component_estimator: ComponentEstimator,
     scale: float,
+    min_relative_width: float,
 ) -> PairEvaluation:
     """Estimate the component of one family on one cluster and evaluate the result.
 
@@ -71,6 +72,9 @@ def evaluate_pair(
         Estimator of the free parameters of the family.
     scale : float
         Standard deviation of the whole sample; the caller computes it.
+    min_relative_width : float
+        Coefficient ``c`` of the minimal relative width: the interquartile width of the component must exceed
+        ``c`` times ``scale``.
 
     Returns
     -------
@@ -130,7 +134,7 @@ def evaluate_pair(
             return PairEvaluation(None, -np.inf, prepared)
 
         _, component = prepared
-        if failure := _width_failure(component, scale):
+        if failure := _width_failure(component, scale, min_relative_width):
             return PairEvaluation(None, -np.inf, failure)
 
         logdensities = _components.lpdf(component, points)
@@ -180,14 +184,14 @@ def _build_component(
     return free, component
 
 
-def _width_failure(component: ParametricFamilyDistribution, scale: float) -> str | None:
-    """Failure message for a component whose interquartile width is degenerate relative to ``scale``, if any."""
+def _width_failure(component: ParametricFamilyDistribution, scale: float, min_relative_width: float) -> str | None:
+    """Failure message for a component whose interquartile width is too narrow relative to ``scale``, if any."""
 
     width = _components.interquartile_width(component)
-    if _validation.component_is_wide_enough(width, scale):
+    if _validation.component_is_wide_enough(width, scale, min_relative_width):
         return None
 
     return (
         f"the interquartile width of the component {width} does not exceed "
-        f"{_validation.RELATIVE_WIDTH_TOLERANCE} of the sample standard deviation {scale}."
+        f"{min_relative_width} of the sample standard deviation {scale}."
     )
