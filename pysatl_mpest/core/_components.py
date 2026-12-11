@@ -29,6 +29,8 @@ from ..typings import BoolArray, FloatArray, UnivariateFloatArray
 type ComponentKey = tuple[str, str, tuple[tuple[str, float], ...]]
 type FamilyKey = tuple[str, str, tuple[tuple[str, float], ...]]
 
+# Supports that are the same for every value of the parameters. Predicates, not bounds, so that an open
+# boundary (``x > 0``) can be given.
 _FIXED_SUPPORTS: dict[str, Callable[[UnivariateFloatArray], BoolArray]] = {
     FamilyName.EXPONENTIAL: lambda X: X >= 0,
 }
@@ -177,25 +179,21 @@ def component_family_key(component: ParametricFamilyDistribution) -> FamilyKey:
 
 
 def in_fixed_support(family: ParametricFamily, X: UnivariateFloatArray) -> BoolArray:
-    """Mask of the points that lie in the support of a family whose support does not depend on parameters.
+    """Mask of the points inside the support of a family whose support does not depend on parameters.
 
-    The support is fixed when it is the same for every value of the parameters of the family. For
-    ``Exponential`` it is ``x >= 0`` for any ``lambda_``. For ``ContinuousUniform`` the support depends
-    on the bounds, so there is no entry for it. A family without an entry has no such filter, and every
-    point is marked ``True``. The entries are predicates, not bounds, so that an open boundary can be
-    given: the support of ``Lognormal`` or ``Weibull`` is ``x > 0``.
+    A family whose support depends on parameters or is the whole line gets an all-``True`` mask.
 
     Parameters
     ----------
     family : ParametricFamily
-        The family. A view is looked up by its family name, so it gets the entry of its base family.
+        The family; a view gets the entry of its base family.
     X : UnivariateFloatArray
-        The points to check. The array is not changed.
+        The points; not modified.
 
     Returns
     -------
     BoolArray
-        A new boolean array of the shape of ``X``; ``True`` marks the points inside the fixed support.
+        A new boolean array of the shape of ``X``.
     """
 
     predicate = _FIXED_SUPPORTS.get(family.name)
