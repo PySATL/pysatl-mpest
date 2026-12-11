@@ -65,9 +65,10 @@ def _exponential_rate(X: UnivariateFloatArray, h: UnivariateFloatArray, fixed: M
         \bar{x} = \frac{\sum_i h_i x_i}{\sum_i h_i}, \qquad
         \lambda = \frac{1}{\bar{x}}.
 
-    ``fixed`` is unused: the single parameter of the family cannot be fixed. The points and the result are not
-    checked: points outside the support are used, a negative mean gives a negative rate and a zero mean gives ``inf``;
-    the checks of :func:`~pysatl_mpest.initializers.cluster._table._pair.evaluate_pair` reject such values.
+    ``fixed`` is unused: the single parameter of the family cannot be fixed. The result is not checked: points
+    outside the support are excluded by :func:`~pysatl_mpest.initializers.cluster._table._pair.evaluate_pair`
+    before the call, and a zero mean (all points at zero) still gives ``inf``; the checks of
+    :func:`~pysatl_mpest.initializers.cluster._table._pair.evaluate_pair` reject such values.
     """
 
     return {"lambda_": float(1.0 / np.average(X, weights=h))}

@@ -274,6 +274,38 @@ class TestNotEstimated:
             "the cluster has 1 distinct values, fewer than the 2 free parameters of the family.",
         )
 
+    def test_does_not_call_estimator_for_too_few_distinct_values_in_support(self, expon: ParametricFamily) -> None:
+        X = univariate([-2.0, -1.0, 3.0])
+        h = univariate([1.0, 1.0, 0.0])
+        estimator = ScriptedEstimator({"lambda_": 0.5})
+
+        result = evaluate_pair(X, h, expon, estimator, 1.0, 1e-6)
+
+        assert estimator.calls == []
+        assert_not_estimated(
+            result,
+            "the cluster has 0 distinct values in the support of the family, fewer than the 1 free parameters "
+            "of the family.",
+        )
+
+    def test_estimator_gets_zero_weight_for_cluster_points_outside_exponential_support(
+        self, expon: ParametricFamily, normal: ParametricFamily
+    ) -> None:
+        X = univariate([-2.0, 1.0, 3.0, 4.0, 5.0])
+        h = univariate([1.0, 1.0, 1.0, 1.0, 0.0])
+        exponential_estimator = ScriptedEstimator({"lambda_": 0.5})
+        normal_estimator = ScriptedEstimator({"mu": 1.0, "sigma": 2.0})
+
+        evaluate_pair(X, h, expon, exponential_estimator, 1.0, 1e-6)
+        evaluate_pair(X, h, normal, normal_estimator, 1.0, 1e-6)
+
+        ((exponential_X, exponential_h, _),) = exponential_estimator.calls
+        ((normal_X, normal_h, _),) = normal_estimator.calls
+        np.testing.assert_array_equal(exponential_X, X)
+        np.testing.assert_array_equal(exponential_h, univariate([0.0, 1.0, 1.0, 1.0, 0.0]))
+        np.testing.assert_array_equal(normal_X, X)
+        np.testing.assert_array_equal(normal_h, h)
+
     @pytest.mark.parametrize(
         ("make_family", "X_values", "h_values", "answer"),
         [

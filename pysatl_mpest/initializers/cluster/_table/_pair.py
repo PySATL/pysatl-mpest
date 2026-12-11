@@ -28,7 +28,9 @@ class PairEvaluation:
 
     An estimated pair has a component, a finite log-likelihood and no reason. A pair that does not
     cover its cluster has a component and a non-finite log-likelihood as computed, with a reason. A
-    pair that is not estimated has no component, log-likelihood ``-inf`` and a reason.
+    pair that is not estimated has no component, log-likelihood ``-inf`` and a reason. Points of the cluster
+    outside the fixed support of the family are not given to the estimator, but they enter the log-likelihood, so
+    a pair with such a point does not cover its cluster.
 
     Attributes
     ----------
@@ -92,6 +94,11 @@ def evaluate_pair(
 
     Notes
     -----
+    Points outside the support of a family whose support does not depend on its parameters (for example, negative
+    points for ``Exponential``) are excluded from the check of distinct values and from the estimate, but not from
+    the log-likelihood. When no point of the cluster is outside that support, the column ``h`` is passed to the
+    estimator unchanged, as the same object; otherwise a new column with zeros at the excluded points is passed.
+
     The checks are performed in this order:
 
     #. enough distinct values in the cluster, before the estimator is called;
@@ -107,19 +114,23 @@ def evaluate_pair(
 
     with np.errstate(all="ignore"):
         points = X[h > 0]
+        inside = _components.in_fixed_support(family, X)
+        dropped = np.any((h > 0) & ~inside)
+        h_inside = h * inside if dropped else h
 
         names = _components.family_free_parameter_names(family)
-        n_distinct = len(np.unique(points))
+        n_distinct = len(np.unique(X[h_inside > 0]))
         if not _validation.has_enough_distinct_values(n_distinct, len(names)):
+            scope = " in the support of the family" if dropped else ""
             return PairEvaluation(
                 None,
                 -np.inf,
-                f"the cluster has {n_distinct} distinct values, "
+                f"the cluster has {n_distinct} distinct values{scope}, "
                 f"fewer than the {len(names)} free parameters of the family.",
             )
 
         try:
-            raw: dict[str, Any] = component_estimator.estimate(X, h, family)
+            raw: dict[str, Any] = component_estimator.estimate(X, h_inside, family)
         except ComponentEstimationError as error:
             return PairEvaluation(None, -np.inf, str(error))
 
