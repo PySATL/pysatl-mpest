@@ -766,6 +766,7 @@ window.addEventListener("load", load);
 <span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.families</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParametricFamilyDistribution</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">....core</span><span class="w"> </span><span class="kn">import</span> <span class="n">_components</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">....core._numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">RELATIVE_WIDTH_TOLERANCE</span><span class="p">,</span> <span class="n">check_positive_float</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">....optimizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optimizer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._strategies</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrategyFunction</span><span class="p">,</span> <span class="n">moments_strategy</span><span class="p">,</span> <span class="n">observed_data_likelihood_strategy</span><span class="p">,</span> <span class="n">q_function_strategy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._wave_planner</span><span class="w"> </span><span class="kn">import</span> <span class="n">plan_waves</span>
@@ -789,6 +790,8 @@ window.addEventListener("load", load);
 <span class="sd">        Optimization tasks specifying components, parameters, and strategies.</span>
 <span class="sd">    optimizer : Optimizer</span>
 <span class="sd">        Numerical optimizer for strategies requiring numerical search.</span>
+<span class="sd">    min_relative_width : float, default RELATIVE_WIDTH_TOLERANCE</span>
+<span class="sd">        Smallest interquartile width of a component as a fraction of ``std(X)``, passed to every strategy.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -797,6 +800,8 @@ window.addEventListener("load", load);
 <span class="sd">        Pruning renumbers a private working copy that :meth:`reset` restores.</span>
 <span class="sd">    optimizer : Optimizer</span>
 <span class="sd">        Numerical optimizer instance.</span>
+<span class="sd">    min_relative_width : float</span>
+<span class="sd">        The validated ``min_relative_width``.</span>
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
@@ -816,10 +821,17 @@ window.addEventListener("load", load);
         <span class="p">}</span>
     <span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">blocks</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">OptimizationBlock</span><span class="p">],</span> <span class="n">optimizer</span><span class="p">:</span> <span class="n">Optimizer</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">blocks</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">OptimizationBlock</span><span class="p">],</span>
+        <span class="n">optimizer</span><span class="p">:</span> <span class="n">Optimizer</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">min_relative_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">RELATIVE_WIDTH_TOLERANCE</span><span class="p">,</span>
+    <span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">OptimizationBlock</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">blocks</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_working_blocks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">OptimizationBlock</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span> <span class="o">=</span> <span class="n">optimizer</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_relative_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">check_positive_float</span><span class="p">(</span><span class="n">min_relative_width</span><span class="p">,</span> <span class="s2">"min_relative_width"</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">available_next_steps</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">PipelineStep</span><span class="p">]]:</span>
@@ -880,7 +892,13 @@ window.addEventListener("load", load);
             <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">wave</span><span class="p">:</span>
                 <span class="n">block</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_working_blocks</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
                 <span class="n">strategy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_strategies</span><span class="p">[</span><span class="n">block</span><span class="o">.</span><span class="n">maximization_strategy</span><span class="p">]</span>
-                <span class="n">component_id</span><span class="p">,</span> <span class="n">new_params</span> <span class="o">=</span> <span class="n">strategy</span><span class="p">(</span><span class="n">snapshot</span><span class="p">[</span><span class="n">block</span><span class="o">.</span><span class="n">component_id</span><span class="p">],</span> <span class="n">wave_state</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span><span class="p">)</span>
+                <span class="n">component_id</span><span class="p">,</span> <span class="n">new_params</span> <span class="o">=</span> <span class="n">strategy</span><span class="p">(</span>
+                    <span class="n">snapshot</span><span class="p">[</span><span class="n">block</span><span class="o">.</span><span class="n">component_id</span><span class="p">],</span>
+                    <span class="n">wave_state</span><span class="p">,</span>
+                    <span class="n">block</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span><span class="p">,</span>
+                    <span class="n">min_relative_width</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">min_relative_width</span><span class="p">,</span>
+                <span class="p">)</span>
                 <span class="n">components</span><span class="p">[</span><span class="n">component_id</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_components_params</span><span class="p">(</span><span class="n">components</span><span class="p">[</span><span class="n">component_id</span><span class="p">],</span> <span class="n">new_params</span><span class="p">)</span>
 
         <span class="n">state</span><span class="o">.</span><span class="n">curr_mixture</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">curr_mixture</span><span class="o">.</span><span class="n">with_components</span><span class="p">(</span><span class="n">components</span><span class="p">)</span>

@@ -428,7 +428,7 @@
 <h1>EM<a class="headerlink" href="#em" title="Ссылка на этот заголовок">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="pysatl_mpest.estimators.EM">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">EM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">breakpointers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pruners</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimizer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/estimators/em.html#EM"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.EM" title="Ссылка на это определение">#</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">EM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">breakpointers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pruners</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimizer</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_relative_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/pysatl_mpest/estimators/em.html#EM"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#pysatl_mpest.estimators.EM" title="Ссылка на это определение">#</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="pysatl_mpest.estimators.BaseEstimator.html#pysatl_mpest.estimators.BaseEstimator" title="pysatl_mpest.estimators.base_estimator.BaseEstimator"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseEstimator</span></code></a></p>
 <p>Expectation-Maximization (EM) estimator.</p>
 <p>Executes an iterative pipeline of Expectation and Maximization steps.
@@ -440,6 +440,8 @@ of each component by maximizing the Q-function.</p>
 <li><p><strong>breakpointers</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="../iterative/generated/pysatl_mpest.estimators.iterative.Breakpointer.html#pysatl_mpest.estimators.iterative.Breakpointer" title="pysatl_mpest.estimators.iterative.Breakpointer"><em>Breakpointer</em></a><em>]</em>) – Stopping criteria for the iterative pipeline.</p></li>
 <li><p><strong>pruners</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="../iterative/generated/pysatl_mpest.estimators.iterative.Pruner.html#pysatl_mpest.estimators.iterative.Pruner" title="pysatl_mpest.estimators.iterative.Pruner"><em>Pruner</em></a><em>]</em>) – Component pruning strategies applied during iterations.</p></li>
 <li><p><strong>optimizer</strong> (<a class="reference internal" href="../../optimizers/generated/pysatl_mpest.optimizers.Optimizer.html#pysatl_mpest.optimizers.Optimizer" title="pysatl_mpest.optimizers.Optimizer"><em>Optimizer</em></a>) – Numerical optimizer used in maximization steps.</p></li>
+<li><p><strong>min_relative_width</strong> (<em>float</em><em>, </em><em>default RELATIVE_WIDTH_TOLERANCE</em>) – Smallest interquartile width of a component as a fraction of <code class="docutils literal notranslate"><span class="pre">std(X)</span></code>. Raise it to about <code class="docutils literal notranslate"><span class="pre">0.1</span></code> for
+data with repeated values; see <a class="reference internal" href="../../../user_guide/estimators.html#user-guide-width-bound"><span class="std std-ref">Граница ширины компоненты</span></a>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Переменные<span class="colon">:</span></dt>
@@ -447,7 +449,14 @@ of each component by maximizing the Q-function.</p>
 <li><p><strong>breakpointers</strong> (<em>list</em><em>[</em><a class="reference internal" href="../iterative/generated/pysatl_mpest.estimators.iterative.Breakpointer.html#pysatl_mpest.estimators.iterative.Breakpointer" title="pysatl_mpest.estimators.iterative.Breakpointer"><em>Breakpointer</em></a><em>]</em>) – Configured stopping criteria.</p></li>
 <li><p><strong>pruners</strong> (<em>list</em><em>[</em><a class="reference internal" href="../iterative/generated/pysatl_mpest.estimators.iterative.Pruner.html#pysatl_mpest.estimators.iterative.Pruner" title="pysatl_mpest.estimators.iterative.Pruner"><em>Pruner</em></a><em>]</em>) – Configured component pruning strategies.</p></li>
 <li><p><strong>optimizer</strong> (<a class="reference internal" href="../../optimizers/generated/pysatl_mpest.optimizers.Optimizer.html#pysatl_mpest.optimizers.Optimizer" title="pysatl_mpest.optimizers.Optimizer"><em>Optimizer</em></a>) – Numerical optimizer instance.</p></li>
+<li><p><strong>min_relative_width</strong> (<em>float</em>) – The validated <code class="docutils literal notranslate"><span class="pre">min_relative_width</span></code>.</p></li>
 <li><p><strong>history</strong> (<em>IterationsHistory</em>) – Recorded iteration snapshots, accessible after calling <a class="reference internal" href="pysatl_mpest.estimators.EM.fit.html#pysatl_mpest.estimators.EM.fit" title="pysatl_mpest.estimators.EM.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>TypeError</strong> – If <code class="docutils literal notranslate"><span class="pre">min_relative_width</span></code> is a <code class="docutils literal notranslate"><span class="pre">bool</span></code> or not a real number.</p></li>
+<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">min_relative_width</span></code> is NaN, infinite, or less than or equal to zero.</p></li>
 </ul>
 </dd>
 </dl>

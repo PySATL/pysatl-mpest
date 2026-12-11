@@ -47,6 +47,8 @@
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/estimators';</script>
     <script src="../_static/navigation-early.js?v=3315ea9b"></script>
     <script defer="defer" src="../_static/navigation.js?v=60fd207b"></script>
@@ -487,13 +489,22 @@ weight=0.595  {'mu': 5.978, 'sigma': 1.495}
 </div>
 <p>Компонента с центром 20 далеко от данных, её вес на первой же итерации падает ниже 0.05, и она удаляется. На итерации с удалением правдоподобие может уменьшиться.</p>
 </section>
-<section id="id6">
-<h2>Оптимизатор<a class="headerlink" href="#id6" title="Ссылка на этот заголовок">#</a></h2>
+<section id="user-guide-width-bound">
+<span id="id6"></span><h2>Граница ширины компоненты<a class="headerlink" href="#user-guide-width-bound" title="Ссылка на этот заголовок">#</a></h2>
+<p>Правдоподобие смеси нормальных компонент не ограничено сверху, и оценка может посадить компоненту на повторяющиеся значения. Поэтому ширина компоненты по межквартильному размаху не опускается ниже доли <span class="math notranslate nohighlight">\(c\)</span> от стандартного отклонения выборки. Долю задаёт параметр <code class="docutils literal notranslate"><span class="pre">min_relative_width</span></code>, по умолчанию <span class="math notranslate nohighlight">\(10^{-6}\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">em</span> <span class="o">=</span> <span class="n">EM</span><span class="p">([</span><span class="n">LikelihoodBreakpointer</span><span class="p">(</span><span class="mf">1e-6</span><span class="p">),</span> <span class="n">StepBreakpointer</span><span class="p">(</span><span class="mi">200</span><span class="p">)],</span> <span class="p">[],</span> <span class="n">ScipyNelderMead</span><span class="p">(),</span> <span class="n">min_relative_width</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Поднимайте <code class="docutils literal notranslate"><span class="pre">min_relative_width</span></code> примерно до <span class="math notranslate nohighlight">\(0.1\)</span>, если в данных есть повторяющиеся значения (округление, заглушки вместо пропусков, залипший датчик), а число компонент может быть больше истинного: лишняя компонента иначе садится на такой атом. Цена — истинная компонента, которая без границы стала бы уже этой доли, расширяется до неё. Атом заметной массы граница не убирает из модели: его лучше удалить из данных или моделировать отдельно.</p>
+<p>Если начальная смесь строится инициализатором <code class="docutils literal notranslate"><span class="pre">ClusterInitializer</span></code>, задайте в нём то же значение <code class="docutils literal notranslate"><span class="pre">min_relative_width</span></code>, иначе старт может оказаться уже границы оценщика. Подробности и формулы — в разделе <a class="reference internal" href="../math/strategies/index.html#math-width-bound"><span class="std std-ref">Граница ширины</span></a>.</p>
+</section>
+<section id="id7">
+<h2>Оптимизатор<a class="headerlink" href="#id7" title="Ссылка на этот заголовок">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">ScipyNelderMead</span></code> и <code class="docutils literal notranslate"><span class="pre">ScipyPowell</span></code> вызывают <code class="docutils literal notranslate"><span class="pre">scipy.optimize.minimize</span></code> с методами Nelder–Mead и Powell. Оптимизатор используется только там, где нет решения в явном виде: в шагах по правдоподобию <code class="docutils literal notranslate"><span class="pre">ECME</span></code> и в шагах по Q-функции для семейств и параметризаций, кроме (<code class="docutils literal notranslate"><span class="pre">Normal</span></code>, <code class="docutils literal notranslate"><span class="pre">meanStd</span></code>) и (<code class="docutils literal notranslate"><span class="pre">Exponential</span></code>, <code class="docutils literal notranslate"><span class="pre">rate</span></code>).</p>
 <p>Выбирайте <code class="docutils literal notranslate"><span class="pre">ScipyNelderMead</span></code>, если важна монотонность: он никогда не возвращает точку хуже стартовой, и на этом держатся гарантии роста правдоподобия. Для <code class="docutils literal notranslate"><span class="pre">ScipyPowell</span></code> это не проверено.</p>
 </section>
-<section id="id7">
-<h2>Свой конвейер<a class="headerlink" href="#id7" title="Ссылка на этот заголовок">#</a></h2>
+<section id="id8">
+<h2>Свой конвейер<a class="headerlink" href="#id8" title="Ссылка на этот заголовок">#</a></h2>
 <p>Оценщики — фасады над <code class="docutils literal notranslate"><span class="pre">Pipeline</span></code>. Если нужна комбинация шагов, которой нет в фасадах, конвейер собирают вручную. Например, стратегия <code class="docutils literal notranslate"><span class="pre">MOMENTS</span></code> (метод моментов вместо максимизации) доступна только так:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators.iterative</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ExpectationStep</span><span class="p">,</span>
@@ -576,8 +587,9 @@ weight=0.595  {'mu': 5.978, 'sigma': 1.495}
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Критерии остановки</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Удаление компонент</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Оптимизатор</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Свой конвейер</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#user-guide-width-bound">Граница ширины компоненты</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Оптимизатор</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Свой конвейер</a></li>
 </ul>
   </nav></div>
 

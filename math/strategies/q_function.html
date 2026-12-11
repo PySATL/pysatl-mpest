@@ -408,7 +408,7 @@
 <div class="math notranslate nohighlight">
 \[-\sum_{i \,:\, \gamma_{ij}^{(t)} &gt; 0} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j).\]</div>
 <p><strong>Недопустимые параметры.</strong> Если параметры недопустимы для параметризации (например, отрицательный масштаб), целевая функция равна <span class="math notranslate nohighlight">\(+\infty\)</span>, и оптимизатор отбрасывает эту точку.</p>
-<p><strong>Граница ширины.</strong> Кандидат уже доли <span class="math notranslate nohighlight">\(c\)</span> = <code class="docutils literal notranslate"><span class="pre">RELATIVE_WIDTH_TOLERANCE</span></code> от <span class="math notranslate nohighlight">\(s = \mathrm{std}(X)\)</span> тоже получает <span class="math notranslate nohighlight">\(+\infty\)</span>. С обеими деталями оптимизатор минимизирует</p>
+<p><strong>Граница ширины.</strong> Кандидат уже доли <span class="math notranslate nohighlight">\(c\)</span> = <code class="docutils literal notranslate"><span class="pre">min_relative_width</span></code> от <span class="math notranslate nohighlight">\(s = \mathrm{std}(X)\)</span> тоже получает <span class="math notranslate nohighlight">\(+\infty\)</span>. С обеими деталями оптимизатор минимизирует</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{cases}
 -\sum_{i \,:\, \gamma_{ij}^{(t)} &gt; 0} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j), &amp; w(f_j) \ge c s, \\

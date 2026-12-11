@@ -460,7 +460,7 @@
 <section id="math-width-bound">
 <span id="id4"></span><h2>Граница ширины<a class="headerlink" href="#math-width-bound" title="Ссылка на этот заголовок">#</a></h2>
 <p>Без ограничения правдоподобие смеси с нормальными компонентами не ограничено сверху: если <span class="math notranslate nohighlight">\(\mu_j\)</span> совпадает с точкой выборки, плотность компоненты в этой точке равна <span class="math notranslate nohighlight">\(1 / (\sigma_j \sqrt{2\pi})\)</span> и растёт без предела при <span class="math notranslate nohighlight">\(\sigma_j \to 0\)</span> <a class="footnote-reference brackets" href="#footcite-hathaway1985constrained" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. EM притягивается к таким вырожденным решениям и сходится к ним очень быстро <a class="footnote-reference brackets" href="#footcite-biernacki2003degeneracy" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>. Hathaway предложил ограничить снизу отношение <span class="math notranslate nohighlight">\(\sigma\)</span> компонент; здесь вместо этого ширина каждой компоненты ограничена снизу долей разброса выборки. У экспоненциальной компоненты плотность в точке <span class="math notranslate nohighlight">\(x &gt; 0\)</span> не больше <span class="math notranslate nohighlight">\(1 / (e x)\)</span>, поэтому без точек в нуле правдоподобие ограничено и без границы. Для неё граница защищает от численного вырождения <span class="math notranslate nohighlight">\(\lambda_j \to \infty\)</span>, когда взвешенное среднее близко к нулю, и согласует M-шаг с порогом инициализатора.</p>
-<p>Обозначим <span class="math notranslate nohighlight">\(s = \mathrm{std}(X)\)</span> — стандартное отклонение всей выборки <code class="docutils literal notranslate"><span class="pre">state.X</span></code> (со знаменателем <span class="math notranslate nohighlight">\(n\)</span>) и <span class="math notranslate nohighlight">\(c\)</span> = <code class="docutils literal notranslate"><span class="pre">RELATIVE_WIDTH_TOLERANCE</span></code> <span class="math notranslate nohighlight">\(= 10^{-6}\)</span>. Шириной компоненты назовём её межквартильный размах:</p>
+<p>Обозначим <span class="math notranslate nohighlight">\(s = \mathrm{std}(X)\)</span> — стандартное отклонение всей выборки <code class="docutils literal notranslate"><span class="pre">state.X</span></code> (со знаменателем <span class="math notranslate nohighlight">\(n\)</span>) и <span class="math notranslate nohighlight">\(c\)</span> — параметр <code class="docutils literal notranslate"><span class="pre">min_relative_width</span></code> оценщиков и <code class="docutils literal notranslate"><span class="pre">MaximizationStep</span></code>, по умолчанию <span class="math notranslate nohighlight">\(10^{-6}\)</span>. Шириной компоненты назовём её межквартильный размах:</p>
 <div class="math notranslate nohighlight">
 \[w(f_j) = F_j^{-1}(0.75) - F_j^{-1}(0.25).\]</div>
 <p>Для двух пар с решением в явном виде ширина выражается через один параметр:</p>
@@ -477,7 +477,7 @@
 <div class="math notranslate nohighlight">
 \[\frac{d Q_j}{d \lambda_j} = n_j \Bigl(\frac{1}{\lambda_j} - \bar{x}_j\Bigr).\]</div>
 <p>Она положительна при <span class="math notranslate nohighlight">\(\lambda_j &lt; \hat{\lambda}_j\)</span> и отрицательна после, а при <span class="math notranslate nohighlight">\(\bar{x}_j \le 0\)</span> положительна всюду. Поэтому на промежутке <span class="math notranslate nohighlight">\(0 &lt; \lambda_j \le \ln 3 / (c s)\)</span> максимум тоже даёт <a class="reference internal" href="#equation-eq-width-bound">(24)</a>.</p>
-<p>Граница относительна: при замене <span class="math notranslate nohighlight">\(X\)</span> на <span class="math notranslate nohighlight">\(a X\)</span> с <span class="math notranslate nohighlight">\(a &gt; 0\)</span> величины <span class="math notranslate nohighlight">\(s\)</span>, <span class="math notranslate nohighlight">\(\hat{\sigma}_j\)</span> и <span class="math notranslate nohighlight">\(1/\hat{\lambda}_j\)</span> умножаются на <span class="math notranslate nohighlight">\(a\)</span>, поэтому оценки умножаются на <span class="math notranslate nohighlight">\(a\)</span> вместе с данными и не зависят от единиц измерения. Та же константа <span class="math notranslate nohighlight">\(c\)</span> стоит в проверке ширины инициализатора: он отвергает компоненту не шире <span class="math notranslate nohighlight">\(c s\)</span>, поэтому старт, построенный инициализатором, лежит в допустимом множестве.</p>
+<p>Граница относительна: при замене <span class="math notranslate nohighlight">\(X\)</span> на <span class="math notranslate nohighlight">\(a X\)</span> с <span class="math notranslate nohighlight">\(a &gt; 0\)</span> величины <span class="math notranslate nohighlight">\(s\)</span>, <span class="math notranslate nohighlight">\(\hat{\sigma}_j\)</span> и <span class="math notranslate nohighlight">\(1/\hat{\lambda}_j\)</span> умножаются на <span class="math notranslate nohighlight">\(a\)</span>, поэтому оценки умножаются на <span class="math notranslate nohighlight">\(a\)</span> вместе с данными и не зависят от единиц измерения. Тот же параметр <span class="math notranslate nohighlight">\(c\)</span> задаёт проверку ширины у <code class="docutils literal notranslate"><span class="pre">ClusterInitializer</span></code>: он отвергает компоненту не шире <span class="math notranslate nohighlight">\(c s\)</span>, поэтому старт, построенный с тем же <span class="math notranslate nohighlight">\(c\)</span>, лежит в допустимом множестве.</p>
 <p>Остаются случаи, где допустимого максимума нет или он не нужен:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -509,10 +509,20 @@
 \[w(f_j) &lt; c s,\]</div>
 <p>получает целевое значение <span class="math notranslate nohighlight">\(+\infty\)</span>, так же как кандидат с недопустимыми для параметризации параметрами. Ширина ровно <span class="math notranslate nohighlight">\(c s\)</span> допустима, как и в <a class="reference internal" href="#equation-eq-width-bound">(24)</a>; при <span class="math notranslate nohighlight">\(s = 0\)</span> граница равна нулю и ничего не отсекает. Монотонность сохраняется на том же условии, что и у явного шага <a class="footnote-reference brackets" href="#footcite-hathaway1985constrained" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>: если текущая компонента лежит в допустимом множестве, а оптимизатор не возвращает точку хуже стартовой, итерация остаётся итерацией обобщённого EM. Если стартовая компонента уже границы, её собственное целевое значение бесконечно, и оптимизатор выходит из неё на допустимое множество; на этой итерации <span class="math notranslate nohighlight">\(Q\)</span> может уменьшиться.</p>
 <p><strong>Чего граница не даёт.</strong> Граница ограничивает ширину компоненты, но не её плотность в отдельной точке. У семейств, плотность которых не ограничена при любой ширине, правдоподобие остаётся неограниченным. Так устроены Weibull и Gamma с параметром формы <span class="math notranslate nohighlight">\(k &lt; 1\)</span>: их плотность стремится к <span class="math notranslate nohighlight">\(+\infty\)</span> при <span class="math notranslate nohighlight">\(x \to 0\)</span>, поэтому точка выборки в нуле даёт бесконечное правдоподобие. В <code class="docutils literal notranslate"><span class="pre">pysatl-core</span> <span class="pre">0.1.0a0</span></code> этих семейств нет; защита от полюса в нуле нужна им отдельно.</p>
+<section id="c">
+<h3>Как выбрать <span class="math notranslate nohighlight">\(c\)</span><a class="headerlink" href="#c" title="Ссылка на этот заголовок">#</a></h3>
+<p>Любое <span class="math notranslate nohighlight">\(c &gt; 0\)</span> делает задачу корректной: по Hathaway <a class="footnote-reference brackets" href="#footcite-hathaway1985constrained" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> правдоподобие на допустимом множестве ограничено, и EM на нём монотонен. Значение <span class="math notranslate nohighlight">\(c\)</span> выбирает пользователь, и от него зависит, что граница отрежет.</p>
+<p>Поднимайте <span class="math notranslate nohighlight">\(c\)</span> примерно до <span class="math notranslate nohighlight">\(0.1\)</span>, если в данных есть повторяющиеся значения (округление, заглушки, залипший датчик), а число компонент <span class="math notranslate nohighlight">\(k\)</span> может быть больше истинного: иначе лишняя компонента садится на атом.</p>
+<p>Цена такого <span class="math notranslate nohighlight">\(c\)</span> — истинная компонента <code class="docutils literal notranslate"><span class="pre">Normal</span></code>, у которой <span class="math notranslate nohighlight">\(\sigma\)</span> меньше границы, расширяется до неё:</p>
+<div class="math notranslate nohighlight">
+\[\sigma_j \ge \frac{c}{w_{\mathcal{N}}}\, s.\]</div>
+<p>Атом заметной массы граница не убирает из модели: компонента на нём остаётся, только шире <span class="math notranslate nohighlight">\(c s\)</span>. Такой атом лучше удалить из данных или моделировать отдельно.</p>
+<p>У <code class="docutils literal notranslate"><span class="pre">ClusterInitializer</span></code> задавайте то же <span class="math notranslate nohighlight">\(c\)</span>. Иначе старт может оказаться уже границы оценщика: M-шаг в явном виде поднимет такую компоненту до границы, а численный начнёт вне допустимого множества и обычно, но не гарантированно, выйдет на границу.</p>
 </section>
-<section id="id8">
-<h2>Литература<a class="headerlink" href="#id8" title="Ссылка на этот заголовок">#</a></h2>
-<div class="docutils container" id="id9">
+</section>
+<section id="id9">
+<h2>Литература<a class="headerlink" href="#id9" title="Ссылка на этот заголовок">#</a></h2>
+<div class="docutils container" id="id10">
 </div>
 </section>
 </section>
@@ -520,7 +530,7 @@
 <aside class="footnote-list brackets">
 <aside class="footnote brackets" id="footcite-hathaway1985constrained" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id5">1</a>,<a role="doc-backlink" href="#id7">2</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id5">1</a>,<a role="doc-backlink" href="#id7">2</a>,<a role="doc-backlink" href="#id8">3</a>)</span>
 <p>Richard J. Hathaway. A constrained formulation of maximum-likelihood estimation for normal mixture distributions. <em>The Annals of Statistics</em>, 13(2):795–800, 1985. <a class="reference external" href="https://doi.org/10.1214/aos/1176349557">doi:10.1214/aos/1176349557</a>.</p>
 </aside>
 <aside class="footnote brackets" id="footcite-biernacki2003degeneracy" role="doc-footnote">
@@ -579,8 +589,11 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Что такое стратегия</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Выбор реализации по семейству</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-strategy-access">Что читает стратегия</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-width-bound">Граница ширины</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Литература</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-width-bound">Граница ширины</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c">Как выбрать <span class="math notranslate nohighlight">\(c\)</span></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Литература</a></li>
 </ul>
   </nav></div>
 

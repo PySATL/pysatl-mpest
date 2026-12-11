@@ -762,6 +762,7 @@ window.addEventListener("load", load);
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixtureModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core._numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">RELATIVE_WIDTH_TOLERANCE</span><span class="p">,</span> <span class="n">check_positive_float</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..optimizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optimizer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.base_estimator</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseEstimator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.iterative</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -794,6 +795,9 @@ window.addEventListener("load", load);
 <span class="sd">        Component pruning strategies applied during iterations.</span>
 <span class="sd">    optimizer : Optimizer</span>
 <span class="sd">        Numerical optimizer used in maximization steps.</span>
+<span class="sd">    min_relative_width : float, default RELATIVE_WIDTH_TOLERANCE</span>
+<span class="sd">        Smallest interquartile width of a component as a fraction of ``std(X)``. Raise it to about ``0.1`` for</span>
+<span class="sd">        data with repeated values; see :ref:`user-guide-width-bound`.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -803,8 +807,17 @@ window.addEventListener("load", load);
 <span class="sd">        Configured component pruning strategies.</span>
 <span class="sd">    optimizer : Optimizer</span>
 <span class="sd">        Numerical optimizer instance.</span>
+<span class="sd">    min_relative_width : float</span>
+<span class="sd">        The validated ``min_relative_width``.</span>
 <span class="sd">    history : IterationsHistory</span>
 <span class="sd">        Recorded iteration snapshots, accessible after calling :meth:`fit`.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If ``min_relative_width`` is a ``bool`` or not a real number.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``min_relative_width`` is NaN, infinite, or less than or equal to zero.</span>
 
 <span class="sd">    """</span>
 
@@ -813,10 +826,13 @@ window.addEventListener("load", load);
         <span class="n">breakpointers</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Breakpointer</span><span class="p">],</span>
         <span class="n">pruners</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Pruner</span><span class="p">],</span>
         <span class="n">optimizer</span><span class="p">:</span> <span class="n">Optimizer</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">min_relative_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">RELATIVE_WIDTH_TOLERANCE</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">breakpointers</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">breakpointers</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">pruners</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">pruners</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span> <span class="o">=</span> <span class="n">optimizer</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_relative_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">check_positive_float</span><span class="p">(</span><span class="n">min_relative_width</span><span class="p">,</span> <span class="s2">"min_relative_width"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_history</span><span class="p">:</span> <span class="n">IterationsHistory</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="nd">@property</span>
@@ -864,7 +880,11 @@ window.addEventListener("load", load);
         <span class="n">blocks</span> <span class="o">=</span> <span class="p">[</span><span class="n">OptimizationBlock</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">MaximizationStrategy</span><span class="o">.</span><span class="n">QFUNCTION</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">n_components</span><span class="p">)]</span>
 
         <span class="n">pipeline</span><span class="p">:</span> <span class="n">Pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span>
-            <span class="p">[</span><span class="n">ExpectationStep</span><span class="p">(),</span> <span class="n">WeightsStep</span><span class="p">(),</span> <span class="n">MaximizationStep</span><span class="p">(</span><span class="n">blocks</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span><span class="p">)],</span>
+            <span class="p">[</span>
+                <span class="n">ExpectationStep</span><span class="p">(),</span>
+                <span class="n">WeightsStep</span><span class="p">(),</span>
+                <span class="n">MaximizationStep</span><span class="p">(</span><span class="n">blocks</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span><span class="p">,</span> <span class="n">min_relative_width</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">min_relative_width</span><span class="p">),</span>
+            <span class="p">],</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">breakpointers</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">pruners</span><span class="p">,</span>
             <span class="n">once_in_iterations</span><span class="p">,</span>
