@@ -88,6 +88,14 @@ numfig = True
 html_theme = "pydata_sphinx_theme"
 html_static_path = ["_static"]
 html_show_sourcelink = False
+html_favicon = "_static/favicon.svg"
+html_theme_options = {
+    "logo": {
+        "image_light": "_static/logo-light.svg",
+        "image_dark": "_static/logo-dark.svg",
+        "alt_text": "pysatl-mpest — главная страница",
+    },
+}
 html_css_files = ["navigation.css", "inline-code.css"]
 html_js_files = ["navigation-early.js", ("navigation.js", {"defer": "defer"})]
 mermaid_init_js = """
