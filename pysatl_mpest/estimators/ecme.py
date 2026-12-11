@@ -11,7 +11,7 @@ from typing import Literal
 from numpy.typing import ArrayLike
 
 from ..core import MixtureModel
-from ..core._numerics import RELATIVE_WIDTH_TOLERANCE, check_min_relative_width
+from ..core._numerics import RELATIVE_WIDTH_TOLERANCE, check_positive_float
 from ..optimizers import Optimizer
 from ._parameter_groups import build_optimization_blocks
 from .base_estimator import BaseEstimator
@@ -50,13 +50,8 @@ class ECME(BaseEstimator):
     default_strategy : Literal["q-func", "odl"], optional
         Default strategy for components not specified in :meth:`fit`. Defaults to "odl".
     min_relative_width : float, default RELATIVE_WIDTH_TOLERANCE
-        The coefficient ``c`` of the minimal relative width of a component: the interquartile width of a
-        component is kept not below ``c * std(X)``, where ``std(X)`` is the standard deviation of the sample.
-        The default ``1e-6`` only rejects degenerate solutions. Raise it to about ``0.1`` when the data contain
-        repeated values (rounding, stuck sensor readings) and the number of components may exceed the true one:
-        a component then cannot collapse onto an atom. The price is that a true component already narrower than
-        the bound is widened to it. Pass the same value to
-        :class:`~pysatl_mpest.initializers.ClusterInitializer`. Must be a finite positive number.
+        Smallest interquartile width of a component as a fraction of ``std(X)``. Raise it to about ``0.1`` for
+        data with repeated values; see :ref:`user-guide-width-bound`.
 
     Attributes
     ----------
@@ -69,7 +64,7 @@ class ECME(BaseEstimator):
     default_strategy_name : str
         Name of the default strategy ("q-func" or "odl").
     min_relative_width : float
-        The validated coefficient ``c`` of the minimal relative width of a component.
+        The validated ``min_relative_width``.
     history : IterationsHistory
         Recorded iteration snapshots, accessible after calling :meth:`fit`.
 
@@ -106,7 +101,7 @@ class ECME(BaseEstimator):
             raise ValueError(f"Unknown default_strategy '{default_strategy}'. Expected 'odl' or 'q-func'.")
 
         self.default_strategy_name = default_strategy
-        self.min_relative_width: float = check_min_relative_width(min_relative_width)
+        self.min_relative_width: float = check_positive_float(min_relative_width, "min_relative_width")
 
         self._history: IterationsHistory | None = None
 

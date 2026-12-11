@@ -10,7 +10,7 @@ import numpy as np
 from pysatl_core.families import ParametricFamily
 
 from ..core import MixtureModel, _components
-from ..core._numerics import RELATIVE_WIDTH_TOLERANCE, check_min_relative_width
+from ..core._numerics import RELATIVE_WIDTH_TOLERANCE, check_positive_float
 from ..typings import UnivariateFloatArray
 from .cluster import ComponentEstimator, HungarianMatcher, Matcher, MLEComponentEstimator, Partitioner
 from .cluster._table._lazy import LazyComponentTable
@@ -45,10 +45,8 @@ class ClusterInitializer(Initializer):
         Smallest allowed number of points in a cluster. ``None`` uses twice the largest number of free
         parameters among the families on every call.
     min_relative_width : float, optional
-        Coefficient ``c`` of the minimal relative width of a component: the interquartile width of every component
-        must exceed ``c`` times the standard deviation of the sample. The default ``1e-6`` only rejects degenerate
-        components. Set the same ``c`` as the estimator (``EM``, ``ECM`` or ``ECME``), otherwise the starting
-        mixture may lie outside the set of components the estimator admits.
+        Smallest interquartile width of a component as a fraction of ``std(X)``; set the same value as in the
+        estimator.
 
     Attributes
     ----------
@@ -61,7 +59,7 @@ class ClusterInitializer(Initializer):
     min_cluster_size : int | None
         The explicit cluster size threshold as ``int``, or ``None`` when the default is computed per call.
     min_relative_width : float
-        The coefficient ``c`` of the minimal relative width as ``float``.
+        The validated ``min_relative_width``.
 
     Raises
     ------
@@ -112,7 +110,7 @@ class ClusterInitializer(Initializer):
         ):
             raise ValueError(f"min_cluster_size must be a positive integer or None, got {min_cluster_size!r}.")
 
-        min_relative_width = check_min_relative_width(min_relative_width)
+        min_relative_width = check_positive_float(min_relative_width, "min_relative_width")
 
         self.partitioner = partitioner
         self.component_estimator = component_estimator
