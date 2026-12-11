@@ -19,13 +19,14 @@ from .initializer import Initializer
 class MultiStartInitializer(Initializer):
     """Runs another initializer several times and returns the start with the largest log-likelihood.
 
-    Run ``i`` gets child ``i`` of ``rng.spawn(n_init)``: an integer seed reproduces the whole multistart, and
-    ``numpy.random.default_rng(seed).spawn(i + 1)[i]`` reproduces one run. A passed generator advances only its
-    counter of children, not its stream of numbers. Ties go to the earlier run.
+    Run ``i`` uses child ``i`` of ``rng.spawn(n_init)``: an integer seed reproduces the whole multistart, and
+    ``numpy.random.default_rng(seed).spawn(i + 1)[i]`` reproduces one run. A passed generator advances only its counter
+    of children, not its stream of numbers. On a tie the earlier run wins.
 
-    A run that raises :class:`~.InitializationError` is skipped. If some runs fail, a ``RuntimeWarning`` reports
-    how many and the last reason; if all fail, :class:`~.InitializationError` is raised with the last reason as
-    its cause. Other exceptions pass through at once.
+    A run that raises :class:`~.InitializationError` is skipped. If some runs fail, a ``RuntimeWarning``
+    ``"{m} of {n_init} runs failed; the last reason: {reason}"`` is issued; if all fail,
+    :class:`~.InitializationError` ``"All {n_init} runs failed; the last reason: {reason}"`` is raised with the last
+    error as its cause. Other exceptions pass through at once.
 
     Parameters
     ----------
@@ -71,33 +72,7 @@ class MultiStartInitializer(Initializer):
     def _initialize(
         self, X: UnivariateFloatArray, families: Sequence[ParametricFamily], rng: np.random.Generator
     ) -> MixtureModel:
-        """Run the nested initializer for every child generator and return the best mixture.
-
-        Parameters
-        ----------
-        X : UnivariateFloatArray
-            The checked sample.
-        families : Sequence[ParametricFamily]
-            One family per component of the mixture.
-        rng : numpy.random.Generator
-            The parent generator of the independent run generators.
-
-        Returns
-        -------
-        MixtureModel
-            The best successful mixture, the same object that its run returned.
-
-        Raises
-        ------
-        InitializationError
-            ``"All {n_init} runs failed; the last reason: {reason}"`` if every run failed; the last error is the
-            ``__cause__``.
-
-        Warns
-        -----
-        RuntimeWarning
-            ``"{m} of {n_init} runs failed; the last reason: {reason}"`` if some runs failed.
-        """
+        """Run the nested initializer for every child generator and return the best mixture."""
 
         children = rng.spawn(self.n_init)
         best: MixtureModel | None = None

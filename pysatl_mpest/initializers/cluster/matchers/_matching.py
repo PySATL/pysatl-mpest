@@ -1,8 +1,4 @@
-"""Pure functions matching clusters to distribution families.
-
-These functions know nothing about the component table or where the costs come from;
-they only solve the assignment problem and canonicalize the order of identical families.
-"""
+"""Pure functions that solve the assignment of clusters to families and order identical families."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
@@ -15,20 +11,14 @@ from ....typings import MultivariateFloatArray, UnivariateFloatArray, Univariate
 
 
 def solve_assignment(cost: MultivariateFloatArray) -> UnivariateIntArray | None:
-    """Solve the assignment problem for a square cost matrix.
+    """Return the column of each row in the minimal-cost assignment, or ``None`` if every assignment is forbidden.
 
-    Each row (family) is assigned a distinct column (cluster) so that the total cost is
-    minimal. A cost of ``+inf`` marks a forbidden pair: the pair is never chosen when an
-    assignment without forbidden pairs exists.
-
-    Returns ``None`` when every assignment contains a forbidden pair. The function does
-    not raise in this case because the caller, which knows why pairs are impossible,
-    builds the explanatory message itself.
+    A cost of ``+inf`` forbids a pair; the pair is chosen only when no assignment avoids it.
 
     Parameters
     ----------
     cost : MultivariateFloatArray
-        Square ``k x k`` matrix of costs; ``+inf`` entries forbid the pair.
+        Square ``k x k`` matrix of costs.
 
     Returns
     -------
@@ -38,10 +28,7 @@ def solve_assignment(cost: MultivariateFloatArray) -> UnivariateIntArray | None:
     Raises
     ------
     ValueError
-        If ``cost`` is not a square matrix or contains ``NaN`` or ``-inf``. These are bugs
-        in the calling code, not properties of the data, so they are rejected before scipy
-        sees them. After these checks a ``ValueError`` from scipy means only that no
-        feasible assignment exists.
+        If ``cost`` is not a square matrix or contains ``NaN`` or ``-inf``.
     """
 
     if cost.ndim != 2 or cost.shape[0] != cost.shape[1]:  # noqa: PLR2004
@@ -63,22 +50,14 @@ def order_identical(
     groups: tuple[tuple[int, ...], ...],
     means: UnivariateFloatArray,
 ) -> UnivariateIntArray:
-    """Order clusters of identical families by cluster mean.
-
-    Within each group of identical families the clusters they received are redistributed
-    among the group members: members are taken in the order they appear in the group and
-    receive clusters sorted by the pair ``(cluster mean, column index)``, so the family
-    with the smaller index gets the cluster with the smaller mean, and ties are broken by
-    the column number. The mixture is unchanged by this reordering because identical
-    families are interchangeable.
+    """Redistribute the clusters inside every group of identical families by increasing mean.
 
     Parameters
     ----------
     assignment : UnivariateIntArray
         Permutation where ``assignment[j]`` is the cluster assigned to family ``j``.
     groups : tuple of tuple of int
-        Groups of identical family indices; every index belongs to exactly one group,
-        indices inside a group are in ascending order.
+        Groups of identical family indices.
     means : UnivariateFloatArray
         ``means[c]`` is the mean of cluster ``c``.
 

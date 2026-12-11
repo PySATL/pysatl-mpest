@@ -17,14 +17,10 @@ from ._matching import order_identical
 
 
 class Matcher(ABC):
-    """Decides which cluster is assigned to which distribution family.
+    """Decide which cluster is assigned to which distribution family.
 
-    The result is a permutation of ``0…k-1``: family ``j`` receives cluster ``assignment[j]``.
-
-    To write a matcher, implement ``_match`` and use only the component table: take the values and
-    the reasons of impossible pairs from it instead of estimating anything again. The public
-    :meth:`match` orders identical families after the matching step. Override the hook ``_order``
-    only when this order is defined by someone else.
+    Subclasses implement ``_match`` and take all values from the component table. Override the hook ``_order``
+    only to define the order of identical families in another way.
 
     Methods
     -------
@@ -38,19 +34,18 @@ class Matcher(ABC):
     def match(self, table: ComponentTable) -> UnivariateIntArray:
         """Match clusters to families and order identical families.
 
-        The template method calls ``_match``, checks that it returned a permutation, and then calls the hook
-        ``_order`` with the result as an integer array. It must not be overridden; type checkers flag an override.
+        Calls ``_match``, checks that it returned a permutation and passes the result to ``_order``.
+        Do not override this method.
 
         Parameters
         ----------
         table : ComponentTable
-            Everything the matcher may ask about the pairs of families and clusters.
 
         Returns
         -------
         UnivariateIntArray
             Permutation where ``assignment[j]`` is the cluster of family ``j``; identical families are
-            ordered by the hook.
+            ordered by ``_order``.
 
         Raises
         ------
@@ -64,13 +59,11 @@ class Matcher(ABC):
     def _match(self, table: ComponentTable) -> UnivariateIntArray:
         """Return the cluster assigned to every family.
 
-        The distribution of clusters within a group of identical families may be arbitrary when the
-        default ``_order`` is kept: :meth:`match` canonicalizes it afterwards.
+        The order of clusters within a group of identical families may be arbitrary: :meth:`match` orders it.
 
         Parameters
         ----------
         table : ComponentTable
-            Everything the matcher may ask about the pairs of families and clusters.
 
         Returns
         -------
@@ -79,23 +72,18 @@ class Matcher(ABC):
         """
 
     def _order(self, assignment: UnivariateIntArray, table: ComponentTable) -> UnivariateIntArray:
-        """Order clusters of identical families.
-
-        By default, within every group of identical families the clusters go by increasing mean, and
-        equal means are ordered by the column number. The function ``order_identical`` returns a new
-        array.
+        """Order the clusters of identical families by increasing cluster mean.
 
         Parameters
         ----------
         assignment : UnivariateIntArray
             Assignment returned by ``_match``.
         table : ComponentTable
-            Source of the groups of identical families and the cluster means.
 
         Returns
         -------
         UnivariateIntArray
-            New array with canonicalized order inside groups of identical families.
+            New array with the order inside every group of identical families.
         """
 
         return order_identical(assignment, table.groups(), table.cluster_means())

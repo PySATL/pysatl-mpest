@@ -12,12 +12,10 @@ from .base import Matcher
 
 
 class IdentityMatcher(Matcher):
-    """Assigns every family the cluster with the same index.
+    """Assign family ``j`` the cluster ``j`` without comparing log-likelihoods.
 
-    The matcher is appropriate when the user has already ordered the families consistently with the
-    clusters: family ``j`` receives cluster ``j`` without comparing log-likelihoods. It neither reorders
-    identical families nor avoids impossible pairs; an impossible pair is found later during the mixture
-    assembly.
+    Identical families are not reordered, and an impossible pair is not avoided: it is reported when the mixture
+    is assembled.
 
     Methods
     -------
@@ -28,35 +26,11 @@ class IdentityMatcher(Matcher):
     """
 
     def _match(self, table: ComponentTable) -> UnivariateIntArray:
-        """Return the identity assignment.
-
-        Parameters
-        ----------
-        table : ComponentTable
-            Source of the number of families and clusters.
-
-        Returns
-        -------
-        UnivariateIntArray
-            Array ``[0, 1, ..., k - 1]``.
-        """
+        """Return the identity assignment."""
 
         return np.arange(table.k)
 
     def _order(self, assignment: UnivariateIntArray, table: ComponentTable) -> UnivariateIntArray:
-        """Keep the assignment unchanged because its order is chosen by the user.
-
-        Parameters
-        ----------
-        assignment : UnivariateIntArray
-            Identity assignment returned by ``_match``.
-        table : ComponentTable
-            Unused component table.
-
-        Returns
-        -------
-        UnivariateIntArray
-            The received assignment.
-        """
+        """Return the assignment unchanged."""
 
         return assignment

@@ -21,15 +21,13 @@ from .initializer import Initializer
 class RefiningInitializer(Initializer):
     """Refines the start of another initializer with a mixture estimator.
 
-    The start of ``initializer`` goes to ``estimator.fit(X, start, **fit_kwargs)``. Only the nested initializer gets
-    the generator.
+    The start of ``initializer`` goes to :meth:`~.BaseEstimator.fit` as ``fit(X, start, **fit_kwargs)``. Only the nested
+    initializer gets the generator. A mapping ``fit_kwargs`` is checked against the signature of ``fit`` at creation; a
+    function of the families of a call is called on every :meth:`initialize`, and a result that is not a mapping, or
+    does not fit the signature, raises ``TypeError``. The values are not checked.
 
-    ``fit_kwargs`` is a mapping checked against the signature of ``fit`` at creation, or a function of the families
-    of the call whose result is checked on every ``initialize``; for example, it can build the ECM parameter groups of
-    any mixture. The values are not checked.
-
-    If the estimator returns fewer components than families (a pruner removed one), the run fails with
-    :class:`~.InitializationError`, so a multistart skips it.
+    If the estimator returns fewer components than families, the run fails with :class:`~.InitializationError`
+    ``"The estimator returned {m} of {k} components."``.
 
     Parameters
     ----------
@@ -38,8 +36,8 @@ class RefiningInitializer(Initializer):
     estimator : BaseEstimator
         The estimator that refines the start.
     fit_kwargs : Mapping[str, Any] | Callable[[Sequence[ParametricFamily]], Mapping[str, Any]] | None, optional
-        Keyword arguments of every ``fit`` call after the sample and the mixture, or a function that computes them
-        from the families of each call.
+        Keyword arguments of every ``fit`` call after the sample and the mixture, or a function that computes them from
+        the families of each call.
 
     Attributes
     ----------
@@ -53,8 +51,8 @@ class RefiningInitializer(Initializer):
     Raises
     ------
     TypeError
-        If a role has the wrong type, or ``fit_kwargs`` is not a mapping, a callable or None, or a mapping does not
-        fit the signature of ``fit`` (the error of the signature is the ``__cause__``).
+        If a role has the wrong type, or ``fit_kwargs`` is not a mapping, a callable or None, or a mapping does not fit
+        the signature of ``fit`` (the error of the signature is the ``__cause__``).
 
     Methods
     -------
@@ -94,34 +92,7 @@ class RefiningInitializer(Initializer):
     def _initialize(
         self, X: UnivariateFloatArray, families: Sequence[ParametricFamily], rng: np.random.Generator
     ) -> MixtureModel:
-        """Build the start with the nested initializer and refine it with the estimator.
-
-        If ``fit_kwargs`` is a function, it is called with ``tuple(families)`` before the nested initializer builds
-        the start, and its result is checked against the signature of ``fit``.
-
-        Parameters
-        ----------
-        X : UnivariateFloatArray
-            The checked sample.
-        families : Sequence[ParametricFamily]
-            One family per component of the mixture.
-        rng : numpy.random.Generator
-            The generator passed to the nested initializer.
-
-        Returns
-        -------
-        MixtureModel
-            The fitted mixture, the same object that ``fit`` returned.
-
-        Raises
-        ------
-        TypeError
-            If the ``fit_kwargs`` function does not return a mapping, or its result does not fit the signature of
-            ``fit`` (the error of the signature is the ``__cause__``). Errors of the function pass through unchanged.
-        InitializationError
-            ``"The estimator returned {m} of {k} components."`` if the estimator removed a component.
-            Errors of the nested initializer and the estimator pass through unchanged.
-        """
+        """Build the start with the nested initializer and refine it with the estimator."""
 
         kwargs: Mapping[str, Any]
         if isinstance(self.fit_kwargs, dict):
