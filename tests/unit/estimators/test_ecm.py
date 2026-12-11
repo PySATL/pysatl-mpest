@@ -5,10 +5,13 @@ __copyright__ = "Copyright (c) 2025 PySATL project"
 __license__ = "SPDX-License-Identifier: MIT"
 
 
+import math
+
 import numpy as np
 import pytest
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
+from pysatl_mpest.core._numerics import RELATIVE_WIDTH_TOLERANCE
 from pysatl_mpest.estimators import ECM
 from pysatl_mpest.estimators.iterative import (
     Breakpointer,
@@ -100,8 +103,60 @@ class TestInitialization:
         assert ecm.optimizer is mock_optimizer
         assert ecm._history is None
 
+    def test_defaults_min_relative_width_to_relative_width_tolerance(
+        self, mock_optimizer: Optimizer, mock_breakpointers: list[Breakpointer], mock_pruners: list[Pruner]
+    ):
+        ecm = ECM(breakpointers=mock_breakpointers, pruners=mock_pruners, optimizer=mock_optimizer)
+
+        assert ecm.min_relative_width == RELATIVE_WIDTH_TOLERANCE
+
+    def test_stores_the_given_min_relative_width(
+        self, mock_optimizer: Optimizer, mock_breakpointers: list[Breakpointer], mock_pruners: list[Pruner]
+    ):
+        ecm = ECM(
+            breakpointers=mock_breakpointers, pruners=mock_pruners, optimizer=mock_optimizer, min_relative_width=0.1
+        )
+
+        assert ecm.min_relative_width == 0.1  # noqa: PLR2004
+
+    @pytest.mark.parametrize("value", [0.0, -0.1, math.nan, math.inf], ids=["zero", "negative", "nan", "inf"])
+    def test_rejects_a_non_positive_or_non_finite_min_relative_width(
+        self,
+        mock_optimizer: Optimizer,
+        mock_breakpointers: list[Breakpointer],
+        mock_pruners: list[Pruner],
+        value: float,
+    ):
+        with pytest.raises(ValueError, match="min_relative_width"):
+            ECM(
+                breakpointers=mock_breakpointers,
+                pruners=mock_pruners,
+                optimizer=mock_optimizer,
+                min_relative_width=value,
+            )
+
 
 class TestPipeline:
+    def test_passes_min_relative_width_to_maximization_step(
+        self,
+        mocker: MockerFixture,
+        mock_optimizer: Optimizer,
+        mock_breakpointers: list[Breakpointer],
+        mock_pruners: list[Pruner],
+        sample_mixture: MixtureModel,
+        sample_data: np.ndarray,
+    ):
+        mocker.patch("pysatl_mpest.estimators.ecm.build_optimization_blocks", return_value=[])
+        MockMaximizationStep = mocker.patch("pysatl_mpest.estimators.ecm.MaximizationStep", autospec=True)
+        mocker.patch("pysatl_mpest.estimators.ecm.Pipeline")
+        ecm = ECM(
+            breakpointers=mock_breakpointers, pruners=mock_pruners, optimizer=mock_optimizer, min_relative_width=0.1
+        )
+
+        ecm.fit(sample_data, sample_mixture)
+
+        assert MockMaximizationStep.call_args.kwargs["min_relative_width"] == 0.1  # noqa: PLR2004
+
     def test_returns_pipeline_result(
         self,
         mocker: MockerFixture,

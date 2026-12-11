@@ -52,6 +52,12 @@ def sample_with_atom(scale: float = 1.0) -> np.ndarray:
     return np.concatenate([rng.normal(0.0, 1.0, 300), np.full(30, 5.0)]) * scale
 
 
+def sample_with_inner_atom() -> np.ndarray:
+    """570 points of N(0, 1), 380 points of N(5, 1) and an atom of 50 points at 2 (``default_rng(42)``)."""
+    rng = np.random.default_rng(42)
+    return np.concatenate([rng.normal(0.0, 1.0, 570), rng.normal(5.0, 1.0, 380), np.full(50, 2.0)])
+
+
 def width_bound(X: np.ndarray) -> float:
     """The smallest admissible interquartile width of a component: ``RELATIVE_WIDTH_TOLERANCE * std(X)``."""
     return RELATIVE_WIDTH_TOLERANCE * float(np.std(X))

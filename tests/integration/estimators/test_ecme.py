@@ -23,6 +23,7 @@ from tests.helpers.estimator_data import (
     fitted_arrays,
     normal,
     sample_with_atom,
+    sample_with_inner_atom,
     stray_start,
     uniform,
     width_bound,
@@ -138,6 +139,35 @@ class TestWidthBound:
         fitted = ecme.fit(X, start)
 
         assert cc.interquartile_width(fitted[1]) >= width_bound(X)
+
+
+class TestMinRelativeWidth:
+    def test_keeps_every_numerically_optimized_component_not_narrower_than_the_coefficient(self) -> None:
+        X = sample_with_inner_atom()
+        std = float(np.std(X))
+        start = MixtureModel([normal(0.0, 1.0), normal(2.0, 0.5), normal(5.0, 1.0)], weights=[0.55, 0.1, 0.35])
+        ecme = ECME(
+            breakpointers=[StepBreakpointer(100)],
+            pruners=[],
+            optimizer=ScipyNelderMead(),
+            min_relative_width=0.1,
+        )
+
+        fitted = ecme.fit(X, start, odl_indices_raw=[0, 1, 2])
+
+        widths = [cc.interquartile_width(component) for component in fitted]
+        assert all(width >= 0.1 * std * (1 - 1e-9) for width in widths)
+
+    def test_default_bound_lets_a_component_collapse_onto_the_atom(self) -> None:
+        X = sample_with_inner_atom()
+        std = float(np.std(X))
+        start = MixtureModel([normal(0.0, 1.0), normal(2.0, 0.5), normal(5.0, 1.0)], weights=[0.55, 0.1, 0.35])
+        ecme = ECME(breakpointers=[StepBreakpointer(100)], pruners=[], optimizer=ScipyNelderMead())
+
+        fitted = ecme.fit(X, start, odl_indices_raw=[0, 1, 2])
+
+        widths = [cc.interquartile_width(component) for component in fitted]
+        assert min(widths) < 0.1 * std
 
 
 class TestPruning:
