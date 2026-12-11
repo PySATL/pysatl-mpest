@@ -10,7 +10,7 @@ from collections.abc import Callable
 
 import numpy as np
 import pytest
-from numpy.testing import assert_allclose
+from numpy.testing import assert_allclose, assert_array_equal
 from pysatl_core.families import (
     ParametricFamily,
     ParametricFamilyDistribution,
@@ -429,3 +429,52 @@ class TestComponentFamilyKey:
             == ("Normal", "meanVar", ())
         )
         assert cc.component_family_key(component) != cc.family_key(normal_family())
+
+
+class TestInFixedSupport:
+    def test_marks_negative_points_outside_exponential_support(self) -> None:
+        points = np.array([-1.0, -1e-300, -0.0, 0.0, 5e-324, 2.0])
+        exponential = family(FamilyName.EXPONENTIAL)
+
+        assert_array_equal(
+            cc.in_fixed_support(exponential, points),
+            [False, False, True, True, True, True],
+        )
+
+    @pytest.mark.parametrize(
+        "make_family",
+        [
+            lambda: family(FamilyName.NORMAL),
+            lambda: family(FamilyName.CONTINUOUS_UNIFORM),
+            lambda: family(FamilyName.CONTINUOUS_UNIFORM).view(lower_bound=0.0),
+        ],
+        ids=["normal", "uniform", "uniform-fixed-lower"],
+    )
+    def test_marks_all_points_inside_for_family_without_entry(
+        self, make_family: Callable[[], ParametricFamily]
+    ) -> None:
+        points = np.array([-5.0, 0.0, 5.0])
+
+        assert_array_equal(cc.in_fixed_support(make_family(), points), [True, True, True])
+
+    def test_mask_agrees_with_lpdf(self) -> None:
+        points = np.array([-1.0, -1e-300, -0.0, 0.0, 5e-324, 2.0])
+        exponential = family(FamilyName.EXPONENTIAL)
+        component = exponential(lambda_=2.0)
+
+        mask = cc.in_fixed_support(exponential, points)
+        lpdf = cc.lpdf(component, points)
+
+        assert np.all(np.isneginf(lpdf[~mask]))
+        assert np.all(np.isfinite(lpdf[mask]))
+
+    def test_returns_new_bool_array_and_leaves_input_unchanged(self) -> None:
+        points = np.array([-1.0, 0.0, 2.0])
+        original = points.copy()
+
+        mask = cc.in_fixed_support(family(FamilyName.EXPONENTIAL), points)
+
+        assert mask.dtype == np.bool_
+        assert mask.shape == points.shape
+        assert mask is not points
+        assert_array_equal(points, original)
