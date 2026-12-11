@@ -14,9 +14,7 @@ from ..pipeline_step import PipelineStep
 class WeightsStep(PipelineStep):
     """Mixture weights update step for iterative estimation pipelines.
 
-    Updates mixture weights from the responsibility matrix H computed by
-    :class:`ExpectationStep`. It is placed between ExpectationStep and
-    MaximizationStep in the pipeline.
+    Updates the mixture weights from the responsibility matrix ``H`` computed by :class:`ExpectationStep`.
 
     Methods
     -------
@@ -37,11 +35,9 @@ class WeightsStep(PipelineStep):
         return [MaximizationStep]
 
     def run(self, state: PipelineState) -> PipelineState:
-        """Update mixture weights from responsibilities.
+        """Update the mixture weights from the responsibilities.
 
-        Replaces ``state.curr_mixture`` with a new mixture carrying the updated
-        weights; the mixture passed in the state is not modified. Missing
-        responsibilities set ``state.error`` instead of raising.
+        Missing responsibilities set ``state.error`` instead of raising.
 
         Parameters
         ----------
@@ -51,7 +47,7 @@ class WeightsStep(PipelineStep):
         Returns
         -------
         PipelineState
-            Updated state with a new mixture carrying the updated weights.
+            The same state, with ``curr_mixture`` replaced by a mixture with the updated weights.
         """
 
         if state.H is None:
@@ -60,6 +56,7 @@ class WeightsStep(PipelineStep):
 
         responsibilities_sum = np.sum(state.H, axis=0)
         new_weights = responsibilities_sum / state.X.shape[0]
+        # The offset keeps log(0) finite for a component with no responsibility.
         state.curr_mixture = state.curr_mixture.with_log_weights(np.log(new_weights + 1e-30))
 
         return state

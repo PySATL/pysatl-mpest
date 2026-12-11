@@ -30,14 +30,8 @@ from .iterative._iteration_history import IterationsHistory
 class ECME(BaseEstimator):
     """Expectation-Conditional Maximization Either (ECME) estimator.
 
-    Optimizes free parameters using the Q-function or observed-data likelihood
-    (ODL), preserving fixed parameters. Executes Q-function blocks before ODL
-    blocks, each in ascending component order.
-
-    With soft expectations, no pruning, and an optimizer that never worsens its
-    objective, observed-data log-likelihood is non-decreasing across iterations.
-    :class:`~pysatl_mpest.optimizers.ScipyNelderMead` meets this optimizer condition;
-    the base :class:`~pysatl_mpest.optimizers.Optimizer` contract does not require it.
+    Optimizes the free parameters of each component by the Q-function or by the observed-data likelihood
+    (ODL), keeping fixed parameters. The Q-function blocks run before the ODL blocks.
 
     Parameters
     ----------
@@ -48,10 +42,10 @@ class ECME(BaseEstimator):
     optimizer : Optimizer
         Numerical optimizer used in maximization steps.
     default_strategy : Literal["q-func", "odl"], optional
-        Default strategy for components not specified in :meth:`fit`. Defaults to "odl".
+        Strategy for components not listed in :meth:`fit`. Defaults to "odl".
     min_relative_width : float, default RELATIVE_WIDTH_TOLERANCE
-        Smallest interquartile width of a component as a fraction of ``std(X)``. Raise it to about ``0.1`` for
-        data with repeated values; see :ref:`user-guide-width-bound`.
+        Smallest interquartile width of a component as a fraction of ``std(X)``; see
+        :ref:`user-guide-width-bound`.
 
     Attributes
     ----------
@@ -66,13 +60,13 @@ class ECME(BaseEstimator):
     min_relative_width : float
         The validated ``min_relative_width``.
     history : IterationsHistory
-        Recorded iteration snapshots, accessible after calling :meth:`fit`.
+        Recorded iteration snapshots of the last :meth:`fit`.
 
     Raises
     ------
     ValueError
-        If ``default_strategy`` is not ``'odl'`` or ``'q-func'``, or if ``min_relative_width`` is NaN, infinite,
-        or less than or equal to zero.
+        If ``default_strategy`` is neither ``'odl'`` nor ``'q-func'``, or if ``min_relative_width`` is NaN,
+        infinite, or not positive.
     TypeError
         If ``min_relative_width`` is a ``bool`` or not a real number.
 
@@ -107,7 +101,7 @@ class ECME(BaseEstimator):
 
     @property
     def history(self) -> IterationsHistory:
-        """IterationsHistory: Recorded history of pipeline iterations after fitting.
+        """IterationsHistory: Recorded history of the last :meth:`fit`.
 
         Raises
         ------
@@ -150,29 +144,28 @@ class ECME(BaseEstimator):
         X : ArrayLike
             Input data sample.
         mixture : MixtureModel
-            Initial mixture model to fit; not modified in-place.
+            Initial mixture model; it is not modified.
         q_indices_raw : Sequence[int] | int | None, optional
-            Component indices to optimize via Q-function maximization. Must be non-negative.
+            Component indices optimized by the Q-function.
         odl_indices_raw : Sequence[int] | int | None, optional
-            Component indices to optimize via ODL maximization. Must be non-negative.
+            Component indices optimized by the observed-data likelihood.
         once_in_iterations : int, optional
-            Iteration recording frequency in history. Defaults to 1.
+            Iteration recording frequency in :attr:`history`. Defaults to 1.
         parameter_groups : Mapping[int, Sequence[set[str]]] | None, optional
-            Component indices mapped to ordered, non-empty, disjoint groups covering
-            all free parameters. Groups are optimized sequentially with the component's
-            strategy; omitted components use one joint step. Defaults to None.
+            Component indices mapped to ordered groups of free parameter names, as in
+            :meth:`ECM.fit <pysatl_mpest.estimators.ECM.fit>`. Groups use the strategy of their component.
+            Defaults to None.
 
         Returns
         -------
         MixtureModel
-            Fitted mixture model with estimated parameters.
+            Fitted mixture model.
 
         Raises
         ------
         ValueError
-            If a component index is invalid or assigned both strategies, or its
-            groups do not partition its free parameters into non-empty, disjoint sets.
-            Also if the starting mixture is invalid for the sample; see
+            If a component index is invalid or is listed for both strategies, or if its groups do not
+            partition its free parameters. Also if the starting mixture is invalid for the sample; see
             :meth:`BaseEstimator.fit <pysatl_mpest.estimators.BaseEstimator.fit>`.
         """
 

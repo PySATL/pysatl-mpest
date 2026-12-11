@@ -1,9 +1,4 @@
-"""Shared validation of parameter groups and construction of optimization blocks.
-
-``parameter_groups`` is the facade-level way to request conditional maximization: for a component it
-is an ordered list of parameter groups, and each group becomes a separate maximization block. This
-module is shared by the ECM and ECME facades so that the validation rules do not diverge.
-"""
+"""Validation of parameter groups and construction of the optimization blocks, shared by ECM and ECME."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
@@ -22,7 +17,7 @@ def build_optimization_blocks(
     parameter_groups: Mapping[int, Sequence[set[str]]] | None,
     strategies: Sequence[MaximizationStrategy],
 ) -> list[OptimizationBlock]:
-    """Validate parameter groups and build ordered component blocks.
+    """Validate the parameter groups and build the optimization blocks of the components.
 
     Parameters
     ----------
@@ -36,13 +31,12 @@ def build_optimization_blocks(
     Returns
     -------
     list[OptimizationBlock]
-        Blocks in component and group order, with copied group sets.
+        Blocks in component and group order.
 
     Raises
     ------
     ValueError
-        If the number of strategies differs from the number of components,
-        or if parameter groups are invalid.
+        If the number of strategies differs from the number of components, or if the parameter groups are invalid.
     """
 
     if len(strategies) != mixture.n_components:
@@ -64,7 +58,7 @@ def _validate_parameter_groups(
     mixture: MixtureModel,
     parameter_groups: Mapping[int, Sequence[set[str]]] | None,
 ) -> None:
-    """Validate component indices and groups against each component's free parameters."""
+    """Validate the component indices and the groups against the free parameters of the components."""
 
     if parameter_groups is None:
         return

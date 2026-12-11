@@ -15,9 +15,8 @@ from ..pruner import Pruner
 class PriorThresholdPruner(Pruner):
     """Component pruner based on a prior weight threshold.
 
-    Removes components whose weight is strictly below ``threshold``. Guarantees
-    that at least one component remains in the mixture. Remaining weights are
-    renormalized.
+    Removes the components whose weight is strictly below ``threshold``, always keeping at least one component.
+    The weights of the remaining components are renormalized.
 
     Parameters
     ----------
@@ -48,13 +47,11 @@ class PriorThresholdPruner(Pruner):
             raise ValueError("Threshold must be between 0 and 1.")
 
     def prune(self, state: PipelineState) -> tuple[PipelineState, list[int]]:
-        """Remove components with weights below threshold, retaining at least one component.
+        """Remove the components whose weight is below the threshold, keeping at least one component.
 
-        All components whose weight is strictly below ``threshold`` are removal candidates. If at least
-        one weight is greater than or equal to the threshold, every candidate is removed. If every weight
-        falls below the threshold, all candidates except the component with the largest weight are
-        removed; ties are resolved in favor of the smallest index. The mixture in ``state`` is not
-        modified; the returned state holds a new mixture built with ``MixtureModel.without_component``.
+        If every weight is below the threshold, the component with the largest weight is kept; on a tie, the one with
+        the smallest index.
+        The mixture in ``state`` is not modified.
 
         Parameters
         ----------
@@ -64,7 +61,7 @@ class PriorThresholdPruner(Pruner):
         Returns
         -------
         tuple[PipelineState, list[int]]
-            Tuple of updated pipeline state and sorted list of removed component indices.
+            The updated pipeline state and the sorted indices of the removed components.
         """
 
         mixture = state.curr_mixture

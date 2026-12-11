@@ -22,16 +22,9 @@ from .pruner import Pruner
 class Pipeline(BaseEstimator):
     """Iterative mixture model parameter estimator.
 
-    Sequentially executes configured processing steps, applies pruners,
-    and checks stopping criteria on each iteration until convergence.
-
-    Steps and breakpointers may keep state between iterations. They are reused by every call of
-    :meth:`fit`, which calls :meth:`PipelineStep.reset` and :meth:`Breakpointer.reset` on each of them
-    before the first iteration, so no per-fit state carries over between fits. Pruners are reused as is.
-    ``history`` is not cleared between calls, so records of repeated fits accumulate.
-
-    Steps and pruners must replace ``state.curr_mixture`` with a new mixture object instead of
-    modifying it in place, because ``prev_mixture`` and the history records hold references to it.
+    Runs the steps in order in each iteration, then the pruners, and stops when a breakpointer fires.
+    The steps and the breakpointers are reset before every :meth:`fit`; ``history`` is not cleared
+    between calls.
 
     Parameters
     ----------
@@ -93,15 +86,12 @@ class Pipeline(BaseEstimator):
     def fit(self, X: ArrayLike, mixture: MixtureModel) -> MixtureModel:
         """Fit mixture model parameters using the iterative pipeline.
 
-        Pruned components are immediately removed from responsibilities and notified
-        to steps via :meth:`~PipelineStep.clear_after_prune`.
-
         Parameters
         ----------
         X : ArrayLike
             Input data sample.
         mixture : MixtureModel
-            Initial mixture model to fit (not modified in-place).
+            Initial mixture model; it is not modified.
 
         Returns
         -------
@@ -122,8 +112,7 @@ class Pipeline(BaseEstimator):
         Warns
         -----
         RuntimeWarning
-            If a step sets :attr:`PipelineState.error`, stopping fitting prematurely
-            and returning the current mixture.
+            If a step sets :attr:`PipelineState.error`; the fit stops and returns the current mixture.
         """
 
         X = np.asarray(X, dtype=np.float64)
@@ -136,6 +125,8 @@ class Pipeline(BaseEstimator):
             step.reset()
 
         while True:
+            # Steps and pruners replace state.curr_mixture instead of modifying it: prev_mixture and the
+            # history records keep references to the previous mixtures.
             state.prev_mixture = state.curr_mixture
 
             for step in self.steps:
@@ -185,7 +176,7 @@ class Pipeline(BaseEstimator):
 
 
 def _validate_steps(steps: list[PipelineStep]) -> None:
-    """Check that the steps are not empty and that every step may follow the previous one, cyclically."""
+    """Check that the steps are not empty and that each step may be followed by the next one, cyclically."""
 
     if not steps:
         raise ValueError("The 'steps' list cannot be empty for a Pipeline.")

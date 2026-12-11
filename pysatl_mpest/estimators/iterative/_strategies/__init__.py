@@ -1,11 +1,4 @@
-"""Maximization step strategies for updating mixture component parameters.
-
-A strategy is called as ``strategy(component, state, block, optimizer, min_relative_width=c)`` for the
-component ``block.component_id`` and returns ``(component_id, new_params)``. The coefficient ``c`` of the
-minimal relative width of a component is keyword-only and defaults to ``RELATIVE_WIDTH_TOLERANCE``.
-``new_params`` maps the names of the free parameters to their new values; parameters it omits keep their
-values, so an empty dict means the component is left unchanged.
-"""
+"""Maximization step strategies for updating mixture component parameters."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2025 PySATL project"
@@ -39,13 +32,14 @@ class StrategyFunction(Protocol):
     optimizer : Optimizer
         The optimizer used by numerical strategies.
     min_relative_width : float
-        The coefficient ``c`` of the minimal relative width of the component: its interquartile width is
-        kept at least ``min_relative_width * std(X)``. Defaults to ``RELATIVE_WIDTH_TOLERANCE``.
+        The coefficient ``c`` of the minimal relative width of the component: its interquartile width is kept at
+        least ``min_relative_width * std(X)``.
 
     Returns
     -------
     tuple[int, dict[str, float]]
-        The component id and a mapping of updated parameter names to new values.
+        The component id and a mapping of the updated parameter names to new values. Parameters that are
+        omitted keep their values.
     """
 
     def __call__(

@@ -14,18 +14,17 @@ from ....core import _components
 
 
 class MaximizationStrategy(Enum):
-    """Available parameter update strategies for :class:`MaximizationStep`.
+    """Parameter update strategies of :class:`MaximizationStep`.
 
     Attributes
     ----------
     QFUNCTION
-        Maximize conditional expectation of complete-data log-likelihood (Q-function).
+        Maximize the Q-function of the component.
     OBSERVED_DATA_LIKELIHOOD
-        Directly maximize observed-data log-likelihood of the mixture.
+        Maximize the observed-data log-likelihood of the mixture with respect to the component.
     MOMENTS
-        Method of Moments matching theoretical and empirical weighted moments. Implemented only for
-        the Normal (``meanStd``) and Exponential (``rate``) families; other components raise
-        ``NotImplementedError``.
+        Match the theoretical and the weighted empirical moments. Implemented only for the ``Normal``
+        (``meanStd``) and ``Exponential`` (``rate``) families.
     """
 
     QFUNCTION = auto()
@@ -35,17 +34,17 @@ class MaximizationStrategy(Enum):
 
 @dataclass
 class OptimizationBlock:
-    """Configuration task for optimizing a mixture component in :class:`MaximizationStep`.
+    """Optimization task of one mixture component in :class:`MaximizationStep`.
 
     Parameters
     ----------
     component_id : int
         Zero-based index of the component to update.
     params_to_optimize : set[str] | None
-        Parameter names to optimize, or None to optimize all free parameters.
-        Parameters fixed via ``family.view(...)`` cannot be listed here.
+        Names of the parameters to optimize, or None to optimize all free parameters. Parameters fixed via
+        ``family.view(...)`` cannot be listed.
     maximization_strategy : MaximizationStrategy
-        Objective strategy to apply.
+        Strategy to apply.
     """
 
     component_id: int
@@ -59,7 +58,7 @@ class OptimizationBlock:
             raise ValueError(f"component_id must be non-negative, got {self.component_id}")
 
     def params_to_update(self, component: ParametricFamilyDistribution) -> list[str]:
-        """Return sorted names of free parameters to optimize for the component.
+        """Return the sorted names of the free parameters to optimize in the component.
 
         Parameters
         ----------

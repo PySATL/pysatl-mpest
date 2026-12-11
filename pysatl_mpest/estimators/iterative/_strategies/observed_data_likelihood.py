@@ -1,9 +1,4 @@
-"""Observed data log-likelihood maximization strategy.
-
-The numerical objective keeps the interquartile width of a component at least
-``min_relative_width * std(X)`` by rejecting narrower candidates with an infinite value,
-so the optimizer cannot collapse a component onto a group of equal values of the sample.
-"""
+"""Observed-data log-likelihood maximization strategy."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2025 PySATL project"
@@ -32,17 +27,30 @@ def observed_data_likelihood_strategy(
     *,
     min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
-    """Maximize observed data log-likelihood for a component with fixed background.
+    """Maximize the observed-data log-likelihood of the mixture with respect to one component.
 
-    The mixture log-density of each observation is bounded below by ``LOG_FLOOR`` to assign a finite
-    penalty to unsupported observations instead of freezing the objective. Parameter
-    constraint violations or non-finite objectives evaluate to ``+inf``. The target function also evaluates to
-    ``+inf`` where the interquartile width of the candidate component is smaller than
-    ``min_relative_width * std(X)``, so that the optimizer cannot narrow a component
-    below the width bound. A width exactly at the bound is admissible. On a sample without spread
-    (``std(X) = 0``) the bound is zero and no positive-width candidate is cut off. Only parameters specified
-    by ``block`` are updated, preserving fixed
-    view parameters. Posterior responsibilities (``state.H``) are not used.
+    Only the parameters named in ``block`` are updated; the other components and the weights are kept.
+    The responsibilities ``state.H`` are not used. The log-density of each observation is bounded below
+    by ``LOG_FLOOR``, and candidates whose interquartile width is below ``min_relative_width * std(X)``
+    are rejected.
+
+    Parameters
+    ----------
+    component : ParametricFamilyDistribution
+        The mixture component to update.
+    state : PipelineState
+        The pipeline state holding the data ``X`` and the current mixture.
+    block : OptimizationBlock
+        The block describing which parameters of ``component`` to update.
+    optimizer : Optimizer
+        The optimizer minimizing the negative observed-data log-likelihood.
+    min_relative_width : float
+        The coefficient ``c`` of the minimal relative width; see :func:`q_function_strategy`.
+
+    Returns
+    -------
+    tuple[int, dict[str, float]]
+        The component id and a mapping of updated parameter names to new values.
 
     Raises
     ------

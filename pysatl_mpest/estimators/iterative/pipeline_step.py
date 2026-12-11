@@ -15,7 +15,7 @@ class PipelineStep(ABC):
     Attributes
     ----------
     available_next_steps : list[type[PipelineStep]]
-        Valid step types that may immediately follow this step.
+        Step types that may immediately follow this step.
 
     Methods
     -------
@@ -30,14 +30,13 @@ class PipelineStep(ABC):
     @property
     @abstractmethod
     def available_next_steps(self) -> list[type["PipelineStep"]]:
-        """list[type[PipelineStep]]: Step types permitted to immediately follow this step."""
+        """list[type[PipelineStep]]: Step types that may immediately follow this step."""
 
     @abstractmethod
     def run(self, state: PipelineState) -> PipelineState:
-        """Execute the step on the given pipeline state and return the updated state.
+        """Execute the step on the pipeline state and return the updated state.
 
-        The built-in steps modify ``state`` in place and return it. A step may report a failure by setting
-        ``state.error``, which stops the pipeline with a warning.
+        A step reports a failure by setting ``state.error``, which stops the pipeline with a warning.
 
         Parameters
         ----------
@@ -52,11 +51,9 @@ class PipelineStep(ABC):
 
     @abstractmethod
     def clear_after_prune(self, removed_components_indices: list[int]) -> None:
-        """Clean up step internal state for components removed during pruning.
+        """Clean up the step state for the components removed during pruning.
 
-        Surviving components are renumbered contiguously starting from 0; step
-        state indexed by component must be re-indexed accordingly. The
-        re-indexed state stays in effect until :meth:`reset` is called.
+        The surviving components are renumbered from 0; the state indexed by component is re-indexed accordingly.
 
         Parameters
         ----------
@@ -66,9 +63,7 @@ class PipelineStep(ABC):
 
     @abstractmethod
     def reset(self) -> None:
-        """Return the step to its post-constructor state.
+        """Return the step to its state after construction.
 
-        :meth:`Pipeline.fit` calls this method on every step before the first
-        iteration, so no per-fit state carries over between fits. Steps without
-        such state may leave the body empty.
+        :meth:`Pipeline.fit` calls this method on every step before the first iteration.
         """

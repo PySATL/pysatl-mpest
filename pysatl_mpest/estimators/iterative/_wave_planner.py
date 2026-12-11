@@ -1,18 +1,11 @@
-"""Wave planning for the M-step of iterative estimation pipelines.
+"""Grouping of the M-step optimization blocks into waves of independent blocks."""
 
-Blocks of one wave are computed from a single snapshot of the mixture, so the
-planner derives read/write dependencies between blocks automatically instead of
-requiring them to be declared by the user. The result reproduces the sequential
-semantics of running the blocks one by one in list order.
-
-The planning relies on the following assumptions:
-
-- Declared reads and writes of every strategy are truthful.
-- Strategies do not modify ``state.H``, ``state.X``, or mixture weights.
-- A block writes only the component it targets, ``block.component_id``.
-- Strategies are deterministic.
-- The set of strategies is closed: ``MaximizationStrategy`` is an enum.
-"""
+# The planner relies on these assumptions; they are not in the docstrings of the strategies:
+# - the declared reads of every strategy (STRATEGY_ACCESS) are truthful;
+# - strategies do not modify state.H, state.X or the mixture weights;
+# - a block writes only the component block.component_id;
+# - strategies are deterministic;
+# - the set of strategies is closed: MaximizationStrategy is an enum.
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
@@ -46,26 +39,21 @@ STRATEGY_ACCESS: Mapping[MaximizationStrategy, _Access] = MappingProxyType(
 
 
 def plan_waves(blocks: Sequence[OptimizationBlock]) -> list[list[int]]:
-    """Group optimization blocks into waves of mutually independent blocks.
+    """Group the optimization blocks into waves whose blocks are computed from one mixture snapshot.
 
-    A block writes only its own component. A strict dependency ``a -> i`` exists
-    when block ``a`` writes a component that block ``i`` reads or writes, so
-    ``wave(i) > wave(a)``. A non-strict dependency exists when block ``i`` writes
-    a component that block ``a`` reads, so ``wave(i) >= wave(a)``. The wave of a
-    block is the maximum over these constraints, or 0 if there are none. Blocks
-    of one wave see the same mixture snapshot, which reproduces the result of
-    running the blocks sequentially in list order.
+    Running the blocks of one wave in any order gives the same result as running all blocks sequentially
+    in list order.
 
     Parameters
     ----------
     blocks : Sequence[OptimizationBlock]
-        Optimization tasks in sequential execution order.
+        Optimization blocks in sequential execution order.
 
     Returns
     -------
     list[list[int]]
-        Block indices grouped by wave in increasing wave order; indices inside
-        a wave follow the order of ``blocks``. An empty input gives ``[]``.
+        Block indices grouped by wave, in increasing wave order; the indices within a wave follow the
+        order of ``blocks``.
     """
 
     wave_of = [0] * len(blocks)

@@ -21,9 +21,7 @@ class StrategyDispatch[**P, R](
 ):
     """An M-step strategy whose implementation is selected by the family and parametrization of a component.
 
-    A call selects the implementation by its first argument, the component, and passes it all the
-    arguments of the call. ``P`` are the parameters after the component, ``R`` is the result.
-    The default implementation is mandatory.
+    The implementation is selected by the component, the first argument of the call.
 
     Parameters
     ----------

@@ -12,9 +12,6 @@ from ..pipeline_state import PipelineState
 class StepBreakpointer(Breakpointer):
     """Stops the pipeline after a fixed number of iterations.
 
-    The counter is reset by :meth:`reset`, which :meth:`Pipeline.fit` calls before every fitting run,
-    so each ``fit`` starts counting from zero.
-
     Parameters
     ----------
     max_steps : int
@@ -50,11 +47,11 @@ class StepBreakpointer(Breakpointer):
             raise ValueError("The maximum number of steps must be greater than or equal to 1")
 
     def check(self, state: PipelineState) -> bool:
-        """Evaluate if the iteration limit has been reached."""
+        """Return True once the number of checks reaches ``max_steps``."""
 
         self._current_step += 1
         return self._current_step >= self.max_steps
 
     def reset(self) -> None:
-        """Reset the iteration counter to zero."""
+        """Reset the iteration counter."""
         self._current_step = 0
