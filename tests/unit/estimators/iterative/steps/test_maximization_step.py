@@ -1,4 +1,4 @@
-"""Tests for MaximizationStep"""
+"""Tests for MaximizationStep."""
 
 __author__ = "Danil Totmyanin, Aleksandra Ri"
 __copyright__ = "Copyright (c) 2025 PySATL project"

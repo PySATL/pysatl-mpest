@@ -1,7 +1,4 @@
-"""
-Internal machinery of the cluster scheme: the component table implementation, the evaluation of pairs and the
-checks of partitions, permutations and thresholds.
-"""
+"""Internal machinery of the cluster scheme: the component table, the evaluation of pairs and the checks."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"

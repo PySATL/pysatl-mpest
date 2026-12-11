@@ -1,6 +1,4 @@
-"""
-Integration tests for analytical and numerical Q-function strategies.
-"""
+"""Integration tests for analytical and numerical Q-function strategies."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"

@@ -1,6 +1,4 @@
-"""
-Helpers for obtaining real pysatl-core parametric families in tests.
-"""
+"""Helpers for obtaining real pysatl-core parametric families in tests."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"

@@ -102,7 +102,7 @@ class Matcher(ABC):
 
 
 def _checked_assignment(assignment: ArrayLike, k: int) -> UnivariateIntArray:
-    """The result of ``_match`` as an array, checked to be a permutation before the identical families are ordered."""
+    """Return the result of ``_match`` as an array after checking that it is a permutation."""
 
     received = np.asarray(assignment)
     validate_permutation(received, k)

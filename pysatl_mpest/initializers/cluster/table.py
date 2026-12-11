@@ -1,6 +1,4 @@
-"""
-Contract of the component table: what a matcher may ask about the pairs of families and clusters.
-"""
+"""Contract of the component table: what a matcher may ask about the pairs of families and clusters."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
@@ -38,7 +36,7 @@ class ComponentTable(Protocol):
         """int: Number of families, equal to the number of clusters."""
 
     def groups(self) -> tuple[tuple[int, ...], ...]:
-        """Groups of identical families as tuples of family indices.
+        """Return the groups of identical families as tuples of family indices.
 
         Two families are identical when their keys ``family_key`` (name, parametrization and fixed
         parameters) are equal, so ``normal.view(mu=0.0)`` and ``normal.view(mu=5.0)`` are in different

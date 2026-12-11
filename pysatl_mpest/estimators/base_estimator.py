@@ -33,6 +33,8 @@ class BaseEstimator(ABC):
     """
 
     def __init_subclass__(cls, **kwargs: Any) -> None:
+        """Wrap ``fit`` of a subclass with the check of the starting mixture against the sample."""
+
         super().__init_subclass__(**kwargs)
         # An abstract ``fit`` stays abstract after wrapping: ``functools.wraps`` copies ``__isabstractmethod__``.
         fit = cls.__dict__.get("fit")

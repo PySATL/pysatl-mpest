@@ -97,7 +97,7 @@ class LazyComponentTable(ComponentTable):
         return len(self.families)
 
     def groups(self) -> tuple[tuple[int, ...], ...]:
-        """Groups of identical families as tuples of family indices.
+        """Return the groups of identical families as tuples of family indices.
 
         The groups are computed on every call; no pair is evaluated.
         """

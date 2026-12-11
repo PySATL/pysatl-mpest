@@ -1,6 +1,4 @@
-"""
-Helpers for building pipeline states and optimization blocks in tests.
-"""
+"""Helpers for building pipeline states and optimization blocks in tests."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"

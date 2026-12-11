@@ -1,6 +1,4 @@
-"""
-Unit tests for numerical Q-function optimization with an optimizer double.
-"""
+"""Unit tests for numerical Q-function optimization with an optimizer double."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"

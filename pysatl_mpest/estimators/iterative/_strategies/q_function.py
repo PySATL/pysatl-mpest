@@ -37,7 +37,7 @@ def _numerical_q_function(
     *,
     min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
 ) -> tuple[int, dict[str, float]]:
-    """Default M-step strategy maximizing Q-function via numerical optimization.
+    """Maximize the Q-function of a component numerically; the default M-step strategy.
 
     The target function evaluates to ``+inf`` in two cases: where the parameters
     violate the parametrization constraints, and where the interquartile width of the

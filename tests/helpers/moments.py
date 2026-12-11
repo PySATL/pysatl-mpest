@@ -1,6 +1,4 @@
-"""
-Reference weighted moments for tests of the M-step strategies.
-"""
+"""Reference weighted moments for tests of the M-step strategies."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"

@@ -93,7 +93,7 @@ class IterationsHistory:
         self.once_in_iterations = 1
 
     def __len__(self) -> int:
-        """Number of recorded iteration snapshots."""
+        """Return the number of recorded iteration snapshots."""
 
         return len(self._history)
 

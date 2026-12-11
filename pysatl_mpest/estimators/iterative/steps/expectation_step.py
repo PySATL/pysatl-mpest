@@ -95,7 +95,7 @@ class ExpectationStep(PipelineStep):
         return state
 
     def clear_after_prune(self, removed_components_indices: list[int]) -> None:
-        pass
+        """Do nothing: the step keeps no state per component."""
 
     def reset(self) -> None:
         """Return the step to its post-constructor state (no per-fit state)."""

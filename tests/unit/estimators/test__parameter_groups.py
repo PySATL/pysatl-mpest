@@ -1,6 +1,4 @@
-"""
-Unit tests for shared parameter-group validation and optimization block construction.
-"""
+"""Unit tests for shared parameter-group validation and optimization block construction."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"

@@ -144,6 +144,7 @@ Check every sentence: if it were removed, would a caller make a mistake? If not,
 
 - References to other code elements use Sphinx roles, so that they become links: ``:class:`~pysatl_mpest.core.mixture.MixtureModel` `` is rendered as `MixtureModel`.
 - A paragraph fills the line up to 120 characters.
+- `ruff` checks the form of docstrings with the pydocstyle rules (`D`, NumPy convention): the summary line, the imperative mood, the blank lines and the sections. D202 is ignored, since a blank line after the docstring is the house style; in `tests/` the missing-docstring rules (`D1`) and D401 are ignored, since a test is named after its behaviour. The content is checked in review.
 
 **Bad and good:**
 

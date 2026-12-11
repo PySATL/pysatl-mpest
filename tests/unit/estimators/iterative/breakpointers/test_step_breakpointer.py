@@ -46,7 +46,7 @@ def test_check_stops_at_configured_step(max_steps: int, dummy_state):
 
 
 def test_counter_is_not_reset_by_check_after_stopping(dummy_state):
-    """check keeps counting past the limit; only reset() zeroes the counter."""
+    """Check keeps counting past the limit; only reset() zeroes the counter."""
     max_steps = 5
     breakpointer = StepBreakpointer(max_steps)
 

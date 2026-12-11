@@ -1,6 +1,4 @@
-"""
-Integration tests for ``OptimizationBlock.params_to_update`` on real pysatl-core components.
-"""
+"""Integration tests for ``OptimizationBlock.params_to_update`` on real pysatl-core components."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"

@@ -1,6 +1,4 @@
-"""
-Conversion of cluster labels to a partition matrix.
-"""
+"""Conversion of cluster labels to a partition matrix."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
