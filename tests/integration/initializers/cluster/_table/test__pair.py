@@ -340,6 +340,97 @@ class TestNotEstimated:
         assert not_estimated_reason(result) == "the estimated parameters are not finite: {'lambda_': inf}."
 
 
+class TestRelaxed:
+    """Pairs evaluated in the soft mode, a heuristic fallback of the cluster initializer."""
+
+    @pytest.mark.parametrize(
+        "component_estimator",
+        [
+            pytest.param(MLEComponentEstimator(), id="mle"),
+            pytest.param(MomentsComponentEstimator(), id="moments"),
+        ],
+    )
+    def test_loglikelihood_is_taken_over_points_inside_support_only(
+        self, expon: ParametricFamily, component_estimator: ComponentEstimator
+    ) -> None:
+        X = univariate([-1.0, -3.0, 2.0, 4.0, 5.0])
+        h = univariate([1.0, 1.0, 1.0, 1.0, 0.0])
+        # Independent check: the points of the cluster inside the support are 2 and 4, so lambda = 1 / 3.
+        inside = np.array([2.0, 4.0])
+        lam = 1.0 / float(np.mean(inside))
+        expected = float(np.sum(np.log(lam) - lam * inside))
+
+        result = evaluate_pair(
+            X, h, expon, component_estimator, float(np.std(X)), RELATIVE_WIDTH_TOLERANCE, relaxed=True
+        )
+
+        assert_estimated(result)
+        assert result.component is not None
+        assert _components.free_parameters(result.component)["lambda_"] == pytest.approx(1 / 3, rel=1e-12)
+        assert result.loglikelihood == pytest.approx(expected, rel=1e-12)
+        assert result.loglikelihood == pytest.approx(2 * np.log(1 / 3) - 2, rel=1e-12)
+
+    @pytest.mark.parametrize(
+        ("make_family", "draw_points"),
+        [
+            pytest.param(lambda: family(FamilyName.NORMAL), normal_points, id="normal"),
+            pytest.param(lambda: family(FamilyName.EXPONENTIAL), exponential_points, id="exponential"),
+        ],
+    )
+    def test_matches_strict_mode_without_points_outside_support(
+        self, make_family: Callable[[], ParametricFamily], draw_points: Callable[[], UnivariateFloatArray]
+    ) -> None:
+        points = draw_points()
+        h = np.ones(len(points), dtype=np.float64)
+        scale = float(np.std(points))
+        tested_family = make_family()
+
+        strict = evaluate_pair(points, h, tested_family, MLEComponentEstimator(), scale, RELATIVE_WIDTH_TOLERANCE)
+        relaxed = evaluate_pair(
+            points, h, tested_family, MLEComponentEstimator(), scale, RELATIVE_WIDTH_TOLERANCE, relaxed=True
+        )
+
+        assert_estimated(relaxed)
+        assert relaxed.component is not None
+        assert strict.component is not None
+        assert _components.all_parameters(relaxed.component) == _components.all_parameters(strict.component)
+        assert relaxed.loglikelihood == strict.loglikelihood
+        assert relaxed.reason == strict.reason
+
+    def test_cluster_without_points_in_support_is_not_estimated(self, expon: ParametricFamily) -> None:
+        X = univariate([-2.0, -1.0, 3.0])
+        h = univariate([1.0, 1.0, 0.0])
+
+        result = evaluate_pair(
+            X, h, expon, MLEComponentEstimator(), float(np.std(X)), RELATIVE_WIDTH_TOLERANCE, relaxed=True
+        )
+
+        assert not_estimated_reason(result) == (
+            "the cluster has 0 distinct values in the support of the family, fewer than the 1 free parameters "
+            "of the family."
+        )
+
+    def test_family_without_fixed_support_is_not_changed(self) -> None:
+        X = univariate([1.0, 5.0, 20.0])
+        h = univariate([1.0, 1.0, 0.0])
+        uniform = family(FamilyName.CONTINUOUS_UNIFORM).view(lower_bound=3.0)
+
+        strict = evaluate_pair(X, h, uniform, MLEComponentEstimator(), float(np.std(X)), RELATIVE_WIDTH_TOLERANCE)
+        relaxed = evaluate_pair(
+            X, h, uniform, MLEComponentEstimator(), float(np.std(X)), RELATIVE_WIDTH_TOLERANCE, relaxed=True
+        )
+
+        assert relaxed.component is not None
+        assert _components.all_parameters(relaxed.component) == {"lower_bound": 3.0, "upper_bound": 5.0}
+        assert relaxed.loglikelihood == -np.inf
+        assert relaxed.reason is not None
+        assert relaxed.reason.endswith("for example 1.0.")
+        assert strict.component is not None
+        assert _components.all_parameters(strict.component) == _components.all_parameters(relaxed.component)
+        assert relaxed.loglikelihood == strict.loglikelihood
+        assert relaxed.reason == strict.reason
+
+
 @pytest.mark.parametrize(
     "make_family",
     [

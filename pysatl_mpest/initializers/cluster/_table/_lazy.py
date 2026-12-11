@@ -37,6 +37,11 @@ class LazyComponentTable(ComponentTable):
         Estimator passed to the evaluation of every pair.
     min_relative_width : float
         Coefficient ``c`` of the minimal relative width passed to the evaluation of every pair.
+    relaxed : bool, optional
+        If ``True``, every pair is evaluated in the soft mode: its log-likelihood is taken over the points of
+        the cluster inside the fixed support of the family only; a heuristic fallback of
+        :class:`~pysatl_mpest.initializers.ClusterInitializer` when the strict table gives no assignment.
+        The soft table is a separate object: its records are not shared with a strict one.
 
     Attributes
     ----------
@@ -73,12 +78,15 @@ class LazyComponentTable(ComponentTable):
         families: Sequence[ParametricFamily],
         component_estimator: ComponentEstimator,
         min_relative_width: float,
+        *,
+        relaxed: bool = False,
     ) -> None:
         self.X = X
         self.H = H
         self.families = tuple(families)
         self._component_estimator = component_estimator
         self._min_relative_width = min_relative_width
+        self._relaxed = relaxed
         self._scale = float(np.std(X))
         self._evaluations: dict[tuple[_components.FamilyKey, int], PairEvaluation] = {}
 
@@ -179,5 +187,6 @@ class LazyComponentTable(ComponentTable):
                 self._component_estimator,
                 self._scale,
                 self._min_relative_width,
+                relaxed=self._relaxed,
             )
         return self._evaluations[key]
