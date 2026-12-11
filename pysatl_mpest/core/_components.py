@@ -8,23 +8,30 @@ of the `pysatl-core` API affects a single place.
 A component created from ``family.view(...)`` stores only its free parameters; the fixed ones live in the
 view. `pysatl-core` has no public way to get from such a component to its view
 (``component.family`` returns the base family from the registry), so ``_family`` reads it from the
-parametrization class.
+parametrization class. Supports of families whose support does not depend on parameters are kept in a table
+of predicates in this module, see :func:`in_fixed_support`.
 """
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
 __license__ = "SPDX-License-Identifier: MIT"
 
+from collections.abc import Callable
+
 import numpy as np
 from numpy.typing import ArrayLike
 from pysatl_core.families import ParametricFamily, ParametricFamilyDistribution
 from pysatl_core.families.parametric_family import PartialParametricFamily
-from pysatl_core.types import CharacteristicName
+from pysatl_core.types import CharacteristicName, FamilyName
 
-from ..typings import FloatArray
+from ..typings import BoolArray, FloatArray, UnivariateFloatArray
 
 type ComponentKey = tuple[str, str, tuple[tuple[str, float], ...]]
 type FamilyKey = tuple[str, str, tuple[tuple[str, float], ...]]
+
+_FIXED_SUPPORTS: dict[str, Callable[[UnivariateFloatArray], BoolArray]] = {
+    FamilyName.EXPONENTIAL: lambda X: X >= 0,
+}
 
 
 def lpdf(component: ParametricFamilyDistribution, X: ArrayLike) -> np.float64 | FloatArray:
@@ -167,6 +174,34 @@ def component_family_key(component: ParametricFamilyDistribution) -> FamilyKey:
         component.parametrization_name,
         tuple(sorted(fixed_parameters(component).items())),
     )
+
+
+def in_fixed_support(family: ParametricFamily, X: UnivariateFloatArray) -> BoolArray:
+    """Mask of the points that lie in the support of a family whose support does not depend on parameters.
+
+    The support is fixed when it is the same for every value of the parameters of the family. For
+    ``Exponential`` it is ``x >= 0`` for any ``lambda_``. For ``ContinuousUniform`` the support depends
+    on the bounds, so there is no entry for it. A family without an entry has no such filter, and every
+    point is marked ``True``. The entries are predicates, not bounds, so that an open boundary can be
+    given: the support of ``Lognormal`` or ``Weibull`` is ``x > 0``.
+
+    Parameters
+    ----------
+    family : ParametricFamily
+        The family. A view is looked up by its family name, so it gets the entry of its base family.
+    X : UnivariateFloatArray
+        The points to check. The array is not changed.
+
+    Returns
+    -------
+    BoolArray
+        A new boolean array of the shape of ``X``; ``True`` marks the points inside the fixed support.
+    """
+
+    predicate = _FIXED_SUPPORTS.get(family.name)
+    if predicate is None:
+        return np.ones(X.shape, dtype=np.bool_)
+    return np.asarray(predicate(X), dtype=np.bool_)
 
 
 def _evaluate(
