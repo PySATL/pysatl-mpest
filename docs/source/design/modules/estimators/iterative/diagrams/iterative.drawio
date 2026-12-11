@@ -204,16 +204,16 @@
           <mxGeometry x="0" y="30" width="260" height="70" as="geometry" />
         </mxCell>
         <mxCell id="m" value="MaximizationStep" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="560" y="130" width="330" height="148" as="geometry" />
+          <mxGeometry x="560" y="130" width="330" height="163" as="geometry" />
         </mxCell>
-        <mxCell id="m-members0" value="+ blocks: tuple[OptimizationBlock, ...]&lt;br&gt;+ optimizer: Optimizer" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="m">
-          <mxGeometry x="0" y="30" width="330" height="40" as="geometry" />
+        <mxCell id="m-members0" value="+ blocks: tuple[OptimizationBlock, ...]&lt;br&gt;+ optimizer: Optimizer&lt;br&gt;+ min_relative_width: float" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="m">
+          <mxGeometry x="0" y="30" width="330" height="55" as="geometry" />
         </mxCell>
         <mxCell id="m-sep1" value="" style="line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;" vertex="1" parent="m">
-          <mxGeometry x="0" y="70" width="330" height="8" as="geometry" />
+          <mxGeometry x="0" y="85" width="330" height="8" as="geometry" />
         </mxCell>
         <mxCell id="m-members1" value="+ run(state): PipelineState&lt;br&gt;+ clear_after_prune(&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;removed_components_indices)&lt;br&gt;+ reset()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="m">
-          <mxGeometry x="0" y="78" width="330" height="70" as="geometry" />
+          <mxGeometry x="0" y="93" width="330" height="70" as="geometry" />
         </mxCell>
         <mxCell id="e-e-step" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="e" target="step">
           <mxGeometry relative="1" as="geometry" />
