@@ -8,6 +8,5 @@
 
 .. autosummary::
    :toctree: .
-   :template: method.rst
 
    ~{{ name }}.fit
