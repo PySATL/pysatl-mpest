@@ -14,9 +14,7 @@ from .optimizer import Optimizer
 
 
 class ScipyPowell(Optimizer):
-    """Powell's conjugate direction optimizer from SciPy.
-
-    Derivative-free search method suitable for functions without available gradients.
+    """Powell's conjugate direction optimizer from SciPy; it does not use derivatives.
 
     Methods
     -------
@@ -27,9 +25,9 @@ class ScipyPowell(Optimizer):
     """
 
     def minimize(self, target: Callable, params: list[float]) -> list[float]:
-        """Minimize target function using Powell's method.
+        """Minimize ``target`` with Powell's method.
 
-        NumPy invalid-value warnings are suppressed during optimization.
+        NumPy invalid-value warnings raised during the optimization are suppressed.
 
         Parameters
         ----------
