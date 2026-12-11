@@ -1,6 +1,4 @@
-"""
-Contract of a component estimator: how the parameters of one component are estimated from a cluster.
-"""
+"""Contract of a component estimator: how the parameters of one component are estimated from a cluster."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"

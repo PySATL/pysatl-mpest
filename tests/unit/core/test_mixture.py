@@ -23,20 +23,13 @@ from tests.mocks.distributions import MockContinuousDistribution
 
 
 def assert_probabilities_sum_to_one(weights: FloatArray, rtol: float = 1e-5, atol: float = 1e-8) -> None:
-    """
-    Asserts that the elements of the probability (or weights) array sum to one.
-    If the array is multi-dimensional, the sum is checked along the last axis (axis=-1).
-    """
+    """Assert that the probabilities sum to one along the last axis."""
 
     np.testing.assert_allclose(np.sum(weights, axis=-1), 1.0, rtol=rtol, atol=atol)
 
 
 def assert_computational_stability(log_probs: FloatArray) -> None:
-    """
-    Asserts the computational stability of a log-probabilities (lpdf) tensor.
-    Ensures no NaN values are present. For Inf, only -Inf is allowed
-    (in case of log(0)), but +Inf is strictly forbidden.
-    """
+    """Assert that log-probabilities contain no NaN and no +inf; -inf is allowed."""
 
     assert not np.isnan(log_probs).any(), "Log-probabilities array contains NaN"
     assert not np.isposinf(log_probs).any(), "Log-probabilities array contains +Inf"

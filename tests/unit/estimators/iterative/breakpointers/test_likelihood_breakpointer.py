@@ -1,4 +1,4 @@
-"""Tests for LikelihoodBreakpointer"""
+"""Tests for LikelihoodBreakpointer."""
 
 __author__ = "Maksim Pastukhov"
 __copyright__ = "Copyright (c) 2025 PySATL project"

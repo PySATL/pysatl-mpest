@@ -1,6 +1,4 @@
-"""
-Internal helpers for working with mixture components, which are `pysatl-core` distributions, and
-with the `pysatl-core` parametric families those components are created from.
+"""Internal helpers for mixture components and the `pysatl-core` families they are created from.
 
 All access to `pysatl-core` distribution and family internals is kept in this module so that a change
 of the `pysatl-core` API affects a single place.
@@ -85,7 +83,7 @@ def fixed_parameters(component: ParametricFamilyDistribution) -> dict[str, float
 
 
 def all_parameters(component: ParametricFamilyDistribution) -> dict[str, float]:
-    """Combined fixed and free parameters of a component."""
+    """Return the fixed and free parameters of a component together."""
 
     return {**fixed_parameters(component), **free_parameters(component)}
 

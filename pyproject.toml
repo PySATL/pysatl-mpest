@@ -61,11 +61,17 @@ indent-style = "space"
 docstring-code-format = true
 
 [tool.ruff.lint]
-select = ["A", "E", "F", "I", "PL", "RUF", "SIM", "UP", "W"]
-ignore = ["PLR0913"]
+select = ["A", "D", "E", "F", "I", "PL", "RUF", "SIM", "UP", "W"]
+# D202: a blank line after the docstring is the house style.
+ignore = ["PLR0913", "D202"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
 
 [tool.ruff.lint.per-file-ignores]
 "**/__init__.py" = ["F401"]
+# A test is named after its behaviour and needs no docstring.
+"tests/**" = ["D1", "D401"]
 
 
 [tool.mypy]

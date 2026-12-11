@@ -1,6 +1,4 @@
-"""
-Contract of a partitioning method: how a sample is divided into clusters.
-"""
+"""Contract of a partitioning method: how a sample is divided into clusters."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"

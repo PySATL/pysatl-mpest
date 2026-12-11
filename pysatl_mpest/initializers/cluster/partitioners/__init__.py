@@ -1,6 +1,4 @@
-"""
-Partitioning methods: how a sample is divided into clusters.
-"""
+"""Partitioning methods: how a sample is divided into clusters."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"

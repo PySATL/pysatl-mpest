@@ -1,4 +1,4 @@
-"""Tests for Pipeline class"""
+"""Tests for Pipeline class."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2025 PySATL project"

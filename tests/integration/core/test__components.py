@@ -1,6 +1,4 @@
-"""
-Integration tests for the internal component helpers, on real pysatl-core families.
-"""
+"""Integration tests for the internal component helpers, on real pysatl-core families."""
 
 __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"

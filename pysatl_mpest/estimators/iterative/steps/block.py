@@ -53,6 +53,8 @@ class OptimizationBlock:
     maximization_strategy: MaximizationStrategy
 
     def __post_init__(self) -> None:
+        """Check that ``component_id`` is non-negative."""
+
         if self.component_id < 0:
             raise ValueError(f"component_id must be non-negative, got {self.component_id}")
 
