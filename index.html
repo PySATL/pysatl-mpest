@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pysatl-mpest documentation &#8212; документация pysatl-mpest 0.3.0a0</title>
+    <title>pysatl-mpest &#8212; документация pysatl-mpest 0.3.0a0</title>
   
   
   
@@ -36,6 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="_static/navigation.css?v=e90a59ed" />
     <link rel="stylesheet" type="text/css" href="_static/inline-code.css?v=52d095f9" />
+    <link rel="stylesheet" type="text/css" href="_static/landing.css?v=35102590" />
   
   <!-- So that users can add custom icons -->
   <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -50,6 +51,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <script src="_static/navigation-early.js?v=3315ea9b"></script>
     <script defer="defer" src="_static/navigation.js?v=60fd207b"></script>
+    <link rel="icon" href="_static/favicon.svg"/>
     <link rel="index" title="Алфавитный указатель" href="genindex.html" />
     <link rel="search" title="Поиск" href="search.html" />
     <link rel="next" title="User Guide" href="user_guide/index.html" />
@@ -116,8 +118,14 @@
   
   
   
+    
+    
+      
+    
+    
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="pysatl-mpest — главная страница"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="pysatl-mpest — главная страница"/>
   
-    <p class="title logo__title">документация pysatl-mpest 0.3.0a0</p>
   
 </a></div>
     
@@ -207,6 +215,10 @@
     </div>
   
 
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="На этой странице">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
   
 </div>
 
@@ -320,63 +332,81 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="pysatl-mpest-documentation">
-<h1>pysatl-mpest documentation<a class="headerlink" href="#pysatl-mpest-documentation" title="Ссылка на этот заголовок">#</a></h1>
-<div class="toctree-wrapper compound">
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">User Guide</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="user_guide/index.html">User Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="user_guide/quickstart.html">Быстрый старт</a></li>
-<li class="toctree-l2"><a class="reference internal" href="user_guide/mixtures.html">Компоненты и смеси</a></li>
-<li class="toctree-l2"><a class="reference internal" href="user_guide/estimators.html">Выбор и настройка оценщика</a></li>
-<li class="toctree-l2"><a class="reference internal" href="user_guide/initializers.html">Начальное приближение</a></li>
-<li class="toctree-l2"><a class="reference internal" href="user_guide/results.html">Результат и история</a></li>
-<li class="toctree-l2"><a class="reference internal" href="user_guide/notebooks.html">Ноутбуки</a></li>
-</ul>
+  <section id="pysatl-mpest">
+<h1>pysatl-mpest<a class="headerlink" href="#pysatl-mpest" title="Ссылка на этот заголовок">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">pysatl-mpest</span></code> — библиотека Python для оценки параметров конечных смесей распределений по выборке EM-подобными
+алгоритмами: <a class="reference internal" href="api/estimators/generated/pysatl_mpest.estimators.EM.html#pysatl_mpest.estimators.EM" title="pysatl_mpest.estimators.EM"><code class="xref py py-class docutils literal notranslate"><span class="pre">EM</span></code></a>, <a class="reference internal" href="api/estimators/generated/pysatl_mpest.estimators.ECM.html#pysatl_mpest.estimators.ECM" title="pysatl_mpest.estimators.ECM"><code class="xref py py-class docutils literal notranslate"><span class="pre">ECM</span></code></a> и
+<a class="reference internal" href="api/estimators/generated/pysatl_mpest.estimators.ECME.html#pysatl_mpest.estimators.ECME" title="pysatl_mpest.estimators.ECME"><code class="xref py py-class docutils literal notranslate"><span class="pre">ECME</span></code></a>. Компоненты смеси — параметрические распределения из
+<a class="reference external" href="https://github.com/PySATL/pysatl-core">pysatl-core</a>, поэтому в одной смеси могут сочетаться разные семейства, а
+начальное приближение задаётся вручную или строится по выборке <a class="reference internal" href="user_guide/initializers.html"><span class="doc">инициализаторами</span></a>.</p>
+<section id="id1">
+<h2>Разделы<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">#</a></h2>
+<ul class="landing-cards">
+<li><p><a class="reference internal" href="user_guide/quickstart.html"><span class="doc">Быстрый старт</span></a></p>
+<p>Весь путь от выборки до оценённой смеси на одном примере.</p>
+</li>
+<li><p><a class="reference internal" href="user_guide/index.html"><span class="doc">Руководство пользователя</span></a></p>
+<p>Установка, сборка смеси, выбор оценщика, начальное приближение, результат оценки и ноутбуки с примерами.</p>
+</li>
+<li><p><a class="reference internal" href="design/index.html"><span class="doc">Дизайн</span></a></p>
+<p>Предметная область, архитектура, поведение <code class="docutils literal notranslate"><span class="pre">fit</span></code> и устройство каждого модуля.</p>
+</li>
+<li><p><a class="reference internal" href="math/index.html"><span class="doc">Математика</span></a></p>
+<p>Модель смеси, алгоритмы EM, ECM и ECME, стратегии шага максимизации и литература.</p>
+</li>
+<li><p><a class="reference internal" href="api/index.html"><span class="doc">API</span></a></p>
+<p>Справочник классов и функций пакетов <code class="docutils literal notranslate"><span class="pre">core</span></code>, <code class="docutils literal notranslate"><span class="pre">estimators</span></code>, <code class="docutils literal notranslate"><span class="pre">optimizers</span></code> и <code class="docutils literal notranslate"><span class="pre">initializers</span></code>.</p>
+</li>
+<li><p><a class="reference internal" href="glossary.html"><span class="doc">Глоссарий</span></a></p>
+<p>Короткие определения терминов документации и ссылки на их подробный разбор.</p>
 </li>
 </ul>
+</section>
+<section id="id2">
+<h2>Пример<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">#</a></h2>
+<p>Оценка смеси двух нормальных распределений по выборке из 2000 наблюдений:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.families</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParametricFamilyRegister</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FamilyName</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixtureModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators</span><span class="w"> </span><span class="kn">import</span> <span class="n">EM</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators.iterative</span><span class="w"> </span><span class="kn">import</span> <span class="n">LikelihoodBreakpointer</span><span class="p">,</span> <span class="n">StepBreakpointer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.optimizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScipyNelderMead</span>
+
+<span class="n">normal</span> <span class="o">=</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">NORMAL</span><span class="p">)</span>
+
+<span class="c1"># Выборка из известной смеси и грубое начальное приближение.</span>
+<span class="n">truth</span> <span class="o">=</span> <span class="n">MixtureModel</span><span class="p">([</span><span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">6.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">])</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">truth</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">start</span> <span class="o">=</span> <span class="n">MixtureModel</span><span class="p">([</span><span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">2.0</span><span class="p">),</span> <span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+
+<span class="n">em</span> <span class="o">=</span> <span class="n">EM</span><span class="p">(</span>
+    <span class="n">breakpointers</span><span class="o">=</span><span class="p">[</span><span class="n">LikelihoodBreakpointer</span><span class="p">(</span><span class="mf">1e-6</span><span class="p">),</span> <span class="n">StepBreakpointer</span><span class="p">(</span><span class="mi">200</span><span class="p">)],</span>
+    <span class="n">pruners</span><span class="o">=</span><span class="p">[],</span>
+    <span class="n">optimizer</span><span class="o">=</span><span class="n">ScipyNelderMead</span><span class="p">(),</span>
+<span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">em</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">weight</span><span class="p">,</span> <span class="n">component</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">result</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">weight</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">component</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+</pre></div>
+</div>
+<p>Вывод:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.405 {'mu': -0.052, 'sigma': 0.972}
+0.595 {'mu': 5.978, 'sigma': 1.495}
+</pre></div>
+</div>
+<p>Что происходит на каждом шаге этого примера, разобрано в <a class="reference internal" href="user_guide/quickstart.html"><span class="doc">быстром старте</span></a>.</p>
+<div class="toctree-wrapper compound">
 </div>
 <div class="toctree-wrapper compound">
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="design/index.html">Design</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="design/domain.html">Предметная область и сценарии</a></li>
-<li class="toctree-l2"><a class="reference internal" href="design/architecture.html">Архитектура</a></li>
-<li class="toctree-l2"><a class="reference internal" href="design/behavior.html">Поведение</a></li>
-<li class="toctree-l2"><a class="reference internal" href="design/modules/index.html">Модули</a></li>
-</ul>
-</li>
-</ul>
 </div>
 <div class="toctree-wrapper compound">
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Math</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="math/index.html">Math</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="math/mixture_model.html">Модель смеси</a></li>
-<li class="toctree-l2"><a class="reference internal" href="math/algorithms/index.html">EM-подобные алгоритмы</a></li>
-<li class="toctree-l2"><a class="reference internal" href="math/strategies/index.html">Стратегии M-шага</a></li>
-</ul>
-</li>
-</ul>
 </div>
 <div class="toctree-wrapper compound">
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">API</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="api/index.html">API Reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/core/index.html">pysatl_mpest.core</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/estimators/index.html">pysatl_mpest.estimators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/optimizers/index.html">pysatl_mpest.optimizers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/initializers/index.html">pysatl_mpest.initializers</a></li>
-</ul>
-</li>
-</ul>
 </div>
 <div class="toctree-wrapper compound">
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Glossary</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="glossary.html">Глоссарий</a></li>
-</ul>
 </div>
+</section>
 </section>
 
 
@@ -404,6 +434,27 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> На этой странице
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Разделы</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Пример</a><ul class="nav section-nav flex-column">
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
