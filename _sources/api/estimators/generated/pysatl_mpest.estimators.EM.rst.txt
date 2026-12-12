@@ -9,6 +9,5 @@ EM
 
 .. autosummary::
    :toctree: .
-   :template: method.rst
 
    ~EM.fit

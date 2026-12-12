@@ -52,7 +52,7 @@
     <script defer="defer" src="../../../_static/navigation.js?v=60fd207b"></script>
     <link rel="index" title="Алфавитный указатель" href="../../../genindex.html" />
     <link rel="search" title="Поиск" href="../../../search.html" />
-    <link rel="next" title="pysatl_mpest.estimators" href="../../estimators/index.html" />
+    <link rel="next" title="with_component" href="generated/pysatl_mpest.core.MixtureModel.with_component.html" />
     <link rel="prev" title="pysatl_mpest.core" href="../index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ru"/>
@@ -303,60 +303,189 @@
   <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">pysatl_mpest.core</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">MixtureModel</a></li>
+<li class="toctree-l2 current active has-children"><a class="current reference internal" href="#">MixtureModel</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.with_component.html">with_component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.with_components.html">with_components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.with_log_weights.html">with_log_weights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.with_added_component.html">with_added_component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.without_component.html">without_component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.to_core_mixture.html">to_core_mixture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.pdf.html">pdf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.lpdf.html">lpdf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.component_lpdf_matrix.html">component_lpdf_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.loglikelihood.html">loglikelihood</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.generate.html">generate</a></li>
+</ul>
+</details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../estimators/index.html">pysatl_mpest.estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../estimators/direct/index.html">pysatl_mpest.estimators.direct</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../estimators/iterative/index.html">pysatl_mpest.estimators.iterative</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.Pipeline.html">Pipeline</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.Pipeline.html">Pipeline</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.Pipeline.fit.html">fit</a></li>
+</ul>
+</details></li>
 <li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.PipelineState.html">PipelineState</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.PipelineStep.html">PipelineStep</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.Breakpointer.html">Breakpointer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.Pruner.html">Pruner</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.ExpectationStep.html">ExpectationStep</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.WeightsStep.html">WeightsStep</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.MaximizationStep.html">MaximizationStep</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.PipelineStep.html">PipelineStep</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.PipelineStep.run.html">run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.PipelineStep.clear_after_prune.html">clear_after_prune</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.PipelineStep.reset.html">reset</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.Breakpointer.html">Breakpointer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.Breakpointer.check.html">check</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.Breakpointer.reset.html">reset</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.Pruner.html">Pruner</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.Pruner.prune.html">prune</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.ExpectationStep.html">ExpectationStep</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.ExpectationStep.run.html">run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.ExpectationStep.clear_after_prune.html">clear_after_prune</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.ExpectationStep.reset.html">reset</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.WeightsStep.html">WeightsStep</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.WeightsStep.run.html">run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.WeightsStep.clear_after_prune.html">clear_after_prune</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.WeightsStep.reset.html">reset</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.MaximizationStep.html">MaximizationStep</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.MaximizationStep.run.html">run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.MaximizationStep.clear_after_prune.html">clear_after_prune</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.MaximizationStep.reset.html">reset</a></li>
+</ul>
+</details></li>
 <li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.OptimizationBlock.html">OptimizationBlock</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.MaximizationStrategy.html">MaximizationStrategy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.StepBreakpointer.html">StepBreakpointer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.html">LikelihoodBreakpointer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.PriorThresholdPruner.html">PriorThresholdPruner</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.StepBreakpointer.html">StepBreakpointer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.StepBreakpointer.check.html">check</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.StepBreakpointer.reset.html">reset</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.html">LikelihoodBreakpointer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.check.html">check</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.LikelihoodBreakpointer.reset.html">reset</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../estimators/iterative/generated/pysatl_mpest.estimators.iterative.PriorThresholdPruner.html">PriorThresholdPruner</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../estimators/iterative/generated/generated/pysatl_mpest.estimators.iterative.PriorThresholdPruner.prune.html">prune</a></li>
+</ul>
+</details></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../estimators/generated/pysatl_mpest.estimators.EM.html">EM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../estimators/generated/pysatl_mpest.estimators.EM.fit.html">fit</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="../../estimators/generated/pysatl_mpest.estimators.ECM.html">ECM</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../estimators/generated/pysatl_mpest.estimators.ECME.html">ECME</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../estimators/generated/pysatl_mpest.estimators.BaseEstimator.html">BaseEstimator</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../estimators/generated/pysatl_mpest.estimators.ECM.html">ECM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../estimators/generated/generated/pysatl_mpest.estimators.ECM.fit.html">fit</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../estimators/generated/pysatl_mpest.estimators.ECME.html">ECME</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../estimators/generated/generated/pysatl_mpest.estimators.ECME.fit.html">fit</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../estimators/generated/pysatl_mpest.estimators.BaseEstimator.html">BaseEstimator</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../estimators/generated/generated/pysatl_mpest.estimators.BaseEstimator.fit.html">fit</a></li>
+</ul>
+</details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../optimizers/index.html">pysatl_mpest.optimizers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../optimizers/generated/pysatl_mpest.optimizers.Optimizer.html">Optimizer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../optimizers/generated/pysatl_mpest.optimizers.ScipyNelderMead.html">ScipyNelderMead</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../optimizers/generated/pysatl_mpest.optimizers.ScipyPowell.html">ScipyPowell</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../optimizers/generated/pysatl_mpest.optimizers.Optimizer.html">Optimizer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../optimizers/generated/generated/pysatl_mpest.optimizers.Optimizer.minimize.html">minimize</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../optimizers/generated/pysatl_mpest.optimizers.ScipyNelderMead.html">ScipyNelderMead</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../optimizers/generated/generated/pysatl_mpest.optimizers.ScipyNelderMead.minimize.html">minimize</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../optimizers/generated/pysatl_mpest.optimizers.ScipyPowell.html">ScipyPowell</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../optimizers/generated/generated/pysatl_mpest.optimizers.ScipyPowell.minimize.html">minimize</a></li>
+</ul>
+</details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../initializers/index.html">pysatl_mpest.initializers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.ClusterInitializer.html">ClusterInitializer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.MultiStartInitializer.html">MultiStartInitializer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.RefiningInitializer.html">RefiningInitializer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.MultiStartRefiningInitializer.html">MultiStartRefiningInitializer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.Initializer.html">Initializer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.Partitioner.html">Partitioner</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.ComponentEstimator.html">ComponentEstimator</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.Matcher.html">Matcher</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.ComponentTable.html">ComponentTable</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.KMeansPartitioner.html">KMeansPartitioner</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.QuantilePartitioner.html">QuantilePartitioner</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.RandomCentersPartitioner.html">RandomCentersPartitioner</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.SklearnPartitioner.html">SklearnPartitioner</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.MLEComponentEstimator.html">MLEComponentEstimator</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.MomentsComponentEstimator.html">MomentsComponentEstimator</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.HungarianMatcher.html">HungarianMatcher</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.IdentityMatcher.html">IdentityMatcher</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.ClusterInitializer.html">ClusterInitializer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.ClusterInitializer.initialize.html">initialize</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.MultiStartInitializer.html">MultiStartInitializer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.MultiStartInitializer.initialize.html">initialize</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.RefiningInitializer.html">RefiningInitializer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.RefiningInitializer.initialize.html">initialize</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.MultiStartRefiningInitializer.html">MultiStartRefiningInitializer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.MultiStartRefiningInitializer.initialize.html">initialize</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.Initializer.html">Initializer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.Initializer.initialize.html">initialize</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.Partitioner.html">Partitioner</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.Partitioner.partition.html">partition</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.ComponentEstimator.html">ComponentEstimator</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.ComponentEstimator.supports.html">supports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.ComponentEstimator.estimate.html">estimate</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.Matcher.html">Matcher</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.Matcher.match.html">match</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.ComponentTable.html">ComponentTable</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.ComponentTable.groups.html">groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.ComponentTable.cluster_means.html">cluster_means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.ComponentTable.loglikelihood.html">loglikelihood</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.ComponentTable.failure.html">failure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.KMeansPartitioner.html">KMeansPartitioner</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.KMeansPartitioner.partition.html">partition</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.QuantilePartitioner.html">QuantilePartitioner</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.QuantilePartitioner.partition.html">partition</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.RandomCentersPartitioner.html">RandomCentersPartitioner</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.RandomCentersPartitioner.partition.html">partition</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.SklearnPartitioner.html">SklearnPartitioner</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.SklearnPartitioner.partition.html">partition</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.MLEComponentEstimator.html">MLEComponentEstimator</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.MLEComponentEstimator.supports.html">supports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.MLEComponentEstimator.estimate.html">estimate</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.MomentsComponentEstimator.html">MomentsComponentEstimator</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.MomentsComponentEstimator.supports.html">supports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.MomentsComponentEstimator.estimate.html">estimate</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.HungarianMatcher.html">HungarianMatcher</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.HungarianMatcher.match.html">match</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.IdentityMatcher.html">IdentityMatcher</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/generated/generated/pysatl_mpest.initializers.IdentityMatcher.match.html">match</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.InitializationError.html">InitializationError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../initializers/generated/pysatl_mpest.initializers.ComponentEstimationError.html">ComponentEstimationError</a></li>
 </ul>
@@ -433,7 +562,7 @@
 <p>Represents a finite mixture of continuous probability distributions.</p>
 <p>Two models are equal (<code class="docutils literal notranslate"><span class="pre">==</span></code>) if they have the same components and weights, regardless of the order of the
 components. The model is immutable: every modification returns a new <code class="docutils literal notranslate"><span class="pre">MixtureModel</span></code> via one of the <code class="docutils literal notranslate"><span class="pre">with_*</span></code>
-methods or <a class="reference internal" href="pysatl_mpest.core.MixtureModel.without_component.html#pysatl_mpest.core.MixtureModel.without_component" title="pysatl_mpest.core.MixtureModel.without_component"><code class="xref py py-meth docutils literal notranslate"><span class="pre">without_component()</span></code></a>. Instances are hashable.</p>
+methods or <a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.without_component.html#pysatl_mpest.core.MixtureModel.without_component" title="pysatl_mpest.core.MixtureModel.without_component"><code class="xref py py-meth docutils literal notranslate"><span class="pre">without_component()</span></code></a>. Instances are hashable.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -447,7 +576,7 @@ methods or <a class="reference internal" href="pysatl_mpest.core.MixtureModel.wi
 <li><p><strong>n_components</strong> (<em>int</em>) – The number of components in the mixture.</p></li>
 <li><p><strong>weights</strong> (<em>UnivariateFloatArray</em>) – The normalized weights of the components; they sum to 1.</p></li>
 <li><p><strong>log_weights</strong> (<em>UnivariateFloatArray</em>) – A read-only array of the normalized logarithmic weights. New weights are set
-via <a class="reference internal" href="pysatl_mpest.core.MixtureModel.with_log_weights.html#pysatl_mpest.core.MixtureModel.with_log_weights" title="pysatl_mpest.core.MixtureModel.with_log_weights"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_log_weights()</span></code></a>.</p></li>
+via <a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.with_log_weights.html#pysatl_mpest.core.MixtureModel.with_log_weights" title="pysatl_mpest.core.MixtureModel.with_log_weights"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_log_weights()</span></code></a>.</p></li>
 </ul>
 </dd>
 <dt class="field-odd">Исключение<span class="colon">:</span></dt>
@@ -457,37 +586,37 @@ via <a class="reference internal" href="pysatl_mpest.core.MixtureModel.with_log_
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.with_component.html#pysatl_mpest.core.MixtureModel.with_component" title="pysatl_mpest.core.MixtureModel.with_component"><code class="xref py py-obj docutils literal notranslate"><span class="pre">with_component</span></code></a>(index, component)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.with_component.html#pysatl_mpest.core.MixtureModel.with_component" title="pysatl_mpest.core.MixtureModel.with_component"><code class="xref py py-obj docutils literal notranslate"><span class="pre">with_component</span></code></a>(index, component)</p></td>
 <td><p>Return a new mixture with the component at <code class="docutils literal notranslate"><span class="pre">index</span></code> replaced.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.with_components.html#pysatl_mpest.core.MixtureModel.with_components" title="pysatl_mpest.core.MixtureModel.with_components"><code class="xref py py-obj docutils literal notranslate"><span class="pre">with_components</span></code></a>(components)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.with_components.html#pysatl_mpest.core.MixtureModel.with_components" title="pysatl_mpest.core.MixtureModel.with_components"><code class="xref py py-obj docutils literal notranslate"><span class="pre">with_components</span></code></a>(components)</p></td>
 <td><p>Return a new mixture with all components replaced.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.with_log_weights.html#pysatl_mpest.core.MixtureModel.with_log_weights" title="pysatl_mpest.core.MixtureModel.with_log_weights"><code class="xref py py-obj docutils literal notranslate"><span class="pre">with_log_weights</span></code></a>(log_weights)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.with_log_weights.html#pysatl_mpest.core.MixtureModel.with_log_weights" title="pysatl_mpest.core.MixtureModel.with_log_weights"><code class="xref py py-obj docutils literal notranslate"><span class="pre">with_log_weights</span></code></a>(log_weights)</p></td>
 <td><p>Return a new mixture with the given log-weights.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.with_added_component.html#pysatl_mpest.core.MixtureModel.with_added_component" title="pysatl_mpest.core.MixtureModel.with_added_component"><code class="xref py py-obj docutils literal notranslate"><span class="pre">with_added_component</span></code></a>(component, weight)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.with_added_component.html#pysatl_mpest.core.MixtureModel.with_added_component" title="pysatl_mpest.core.MixtureModel.with_added_component"><code class="xref py py-obj docutils literal notranslate"><span class="pre">with_added_component</span></code></a>(component, weight)</p></td>
 <td><p>Return a new mixture with an appended component.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.without_component.html#pysatl_mpest.core.MixtureModel.without_component" title="pysatl_mpest.core.MixtureModel.without_component"><code class="xref py py-obj docutils literal notranslate"><span class="pre">without_component</span></code></a>(index)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.without_component.html#pysatl_mpest.core.MixtureModel.without_component" title="pysatl_mpest.core.MixtureModel.without_component"><code class="xref py py-obj docutils literal notranslate"><span class="pre">without_component</span></code></a>(index)</p></td>
 <td><p>Return a new mixture without the component at <code class="docutils literal notranslate"><span class="pre">index</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.to_core_mixture.html#pysatl_mpest.core.MixtureModel.to_core_mixture" title="pysatl_mpest.core.MixtureModel.to_core_mixture"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_core_mixture</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.to_core_mixture.html#pysatl_mpest.core.MixtureModel.to_core_mixture" title="pysatl_mpest.core.MixtureModel.to_core_mixture"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_core_mixture</span></code></a>()</p></td>
 <td><p>Return the mixture as a pysatl-core <code class="docutils literal notranslate"><span class="pre">FiniteMixtureDistribution</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.pdf.html#pysatl_mpest.core.MixtureModel.pdf" title="pysatl_mpest.core.MixtureModel.pdf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pdf</span></code></a>(X)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.pdf.html#pysatl_mpest.core.MixtureModel.pdf" title="pysatl_mpest.core.MixtureModel.pdf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pdf</span></code></a>(X)</p></td>
 <td><p>Return the probability density of the mixture: <code class="docutils literal notranslate"><span class="pre">exp(lpdf(X))</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.lpdf.html#pysatl_mpest.core.MixtureModel.lpdf" title="pysatl_mpest.core.MixtureModel.lpdf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lpdf</span></code></a>(X)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.lpdf.html#pysatl_mpest.core.MixtureModel.lpdf" title="pysatl_mpest.core.MixtureModel.lpdf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lpdf</span></code></a>(X)</p></td>
 <td><p>Return the logarithm of the probability density of the mixture.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.component_lpdf_matrix.html#pysatl_mpest.core.MixtureModel.component_lpdf_matrix" title="pysatl_mpest.core.MixtureModel.component_lpdf_matrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">component_lpdf_matrix</span></code></a>(X)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.component_lpdf_matrix.html#pysatl_mpest.core.MixtureModel.component_lpdf_matrix" title="pysatl_mpest.core.MixtureModel.component_lpdf_matrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">component_lpdf_matrix</span></code></a>(X)</p></td>
 <td><p>Return the log-densities of every component, without the mixture weights.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.loglikelihood.html#pysatl_mpest.core.MixtureModel.loglikelihood" title="pysatl_mpest.core.MixtureModel.loglikelihood"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loglikelihood</span></code></a>(X)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.loglikelihood.html#pysatl_mpest.core.MixtureModel.loglikelihood" title="pysatl_mpest.core.MixtureModel.loglikelihood"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loglikelihood</span></code></a>(X)</p></td>
 <td><p>Sum of log-densities for all points in <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="pysatl_mpest.core.MixtureModel.generate.html#pysatl_mpest.core.MixtureModel.generate" title="pysatl_mpest.core.MixtureModel.generate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate</span></code></a>([size, random_state])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pysatl_mpest.core.MixtureModel.generate.html#pysatl_mpest.core.MixtureModel.generate" title="pysatl_mpest.core.MixtureModel.generate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate</span></code></a>([size, random_state])</p></td>
 <td><p>Sample random variates from the mixture distribution.</p></td>
 </tr>
 </tbody>
@@ -517,11 +646,11 @@ via <a class="reference internal" href="pysatl_mpest.core.MixtureModel.with_log_
       </div>
     </a>
     <a class="right-next"
-       href="../../estimators/index.html"
+       href="generated/pysatl_mpest.core.MixtureModel.with_component.html"
        title="следующая страница">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">вперёд</p>
-        <p class="prev-next-title">pysatl_mpest.estimators</p>
+        <p class="prev-next-title">with_component</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

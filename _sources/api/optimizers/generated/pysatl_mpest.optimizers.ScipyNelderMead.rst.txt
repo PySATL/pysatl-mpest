@@ -1,4 +1,5 @@
 ﻿
+
 ScipyNelderMead
 ===============
 
@@ -7,24 +8,5 @@ ScipyNelderMead
 .. autoclass:: pysatl_mpest.optimizers.ScipyNelderMead
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~ScipyNelderMead.minimize
-
-
-
+..
+   .. automodule:: pysatl_mpest.optimizers.ScipyNelderMead

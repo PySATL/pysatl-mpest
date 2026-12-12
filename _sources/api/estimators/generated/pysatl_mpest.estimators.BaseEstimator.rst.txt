@@ -1,4 +1,5 @@
 ﻿
+
 BaseEstimator
 =============
 
@@ -7,24 +8,5 @@ BaseEstimator
 .. autoclass:: pysatl_mpest.estimators.BaseEstimator
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~BaseEstimator.fit
-
-
-
+..
+   .. automodule:: pysatl_mpest.estimators.BaseEstimator

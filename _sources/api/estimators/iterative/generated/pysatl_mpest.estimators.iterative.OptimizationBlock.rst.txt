@@ -1,4 +1,5 @@
 ﻿
+
 OptimizationBlock
 =================
 
@@ -7,24 +8,5 @@ OptimizationBlock
 .. autoclass:: pysatl_mpest.estimators.iterative.OptimizationBlock
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~OptimizationBlock.params_to_update
-
-
-
+..
+   .. automodule:: pysatl_mpest.estimators.iterative.OptimizationBlock

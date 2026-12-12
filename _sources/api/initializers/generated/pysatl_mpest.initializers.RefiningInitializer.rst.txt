@@ -1,4 +1,5 @@
 ﻿
+
 RefiningInitializer
 ===================
 
@@ -7,24 +8,5 @@ RefiningInitializer
 .. autoclass:: pysatl_mpest.initializers.RefiningInitializer
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~RefiningInitializer.initialize
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.RefiningInitializer

@@ -1,4 +1,5 @@
 ﻿
+
 StepBreakpointer
 ================
 
@@ -7,30 +8,5 @@ StepBreakpointer
 .. autoclass:: pysatl_mpest.estimators.iterative.StepBreakpointer
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~StepBreakpointer.check
-
-   ~StepBreakpointer.reset
-
-
-
+..
+   .. automodule:: pysatl_mpest.estimators.iterative.StepBreakpointer

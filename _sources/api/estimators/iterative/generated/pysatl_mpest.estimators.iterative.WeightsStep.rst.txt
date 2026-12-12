@@ -1,4 +1,5 @@
 ﻿
+
 WeightsStep
 ===========
 
@@ -7,36 +8,5 @@ WeightsStep
 .. autoclass:: pysatl_mpest.estimators.iterative.WeightsStep
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-    
-        
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~WeightsStep.clear_after_prune
-
-   ~WeightsStep.reset
-
-   ~WeightsStep.run
-
-
-
+..
+   .. automodule:: pysatl_mpest.estimators.iterative.WeightsStep

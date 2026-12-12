@@ -1,4 +1,5 @@
 ﻿
+
 ExpectationStep
 ===============
 
@@ -7,36 +8,5 @@ ExpectationStep
 .. autoclass:: pysatl_mpest.estimators.iterative.ExpectationStep
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-    
-        
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~ExpectationStep.clear_after_prune
-
-   ~ExpectationStep.reset
-
-   ~ExpectationStep.run
-
-
-
+..
+   .. automodule:: pysatl_mpest.estimators.iterative.ExpectationStep

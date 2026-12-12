@@ -1,4 +1,5 @@
 ﻿
+
 Partitioner
 ===========
 
@@ -7,24 +8,5 @@ Partitioner
 .. autoclass:: pysatl_mpest.initializers.Partitioner
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~Partitioner.partition
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.Partitioner

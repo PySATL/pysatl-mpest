@@ -1,4 +1,5 @@
 ﻿
+
 ComponentTable
 ==============
 
@@ -7,42 +8,5 @@ ComponentTable
 .. autoclass:: pysatl_mpest.initializers.ComponentTable
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-    
-        
-    
-
-    
-        
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~ComponentTable.cluster_means
-
-   ~ComponentTable.failure
-
-   ~ComponentTable.groups
-
-   ~ComponentTable.loglikelihood
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.ComponentTable

@@ -1,4 +1,5 @@
 ﻿
+
 PipelineState
 =============
 
@@ -7,8 +8,5 @@ PipelineState
 .. autoclass:: pysatl_mpest.estimators.iterative.PipelineState
    :show-inheritance:
 
-
-
-    
-
-
+..
+   .. automodule:: pysatl_mpest.estimators.iterative.PipelineState

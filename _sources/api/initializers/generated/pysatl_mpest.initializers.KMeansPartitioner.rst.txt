@@ -1,4 +1,5 @@
 ﻿
+
 KMeansPartitioner
 =================
 
@@ -7,24 +8,5 @@ KMeansPartitioner
 .. autoclass:: pysatl_mpest.initializers.KMeansPartitioner
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~KMeansPartitioner.partition
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.KMeansPartitioner

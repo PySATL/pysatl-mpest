@@ -1,4 +1,5 @@
 ﻿
+
 RandomCentersPartitioner
 ========================
 
@@ -7,24 +8,5 @@ RandomCentersPartitioner
 .. autoclass:: pysatl_mpest.initializers.RandomCentersPartitioner
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~RandomCentersPartitioner.partition
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.RandomCentersPartitioner

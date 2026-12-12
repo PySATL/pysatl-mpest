@@ -1,4 +1,5 @@
 ﻿
+
 ECME
 ====
 
@@ -7,24 +8,5 @@ ECME
 .. autoclass:: pysatl_mpest.estimators.ECME
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~ECME.fit
-
-
-
+..
+   .. automodule:: pysatl_mpest.estimators.ECME

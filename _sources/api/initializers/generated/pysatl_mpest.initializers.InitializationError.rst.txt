@@ -1,4 +1,5 @@
 ﻿
+
 InitializationError
 ===================
 
@@ -7,6 +8,5 @@ InitializationError
 .. autoclass:: pysatl_mpest.initializers.InitializationError
    :show-inheritance:
 
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.InitializationError

@@ -1,4 +1,5 @@
 ﻿
+
 Optimizer
 =========
 
@@ -7,24 +8,5 @@ Optimizer
 .. autoclass:: pysatl_mpest.optimizers.Optimizer
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~Optimizer.minimize
-
-
-
+..
+   .. automodule:: pysatl_mpest.optimizers.Optimizer

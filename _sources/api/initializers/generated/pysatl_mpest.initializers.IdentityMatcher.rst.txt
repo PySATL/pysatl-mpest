@@ -1,4 +1,5 @@
 ﻿
+
 IdentityMatcher
 ===============
 
@@ -7,24 +8,5 @@ IdentityMatcher
 .. autoclass:: pysatl_mpest.initializers.IdentityMatcher
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~IdentityMatcher.match
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.IdentityMatcher

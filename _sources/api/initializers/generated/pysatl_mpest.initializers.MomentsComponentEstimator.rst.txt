@@ -1,4 +1,5 @@
 ﻿
+
 MomentsComponentEstimator
 =========================
 
@@ -7,30 +8,5 @@ MomentsComponentEstimator
 .. autoclass:: pysatl_mpest.initializers.MomentsComponentEstimator
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~MomentsComponentEstimator.estimate
-
-   ~MomentsComponentEstimator.supports
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.MomentsComponentEstimator

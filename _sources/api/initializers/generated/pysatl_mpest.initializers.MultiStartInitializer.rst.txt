@@ -1,4 +1,5 @@
 ﻿
+
 MultiStartInitializer
 =====================
 
@@ -7,24 +8,5 @@ MultiStartInitializer
 .. autoclass:: pysatl_mpest.initializers.MultiStartInitializer
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~MultiStartInitializer.initialize
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.MultiStartInitializer

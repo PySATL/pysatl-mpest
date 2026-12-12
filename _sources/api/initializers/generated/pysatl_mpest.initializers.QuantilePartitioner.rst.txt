@@ -1,4 +1,5 @@
 ﻿
+
 QuantilePartitioner
 ===================
 
@@ -7,24 +8,5 @@ QuantilePartitioner
 .. autoclass:: pysatl_mpest.initializers.QuantilePartitioner
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~QuantilePartitioner.partition
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.QuantilePartitioner

@@ -1,4 +1,5 @@
 ﻿
+
 Pruner
 ======
 
@@ -7,24 +8,5 @@ Pruner
 .. autoclass:: pysatl_mpest.estimators.iterative.Pruner
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~Pruner.prune
-
-
-
+..
+   .. automodule:: pysatl_mpest.estimators.iterative.Pruner

@@ -1,4 +1,5 @@
 ﻿
+
 HungarianMatcher
 ================
 
@@ -7,24 +8,5 @@ HungarianMatcher
 .. autoclass:: pysatl_mpest.initializers.HungarianMatcher
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~HungarianMatcher.match
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.HungarianMatcher

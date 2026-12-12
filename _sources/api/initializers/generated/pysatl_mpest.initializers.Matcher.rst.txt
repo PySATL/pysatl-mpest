@@ -1,4 +1,5 @@
 ﻿
+
 Matcher
 =======
 
@@ -7,24 +8,5 @@ Matcher
 .. autoclass:: pysatl_mpest.initializers.Matcher
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~Matcher.match
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.Matcher

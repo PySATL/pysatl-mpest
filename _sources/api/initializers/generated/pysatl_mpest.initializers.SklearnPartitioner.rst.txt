@@ -1,4 +1,5 @@
 ﻿
+
 SklearnPartitioner
 ==================
 
@@ -7,24 +8,5 @@ SklearnPartitioner
 .. autoclass:: pysatl_mpest.initializers.SklearnPartitioner
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~SklearnPartitioner.partition
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.SklearnPartitioner

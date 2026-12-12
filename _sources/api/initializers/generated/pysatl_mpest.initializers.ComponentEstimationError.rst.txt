@@ -1,4 +1,5 @@
 ﻿
+
 ComponentEstimationError
 ========================
 
@@ -7,6 +8,5 @@ ComponentEstimationError
 .. autoclass:: pysatl_mpest.initializers.ComponentEstimationError
    :show-inheritance:
 
-
-
-
+..
+   .. automodule:: pysatl_mpest.initializers.ComponentEstimationError

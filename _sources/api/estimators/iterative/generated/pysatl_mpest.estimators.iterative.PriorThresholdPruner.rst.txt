@@ -1,4 +1,5 @@
 ﻿
+
 PriorThresholdPruner
 ====================
 
@@ -7,24 +8,5 @@ PriorThresholdPruner
 .. autoclass:: pysatl_mpest.estimators.iterative.PriorThresholdPruner
    :show-inheritance:
 
-
-
-    
-
-    
-        
-    
-
-
-
-
-.. autosummary::
-   :toctree: .
-   :template: method.rst
-   :hidden:
-
-
-   ~PriorThresholdPruner.prune
-
-
-
+..
+   .. automodule:: pysatl_mpest.estimators.iterative.PriorThresholdPruner

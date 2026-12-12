@@ -1,4 +1,5 @@
 ﻿
+
 MaximizationStrategy
 ====================
 
@@ -7,6 +8,5 @@ MaximizationStrategy
 .. autoclass:: pysatl_mpest.estimators.iterative.MaximizationStrategy
    :show-inheritance:
 
-
-
-
+..
+   .. automodule:: pysatl_mpest.estimators.iterative.MaximizationStrategy
