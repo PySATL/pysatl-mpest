@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PySATL/pysatl-mpest/main/docs/source/_static/logo-dark.svg">
-    <img alt="pysatl-mpest" src="https://raw.githubusercontent.com/PySATL/pysatl-mpest/main/docs/source/_static/logo-light.svg" width="480">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PySATL/pysatl-mpest/main/docs/source/_static/logo-stacked-dark.svg">
+    <img alt="pysatl-mpest" src="https://raw.githubusercontent.com/PySATL/pysatl-mpest/main/docs/source/_static/logo-stacked-light.svg" width="340">
   </picture>
 </p>
 
