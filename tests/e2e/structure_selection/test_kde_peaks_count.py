@@ -4,6 +4,7 @@ __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
 __license__ = "SPDX-License-Identifier: MIT"
 
+import numpy as np
 import pytest
 from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
@@ -39,3 +40,11 @@ def test_counts_well_separated_components(means: tuple[float, ...], n: int, rule
     result = KDEPeaksCountSelector(rule, max_components=5).select(X, random_state=42)
 
     assert result.k == len(means)
+
+
+def test_far_point_does_not_break_the_count() -> None:
+    X = np.append(_mixture((0.0, 10.0)).generate(600, random_state=42), 1000.0)
+
+    result = KDEPeaksCountSelector(SilvermanSelector(), max_components=5).select(X, random_state=42)
+
+    assert result.k == len((0.0, 10.0)) + 1
