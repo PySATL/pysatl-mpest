@@ -20,6 +20,7 @@ Criteria
    ~AIC
    ~BIC
    ~CAIC
+   ~ICL
 
 Abstract Classes
 ================
