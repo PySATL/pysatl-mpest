@@ -18,6 +18,7 @@ Criteria
    :template: class.rst
 
    ~AIC
+   ~BIC
 
 Abstract Classes
 ================
