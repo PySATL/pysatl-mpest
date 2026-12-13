@@ -15,7 +15,7 @@
 
 | Параметр | Тип | Смысл |
 | --- | --- | --- |
-| `criterion` | `InformationCriterion` | Критерий кандидата из `information_criteria` |
+| `criterion` | `InformationCriterion` | Критерий кандидата из [`information_criteria`](../../information_criteria/information_criteria.md) |
 | `pool` | `set[ParametricFamily]` | Семейства, из которых собираются наборы |
 | `min_components` | `int`, по умолчанию 1 | Нижняя граница числа компонент; при `min_components == max_components` число компонент задано |
 | `max_components` | `int` | Верхняя граница, параметр роли |

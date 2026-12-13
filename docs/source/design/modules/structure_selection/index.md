@@ -35,7 +35,7 @@ structure_selection/
 └── structure_selectors/          # CriterionStructureSelector
 ```
 
-Модуль будет зависеть от `core`, `pysatl-core`, `initializers`, `estimators` и двух запланированных модулей: `information_criteria` (критерии кандидатов) и `kde` (ширина окна ядерной оценки). Обратных зависимостей нет.
+Модуль будет зависеть от `core`, `pysatl-core`, `initializers`, `estimators` и двух запланированных модулей: [`information_criteria`](../information_criteria/information_criteria.md) (критерии кандидатов) и [`kde`](../kde/kde.md) (ширина окна ядерной оценки). Обратных зависимостей нет.
 
 ## Диаграмма классов
 
@@ -93,7 +93,7 @@ StructureRanking[CandidateT: StructureCandidate](candidates: tuple[CandidateT, .
 - **Селектор числа компонент** — наследник `ComponentCountSelector` с `_select`.
 - **Селектор структуры** — наследник `StructureSelector` с `_rank`. Он сразу годится и как селектор числа компонент, в том числе как `count_selector`.
 - **Подробности результата**, например p-значения проверок бутстрепа, — подкласс результата, которым наследник параметризует роль. Через общий `select` подкласс виден по типу.
-- **Критерий** добавляется в `information_criteria`, **правило ширины окна** — в `kde`.
+- **Критерий** добавляется в [`information_criteria`](../information_criteria/information_criteria.md), **правило ширины окна** — в [`kde`](../kde/kde.md).
 
 ## Ограничения
 
