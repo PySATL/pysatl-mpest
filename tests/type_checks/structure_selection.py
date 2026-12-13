@@ -12,6 +12,7 @@ from pysatl_mpest.structure_selection import (
     ComponentCountResult,
     ComponentCountSelector,
     FittedStructureCandidate,
+    KDEPeaksCountSelector,
     StructureRanking,
     StructureSelector,
 )
@@ -35,3 +36,5 @@ def probe(selector: FittedSelector, X: list[float]) -> None:
     assert_type(selector.rank(X).best.mixture, MixtureModel)
     count_of(selector)
     assert_type(ComponentCountResult(k=1, mixture=None).mixture, MixtureModel | None)
+    assert_type(KDEPeaksCountSelector(1.0, 3).select(X), ComponentCountResult)
+    count_of(KDEPeaksCountSelector(1.0, 3))
