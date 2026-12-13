@@ -11,3 +11,4 @@ API Reference
    optimizers/index
    initializers/index
    information_criteria/index
+   kde/index
