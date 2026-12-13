@@ -6,7 +6,8 @@ __license__ = "SPDX-License-Identifier: MIT"
 
 from .aic import AIC
 from .bic import BIC
+from .caic import CAIC
 from .exceptions import InformationCriterionError
 from .information_criterion import InformationCriterion
 
-__all__ = ["AIC", "BIC", "InformationCriterion", "InformationCriterionError"]
+__all__ = ["AIC", "BIC", "CAIC", "InformationCriterion", "InformationCriterionError"]
