@@ -1,6 +1,6 @@
 # Модуль `information_criteria`
 
-Модуль будет оценивать подогнанную смесь по выборке информационными критериями: AIC, BIC, CAIC и ICL. По их значениям модуль [`structure_selection`](../structure_selection/index.md) сравнивает кандидатов с разной структурой, но критерий не зависит от того, как получена смесь: BIC любой подогнанной смеси можно посчитать и без выбора структуры. В коде модуля пока нет, страница описывает его согласованный дизайн. Справочника API для ненаписанного кода нет, поэтому сигнатуры приведены здесь.
+Модуль оценивает подогнанную смесь по выборке информационными критериями: AIC, BIC, CAIC и ICL. По их значениям модуль [`structure_selection`](../structure_selection/index.md) сравнивает кандидатов с разной структурой, но критерий не зависит от того, как получена смесь: BIC любой подогнанной смеси можно посчитать и без выбора структуры. Сигнатуры, параметры и тексты ошибок — в [справочнике API](../../../api/information_criteria/index.rst).
 
 ## Состав модуля
 
@@ -10,9 +10,9 @@
 | Критерии | `AIC`, `BIC`, `CAIC`, `ICL` |
 | Ошибки | `InformationCriterionError` |
 
-Всё будет импортироваться из `pysatl_mpest.information_criteria`. Пакет называется не `criteria`: в PySATL критерий — это статистический тест из [pysatl-criterion](https://github.com/PySATL/pysatl-criterion), а здесь — оценки для выбора модели.
+Всё импортируется из `pysatl_mpest.information_criteria`. Пакет называется не `criteria`: в PySATL критерий — это статистический тест из [pysatl-criterion](https://github.com/PySATL/pysatl-criterion), а здесь — оценки для выбора модели.
 
-Модуль будет зависеть только от `core`. Он берёт у `MixtureModel` логарифм правдоподобия `loglikelihood(X)`, число свободных параметров `n_free_parameters`, а для ICL — логарифмы плотностей компонент `component_lpdf_matrix(X)` и логарифмы весов `log_weights`; диагностику выборки при ошибке — у `core._validation.sample_coverage`. От модуля зависит `structure_selection`.
+Модуль зависит только от `core`. Он берёт у `MixtureModel` логарифм правдоподобия `loglikelihood(X)`, число свободных параметров `n_free_parameters`, а для ICL — логарифмы плотностей компонент `component_lpdf_matrix(X)` и логарифмы весов `log_weights`; диагностику выборки при ошибке — у `core._validation.sample_coverage`. От модуля зависит `structure_selection`.
 
 ## Диаграмма классов
 
@@ -22,12 +22,6 @@
 - Публичный `score` общий для всех критериев, наследник реализует только защищённый `_score`.
 
 ## Роль `InformationCriterion`
-
-```python
-class InformationCriterion:
-    def score(self, X, mixture: MixtureModel) -> float: ...
-    def _score(self, X, mixture: MixtureModel) -> float: ...        # абстрактный
-```
 
 [Исходник схемы вызовов](diagrams/information_criteria.drawio "Sequence: score")
 
@@ -55,9 +49,7 @@ class InformationCriterion:
 
 Integrated completed likelihood (Biernacki, Celeux, Govaert, 2000) добавляет к BIC штраф за перекрытие компонент и поэтому предпочитает хорошо разделённые компоненты. Апостериорные вероятности $\tau_{ij}$ принадлежности точки $i$ компоненте $j$ считаются по `component_lpdf_matrix(X)` и `log_weights` как softmax каждой строки.
 
-| Параметр | Тип | Смысл |
-| --- | --- | --- |
-| `is_soft` | `bool`, по умолчанию `False` | Вариант штрафа за перекрытие, как `is_soft` у `ExpectationStep` |
+Вариант выбирает параметр конструктора `is_soft`, по умолчанию `False`, как `is_soft` у `ExpectationStep`.
 
 С `is_soft=False` — жёсткий вариант исходной статьи, по разбиению $\hat z_{ij}$ на компоненту с наибольшей $\tau_{ij}$:
 
