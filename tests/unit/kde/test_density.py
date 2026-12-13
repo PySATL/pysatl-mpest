@@ -46,16 +46,23 @@ def test_single_point_sample_is_normal_density() -> None:
     np.testing.assert_allclose(result, norm.pdf(grid, loc=1.5, scale=0.5), rtol=1e-14)
 
 
-@pytest.mark.parametrize("block_size", [2, 12], ids=["smaller-than-sample", "partial-last-block"])
-def test_blocked_evaluation_matches_single_block(monkeypatch: pytest.MonkeyPatch, block_size: int) -> None:
+# The grids differ in length, so that a block left unwritten cannot hold the values of the other case.
+@pytest.mark.parametrize(
+    ("block_size", "grid_size"),
+    [
+        pytest.param(2, 9, id="smaller-than-sample"),
+        pytest.param(12, 11, id="partial-last-block"),
+    ],
+)
+def test_blocked_evaluation_matches_scipy(monkeypatch: pytest.MonkeyPatch, block_size: int, grid_size: int) -> None:
     X = np.array([-1.0, 0.0, 0.5, 2.0, 3.5])
-    grid = np.linspace(-2.0, 5.0, 9)
-    expected = gaussian_kde_density(X, 0.7, grid)
+    grid = np.linspace(-2.0, 5.0, grid_size)
     monkeypatch.setattr(density, "_BLOCK_SIZE", block_size)
 
     result = gaussian_kde_density(X, 0.7, grid)
 
-    np.testing.assert_allclose(result, expected, rtol=1e-14)
+    reference = gaussian_kde(X, bw_method=0.7 / X.std(ddof=1))(grid)
+    np.testing.assert_allclose(result, reference, rtol=1e-12)
 
 
 @pytest.mark.parametrize(
