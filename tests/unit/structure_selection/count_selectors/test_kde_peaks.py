@@ -6,8 +6,9 @@ __license__ = "SPDX-License-Identifier: MIT"
 
 import numpy as np
 import pytest
-from pysatl_mpest.kde import BandwidthSelector
+from pysatl_mpest.kde import BandwidthSelector, gaussian_kde_density
 from pysatl_mpest.structure_selection import ComponentCountResult, KDEPeaksCountSelector, StructureSelectionError
+from pysatl_mpest.structure_selection.count_selectors.kde_peaks import _density_near_sample, _grid_near_sample
 
 
 class RecordingBandwidthSelector(BandwidthSelector):
@@ -181,3 +182,45 @@ class TestPeaks:
         KDEPeaksCountSelector(0.5, 3).select([0.0, 100.0], random_state=rng)
 
         assert rng.bit_generator.state == state
+
+
+def _two_components_and_far_point() -> np.ndarray:
+    rng = np.random.default_rng(42)
+    return np.concatenate([rng.normal(0.0, 1.0, 500), rng.normal(5.0, 1.0, 500), [1000.0]])
+
+
+def _two_distant_clusters() -> np.ndarray:
+    rng = np.random.default_rng(42)
+    return np.concatenate([rng.normal(0.0, 1.0, 50), rng.normal(200.0, 1.0, 50)])
+
+
+class TestDensity:
+    @pytest.mark.parametrize(
+        ("sample", "bandwidth"),
+        [
+            pytest.param(_two_components_and_far_point(), 0.04, id="far-point"),
+            pytest.param(np.arange(2000) / 7, 0.05, id="lattice"),
+            pytest.param(_two_distant_clusters(), 0.3, id="distant-clusters"),
+        ],
+    )
+    def test_equals_full_sum_up_to_rounding(self, sample: np.ndarray, bandwidth: float) -> None:
+        points = np.sort(sample)
+        grid = _grid_near_sample(points, bandwidth)
+
+        np.testing.assert_allclose(
+            _density_near_sample(points, bandwidth, grid),
+            gaussian_kde_density(points, bandwidth, grid),
+            rtol=1e-12,
+            atol=0.0,
+        )
+
+    def test_grid_nodes_follow_pieces(self) -> None:
+        bandwidth = 0.1
+        grid = _grid_near_sample(np.array([0.0, 0.5, 1000.0]), bandwidth)
+        steps = np.diff(grid)
+
+        assert np.all(steps > 0)
+        assert grid[0] == pytest.approx(-0.2)
+        assert grid[-1] == pytest.approx(1000.2)
+        assert steps[steps < bandwidth / 2].max() <= bandwidth / 16 * (1 + 1e-9)
+        assert not np.any((grid > 0.7 + 1e-9) & (grid < 999.8 - 1e-9))
