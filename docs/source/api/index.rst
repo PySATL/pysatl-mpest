@@ -12,3 +12,4 @@ API Reference
    initializers/index
    information_criteria/index
    kde/index
+   structure_selection/index
