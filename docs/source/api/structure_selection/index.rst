@@ -9,6 +9,16 @@ pysatl_mpest.structure_selection
 
 ------------------
 
+Component Count Selectors
+=========================
+
+.. autosummary::
+   :toctree: generated
+   :nosignatures:
+   :template: class.rst
+
+   ~KDEPeaksCountSelector
+
 Results
 =======
 
