@@ -53,12 +53,8 @@ class InformationCriterion(ABC):
         TypeError
             If ``mixture`` is not a :class:`~pysatl_mpest.core.MixtureModel`.
         InformationCriterionError
-            If the value of the criterion is not finite. The message is ``"The value of the criterion on the sample
-            is {value}."``, followed by ``" {m} of {n} sample points are not covered by any component, for example
-            {examples}."`` if some points have the log-density ``-inf``, and by ``" The density of the mixture is
-            undefined at {m} of {n} sample points, for example {examples}."`` if some points have the log-density
-            ``NaN`` or ``+inf``. ``examples`` are the values of at most the first three such points. Exceptions raised
-            by ``_score`` pass through unchanged.
+            If the value of the criterion is not finite. The message names the sample points that are outside every
+            support or where the density of the mixture is undefined.
         """
 
         sample = _check_input(X, mixture)
