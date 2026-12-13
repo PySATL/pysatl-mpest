@@ -30,16 +30,8 @@ class CriterionStructureSelector(StructureSelector[FittedStructureCandidate]):
     """Selector of the structure of a mixture by an information criterion over the multisets of families of a pool.
 
     Every multiset of families of ``pool`` of every size from ``min_components`` to ``max_components``, or of the size
-    chosen by ``count_selector``, is fitted and scored by ``criterion``; a lower value is better. Ties go to fewer
-    components, then fewer free parameters, then the order of the family names.
-
-    :meth:`rank` and :meth:`select` warn with ``UserWarning`` before fitting more than 100 candidates. A candidate whose
-    fit raises :class:`~pysatl_mpest.initializers.InitializationError` or whose score raises
-    :class:`~pysatl_mpest.information_criteria.InformationCriterionError` is left out of the ranking; other errors
-    propagate. They raise :class:`~.StructureSelectionError` if no candidate is fitted or the size chosen by
-    ``count_selector`` is outside ``[min_components, max_components]``. Candidate ``i`` in the order of the enumeration
-    is fitted with child ``i`` of the generator; with ``count_selector`` it gets the first child, and the candidates the
-    following ones.
+    chosen by ``count_selector``, is fitted and scored by ``criterion``; a lower value is better. The rules of
+    :meth:`rank` and :meth:`select` are listed in the notes.
 
     Parameters
     ----------
@@ -88,6 +80,18 @@ class CriterionStructureSelector(StructureSelector[FittedStructureCandidate]):
         If ``pool`` is empty or contains a view or an unregistered family, ``min_components`` or ``max_components`` is
         not a positive integer, ``min_components`` is greater than ``max_components``, or ``fit_kwargs`` are passed
         without ``estimator``.
+
+    Notes
+    -----
+    - Ties go to fewer components, then fewer free parameters, then the order of the family names.
+    - :meth:`rank` and :meth:`select` warn with ``UserWarning`` before fitting more than 100 candidates.
+    - A candidate whose fit raises :class:`~pysatl_mpest.initializers.InitializationError` or whose score raises
+      :class:`~pysatl_mpest.information_criteria.InformationCriterionError` is left out of the ranking; other errors
+      propagate.
+    - :class:`~.StructureSelectionError` is raised if no candidate is fitted or the size chosen by ``count_selector``
+      is outside ``[min_components, max_components]``.
+    - Candidate ``i`` in the order of the enumeration is fitted with child ``i`` of the generator; with
+      ``count_selector`` it gets the first child, and the candidates the following ones.
 
     Methods
     -------
