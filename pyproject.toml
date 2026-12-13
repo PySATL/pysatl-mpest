@@ -106,6 +106,7 @@ only_mutate = [
     "pysatl_mpest/estimators/base_estimator.py",
     "pysatl_mpest/estimators/iterative/pipeline.py",
     "pysatl_mpest/initializers/*.py",
+    "pysatl_mpest/information_criteria/*.py",
 ]
 # Our default pytest options measure coverage and fail below a threshold, which mutmut does itself in another way.
 # End-to-end scenarios only confirm behaviour that unit and integration tests own, so mutants are killed without them.
