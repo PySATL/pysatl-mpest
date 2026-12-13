@@ -156,6 +156,16 @@ class TestPeaks:
         with pytest.raises(StructureSelectionError, match="3 peaks, more than max_components = 2"):
             KDEPeaksCountSelector(0.5, 2).select([0.0, 100.0, 200.0])
 
+    @pytest.mark.parametrize(
+        ("sample", "bandwidth"),
+        [
+            pytest.param(np.linspace(0.0, 1.0, 1001), 0.0465, id="linspace"),
+            pytest.param(np.repeat(np.arange(50.0), 20), 2.301, id="repeated-integers"),
+        ],
+    )
+    def test_rounding_noise_on_flat_top_is_one_peak(self, sample: np.ndarray, bandwidth: float) -> None:
+        assert KDEPeaksCountSelector(bandwidth, 3).select(sample).k == 1
+
     def test_far_point_does_not_hide_peaks(self) -> None:
         expected_k = 3
 
