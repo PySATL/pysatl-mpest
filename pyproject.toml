@@ -75,7 +75,7 @@ convention = "numpy"
 
 
 [tool.mypy]
-files = ["pysatl_mpest"]
+files = ["pysatl_mpest", "tests/type_checks"]
 ignore_missing_imports = true
 
 
@@ -108,6 +108,9 @@ only_mutate = [
     "pysatl_mpest/initializers/*.py",
     "pysatl_mpest/information_criteria/*.py",
     "pysatl_mpest/kde/*.py",
+    "pysatl_mpest/structure_selection/*.py",
+    "pysatl_mpest/structure_selection/count_selectors/*.py",
+    "pysatl_mpest/structure_selection/structure_selectors/*.py",
 ]
 # Our default pytest options measure coverage and fail below a threshold, which mutmut does itself in another way.
 # End-to-end scenarios only confirm behaviour that unit and integration tests own, so mutants are killed without them.
