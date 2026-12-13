@@ -27,6 +27,7 @@ Bandwidth Selectors
    :template: class.rst
 
    ~SilvermanSelector
+   ~SheatherJonesSelector
 
 Abstract Classes
 ================
