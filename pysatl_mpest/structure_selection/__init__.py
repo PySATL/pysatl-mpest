@@ -9,10 +9,12 @@ from .count_selectors import KDEPeaksCountSelector
 from .exceptions import StructureSelectionError
 from .results import ComponentCountResult, FittedStructureCandidate, StructureCandidate, StructureRanking
 from .structure_selector import StructureSelector
+from .structure_selectors import CriterionStructureSelector
 
 __all__ = [
     "ComponentCountResult",
     "ComponentCountSelector",
+    "CriterionStructureSelector",
     "FittedStructureCandidate",
     "KDEPeaksCountSelector",
     "StructureCandidate",

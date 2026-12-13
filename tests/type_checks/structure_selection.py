@@ -7,10 +7,14 @@ __license__ = "SPDX-License-Identifier: MIT"
 from typing import assert_type
 
 import numpy as np
+from pysatl_core.families import ParametricFamily
 from pysatl_mpest.core import MixtureModel
+from pysatl_mpest.information_criteria import BIC, InformationCriterion
+from pysatl_mpest.initializers import ClusterInitializer, Initializer, QuantilePartitioner
 from pysatl_mpest.structure_selection import (
     ComponentCountResult,
     ComponentCountSelector,
+    CriterionStructureSelector,
     FittedStructureCandidate,
     KDEPeaksCountSelector,
     StructureRanking,
@@ -38,3 +42,20 @@ def probe(selector: FittedSelector, X: list[float]) -> None:
     assert_type(ComponentCountResult(k=1, mixture=None).mixture, MixtureModel | None)
     assert_type(KDEPeaksCountSelector(1.0, 3).select(X), ComponentCountResult)
     count_of(KDEPeaksCountSelector(1.0, 3))
+
+
+def criterion_probe(
+    criterion: InformationCriterion,
+    pool: set[ParametricFamily],
+    initializer: Initializer,
+    count_selector: ComponentCountSelector[ComponentCountResult],
+    X: list[float],
+) -> None:
+    selector = CriterionStructureSelector(criterion, pool, 3, initializer, count_selector=count_selector)
+    assert_type(selector.select(X), FittedStructureCandidate)
+    assert_type(selector.select(X).mixture, MixtureModel)
+    assert_type(selector.rank(X), StructureRanking[FittedStructureCandidate])
+    assert_type(selector.rank(X).best.mixture, MixtureModel)
+    count_of(selector)
+    CriterionStructureSelector(criterion, pool, 3, initializer, count_selector=KDEPeaksCountSelector(1.0, 3))
+    CriterionStructureSelector(BIC(), pool, 3, ClusterInitializer(QuantilePartitioner()))

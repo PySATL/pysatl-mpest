@@ -1,15 +1,17 @@
 # Модуль `structure_selection.count_selectors`
 
-Модуль будет содержать селекторы числа компонент. Они выбирают только число компонент `k`. Это наследники роли `ComponentCountSelector`, она и результаты описаны на странице [«Модуль `structure_selection`»](../index.md). Любой из них годится как первый этап двухэтапного выбора у [`CriterionStructureSelector`](../structure_selectors/structure_selectors.md).
+Модуль содержит селекторы числа компонент. Они выбирают только число компонент `k`. Это наследники роли `ComponentCountSelector`, она и результаты описаны на странице [«Модуль `structure_selection`»](../index.md). Любой из них годится как первый этап двухэтапного выбора у [`CriterionStructureSelector`](../structure_selectors/structure_selectors.md).
 
 ## Диаграмма классов
 
 [Исходник диаграммы классов](diagrams/count_selectors.drawio "Count selectors")
 
-- Оба селектора привязывают `ResultT` к `ComponentCountResult`.
-- `KDEPeaksCountSelector` берёт из запланированного модуля [`kde`](../../kde/kde.md) функцию плотности `gaussian_kde_density` и, если ширина окна не задана числом, правило `BandwidthSelector`.
+- Оба селектора привязывают `ResultT` к `ComponentCountResult`. Реализован `KDEPeaksCountSelector`; `BootstrapLRTCountSelector` запланирован.
+- `KDEPeaksCountSelector` берёт из модуля [`kde`](../../kde/kde.md) функцию плотности `gaussian_kde_density` и, если ширина окна не задана числом, правило `BandwidthSelector`.
 
 ## `BootstrapLRTCountSelector`
+
+Селектор запланирован (#179), в коде его нет: ниже его согласованный дизайн.
 
 Выбирает число компонент последовательной проверкой «$k$ компонент против $k + 1$» по отношению правдоподобий. Распределение статистики оценивается параметрическим бутстрепом, потому что теорема Уилкса для смесей не выполняется (STRUC-11, McLachlan, 1987).
 
@@ -40,4 +42,5 @@
 
 ## Ограничения
 
-- Бутстреп подгоняет по две смеси на каждую бутстреп-выборку каждой проверки.
+- Сетка `KDEPeaksCountSelector` фиксирована: пик уже шага сетки может потеряться, а при ширине окна намного меньше шага пиков на сетке может не оказаться вовсе.
+- Запланированный `BootstrapLRTCountSelector` будет подгонять по две смеси на каждую бутстреп-выборку каждой проверки.

@@ -1,6 +1,6 @@
 # Модуль `structure_selection`
 
-Модуль будет выбирать структуру смеси по выборке: число компонент или число компонент вместе с их семействами. В коде модуля пока нет, страница описывает его согласованный дизайн. Справочника API для ненаписанного кода нет, поэтому сигнатуры приведены здесь и на подстраницах. Выбор структуры машинным обучением сюда не входит: его дизайн пишется после экспериментов.
+Модуль выбирает структуру смеси по выборке: число компонент или число компонент вместе с их семействами. Сигнатуры, параметры и тексты ошибок — в [справочнике API](../../../api/structure_selection/index.rst). Выбор структуры машинным обучением сюда не входит: его дизайн пишется после экспериментов.
 
 Здесь описаны роли и результаты, общие для всех селекторов. Готовые селекторы описаны на подстраницах: [«Модуль `structure_selection.count_selectors`»](count_selectors/count_selectors.md) и [«Модуль `structure_selection.structure_selectors`»](structure_selectors/structure_selectors.md).
 
@@ -18,11 +18,11 @@ structure_selectors/structure_selectors
 | --- | --- |
 | Роли | `ComponentCountSelector` (абстрактный), `StructureSelector` (абстрактный) |
 | Результаты | `ComponentCountResult`, `StructureCandidate`, `FittedStructureCandidate`, `StructureRanking` |
-| Выбор числа компонент | `BootstrapLRTCountSelector`, `KDEPeaksCountSelector` — [подстраница](count_selectors/count_selectors.md) |
+| Выбор числа компонент | `KDEPeaksCountSelector`; `BootstrapLRTCountSelector` запланирован, в коде его нет — [подстраница](count_selectors/count_selectors.md) |
 | Выбор структуры | `CriterionStructureSelector` — [подстраница](structure_selectors/structure_selectors.md) |
 | Ошибки | `StructureSelectionError` |
 
-Всё будет импортироваться из `pysatl_mpest.structure_selection`. Реализации разложены по ролям, как в `estimators.iterative`:
+Всё импортируется из `pysatl_mpest.structure_selection`. Реализации разложены по ролям, как в `estimators.iterative`:
 
 ```text
 structure_selection/
@@ -31,11 +31,11 @@ structure_selection/
 ├── results.py                    # результаты
 ├── component_count_selector.py   # ComponentCountSelector
 ├── structure_selector.py         # StructureSelector
-├── count_selectors/              # BootstrapLRTCountSelector, KDEPeaksCountSelector
+├── count_selectors/              # KDEPeaksCountSelector (BootstrapLRTCountSelector запланирован)
 └── structure_selectors/          # CriterionStructureSelector
 ```
 
-Модуль будет зависеть от `core`, `pysatl-core`, `initializers`, `estimators`, [`information_criteria`](../information_criteria/information_criteria.md) (критерии кандидатов) и [`kde`](../kde/kde.md) (ширина окна ядерной оценки). Обратных зависимостей нет.
+Модуль зависит от `core`, `pysatl-core`, `initializers`, `estimators`, [`information_criteria`](../information_criteria/information_criteria.md) (критерии кандидатов) и [`kde`](../kde/kde.md) (ширина окна ядерной оценки). Обратных зависимостей нет.
 
 ## Диаграмма классов
 

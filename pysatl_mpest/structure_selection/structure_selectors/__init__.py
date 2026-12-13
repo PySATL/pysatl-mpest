@@ -4,4 +4,6 @@ __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
 __license__ = "SPDX-License-Identifier: MIT"
 
-__all__: list[str] = []
+from .criterion import CriterionStructureSelector
+
+__all__ = ["CriterionStructureSelector"]
