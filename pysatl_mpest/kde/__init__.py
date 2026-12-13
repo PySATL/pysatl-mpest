@@ -6,5 +6,6 @@ __license__ = "SPDX-License-Identifier: MIT"
 
 from .bandwidth_selector import BandwidthSelector
 from .density import gaussian_kde_density
+from .silverman import SilvermanSelector
 
-__all__ = ["BandwidthSelector", "gaussian_kde_density"]
+__all__ = ["BandwidthSelector", "SilvermanSelector", "gaussian_kde_density"]

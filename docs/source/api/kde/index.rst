@@ -18,6 +18,16 @@ Density
 
    ~gaussian_kde_density
 
+Bandwidth Selectors
+===================
+
+.. autosummary::
+   :toctree: generated
+   :nosignatures:
+   :template: class.rst
+
+   ~SilvermanSelector
+
 Abstract Classes
 ================
 
