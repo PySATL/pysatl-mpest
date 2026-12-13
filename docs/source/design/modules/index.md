@@ -9,7 +9,7 @@ core/core
 optimizers/optimizers
 estimators/index
 initializers/index
-structure_selection/structure_selection
+structure_selection/index
 information_criteria/information_criteria
 kde/kde
 ```
@@ -24,7 +24,7 @@ kde/kde
 | [`estimators.iterative`](estimators/iterative/iterative.md) | Итерационный конвейер: шаги, критерии остановки, удаление компонент, история | Готово |
 | [`initializers`](initializers/index.md) | Подбор начальных параметров по выборке | Готово |
 | [`estimators.direct`](estimators/direct/direct.md) | Неитерационные оценщики | Запланировано |
-| [`structure_selection`](structure_selection/structure_selection.md) | Выбор числа компонент и их семейств | Запланировано |
+| [`structure_selection`](structure_selection/index.md) | Выбор числа компонент и их семейств | Запланировано |
 | [`information_criteria`](information_criteria/information_criteria.md) | Информационные критерии подогнанной смеси: AIC, BIC, CAIC, ICL | Запланировано |
 | [`kde`](kde/kde.md) | Ядерная оценка плотности и выбор ширины окна | Запланировано |
 

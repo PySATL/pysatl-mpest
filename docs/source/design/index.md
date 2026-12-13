@@ -60,4 +60,4 @@ modules/index
 | Численные оптимизаторы (`ScipyNelderMead`, `ScipyPowell`) | [`optimizers`](modules/optimizers/optimizers.md) | Готово |
 | Подбор начального приближения | [`initializers`](modules/initializers/index.md) | Готово |
 | Прямые (неитеративные) методы оценки | [`estimators.direct`](modules/estimators/direct/direct.md) | Запланировано |
-| Выбор структуры смеси (число компонент и семейства) | [`structure_selection`](modules/structure_selection/structure_selection.md) | Запланировано |
+| Выбор структуры смеси (число компонент и семейства) | [`structure_selection`](modules/structure_selection/index.md) | Запланировано |
