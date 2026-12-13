@@ -26,9 +26,9 @@ kde/kde
 | [`estimators.direct`](estimators/direct/direct.md) | Неитерационные оценщики | Запланировано |
 | [`structure_selection`](structure_selection/index.md) | Выбор числа компонент и их семейств | Запланировано |
 | [`information_criteria`](information_criteria/information_criteria.md) | Информационные критерии подогнанной смеси: AIC, BIC, CAIC, ICL | Готово |
-| [`kde`](kde/kde.md) | Ядерная оценка плотности и выбор ширины окна | Запланировано |
+| [`kde`](kde/kde.md) | Ядерная оценка плотности и выбор ширины окна | Готово |
 
-Зависимости между модулями показаны на странице [«Архитектура»](../architecture.md). Читать удобно в порядке зависимостей: `core`, `optimizers`, `estimators`, `estimators.iterative`, `initializers`, `information_criteria`.
+Зависимости между модулями показаны на странице [«Архитектура»](../architecture.md). Читать удобно в порядке зависимостей: `core`, `optimizers`, `estimators`, `estimators.iterative`, `initializers`, `information_criteria`, `kde`.
 
 ## Устройство страниц
 

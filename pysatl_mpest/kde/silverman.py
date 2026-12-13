@@ -37,12 +37,24 @@ class SilvermanSelector(BandwidthSelector):
     def _select(self, X: npt.NDArray[np.float64]) -> float:
         """Return the rule-of-thumb bandwidth of the checked sample."""
 
-        if X.min() == X.max():
-            raise ValueError("X has no spread: all its values are equal.")
+        _require_spread(X)
         sigma = float(np.std(X, ddof=1))
         q75, q25 = np.percentile(X, [75, 25])
         iqr_scale = float(q75 - q25) / 1.34
-        smaller = min(sigma, iqr_scale)
-        # As R ``bw.nrd0``: if one scale is zero, the positive one is used.
-        scale = smaller if smaller > 0 else max(sigma, iqr_scale)
+        scale = _positive_min(sigma, iqr_scale)
         return float(0.9 * scale * len(X) ** (-0.2))
+
+
+def _require_spread(X: npt.NDArray[np.float64]) -> None:
+    """Raise ``ValueError`` if all values of the checked sample are equal."""
+
+    if X.min() == X.max():
+        raise ValueError("X has no spread: all its values are equal.")
+
+
+def _positive_min(first: float, second: float) -> float:
+    """Return the smaller scale if it is positive, otherwise the larger one."""
+
+    # As R ``bw.nrd0``: if one scale is zero, the positive one is used.
+    smaller = min(first, second)
+    return smaller if smaller > 0 else max(first, second)
