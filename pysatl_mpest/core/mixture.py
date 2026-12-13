@@ -104,7 +104,7 @@ class MixtureModel:
     def n_free_parameters(self) -> int:
         """int: Number of free parameters: ``n_components - 1`` weights plus the free parameters of the components."""
 
-        return _count_free_parameters(self._components)
+        return self.n_components - 1 + sum(len(_components.free_parameters(c)) for c in self._components)
 
     @property
     def components(self) -> tuple[ParametricFamilyDistribution, ...]:
@@ -466,12 +466,6 @@ class MixtureModel:
             pairs = [(_components.component_key(comp), float(w)) for comp, w in zip(self.components, self.weights)]
             self._sorted_pairs_cache = sorted(pairs)
         return self._sorted_pairs_cache
-
-
-def _count_free_parameters(components: Sequence[ParametricFamilyDistribution]) -> int:
-    """Return ``len(components) - 1`` plus the number of free parameters of every component."""
-
-    return len(components) - 1 + sum(len(_components.free_parameters(component)) for component in components)
 
 
 def _normalize_log_weights(log_weights: ArrayLike, n_components: int) -> UnivariateFloatArray:
