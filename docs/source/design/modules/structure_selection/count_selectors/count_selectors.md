@@ -1,6 +1,6 @@
-# Выбор числа компонент
+# Модуль `structure_selection.count_selectors`
 
-Селекторы числа компонент выбирают только число компонент `k`. Это наследники роли `ComponentCountSelector`, она и результаты описаны на странице [«Модуль `structure_selection`»](../index.md). Любой из них годится как первый этап двухэтапного выбора у [`CriterionStructureSelector`](../structure_selectors/structure_selectors.md).
+Модуль будет содержать селекторы числа компонент. Они выбирают только число компонент `k`. Это наследники роли `ComponentCountSelector`, она и результаты описаны на странице [«Модуль `structure_selection`»](../index.md). Любой из них годится как первый этап двухэтапного выбора у [`CriterionStructureSelector`](../structure_selectors/structure_selectors.md).
 
 ## Диаграмма классов
 
