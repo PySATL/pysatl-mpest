@@ -267,3 +267,21 @@ class TestCoreExport:
 
         assert isinstance(exported, FiniteMixtureDistribution)
         assert exported.weights == pytest.approx([0.25, 0.75])
+
+
+class TestFreeParameters:
+    @pytest.mark.parametrize(
+        "make_normal",
+        [
+            pytest.param(lambda: family(FamilyName.NORMAL).view(mu=0.0)(sigma=1.0), id="fixed_mu"),
+            pytest.param(lambda: family(FamilyName.NORMAL).view(sigma=1.0)(mu=0.0), id="fixed_sigma"),
+        ],
+    )
+    def test_parameter_fixed_through_view_is_not_counted(
+        self, make_normal: Callable[[], ParametricFamilyDistribution]
+    ) -> None:
+        exponential = _exponential(1.0)
+        expected_plain, expected_fixed = 4, 3
+
+        assert MixtureModel([_normal(0.0, 1.0), exponential]).n_free_parameters == expected_plain
+        assert MixtureModel([make_normal(), exponential]).n_free_parameters == expected_fixed

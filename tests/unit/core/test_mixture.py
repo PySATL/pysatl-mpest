@@ -802,3 +802,26 @@ class TestCopy:
         mixture = MixtureModel(mock_comps)
 
         assert copy(mixture) is mixture
+
+
+class ManyParametersDistribution(MockContinuousDistribution):
+    """Mock component with a chosen number of free parameters."""
+
+    def __init__(self, n_parameters: int) -> None:
+        super().__init__()
+        self.parameters = {f"param{i}": 0.0 for i in range(n_parameters)}
+
+
+class TestFreeParameters:
+    @pytest.mark.parametrize("n_parameters", [1, 3], ids=["one_parameter", "three_parameters"])
+    def test_one_component_has_no_weight_term(self, n_parameters: int) -> None:
+        mixture = MixtureModel([cast(ParametricFamilyDistribution, ManyParametersDistribution(n_parameters))])
+
+        assert mixture.n_free_parameters == n_parameters
+
+    def test_counts_free_weights_and_parameters_of_every_component(self) -> None:
+        components = [cast(ParametricFamilyDistribution, ManyParametersDistribution(n)) for n in (1, 2, 3)]
+        mixture = MixtureModel(components)
+
+        expected = 2 + 6
+        assert mixture.n_free_parameters == expected
