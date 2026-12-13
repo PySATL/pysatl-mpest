@@ -108,18 +108,18 @@ def _grid_near_sample(points: npt.NDArray[np.float64], h: float) -> npt.NDArray[
     # The estimate is strictly convex between the pieces and on their margins, so the nodes of all pieces form one
     # sequence: a peak can neither appear nor vanish at a joint.
     margin = _PIECE_MARGIN * h
-    with np.errstate(over="ignore", invalid="ignore"):
+    with np.errstate(over="ignore"):
         cuts = np.flatnonzero(np.diff(points) > 2 * margin)
         starts = np.concatenate(([points[0]], points[cuts + 1])) - margin
         ends = np.concatenate((points[cuts], [points[-1]])) + margin
         counts = np.ceil((ends - starts) / h * _NODES_PER_BANDWIDTH) + 1
-    if not np.isfinite(counts).all():  # an infinite end of a piece gives an infinite or undefined count
+    if not np.isfinite(counts).all():  # an end of a piece or its length overflows
         raise ValueError(f"The grid around the sample with the margin {margin} is not finite.")
 
     sizes = counts.astype(np.int64)
     piece = np.repeat(np.arange(len(sizes)), sizes)
     index = np.arange(len(piece)) - np.repeat(np.cumsum(sizes) - sizes, sizes)
-    steps = np.divide(ends - starts, sizes - 1, out=np.zeros_like(starts), where=sizes > 1)
+    steps = (ends - starts) / np.maximum(sizes - 1, 1)  # a piece of one node has zero length
     nodes = starts[piece] + index * steps[piece]
     last = np.cumsum(sizes) - 1
     nodes[last] = ends
