@@ -74,7 +74,9 @@ class TestCreation:
         ],
     )
     def test_rejects_bandwidth_that_is_neither_number_nor_rule(self, value: object) -> None:
-        with pytest.raises(TypeError, match="bandwidth must be a number or a BandwidthSelector"):
+        with pytest.raises(
+            TypeError, match=rf"^bandwidth must be a number or a BandwidthSelector, got {type(value).__name__}\."
+        ):
             KDEPeaksCountSelector(value, 3)  # type: ignore[arg-type]
 
 

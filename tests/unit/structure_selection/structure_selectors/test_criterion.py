@@ -154,11 +154,15 @@ class TestCreation:
     @pytest.mark.parametrize(
         ("overrides", "match"),
         [
-            pytest.param({"criterion": "BIC"}, "criterion must be an InformationCriterion", id="criterion"),
-            pytest.param({"pool": [family(NORMAL)]}, "pool must be a set of families", id="pool-not-set"),
-            pytest.param({"pool": {"Normal"}}, "pool must contain only families", id="pool-not-family"),
-            pytest.param({"count_selector": object()}, "count_selector must be a ComponentCountSelector", id="count"),
-            pytest.param({"initializer": object()}, "initializer must be an Initializer", id="initializer"),
+            pytest.param({"criterion": "BIC"}, "criterion must be an InformationCriterion, got str", id="criterion"),
+            pytest.param({"pool": [family(NORMAL)]}, "pool must be a set of families, got list", id="pool-not-set"),
+            pytest.param({"pool": {"Normal"}}, "pool must contain only families, got str", id="pool-not-family"),
+            pytest.param(
+                {"count_selector": object()},
+                "count_selector must be a ComponentCountSelector or None, got object",
+                id="count",
+            ),
+            pytest.param({"initializer": object()}, "initializer must be an Initializer, got object", id="initializer"),
             pytest.param({"estimator": object()}, "estimator must be a BaseEstimator", id="estimator"),
             pytest.param(
                 {"estimator": RecordingEstimator(), "fit_kwargs": {"unknown": 1}},
@@ -177,7 +181,7 @@ class TestCreation:
             pytest.param({"pool": frozenset()}, "pool must not be empty", id="empty-pool"),
             pytest.param(
                 {"pool": {family(NORMAL).view(mu=0.0)}},
-                "is a view or is not registered",
+                "pool must contain only registered families; Normal is a view",
                 id="view-in-pool",
             ),
             pytest.param({"min_components": 0}, "min_components must be a positive integer", id="zero"),
@@ -191,7 +195,7 @@ class TestCreation:
         ],
     )
     def test_rejects_wrong_value_with_value_error(self, overrides: dict[str, Any], match: str) -> None:
-        with pytest.raises(ValueError, match=re.escape(match)):
+        with pytest.raises(ValueError, match="^" + re.escape(match)):
             _make(**overrides)
 
 
@@ -580,6 +584,22 @@ class TestTwoStage:
             ("Normal", "Normal"),
         ]
         assert all(candidate.k == 2 for candidate in ranking.candidates)  # noqa: PLR2004
+
+    @pytest.mark.parametrize("k", [pytest.param(2, id="min-components"), pytest.param(3, id="max-components")])
+    def test_accepts_chosen_size_at_the_bounds_of_the_range(self, k: int) -> None:
+        initializer = ScriptedInitializer(_build)
+        selector = _make(
+            initializer=initializer,
+            pool=_pool(NORMAL),
+            min_components=2,
+            max_components=3,
+            count_selector=ScriptedCountSelector(k=k),
+        )
+
+        ranking = selector.rank(SAMPLE, random_state=0)
+
+        assert [len(families) for _, families, _ in initializer.calls] == [k]
+        assert ranking.best.k == k
 
     def test_count_selector_gets_the_checked_sample(self) -> None:
         count_selector = ScriptedCountSelector(k=2)
