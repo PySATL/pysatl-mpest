@@ -41,6 +41,11 @@ def _small_10() -> np.ndarray:
     return rng.normal(0.0, 1.0, 10)
 
 
+def _small_12() -> np.ndarray:
+    rng = np.random.default_rng(17)
+    return rng.normal(0.0, 1.0, 12)
+
+
 def _two_points() -> np.ndarray:
     return np.array([0.0, 1.0])
 
@@ -73,17 +78,18 @@ def test_equals_r_bw_sj(make_sample: Callable[[], np.ndarray], r_value: float) -
 @pytest.mark.parametrize(
     ("make_sample", "factor"),
     [
-        pytest.param(_bimodal_1000, 2.0**-30, id="bimodal-tiny"),
-        pytest.param(_bimodal_1000, 2.0**30, id="bimodal-huge"),
-        pytest.param(_separated_200, 2.0**-30, id="separated-tiny"),
-        pytest.param(_separated_200, 2.0**30, id="separated-huge"),
+        pytest.param(_bimodal_1000, 2.0**-60, id="bimodal-tiny"),
+        pytest.param(_bimodal_1000, 2.0**60, id="bimodal-huge"),
+        pytest.param(_separated_200, 2.0**-60, id="separated-tiny"),
+        pytest.param(_separated_200, 2.0**60, id="separated-huge"),
     ],
 )
 def test_scales_with_the_sample(make_sample: Callable[[], np.ndarray], factor: float) -> None:
     X = make_sample()
     selector = SheatherJonesSelector()
 
-    assert selector.select(factor * X) == pytest.approx(factor * selector.select(X), rel=1e-10)
+    # abs=0: the default absolute tolerance of approx would accept any bandwidth of a tiny sample.
+    assert selector.select(factor * X) == pytest.approx(factor * selector.select(X), rel=1e-10, abs=0)
 
 
 @pytest.mark.parametrize(
@@ -111,18 +117,40 @@ def test_rejects_degenerate_sample_without_numpy_warnings(sample: list[float]) -
         SheatherJonesSelector().select(sample)
 
 
-def test_rejects_sample_when_expansions_of_the_search_interval_run_out(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(sheather_jones, "_MAX_EXPANSIONS", 0)
+# The search interval is expanded upwards and downwards in turn. The sample "small" needs one expansion (upwards),
+# "small-12" three (the root is above the upper end expanded once), "separated" ten (the root is below the lower end
+# shrunk four times). The value for "small-12" is R 4.6.2 bw.SJ(x, method = "ste", tol = 1e-14), as above.
+@pytest.mark.parametrize(
+    ("make_sample", "limit"),
+    [
+        pytest.param(_small_10, 0, id="small"),
+        pytest.param(_small_12, 2, id="small-12"),
+        pytest.param(_separated_200, 9, id="separated"),
+    ],
+)
+def test_rejects_sample_when_expansions_of_the_search_interval_run_out(
+    monkeypatch: pytest.MonkeyPatch, make_sample: Callable[[], np.ndarray], limit: int
+) -> None:
+    monkeypatch.setattr(sheather_jones, "_MAX_EXPANSIONS", limit)
 
     with pytest.raises(
         ValueError,
-        match=r"^The Sheather-Jones equation has no root in the search interval after 0 expansions\.$",
+        match=rf"^The Sheather-Jones equation has no root in the search interval after {limit} expansions\.$",
     ):
-        SheatherJonesSelector().select(_small_10())
+        SheatherJonesSelector().select(make_sample())
 
 
-def test_expands_the_search_interval_up_to_the_limit(monkeypatch: pytest.MonkeyPatch) -> None:
-    # The sample needs one expansion of the search interval; a limit of one expansion is enough.
-    monkeypatch.setattr(sheather_jones, "_MAX_EXPANSIONS", 1)
+@pytest.mark.parametrize(
+    ("make_sample", "limit", "r_value"),
+    [
+        pytest.param(_small_10, 1, 0.73566797474106771, id="small"),
+        pytest.param(_small_12, 3, 0.71787947643479455, id="small-12"),
+        pytest.param(_separated_200, 10, 0.47732202082613201, id="separated"),
+    ],
+)
+def test_expands_the_search_interval_up_to_the_limit(
+    monkeypatch: pytest.MonkeyPatch, make_sample: Callable[[], np.ndarray], limit: int, r_value: float
+) -> None:
+    monkeypatch.setattr(sheather_jones, "_MAX_EXPANSIONS", limit)
 
-    assert SheatherJonesSelector().select(_small_10()) == pytest.approx(0.73566797474106771, rel=1e-10)
+    assert SheatherJonesSelector().select(make_sample()) == pytest.approx(r_value, rel=1e-10)
