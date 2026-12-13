@@ -26,11 +26,12 @@ _NOISE = 1e-12  # relative differences below this are rounding noise: a sum of k
 class KDEPeaksCountSelector(ComponentCountSelector[ComponentCountResult]):
     """Selector of the number of components as the number of local maxima of a Gaussian kernel density estimate.
 
-    The estimate is evaluated by :func:`~pysatl_mpest.kde.gaussian_kde_density` on an internal grid over the range of
+    The estimate is evaluated by :func:`~pysatl_mpest.kde.gaussian_kde_density` on an internal grid near the points of
     the sample; peaks are not filtered by height. The selector does not use the generator.
 
     :meth:`select` raises :class:`~.StructureSelectionError` if the estimate has more peaks than ``max_components``
-    or no peak on the grid; errors of the bandwidth rule pass through unchanged.
+    or no peak, which happens only when the bandwidth is below the resolution of the values of the sample; errors of the
+    bandwidth rule pass through unchanged.
 
     Parameters
     ----------
