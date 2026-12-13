@@ -9,7 +9,8 @@ core/core
 optimizers/optimizers
 estimators/index
 initializers/index
-structure_selection/index
+structure_selection/structure_selection
+information_criteria/information_criteria
 ```
 
 ## Список модулей
@@ -22,7 +23,8 @@ structure_selection/index
 | [`estimators.iterative`](estimators/iterative/iterative.md) | Итерационный конвейер: шаги, критерии остановки, удаление компонент, история | Готово |
 | [`initializers`](initializers/index.md) | Подбор начальных параметров по выборке | Готово |
 | [`estimators.direct`](estimators/direct/direct.md) | Неитерационные оценщики | Запланировано |
-| [`structure_selection`](structure_selection/index.md) | Выбор числа компонент и их семейств | Запланировано |
+| [`structure_selection`](structure_selection/structure_selection.md) | Выбор числа компонент и их семейств | Запланировано |
+| [`information_criteria`](information_criteria/information_criteria.md) | Информационные критерии подогнанной смеси: AIC, BIC, CAIC, ICL | Запланировано |
 
 Зависимости между модулями показаны на странице [«Архитектура»](../architecture.md). Читать удобно в порядке зависимостей: `core`, `optimizers`, `estimators`, `estimators.iterative`, `initializers`.
 
