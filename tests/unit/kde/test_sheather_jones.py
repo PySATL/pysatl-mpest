@@ -98,6 +98,19 @@ def test_rejects_sample_without_spread(sample: list[float]) -> None:
         SheatherJonesSelector().select(sample)
 
 
+@pytest.mark.filterwarnings("error")
+@pytest.mark.parametrize(
+    "sample",
+    [
+        pytest.param([0.0, 5e-324], id="subnormal-spread"),
+        pytest.param([1e300, -1e300, 0.0], id="huge-values"),
+    ],
+)
+def test_rejects_degenerate_sample_without_numpy_warnings(sample: list[float]) -> None:
+    with pytest.raises(ValueError, match="^The Sheather-Jones equation has no root"):
+        SheatherJonesSelector().select(sample)
+
+
 def test_rejects_sample_when_expansions_of_the_search_interval_run_out(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(sheather_jones, "_MAX_EXPANSIONS", 0)
 
