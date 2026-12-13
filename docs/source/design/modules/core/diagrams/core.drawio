@@ -8,31 +8,31 @@
           <mxGeometry height="24" width="860" x="20" as="geometry" />
         </mxCell>
         <mxCell id="mixture" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="MixtureModel" vertex="1">
-          <mxGeometry height="313" width="340" x="270" y="60" as="geometry" />
+          <mxGeometry height="331" width="340" x="270" y="60" as="geometry" />
         </mxCell>
-        <mxCell id="mixture-members0" parent="mixture" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ components: tuple&lt;br&gt;+ n_components: int&lt;br&gt;+ weights: ndarray&lt;br&gt;+ log_weights: ndarray" vertex="1">
-          <mxGeometry height="70" width="340" y="30" as="geometry" />
+        <mxCell id="mixture-members0" parent="mixture" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ components: tuple&lt;br&gt;+ n_components: int&lt;br&gt;+ n_free_parameters: int&lt;br&gt;+ weights: ndarray&lt;br&gt;+ log_weights: ndarray" vertex="1">
+          <mxGeometry height="88" width="340" y="30" as="geometry" />
         </mxCell>
         <mxCell id="mixture-sep1" parent="mixture" style="line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;" value="" vertex="1">
-          <mxGeometry height="8" width="340" y="100" as="geometry" />
+          <mxGeometry height="8" width="340" y="118" as="geometry" />
         </mxCell>
         <mxCell id="mixture-members1" parent="mixture" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ with_component(index, component): MixtureModel&lt;br&gt;+ with_components(components): MixtureModel&lt;br&gt;+ with_log_weights(log_weights): MixtureModel&lt;br&gt;+ with_added_component(component, weight): MixtureModel&lt;br&gt;+ without_component(index): MixtureModel&lt;br&gt;+ pdf(X): ndarray&lt;br&gt;+ lpdf(X): ndarray&lt;br&gt;+ component_lpdf_matrix(X): ndarray&lt;br&gt;+ loglikelihood(X): float&lt;br&gt;+ generate(size, random_state): ndarray&lt;br&gt;+ to_core_mixture(): FiniteMixtureDistribution&lt;br&gt;+ __eq__(other): bool&lt;br&gt;+ __hash__(): int" vertex="1">
-          <mxGeometry height="205" width="340" y="108" as="geometry" />
+          <mxGeometry height="205" width="340" y="126" as="geometry" />
         </mxCell>
         <mxCell id="deterministic" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="DeterministicSampling" vertex="1">
-          <mxGeometry height="55" width="240" x="320" y="397" as="geometry" />
+          <mxGeometry height="55" width="240" x="320" y="415" as="geometry" />
         </mxCell>
         <mxCell id="deterministic-members0" parent="deterministic" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ sample(n, distr, **options): ndarray" vertex="1">
           <mxGeometry height="25" width="240" y="30" as="geometry" />
         </mxCell>
         <mxCell id="components" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=40;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="«module»&lt;br&gt;_components" vertex="1">
-          <mxGeometry height="171" width="340" x="270" y="476" as="geometry" />
+          <mxGeometry height="171" width="340" x="270" y="494" as="geometry" />
         </mxCell>
         <mxCell id="components-members0" parent="components" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="+ lpdf(component, X): ndarray&lt;br&gt;+ pdf(component, X): ndarray&lt;br&gt;+ free_parameters(component): dict&lt;br&gt;+ fixed_parameters(component): dict&lt;br&gt;+ all_parameters(component): dict&lt;br&gt;+ with_parameters(component, **updates)&lt;br&gt;+ component_key(component): ComponentKey&lt;br&gt;+ interquartile_width(component): float" vertex="1">
           <mxGeometry height="131" width="340" y="40" as="geometry" />
         </mxCell>
         <mxCell id="pysatl-core" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=130;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;fillColor=#F2F2F2;swimlaneFillColor=#F2F2F2;" value="pysatl-core" vertex="1">
-          <mxGeometry height="587" width="220" x="-10" y="60" as="geometry" />
+          <mxGeometry height="605" width="220" x="-10" y="60" as="geometry" />
         </mxCell>
         <mxCell id="family-distribution" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="ParametricFamilyDistribution" vertex="1">
           <mxGeometry height="40" width="180" x="10" y="100" as="geometry" />
@@ -41,35 +41,35 @@
           <mxGeometry height="40" width="180" x="10" y="200" as="geometry" />
         </mxCell>
         <mxCell id="sampling-strategy" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="SamplingStrategy" vertex="1">
-          <mxGeometry height="40" width="180" x="10" y="404" as="geometry" />
+          <mxGeometry height="40" width="180" x="10" y="422" as="geometry" />
         </mxCell>
         <mxCell id="partial-family" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="PartialParametricFamily" vertex="1">
-          <mxGeometry height="40" width="180" x="10" y="553" as="geometry" />
+          <mxGeometry height="40" width="180" x="10" y="571" as="geometry" />
         </mxCell>
         <mxCell id="estimators" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=130;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;fillColor=#ffffff;" value="estimators" vertex="1">
-          <mxGeometry height="587" width="210" x="670" y="60" as="geometry" />
+          <mxGeometry height="605" width="210" x="670" y="60" as="geometry" />
         </mxCell>
         <mxCell id="base-estimator" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="BaseEstimator" vertex="1">
           <mxGeometry height="40" width="170" x="690" y="100" as="geometry" />
         </mxCell>
         <mxCell id="iterative" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=100;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;fillColor=#ffffff;" value="iterative" vertex="1">
-          <mxGeometry height="467" width="190" x="680" y="170" as="geometry" />
+          <mxGeometry height="485" width="190" x="680" y="170" as="geometry" />
         </mxCell>
         <mxCell id="pipeline-state" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="PipelineState" vertex="1">
           <mxGeometry height="40" width="170" x="690" y="220" as="geometry" />
         </mxCell>
         <mxCell id="optimization-block" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="OptimizationBlock" vertex="1">
-          <mxGeometry height="40" width="170" x="690" y="516" as="geometry" />
+          <mxGeometry height="40" width="170" x="690" y="534" as="geometry" />
         </mxCell>
         <mxCell id="maximization-step" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;" value="MaximizationStep" vertex="1">
-          <mxGeometry height="40" width="170" x="690" y="576" as="geometry" />
+          <mxGeometry height="40" width="170" x="690" y="594" as="geometry" />
         </mxCell>
-        <mxCell id="e-mix-family" edge="1" parent="1" source="mixture" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.192;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="family-distribution" value="1..*">
+        <mxCell id="e-mix-family" edge="1" parent="1" source="mixture" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.181;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="family-distribution" value="1..*">
           <mxGeometry relative="1" x="0.5" as="geometry">
             <mxPoint y="-10" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e-mix-finite" edge="1" parent="1" source="mixture" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.511;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="finite-mixture" value="«create»">
+        <mxCell id="e-mix-finite" edge="1" parent="1" source="mixture" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.483;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="finite-mixture" value="«create»">
           <mxGeometry relative="1" as="geometry">
             <mxPoint y="-10" as="offset" />
           </mxGeometry>
@@ -86,10 +86,10 @@
         <mxCell id="e-comp-partial" edge="1" parent="1" source="components" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;exitX=0;exitY=0.567;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="partial-family" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-base-mix" edge="1" parent="1" source="base-estimator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.192;entryPerimeter=0;" target="mixture" value="">
+        <mxCell id="e-base-mix" edge="1" parent="1" source="base-estimator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;dashed=1;strokeColor=#000000;fontColor=#000000;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.181;entryPerimeter=0;" target="mixture" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-state-mix" edge="1" parent="1" source="pipeline-state" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.575;entryPerimeter=0;" target="mixture" value="curr_mixture">
+        <mxCell id="e-state-mix" edge="1" parent="1" source="pipeline-state" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.544;entryPerimeter=0;" target="mixture" value="curr_mixture">
           <mxGeometry relative="1" as="geometry">
             <mxPoint y="-10" as="offset" />
           </mxGeometry>
@@ -101,19 +101,19 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="lg" parent="1" style="swimlane;startSize=18;html=1;fontSize=10;fontStyle=1;align=left;spacingLeft=6;fillColor=none;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;collapsible=0;fontFamily=Helvetica;fontColor=#000000;" value="Legend" vertex="1">
-          <mxGeometry height="52" width="197" x="683" y="676" as="geometry" />
+          <mxGeometry height="52" width="197" x="683" y="694" as="geometry" />
         </mxCell>
         <mxCell id="lg-swatch-0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
-          <mxGeometry height="14" width="24" x="693" y="704" as="geometry" />
+          <mxGeometry height="14" width="24" x="693" y="722" as="geometry" />
         </mxCell>
         <mxCell id="lg-caption-0" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="implemented" vertex="1">
-          <mxGeometry height="18" width="62" x="723" y="702" as="geometry" />
+          <mxGeometry height="18" width="62" x="723" y="720" as="geometry" />
         </mxCell>
         <mxCell id="lg-swatch-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
-          <mxGeometry height="14" width="24" x="795" y="704" as="geometry" />
+          <mxGeometry height="14" width="24" x="795" y="722" as="geometry" />
         </mxCell>
         <mxCell id="lg-caption-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="external" vertex="1">
-          <mxGeometry height="18" width="45" x="825" y="702" as="geometry" />
+          <mxGeometry height="18" width="45" x="825" y="720" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

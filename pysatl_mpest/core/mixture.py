@@ -41,6 +41,9 @@ class MixtureModel:
         The components of the mixture.
     n_components : int
         The number of components in the mixture.
+    n_free_parameters : int
+        The number of free parameters: ``n_components - 1`` weights plus the free parameters of the components.
+        Parameters fixed through ``family.view(...)`` are not counted.
     weights : UnivariateFloatArray
         The normalized weights of the components; they sum to 1.
     log_weights : UnivariateFloatArray
@@ -96,6 +99,12 @@ class MixtureModel:
         """int: Number of components in the mixture model."""
 
         return len(self.components)
+
+    @property
+    def n_free_parameters(self) -> int:
+        """int: Number of free parameters: ``n_components - 1`` weights plus the free parameters of the components."""
+
+        return self.n_components - 1 + sum(len(_components.free_parameters(c)) for c in self._components)
 
     @property
     def components(self) -> tuple[ParametricFamilyDistribution, ...]:

@@ -12,7 +12,7 @@
 
 Всё будет импортироваться из `pysatl_mpest.information_criteria`. Пакет называется не `criteria`: в PySATL критерий — это статистический тест из [pysatl-criterion](https://github.com/PySATL/pysatl-criterion), а здесь — оценки для выбора модели.
 
-Модуль будет зависеть только от `core`. Он берёт у `MixtureModel` логарифм правдоподобия `loglikelihood(X)`, число свободных параметров `n_free_parameters`, а для ICL — логарифмы плотностей компонент `component_lpdf_matrix(X)` и логарифмы весов `log_weights`; диагностику выборки при ошибке — у `core._validation.sample_coverage`. Свойства `n_free_parameters` у `MixtureModel` пока нет, оно добавляется в `core` вместе с модулем. От модуля зависит `structure_selection`.
+Модуль будет зависеть только от `core`. Он берёт у `MixtureModel` логарифм правдоподобия `loglikelihood(X)`, число свободных параметров `n_free_parameters`, а для ICL — логарифмы плотностей компонент `component_lpdf_matrix(X)` и логарифмы весов `log_weights`; диагностику выборки при ошибке — у `core._validation.sample_coverage`. От модуля зависит `structure_selection`.
 
 ## Диаграмма классов
 
