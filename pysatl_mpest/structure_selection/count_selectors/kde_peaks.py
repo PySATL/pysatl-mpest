@@ -13,8 +13,11 @@ from ..component_count_selector import ComponentCountSelector
 from ..exceptions import StructureSelectionError
 from ..results import ComponentCountResult
 
-_GRID_SIZE = 1024  # the number of points of the internal grid
-_GRID_MARGIN = 3.0  # the margin of the grid beyond the extreme points of the sample, in bandwidths
+# Every mode of a Gaussian kernel density estimate lies within one bandwidth of a point of the sample: farther from
+# all points every term of the second derivative is positive. The grid therefore covers only the pieces around the
+# groups of points, with a margin of two bandwidths, so that each mode is inside a piece and not at its end.
+_PIECE_MARGIN = 2.0  # the margin of a piece of the grid beyond the points of its group, in bandwidths
+_NODES_PER_BANDWIDTH = 16  # the step of the grid is at most the bandwidth divided by this number
 
 
 class KDEPeaksCountSelector(ComponentCountSelector[ComponentCountResult]):
@@ -66,14 +69,13 @@ class KDEPeaksCountSelector(ComponentCountSelector[ComponentCountResult]):
 
         bandwidth = self.bandwidth
         h = bandwidth if isinstance(bandwidth, float) else bandwidth.select(X)
-        grid = np.linspace(X.min() - _GRID_MARGIN * h, X.max() + _GRID_MARGIN * h, _GRID_SIZE)
-        density = gaussian_kde_density(X, h, grid)
+        density = gaussian_kde_density(X, h, _grid_near_sample(X, h))
 
         k = _count_peaks(density)
         if k == 0:
             raise StructureSelectionError(
-                f"The kernel density estimate with the bandwidth {h} has no local maximum on the grid of "
-                f"{_GRID_SIZE} points."
+                f"The kernel density estimate has no local maximum on the grid: the bandwidth {h} is below the "
+                f"resolution of the values of the sample."
             )
         if k > self.max_components:
             raise StructureSelectionError(
@@ -93,6 +95,23 @@ def _check_bandwidth(value: object) -> float | BandwidthSelector:
     if not (np.isfinite(number) and number > 0):
         raise ValueError(f"bandwidth must be a positive finite number, got {value}.")
     return number
+
+
+def _grid_near_sample(X: UnivariateFloatArray, h: float) -> npt.NDArray[np.float64]:
+    """Return the nodes of the pieces of the grid around the groups of points of the sample, in increasing order."""
+
+    # The estimate is strictly convex between the pieces and on their margins, so the nodes of all pieces form one
+    # sequence: a peak can neither appear nor vanish at a joint.
+    points = np.sort(X)
+    margin = _PIECE_MARGIN * h
+    with np.errstate(over="ignore", invalid="ignore"):
+        cuts = np.flatnonzero(np.diff(points) > 2 * margin)
+        starts = np.concatenate(([points[0]], points[cuts + 1])) - margin
+        ends = np.concatenate((points[cuts], [points[-1]])) + margin
+        counts = np.ceil((ends - starts) / h * _NODES_PER_BANDWIDTH) + 1
+    if not np.isfinite(counts).all():  # an infinite end of a piece gives an infinite or undefined count
+        raise ValueError(f"The grid around the sample with the margin {margin} is not finite.")
+    return np.concatenate([np.linspace(a, b, int(m)) for a, b, m in zip(starts, ends, counts, strict=True)])
 
 
 def _count_peaks(density: npt.NDArray[np.float64]) -> int:

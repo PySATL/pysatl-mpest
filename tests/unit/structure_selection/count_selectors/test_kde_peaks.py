@@ -155,9 +155,24 @@ class TestPeaks:
         with pytest.raises(StructureSelectionError, match="3 peaks, more than max_components = 2"):
             KDEPeaksCountSelector(0.5, 2).select([0.0, 100.0, 200.0])
 
-    def test_rejects_estimate_without_peak_on_grid(self) -> None:
-        with pytest.raises(StructureSelectionError, match="no local maximum"):
-            KDEPeaksCountSelector(0.01, 3).select([0.0, 0.0, 100.0])
+    def test_far_point_does_not_hide_peaks(self) -> None:
+        expected_k = 3
+
+        assert KDEPeaksCountSelector(0.1, 5).select([0.0, 0.5, 1000.0]).k == expected_k
+
+    def test_resolves_modes_closer_than_an_eighth_of_bandwidth(self) -> None:
+        # The two modes lie at about +-0.11 bandwidths; a step of an eighth of the bandwidth sees one peak.
+        expected_k = 2
+
+        assert KDEPeaksCountSelector(1.0, 3).select([-1.002, 1.002]).k == expected_k
+
+    def test_rejects_bandwidth_below_resolution_of_values(self) -> None:
+        with pytest.raises(StructureSelectionError, match="below the resolution"):
+            KDEPeaksCountSelector(1e-20, 3).select([1.0, 2.0])
+
+    def test_rejects_grid_that_overflows(self) -> None:
+        with pytest.raises(ValueError, match="not finite"):
+            KDEPeaksCountSelector(1e308, 3).select([-1e308, 1e308])
 
     def test_does_not_advance_generator(self) -> None:
         rng = np.random.default_rng(7)
