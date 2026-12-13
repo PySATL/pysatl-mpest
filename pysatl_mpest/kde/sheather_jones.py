@@ -105,7 +105,8 @@ def _phi4(n: int, bin_width: float, counts: npt.NDArray[np.float64], h: float) -
     kept = delta < _DELTA_MAX
     delta = delta[kept]
     total = 2 * np.sum(np.exp(-delta / 2) * (delta**2 - 6 * delta + 3) * counts[kept]) + 3 * n
-    return np.float64(total / (n * (n - 1) * h**5 * np.sqrt(2 * np.pi)))
+    # A power of a Python float raises OverflowError; a numpy power gives infinity.
+    return np.float64(total / (n * (n - 1) * np.float64(h) ** 5 * np.sqrt(2 * np.pi)))
 
 
 def _phi6(n: int, bin_width: float, counts: npt.NDArray[np.float64], h: float) -> np.float64:
@@ -115,4 +116,4 @@ def _phi6(n: int, bin_width: float, counts: npt.NDArray[np.float64], h: float) -
     kept = delta < _DELTA_MAX
     delta = delta[kept]
     total = 2 * np.sum(np.exp(-delta / 2) * (delta**3 - 15 * delta**2 + 45 * delta - 15) * counts[kept]) - 15 * n
-    return np.float64(total / (n * (n - 1) * h**7 * np.sqrt(2 * np.pi)))
+    return np.float64(total / (n * (n - 1) * np.float64(h) ** 7 * np.sqrt(2 * np.pi)))
