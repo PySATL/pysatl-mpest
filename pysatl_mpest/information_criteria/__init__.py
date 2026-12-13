@@ -8,6 +8,7 @@ from .aic import AIC
 from .bic import BIC
 from .caic import CAIC
 from .exceptions import InformationCriterionError
+from .icl import ICL
 from .information_criterion import InformationCriterion
 
-__all__ = ["AIC", "BIC", "CAIC", "InformationCriterion", "InformationCriterionError"]
+__all__ = ["AIC", "BIC", "CAIC", "ICL", "InformationCriterion", "InformationCriterionError"]
