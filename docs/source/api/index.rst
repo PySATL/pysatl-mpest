@@ -10,3 +10,4 @@ API Reference
    estimators/index
    optimizers/index
    initializers/index
+   information_criteria/index
