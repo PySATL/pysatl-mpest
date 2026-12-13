@@ -9,6 +9,16 @@ pysatl_mpest.information_criteria
 
 ------------------
 
+Criteria
+========
+
+.. autosummary::
+   :toctree: generated
+   :nosignatures:
+   :template: class.rst
+
+   ~AIC
+
 Abstract Classes
 ================
 
