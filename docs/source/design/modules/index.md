@@ -24,11 +24,11 @@ kde/kde
 | [`estimators.iterative`](estimators/iterative/iterative.md) | Итерационный конвейер: шаги, критерии остановки, удаление компонент, история | Готово |
 | [`initializers`](initializers/index.md) | Подбор начальных параметров по выборке | Готово |
 | [`estimators.direct`](estimators/direct/direct.md) | Неитерационные оценщики | Запланировано |
-| [`structure_selection`](structure_selection/index.md) | Выбор числа компонент и их семейств | Запланировано |
+| [`structure_selection`](structure_selection/index.md) | Выбор числа компонент и их семейств | Готово |
 | [`information_criteria`](information_criteria/information_criteria.md) | Информационные критерии подогнанной смеси: AIC, BIC, CAIC, ICL | Готово |
 | [`kde`](kde/kde.md) | Ядерная оценка плотности и выбор ширины окна | Готово |
 
-Зависимости между модулями показаны на странице [«Архитектура»](../architecture.md). Читать удобно в порядке зависимостей: `core`, `optimizers`, `estimators`, `estimators.iterative`, `initializers`, `information_criteria`, `kde`.
+Зависимости между модулями показаны на странице [«Архитектура»](../architecture.md). Читать удобно в порядке зависимостей: `core`, `optimizers`, `estimators`, `estimators.iterative`, `initializers`, `information_criteria`, `kde`, `structure_selection`.
 
 ## Устройство страниц
 

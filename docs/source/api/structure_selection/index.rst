@@ -19,6 +19,16 @@ Component Count Selectors
 
    ~KDEPeaksCountSelector
 
+Structure Selectors
+===================
+
+.. autosummary::
+   :toctree: generated
+   :nosignatures:
+   :template: class.rst
+
+   ~CriterionStructureSelector
+
 Results
 =======
 
