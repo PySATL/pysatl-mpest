@@ -20,6 +20,7 @@ _PIECE_MARGIN = 2.0  # the margin of a piece of the grid beyond the points of it
 _NODES_PER_BANDWIDTH = 16  # the step of the grid is at most the bandwidth divided by this number
 _KERNEL_CUTOFF = 39.0  # exp(-0.5 * 39**2) is exactly 0.0 in float64: farther points add nothing to the estimate
 _BLOCK_NODES = 256  # the number of nodes of the grid that share one window of points of the sample
+_NOISE = 1e-12  # relative differences below this are rounding noise: a sum of kernels is exact to about 1e-16
 
 
 class KDEPeaksCountSelector(ComponentCountSelector[ComponentCountResult]):
@@ -142,11 +143,14 @@ def _density_near_sample(
 
 
 def _count_peaks(density: npt.NDArray[np.float64]) -> int:
-    """Count the local maxima of the values; a run of equal values counts as one point."""
+    """Count the local maxima of the values; a run of values equal up to the rounding noise counts as one point."""
 
     # A plateau between a rise and a fall is one peak: a sample of one point gives two equal middle points of a
     # symmetric grid at its top, and a rule "strictly greater than both neighbours" would count no peak there.
     # A plateau between a fall and a rise (zero density between distant points) is not a peak.
-    steps = np.sign(np.diff(density))
+    # On a flat top, as on a sample on a lattice, the differences are rounding noise with random signs.
+    differences = np.diff(density)
+    differences[np.abs(differences) < _NOISE * np.maximum(density[:-1], density[1:])] = 0.0
+    steps = np.sign(differences)
     steps = steps[steps != 0]
     return int(np.count_nonzero((steps[:-1] > 0) & (steps[1:] < 0)))
