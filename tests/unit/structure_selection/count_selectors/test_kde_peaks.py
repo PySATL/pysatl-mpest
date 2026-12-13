@@ -4,6 +4,8 @@ __author__ = "Danil Totmyanin"
 __copyright__ = "Copyright (c) 2026 PySATL project"
 __license__ = "SPDX-License-Identifier: MIT"
 
+import warnings
+
 import numpy as np
 import pytest
 from pysatl_mpest.kde import BandwidthSelector, gaussian_kde_density
@@ -161,10 +163,17 @@ class TestPeaks:
         [
             pytest.param(np.linspace(0.0, 1.0, 1001), 0.0465, id="linspace"),
             pytest.param(np.repeat(np.arange(50.0), 20), 2.301, id="repeated-integers"),
+            pytest.param(np.linspace(0.0, 1e-3, 1001), 4.65e-5, id="density-far-above-one"),
         ],
     )
     def test_rounding_noise_on_flat_top_is_one_peak(self, sample: np.ndarray, bandwidth: float) -> None:
         assert KDEPeaksCountSelector(bandwidth, 3).select(sample).k == 1
+
+    def test_flat_shelf_on_a_slope_is_not_a_peak(self) -> None:
+        # A dense lattice next to a sparse one: the estimate falls from one flat level to a lower one and falls again.
+        sample = np.concatenate([np.linspace(0.0, 1.0, 2001), np.linspace(1.001, 2.0, 1000)])
+
+        assert KDEPeaksCountSelector(0.0465, 3).select(sample).k == 1
 
     def test_far_point_does_not_hide_peaks(self) -> None:
         expected_k = 3
@@ -182,8 +191,10 @@ class TestPeaks:
             KDEPeaksCountSelector(1e-20, 3).select([1.0, 2.0])
 
     def test_rejects_grid_that_overflows(self) -> None:
-        with pytest.raises(ValueError, match="not finite"):
-            KDEPeaksCountSelector(1e308, 3).select([-1e308, 1e308])
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")  # the overflow is reported by the error, not by warnings of numpy
+            with pytest.raises(ValueError, match="not finite"):
+                KDEPeaksCountSelector(1e308, 3).select([-1e308, 1e308])
 
     def test_does_not_advance_generator(self) -> None:
         rng = np.random.default_rng(7)
@@ -211,6 +222,9 @@ class TestDensity:
             pytest.param(_two_components_and_far_point(), 0.04, id="far-point"),
             pytest.param(np.arange(2000) / 7, 0.05, id="lattice"),
             pytest.param(_two_distant_clusters(), 0.3, id="distant-clusters"),
+            pytest.param(np.random.default_rng(42).normal(0.0, 100.0, 200), 10.0, id="bandwidth-above-one"),
+            # 257 nodes: the last block of nodes has one node.
+            pytest.param(np.array([0.0, 3.0, 6.0, 9.0, 12.0]), 1.0, id="last-block-of-one-node"),
         ],
     )
     def test_equals_full_sum_up_to_rounding(self, sample: np.ndarray, bandwidth: float) -> None:
