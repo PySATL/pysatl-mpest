@@ -8,7 +8,7 @@
 ```{toctree}
 :maxdepth: 1
 
-../notebooks/user_guide/03-initializers-api
+../notebooks/user_guide/04-initializers-api
 ```
 
 ## Примеры: начальное приближение
