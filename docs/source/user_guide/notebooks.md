@@ -10,6 +10,7 @@
 
 ../notebooks/user_guide/01-mixture-api
 ../notebooks/user_guide/02-estimators-api
+../notebooks/user_guide/03-pipeline-api
 ../notebooks/user_guide/04-initializers-api
 ```
 
