@@ -1,0 +1,1039 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ru" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>01. PySATL mpest Mixture API &#8212; документация pysatl-mpest 0.3.0a0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/drawio-viewer.css?v=fefc087d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../_static/inline-code.css?v=52d095f9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/landing.css?v=35102590" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=a25a39a3"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=cd1d70c9"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/user_guide/01-mixture-api';</script>
+    <script src="../../_static/navigation-early.js?v=3315ea9b"></script>
+    <script defer="defer" src="../../_static/navigation.js?v=60fd207b"></script>
+    <link rel="icon" href="../../_static/favicon.svg"/>
+    <link rel="index" title="Алфавитный указатель" href="../../genindex.html" />
+    <link rel="search" title="Поиск" href="../../search.html" />
+    <link rel="next" title="02. PySATL mpest Estimators API" href="02-estimators-api.html" />
+    <link rel="prev" title="Ноутбуки" href="../../user_guide/notebooks.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ru"/>
+  <meta name="docsearch:version" content="0.3.0a0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Перейти к основному содержанию</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Навигация по сайту">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="pysatl-mpest — главная страница"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="pysatl-mpest — главная страница"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../math/index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="На этой странице">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../math/index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="В этом разделе">
+  <p class="bd-links__title" role="heading" aria-level="1">В этом разделе</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/quickstart.html">Быстрый старт</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/mixtures.html">Компоненты и смеси</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/estimators.html">Выбор и настройка оценщика</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/initializers.html">Начальное приближение</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/results.html">Результат и история</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../user_guide/notebooks.html">Ноутбуки</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">01. PySATL mpest Mixture API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-estimators-api.html">02. PySATL mpest Estimators API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-pipeline-api.html">03. PySATL mpest Pipeline API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-initializers-api.html">04. PySATL mpest Initializers API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/initializers/local-optima.html">Example: escaping local optima with a multistart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/initializers/heterogeneous-mixture.html">Example: a mixture of different families</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/initializers/known-component.html">Example: a component with a known parameter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/initializers/choosing-k.html">Example: choosing the number of components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/initializers/degenerate-data.html">Example: degenerate data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/initializers/custom-partitioner.html">Example: a partitioner from domain knowledge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/initializers/partitioner-benchmark.html">Example: comparing partitioners</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Хлебная крошка" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Главная">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../user_guide/index.html" class="nav-link">User Guide</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../user_guide/notebooks.html" class="nav-link">Ноутбуки</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">01. PySATL mpest Mixture API</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="pysatl-mpest-mixture-api">
+<h1>01. PySATL mpest Mixture API<a class="headerlink" href="#pysatl-mpest-mixture-api" title="Ссылка на этот заголовок">#</a></h1>
+<section id="section-1-orientation">
+<h2>Section 1. Orientation<a class="headerlink" href="#section-1-orientation" title="Ссылка на этот заголовок">#</a></h2>
+<p>A sample often comes from several sources at once: fast and slow requests, healthy and worn parts, noise and signal. A
+finite mixture describes such a sample with one density per source and a weight that says how often the source speaks:</p>
+<div class="math notranslate nohighlight">
+\[p(x) = \sum_{j=1}^{k} w_j \, f_j(x), \qquad w_j \ge 0, \quad \sum_{j=1}^{k} w_j = 1.\]</div>
+<p>In <code class="docutils literal notranslate"><span class="pre">pysatl_mpest</span></code> this object is <code class="docutils literal notranslate"><span class="pre">MixtureModel</span></code>. It is what the estimators start from and what they return, so it is the
+first thing to know about the library.</p>
+</section>
+<section id="what-in-this-notebook">
+<h2>What in this notebook<a class="headerlink" href="#what-in-this-notebook" title="Ссылка на этот заголовок">#</a></h2>
+<p>By the end of this notebook you should be able to answer four practical questions.</p>
+<ol class="arabic simple">
+<li><p>How to create a component of a given family, choose its parametrization and fix a parameter that is already known.</p></li>
+<li><p>How to build a mixture from components and weights, and how to read it.</p></li>
+<li><p>How to compute the density and the log-likelihood of a sample, and how to draw a sample from a mixture.</p></li>
+<li><p>How to change a mixture that cannot be modified in place, and when two mixtures are equal.</p></li>
+</ol>
+</section>
+<section id="interface-overview">
+<h2>Interface overview<a class="headerlink" href="#interface-overview" title="Ссылка на этот заголовок">#</a></h2>
+<p>The library has no distributions of its own: the components come from <code class="docutils literal notranslate"><span class="pre">pysatl-core</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ParametricFamilyRegister</span></code> gives a family by its name, for example <code class="docutils literal notranslate"><span class="pre">FamilyName.NORMAL</span></code>.</p></li>
+<li><p>Calling a family with parameters creates a component, a <code class="docutils literal notranslate"><span class="pre">ParametricFamilyDistribution</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">family.view(...)</span></code> fixes some of the parameters of a family.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MixtureModel(components,</span> <span class="pre">weights=None)</span></code> joins the components into a mixture.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.families</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParametricFamilyRegister</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">CharacteristicName</span><span class="p">,</span> <span class="n">FamilyName</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixtureModel</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">mixture</span><span class="p">:</span> <span class="n">MixtureModel</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">weight</span><span class="p">,</span> <span class="n">component</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">mixture</span><span class="p">):</span>
+        <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">component</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"weight=</span><span class="si">{</span><span class="n">weight</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">component</span><span class="o">.</span><span class="n">family_name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">parameters</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="section-2-families-and-components">
+<h2>Section 2. Families and components<a class="headerlink" href="#section-2-families-and-components" title="Ссылка на этот заголовок">#</a></h2>
+<section id="the-register-of-families">
+<h3>2.1 The register of families<a class="headerlink" href="#the-register-of-families" title="Ссылка на этот заголовок">#</a></h3>
+<p>Importing <code class="docutils literal notranslate"><span class="pre">pysatl_mpest</span></code> registers the built-in families of <code class="docutils literal notranslate"><span class="pre">pysatl-core</span></code>, so the register is ready to use. A family may
+have several parametrizations: different names for the parameters of the same distributions. One of them is the base one.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">normal</span> <span class="o">=</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">NORMAL</span><span class="p">)</span>
+<span class="n">expon</span> <span class="o">=</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">EXPONENTIAL</span><span class="p">)</span>
+<span class="n">uniform</span> <span class="o">=</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FamilyName</span><span class="o">.</span><span class="n">CONTINUOUS_UNIFORM</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">family</span> <span class="ow">in</span> <span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="n">expon</span><span class="p">,</span> <span class="n">uniform</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">family</span><span class="o">.</span><span class="n">name</span><span class="si">:</span><span class="s2">18</span><span class="si">}</span><span class="s2"> base=</span><span class="si">{</span><span class="n">family</span><span class="o">.</span><span class="n">base_parametrization_name</span><span class="si">:</span><span class="s2">9</span><span class="si">}</span><span class="s2"> all=</span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">family</span><span class="o">.</span><span class="n">parametrization_names</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Normal             base=meanStd   all=['meanStd', 'meanVar', 'meanPrec', 'exponential']
+Exponential        base=rate      all=['rate', 'scale']
+ContinuousUniform  base=standard  all=['standard', 'meanWidth', 'minRange']
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="creating-a-component">
+<h3>2.2 Creating a component<a class="headerlink" href="#creating-a-component" title="Ссылка на этот заголовок">#</a></h3>
+<p>A call of the family creates a component. Without <code class="docutils literal notranslate"><span class="pre">parametrization_name</span></code> the parameters are those of the base
+parametrization; another one is named explicitly. <code class="docutils literal notranslate"><span class="pre">component.parameters</span></code> is a dictionary in the parametrization of the
+component.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">by_std</span> <span class="o">=</span> <span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="n">by_variance</span> <span class="o">=</span> <span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">parametrization_name</span><span class="o">=</span><span class="s2">"meanVar"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">component</span> <span class="ow">in</span> <span class="p">(</span><span class="n">by_std</span><span class="p">,</span> <span class="n">by_variance</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">component</span><span class="o">.</span><span class="n">family_name</span><span class="p">,</span> <span class="n">component</span><span class="o">.</span><span class="n">parametrization_name</span><span class="p">,</span> <span class="n">component</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">by_std</span><span class="o">.</span><span class="n">parametrization_name</span> <span class="o">==</span> <span class="n">normal</span><span class="o">.</span><span class="n">base_parametrization_name</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Normal meanStd {'mu': 0.0, 'sigma': 2.0}
+Normal meanVar {'mu': 0.0, 'var': 4.0}
+</pre></div>
+</div>
+</div>
+</div>
+<p>Both components are the same distribution, and their densities coincide. The parametrization still matters later: an
+estimator works in the parametrization of the component and returns the result in it. For <code class="docutils literal notranslate"><span class="pre">Normal</span></code> in <code class="docutils literal notranslate"><span class="pre">meanStd</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Exponential</span></code> in <code class="docutils literal notranslate"><span class="pre">rate</span></code> the update of the parameters has a closed form; other pairs need a numerical optimizer
+(chapter 02).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">MixtureModel</span><span class="p">([</span><span class="n">by_std</span><span class="p">])</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="n">MixtureModel</span><span class="p">([</span><span class="n">by_variance</span><span class="p">])</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="n">grid</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-support">
+<h3>2.3 The support<a class="headerlink" href="#the-support" title="Ссылка на этот заголовок">#</a></h3>
+<p>The support of a component is the set where its density is positive. The support of <code class="docutils literal notranslate"><span class="pre">Normal</span></code> is the whole line, of
+<code class="docutils literal notranslate"><span class="pre">Exponential</span></code> the points from zero, of <code class="docutils literal notranslate"><span class="pre">ContinuousUniform</span></code> an interval that depends on the parameters. Outside of the
+support the density is zero, and this is worth remembering before fitting: a component cannot explain a point
+outside of its support.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">component</span> <span class="ow">in</span> <span class="p">(</span><span class="n">by_std</span><span class="p">,</span> <span class="n">expon</span><span class="p">(</span><span class="n">lambda_</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">uniform</span><span class="p">(</span><span class="n">lower_bound</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">upper_bound</span><span class="o">=</span><span class="mf">3.0</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">component</span><span class="o">.</span><span class="n">family_name</span><span class="si">:</span><span class="s2">18</span><span class="si">}</span><span class="s2"> [</span><span class="si">{</span><span class="n">component</span><span class="o">.</span><span class="n">support</span><span class="o">.</span><span class="n">left</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">component</span><span class="o">.</span><span class="n">support</span><span class="o">.</span><span class="n">right</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+
+<span class="n">outside</span> <span class="o">=</span> <span class="n">expon</span><span class="p">(</span><span class="n">lambda_</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">calculate_characteristic</span><span class="p">(</span><span class="n">CharacteristicName</span><span class="o">.</span><span class="n">PDF</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"density of the exponential component at -1:"</span><span class="p">,</span> <span class="n">outside</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">outside</span> <span class="o">==</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Normal             [-inf, inf]
+Exponential        [0.0, inf]
+ContinuousUniform  [0.0, 3.0]
+density of the exponential component at -1: 0.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Summary of Section 2:</strong> a family comes from the register, and a call of the family creates a component. The
+parametrization does not change the distribution, but it sets the names of the parameters in the result.</p>
+</section>
+</section>
+<section id="section-3-fixed-parameters">
+<h2>Section 3. Fixed parameters<a class="headerlink" href="#section-3-fixed-parameters" title="Ссылка на этот заголовок">#</a></h2>
+<p>Sometimes a parameter is known in advance: the noise is centred at zero, the rate of the device is in its data sheet.
+<code class="docutils literal notranslate"><span class="pre">family.view(...)</span></code> fixes such a parameter and returns a family of the remaining ones.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">centred</span> <span class="o">=</span> <span class="n">normal</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">noise</span> <span class="o">=</span> <span class="n">centred</span><span class="p">(</span><span class="n">sigma</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">noise</span><span class="o">.</span><span class="n">family_name</span><span class="p">,</span> <span class="n">noise</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">noise</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"sigma"</span><span class="p">}</span>
+<span class="k">assert</span> <span class="n">MixtureModel</span><span class="p">([</span><span class="n">noise</span><span class="p">])</span> <span class="o">==</span> <span class="n">MixtureModel</span><span class="p">([</span><span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Normal {'sigma': 2.0}
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">parameters</span></code> lists the free parameters only, so <code class="docutils literal notranslate"><span class="pre">mu</span></code> is not there, but it keeps its value: the component equals the
+normal one with <code class="docutils literal notranslate"><span class="pre">mu=0</span></code>. The estimators change the free parameters and leave the fixed ones alone; chapter 02 fits such a
+component.</p>
+<p><strong>Summary of Section 3:</strong> <code class="docutils literal notranslate"><span class="pre">view</span></code> fixes a parameter for good; <code class="docutils literal notranslate"><span class="pre">parameters</span></code> shows what is left to estimate.</p>
+</section>
+<section id="section-4-mixturemodel">
+<h2>Section 4. MixtureModel<a class="headerlink" href="#section-4-mixturemodel" title="Ссылка на этот заголовок">#</a></h2>
+<section id="creating-a-mixture">
+<h3>4.1 Creating a mixture<a class="headerlink" href="#creating-a-mixture" title="Ссылка на этот заголовок">#</a></h3>
+<p>The running example of the next sections has three components of three families: a normal mode on the left, an exponential
+tail that starts from zero, and a uniform plateau on the right.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mixture</span> <span class="o">=</span> <span class="n">MixtureModel</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=-</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.8</span><span class="p">),</span> <span class="n">expon</span><span class="p">(</span><span class="n">lambda_</span><span class="o">=</span><span class="mf">0.7</span><span class="p">),</span> <span class="n">uniform</span><span class="p">(</span><span class="n">lower_bound</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">upper_bound</span><span class="o">=</span><span class="mf">8.0</span><span class="p">)],</span>
+    <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="n">mixture</span><span class="p">)</span>
+
+<span class="n">equal_weights</span> <span class="o">=</span> <span class="n">MixtureModel</span><span class="p">([</span><span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"without weights:"</span><span class="p">,</span> <span class="n">equal_weights</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">equal_weights</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>weight=0.300  Normal {'mu': -3.0, 'sigma': 0.8}
+weight=0.500  Exponential {'lambda_': 0.7}
+weight=0.200  ContinuousUniform {'lower_bound': 5.0, 'upper_bound': 8.0}
+without weights: [0.5 0.5]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Weights are checked, not repaired: there must be one per component, none may be negative, and they must sum to one.
+Without <code class="docutils literal notranslate"><span class="pre">weights</span></code> the components get equal ones.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pair</span> <span class="o">=</span> <span class="p">[</span><span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)]</span>
+<span class="n">rejected</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">components</span><span class="p">,</span> <span class="n">weights</span> <span class="ow">in</span> <span class="p">[([],</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="n">pair</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]),</span> <span class="p">(</span><span class="n">pair</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">]),</span> <span class="p">(</span><span class="n">pair</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">])]:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">MixtureModel</span><span class="p">(</span><span class="n">components</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="n">rejected</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">rejected</span> <span class="o">==</span> <span class="mi">4</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>List of components cannot be empty
+Components number (2) must be equal to weights number (1).
+Weights must be non-negative.
+Sum of the weights must be equal 1, but it equal 4.0.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="reading-a-mixture">
+<h3>4.2 Reading a mixture<a class="headerlink" href="#reading-a-mixture" title="Ссылка на этот заголовок">#</a></h3>
+<p>A mixture behaves like a sequence of its components: it has an index and a loop. <code class="docutils literal notranslate"><span class="pre">weights</span></code> and <code class="docutils literal notranslate"><span class="pre">log_weights</span></code> go in the
+same order. The log-weights are what the mixture stores: the weight of a vanishing component keeps its precision on the
+logarithmic scale.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"components:"</span><span class="p">,</span> <span class="n">mixture</span><span class="o">.</span><span class="n">n_components</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"second component:"</span><span class="p">,</span> <span class="n">mixture</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">family_name</span><span class="p">,</span> <span class="n">mixture</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"families:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">component</span><span class="o">.</span><span class="n">family_name</span><span class="p">)</span> <span class="k">for</span> <span class="n">component</span> <span class="ow">in</span> <span class="n">mixture</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"log-weights:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">log_weights</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">log_weights</span><span class="p">),</span> <span class="n">mixture</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>components: 3
+second component: Exponential {'lambda_': 0.7}
+families: ['Normal', 'Exponential', 'ContinuousUniform']
+log-weights: [-1.204 -0.693 -1.609]
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Summary of Section 4:</strong> a mixture is components and weights in the same order; the constructor rejects weights that do
+not make a distribution.</p>
+</section>
+</section>
+<section id="section-5-densities-and-the-log-likelihood">
+<h2>Section 5. Densities and the log-likelihood<a class="headerlink" href="#section-5-densities-and-the-log-likelihood" title="Ссылка на этот заголовок">#</a></h2>
+<section id="the-density-of-a-mixture">
+<h3>5.1 The density of a mixture<a class="headerlink" href="#the-density-of-a-mixture" title="Ссылка на этот заголовок">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">pdf</span></code> and <code class="docutils literal notranslate"><span class="pre">lpdf</span></code> take a number or an array and return the density of the mixture and its logarithm.
+<code class="docutils literal notranslate"><span class="pre">component_lpdf_matrix</span></code> returns the log-densities of the components, one column per component, <strong>without</strong> the weights.
+Adding the log-weights gives the parts that the mixture is the sum of.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">component_lpdf_matrix</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span> <span class="o">+</span> <span class="n">mixture</span><span class="o">.</span><span class="n">log_weights</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">mixture</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"mixture"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">component</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mixture</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">parts</span><span class="p">[:,</span> <span class="n">j</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">component</span><span class="o">.</span><span class="n">family_name</span><span class="si">}</span><span class="s2">, weight </span><span class="si">{</span><span class="n">mixture</span><span class="o">.</span><span class="n">weights</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"A mixture is the weighted sum of its components"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="k">assert</span> <span class="n">parts</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="n">mixture</span><span class="o">.</span><span class="n">n_components</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">parts</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">mixture</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">grid</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/0c006e0ae5661b838e1a910dc0774f28934e71bc9c2c4c3885a45729127e4be9.png" src="../../_images/0c006e0ae5661b838e1a910dc0774f28934e71bc9c2c4c3885a45729127e4be9.png" />
+</div>
+</div>
+</section>
+<section id="the-log-likelihood-of-a-sample">
+<h3>5.2 The log-likelihood of a sample<a class="headerlink" href="#the-log-likelihood-of-a-sample" title="Ссылка на этот заголовок">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">loglikelihood(X)</span></code> is the sum of <code class="docutils literal notranslate"><span class="pre">lpdf</span></code> over the sample. It is the number that the estimators increase and the number to
+compare two fits of one sample by: the larger, the better the mixture explains the sample.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span> <span class="o">=</span> <span class="n">mixture</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">shifted</span> <span class="o">=</span> <span class="n">mixture</span><span class="o">.</span><span class="n">with_component</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.8</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"log-likelihood of the true mixture:   "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"log-likelihood of the shifted mixture:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">shifted</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)),</span> <span class="mi">1</span><span class="p">))</span>
+
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="n">mixture</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="k">assert</span> <span class="n">mixture</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">shifted</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>log-likelihood of the true mixture:    -2257.0
+log-likelihood of the shifted mixture: -3179.0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="a-point-that-nobody-explains">
+<h3>5.3 A point that nobody explains<a class="headerlink" href="#a-point-that-nobody-explains" title="Ссылка на этот заголовок">#</a></h3>
+<p>A point outside of the support of one component is no trouble while another component covers it. If no component does, its
+log-density is <span class="math notranslate nohighlight">\(-\infty\)</span>, and one such point makes the log-likelihood of the whole sample <span class="math notranslate nohighlight">\(-\infty\)</span>. The estimators refuse
+to start from such a mixture (chapter 02).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tails</span> <span class="o">=</span> <span class="n">MixtureModel</span><span class="p">([</span><span class="n">expon</span><span class="p">(</span><span class="n">lambda_</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">expon</span><span class="p">(</span><span class="n">lambda_</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)])</span>
+<span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"lpdf:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">tails</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="n">Y</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"log-likelihood:"</span><span class="p">,</span> <span class="n">tails</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">Y</span><span class="p">))</span>
+
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isneginf</span><span class="p">(</span><span class="n">tails</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">Y</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">lpdf</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">))</span>  <span class="c1"># the normal component covers the point</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>lpdf: [-0.932 -2.005   -inf]
+log-likelihood: -inf
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Summary of Section 5:</strong> <code class="docutils literal notranslate"><span class="pre">lpdf</span></code> is the density on the logarithmic scale, <code class="docutils literal notranslate"><span class="pre">component_lpdf_matrix</span></code> is the same for every
+component without the weights, and <code class="docutils literal notranslate"><span class="pre">loglikelihood</span></code> is one number for a whole sample.</p>
+</section>
+</section>
+<section id="section-6-sampling">
+<h2>Section 6. Sampling<a class="headerlink" href="#section-6-sampling" title="Ссылка на этот заголовок">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">generate(size,</span> <span class="pre">random_state)</span></code> draws a sample: for every point it picks a component by the weights and draws from it. The
+randomness is an argument of the call:</p>
+<ul class="simple">
+<li><p>an integer seed gives the same sample every time;</p></li>
+<li><p>a <code class="docutils literal notranslate"><span class="pre">numpy.random.Generator</span></code> is used in place and advances, so two calls with one generator differ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">None</span></code> takes fresh entropy.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">size</span></code> may be a number, a shape or <code class="docutils literal notranslate"><span class="pre">None</span></code>, which returns one number.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">mixture</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+
+<span class="n">generator</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">generator</span><span class="p">),</span> <span class="n">mixture</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">generator</span><span class="p">))</span>
+
+<span class="k">assert</span> <span class="n">mixture</span><span class="o">.</span><span class="n">generate</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"one number:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">)),</span> <span class="mi">3</span><span class="p">))</span>
+
+<span class="n">sample</span> <span class="o">=</span> <span class="n">mixture</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"sample"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">mixture</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"density"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"5000 points of the mixture"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>one number: 4.293
+</pre></div>
+</div>
+<img alt="../../_images/e55eee17aff93fa07755b18a498765657c34932c973e33c49b9117e2ec45a294.png" src="../../_images/e55eee17aff93fa07755b18a498765657c34932c973e33c49b9117e2ec45a294.png" />
+</div>
+</div>
+<p><strong>Summary of Section 6:</strong> a sample of a known mixture is the simplest way to check an estimator, since the right answer
+is known; an integer seed makes the check reproducible.</p>
+</section>
+<section id="section-7-changing-a-mixture">
+<h2>Section 7. Changing a mixture<a class="headerlink" href="#section-7-changing-a-mixture" title="Ссылка на этот заголовок">#</a></h2>
+<p>A mixture is never modified: the methods below return a new one, and the original stays as it was. This makes it safe to
+keep a mixture, for example the start of a fit or the result of every iteration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">with_component(index,</span> <span class="pre">component)</span></code> replaces one component, <code class="docutils literal notranslate"><span class="pre">with_components(components)</span></code> replaces all of them;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">with_log_weights(log_weights)</span></code> replaces the weights; the argument is normalized, so any finite numbers will do;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">with_added_component(component,</span> <span class="pre">weight)</span></code> appends a component and scales the old weights by <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">weight</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">without_component(index)</span></code> removes a component and normalizes the remaining weights.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">before</span> <span class="o">=</span> <span class="n">mixture</span><span class="o">.</span><span class="n">weights</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">moved</span> <span class="o">=</span> <span class="n">mixture</span><span class="o">.</span><span class="n">with_component</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=-</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.8</span><span class="p">))</span>
+<span class="n">equalized</span> <span class="o">=</span> <span class="n">mixture</span><span class="o">.</span><span class="n">with_log_weights</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+<span class="n">extended</span> <span class="o">=</span> <span class="n">mixture</span><span class="o">.</span><span class="n">with_added_component</span><span class="p">(</span><span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">weight</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">reduced</span> <span class="o">=</span> <span class="n">mixture</span><span class="o">.</span><span class="n">without_component</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">changed</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"moved"</span><span class="p">:</span> <span class="n">moved</span><span class="p">,</span> <span class="s2">"equalized"</span><span class="p">:</span> <span class="n">equalized</span><span class="p">,</span> <span class="s2">"extended"</span><span class="p">:</span> <span class="n">extended</span><span class="p">,</span> <span class="s2">"reduced"</span><span class="p">:</span> <span class="n">reduced</span><span class="p">}</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">10</span><span class="si">}</span><span class="s2"> weights=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">changed</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">mixture</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s2">"mu"</span><span class="p">]</span> <span class="o">==</span> <span class="o">-</span><span class="mf">3.0</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">mixture</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">before</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">equalized</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">extended</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">reduced</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.375</span><span class="p">,</span> <span class="mf">0.625</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>moved      weights=[0.3 0.5 0.2]
+equalized  weights=[0.333 0.333 0.333]
+extended   weights=[0.15 0.25 0.1  0.5 ]
+reduced    weights=[0.375 0.625]
+</pre></div>
+</div>
+</div>
+</div>
+<p>The last component cannot be removed: an empty mixture is not a distribution.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">MixtureModel</span><span class="p">([</span><span class="n">normal</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)])</span><span class="o">.</span><span class="n">without_component</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">"the last component was removed"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The last component cannot be removed from the model.
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Summary of Section 7:</strong> to change a mixture, take the new one that the method returns; the weights always sum to one.</p>
+</section>
+<section id="section-8-equality">
+<h2>Section 8. Equality<a class="headerlink" href="#section-8-equality" title="Ссылка на этот заголовок">#</a></h2>
+<p>The order of the components has no meaning for the density, and <code class="docutils literal notranslate"><span class="pre">==</span></code> ignores it: two mixtures are equal if they have the
+same components with the same weights. <code class="docutils literal notranslate"><span class="pre">hash</span></code> agrees with <code class="docutils literal notranslate"><span class="pre">==</span></code>, so mixtures can be put into a set or used as keys.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">reordered</span> <span class="o">=</span> <span class="n">MixtureModel</span><span class="p">([</span><span class="n">mixture</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">mixture</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">mixture</span><span class="p">[</span><span class="mi">1</span><span class="p">]],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="n">other_weights</span> <span class="o">=</span> <span class="n">mixture</span><span class="o">.</span><span class="n">with_log_weights</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"another order:  "</span><span class="p">,</span> <span class="n">mixture</span> <span class="o">==</span> <span class="n">reordered</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"another weights:"</span><span class="p">,</span> <span class="n">mixture</span> <span class="o">==</span> <span class="n">other_weights</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">mixture</span> <span class="o">==</span> <span class="n">reordered</span> <span class="ow">and</span> <span class="nb">hash</span><span class="p">(</span><span class="n">mixture</span><span class="p">)</span> <span class="o">==</span> <span class="nb">hash</span><span class="p">(</span><span class="n">reordered</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">mixture</span> <span class="o">!=</span> <span class="n">other_weights</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>another order:   True
+another weights: False
+</pre></div>
+</div>
+</div>
+</div>
+<p>Equality compares the description of the components, not their densities, so one distribution in two parametrizations
+gives different mixtures. The comparison is meant for mixtures that were built the same way. To compare a fit with the
+truth, compare the parameters with a tolerance, or the log-likelihoods.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="n">MixtureModel</span><span class="p">([</span><span class="n">by_std</span><span class="p">])</span> <span class="o">!=</span> <span class="n">MixtureModel</span><span class="p">([</span><span class="n">by_variance</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Summary of Section 8:</strong> <code class="docutils literal notranslate"><span class="pre">==</span></code> ignores the order of the components and respects everything else, the parametrization
+included.</p>
+</section>
+<section id="section-9-back-to-pysatl-core">
+<h2>Section 9. Back to pysatl-core<a class="headerlink" href="#section-9-back-to-pysatl-core" title="Ссылка на этот заголовок">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">to_core_mixture()</span></code> returns the same mixture as a distribution of <code class="docutils literal notranslate"><span class="pre">pysatl-core</span></code>. It gives what <code class="docutils literal notranslate"><span class="pre">MixtureModel</span></code> does not
+have: the distribution function, the quantiles and other characteristics.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">core_mixture</span> <span class="o">=</span> <span class="n">mixture</span><span class="o">.</span><span class="n">to_core_mixture</span><span class="p">()</span>
+<span class="n">probability</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">core_mixture</span><span class="o">.</span><span class="n">calculate_characteristic</span><span class="p">(</span><span class="n">CharacteristicName</span><span class="o">.</span><span class="n">CDF</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"P(X &lt;= 0) ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">probability</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"share of the sample below zero:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">sample</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">))</span>
+
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">core_mixture</span><span class="o">.</span><span class="n">calculate_characteristic</span><span class="p">(</span><span class="n">CharacteristicName</span><span class="o">.</span><span class="n">PDF</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">mixture</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">probability</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">sample</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">0.02</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>P(X &lt;= 0) = 0.3
+share of the sample below zero: 0.3082
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="section-10-final-recap">
+<h2>Section 10. Final recap<a class="headerlink" href="#section-10-final-recap" title="Ссылка на этот заголовок">#</a></h2>
+<ul class="simple">
+<li><p>A component is a distribution of <code class="docutils literal notranslate"><span class="pre">pysatl-core</span></code>: take a family from <code class="docutils literal notranslate"><span class="pre">ParametricFamilyRegister</span></code> and call it with
+parameters; <code class="docutils literal notranslate"><span class="pre">view</span></code> fixes the known ones.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MixtureModel(components,</span> <span class="pre">weights)</span></code> is a distribution: <code class="docutils literal notranslate"><span class="pre">pdf</span></code>, <code class="docutils literal notranslate"><span class="pre">lpdf</span></code>, <code class="docutils literal notranslate"><span class="pre">loglikelihood</span></code> and <code class="docutils literal notranslate"><span class="pre">generate</span></code> work on it as a
+whole, <code class="docutils literal notranslate"><span class="pre">component_lpdf_matrix</span></code> shows the parts.</p></li>
+<li><p>A mixture is never modified: the <code class="docutils literal notranslate"><span class="pre">with_*</span></code> methods and <code class="docutils literal notranslate"><span class="pre">without_component</span></code> return a new one.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">==</span></code> does not depend on the order of the components.</p></li>
+</ul>
+<p>The next chapter, <code class="docutils literal notranslate"><span class="pre">02-estimators-api.ipynb</span></code>, finds the parameters of a mixture from a sample.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../../user_guide/notebooks.html"
+       title="предыдущая страница">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">назад</p>
+        <p class="prev-next-title">Ноутбуки</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-estimators-api.html"
+       title="следующая страница">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">вперёд</p>
+        <p class="prev-next-title">02. PySATL mpest Estimators API</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> На этой странице
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-1-orientation">Section 1. Orientation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-in-this-notebook">What in this notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interface-overview">Interface overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-2-families-and-components">Section 2. Families and components</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-register-of-families">2.1 The register of families</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-component">2.2 Creating a component</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-support">2.3 The support</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-3-fixed-parameters">Section 3. Fixed parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-4-mixturemodel">Section 4. MixtureModel</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-mixture">4.1 Creating a mixture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-a-mixture">4.2 Reading a mixture</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-5-densities-and-the-log-likelihood">Section 5. Densities and the log-likelihood</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-density-of-a-mixture">5.1 The density of a mixture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-log-likelihood-of-a-sample">5.2 The log-likelihood of a sample</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-point-that-nobody-explains">5.3 A point that nobody explains</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-6-sampling">Section 6. Sampling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-7-changing-a-mixture">Section 7. Changing a mixture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-8-equality">Section 8. Equality</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-9-back-to-pysatl-core">Section 9. Back to pysatl-core</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-10-final-recap">Section 10. Final recap</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Копирайт 2025–2026, Danil Totmyanin, Anton Kazancev.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Создано с использованием <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Собрано с использованием темы <a href=\"https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html\">PyData Sphinx</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

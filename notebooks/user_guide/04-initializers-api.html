@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>03. PySATL mpest Initializers API &#8212; документация pysatl-mpest 0.3.0a0</title>
+    <title>04. PySATL mpest Initializers API &#8212; документация pysatl-mpest 0.3.0a0</title>
   
   
   
@@ -50,14 +50,14 @@
     <script src="../../_static/translations.js?v=cd1d70c9"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/user_guide/03-initializers-api';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/user_guide/04-initializers-api';</script>
     <script src="../../_static/navigation-early.js?v=3315ea9b"></script>
     <script defer="defer" src="../../_static/navigation.js?v=60fd207b"></script>
     <link rel="icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Алфавитный указатель" href="../../genindex.html" />
     <link rel="search" title="Поиск" href="../../search.html" />
     <link rel="next" title="Example: escaping local optima with a multistart" href="../examples/initializers/local-optima.html" />
-    <link rel="prev" title="Ноутбуки" href="../../user_guide/notebooks.html" />
+    <link rel="prev" title="03. PySATL mpest Pipeline API" href="03-pipeline-api.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ru"/>
   <meta name="docsearch:version" content="0.3.0a0" />
@@ -317,7 +317,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../user_guide/initializers.html">Начальное приближение</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../user_guide/results.html">Результат и история</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../user_guide/notebooks.html">Ноутбуки</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">03. PySATL mpest Initializers API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-mixture-api.html">01. PySATL mpest Mixture API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-estimators-api.html">02. PySATL mpest Estimators API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-pipeline-api.html">03. PySATL mpest Pipeline API</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">04. PySATL mpest Initializers API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/initializers/local-optima.html">Example: escaping local optima with a multistart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/initializers/heterogeneous-mixture.html">Example: a mixture of different families</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/initializers/known-component.html">Example: a component with a known parameter</a></li>
@@ -373,7 +376,7 @@
     
     <li class="breadcrumb-item"><a href="../../user_guide/notebooks.html" class="nav-link">Ноутбуки</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">03. PySATL mpest Initializers API</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">04. PySATL mpest Initializers API</span></li>
   </ul>
 </nav>
 </div>
@@ -391,7 +394,7 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="pysatl-mpest-initializers-api">
-<h1>03. PySATL mpest Initializers API<a class="headerlink" href="#pysatl-mpest-initializers-api" title="Ссылка на этот заголовок">#</a></h1>
+<h1>04. PySATL mpest Initializers API<a class="headerlink" href="#pysatl-mpest-initializers-api" title="Ссылка на этот заголовок">#</a></h1>
 <section id="section-1-orientation">
 <h2>Section 1. Orientation<a class="headerlink" href="#section-1-orientation" title="Ссылка на этот заголовок">#</a></h2>
 <p>The estimators of <code class="docutils literal notranslate"><span class="pre">pysatl_mpest</span></code> (<code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECME</span></code>) improve a mixture step by step, but they need a mixture to start
@@ -933,9 +936,8 @@ initializer then serves any mixture.</p>
 weight=0.275  Normal {'mu': -2.936, 'sigma': 0.675}
 weight=0.446  Exponential {'lambda_': 0.497}
 checked at creation: fit_kwargs do not match the signature of EM.fit: got an unexpected keyword argument 'parameter_groups'.
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>weight=0.279  Normal {'mu': -8.09, 'sigma': 1.085}
+
+weight=0.279  Normal {'mu': -8.09, 'sigma': 1.085}
 weight=0.275  Normal {'mu': -2.936, 'sigma': 0.675}
 weight=0.446  Exponential {'lambda_': 0.497}
 </pre></div>
@@ -1067,12 +1069,12 @@ of an estimator, and <code class="docutils literal notranslate"><span class="pre
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../../user_guide/notebooks.html"
+       href="03-pipeline-api.html"
        title="предыдущая страница">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">назад</p>
-        <p class="prev-next-title">Ноутбуки</p>
+        <p class="prev-next-title">03. PySATL mpest Pipeline API</p>
       </div>
     </a>
     <a class="right-next"
