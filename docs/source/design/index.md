@@ -33,10 +33,10 @@ modules/index
 - Выход: `fit` возвращает обученную `MixtureModel`; историю итераций даёт свойство `history` (`IterationsHistory`).
 - На листе на входе написан `EM(...)`; `ECM` и `ECME` принимают ту же базовую конфигурацию и дополнительно поддерживают разбиение параметров на группы.
 - Вместо готовой смеси пользователь может передать `X` и семейства без параметров: начальные параметры подбирает модуль `initializers`.
-- Серый путь «только `X`» запланирован: модуль `structure_selection` подбирает число компонент и их семейства, затем начальные параметры — Запланировано.
+- Если неизвестны и семейства, пользователь передаёт только `X`: модуль `structure_selection` выбирает число компонент или число компонент вместе с их семействами.
 - Из зависимостей берутся:
   - `pysatl-core` — параметрические семейства и распределения (компонентой может быть любое из них), базовый класс `SamplingStrategy` для собственной стратегии `DeterministicSampling` и конечная смесь `FiniteMixtureDistribution` только для экспорта через `to_core_mixture`;
-  - `scipy` — `optimize.minimize` (методы Nelder–Mead и Powell в `optimizers`) и `special.logsumexp`/`softmax`;
+  - `scipy` — численная оптимизация (`optimize.minimize` с методами Nelder–Mead и Powell в `optimizers`), поиск корня для ширины окна (`optimize.brentq` в `kde`), назначение семейств кластерам и k-средних (`optimize.linear_sum_assignment` и `cluster.vq.kmeans2` в `initializers`), устойчивые вычисления с логарифмами (`special`) и квантиль нормального распределения (`stats.norm`);
   - `numpy` — массивы.
 
 ## Стек
@@ -59,5 +59,7 @@ modules/index
 | Удаление компонент с малым весом (`PriorThresholdPruner`) | [`estimators.iterative`](modules/estimators/iterative/iterative.md) | Готово |
 | Численные оптимизаторы (`ScipyNelderMead`, `ScipyPowell`) | [`optimizers`](modules/optimizers/optimizers.md) | Готово |
 | Подбор начального приближения | [`initializers`](modules/initializers/index.md) | Готово |
+| Выбор структуры смеси (число компонент и семейства) | [`structure_selection`](modules/structure_selection/index.md) | Готово |
+| Информационные критерии подогнанной смеси (`AIC`, `BIC`, `CAIC`, `ICL`) | [`information_criteria`](modules/information_criteria/information_criteria.md) | Готово |
+| Ядерная оценка плотности и выбор ширины окна | [`kde`](modules/kde/kde.md) | Готово |
 | Прямые (неитеративные) методы оценки | [`estimators.direct`](modules/estimators/direct/direct.md) | Запланировано |
-| Выбор структуры смеси (число компонент и семейства) | [`structure_selection`](modules/structure_selection/index.md) | Запланировано |
