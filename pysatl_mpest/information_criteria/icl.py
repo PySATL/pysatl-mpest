@@ -41,6 +41,8 @@ class ICL(InformationCriterion):
     :math:`\tau_{ij}` (the smallest index among equal ones) and :math:`0` otherwise, :math:`0 \ln 0 = 0`, and
     :math:`\mathrm{BIC}` is the value of :class:`BIC`.
 
+    See :ref:`the derivation and the properties of the criterion <math-ic-icl>`.
+
     Methods
     -------
     .. autosummary::
