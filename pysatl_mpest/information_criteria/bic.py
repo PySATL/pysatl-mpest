@@ -23,6 +23,8 @@ class BIC(InformationCriterion):
     where :math:`\ell` is :meth:`~pysatl_mpest.core.MixtureModel.loglikelihood` of the sample, :math:`p` is
     :attr:`~pysatl_mpest.core.MixtureModel.n_free_parameters` and :math:`n` is the size of the sample.
 
+    See :ref:`the derivation and the properties of the criterion <math-ic-bic>`.
+
     Methods
     -------
     .. autosummary::
