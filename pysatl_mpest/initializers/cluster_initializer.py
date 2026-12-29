@@ -154,7 +154,7 @@ class ClusterInitializer(Initializer):
 
         H = validate_partition(self.partitioner.partition(X, k, rng), n, k)
         sizes = np.count_nonzero(H, axis=0)
-        small_clusters = [c for c, size in enumerate(sizes) if not cluster_is_large_enough(size, m)]
+        small_clusters = [c for c, size in enumerate(sizes) if not cluster_is_large_enough(int(size), m)]
         if small_clusters:
             items = ", ".join(f"cluster {c} has {sizes[c]}" for c in small_clusters)
             raise InitializationError(f"The partition has clusters with fewer than {m} points: {items}.")
