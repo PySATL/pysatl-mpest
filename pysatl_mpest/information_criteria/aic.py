@@ -21,6 +21,8 @@ class AIC(InformationCriterion):
     where :math:`\ell` is :meth:`~pysatl_mpest.core.MixtureModel.loglikelihood` of the sample and :math:`p` is
     :attr:`~pysatl_mpest.core.MixtureModel.n_free_parameters`.
 
+    See :ref:`the derivation and the properties of the criterion <math-ic-aic>`.
+
     Methods
     -------
     .. autosummary::
