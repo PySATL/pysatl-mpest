@@ -76,7 +76,7 @@ class KMeansPartitioner(Partitioner):
         """
 
         with np.errstate(over="ignore"):
-            largest = len(X) * max(np.abs(X).max(), (X.max() - X.min()) ** 2)
+            largest = len(X) * max(float(np.abs(X).max()), float((X.max() - X.min()) ** 2))
         if not np.isfinite(largest):
             raise ValueError("The values of X are too large for k-means: squared distances overflow. Rescale the data.")
 

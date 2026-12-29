@@ -155,7 +155,7 @@ class LazyComponentTable(ComponentTable):
             If a selected pair is not estimated.
         """
 
-        components = [self.component(j, assignment[j]) for j in range(self.k)]
+        components = [self.component(j, int(assignment[j])) for j in range(self.k)]
         weights = self.H.mean(axis=0)[assignment]
         return MixtureModel(components, weights)
 
