@@ -8,9 +8,10 @@ import numpy as np
 from pysatl_core.families import ParametricFamily, ParametricFamilyRegister
 
 from ...core import MixtureModel
-from ...initializers import Initializer
+from ...initializers import InitializationError, Initializer
 from ...typings import IntScalar, Scalar, UnivariateFloatArray
 from ..component_count_selector import ComponentCountSelector
+from ..exceptions import StructureSelectionError
 from ..results import ComponentCountResult
 from ..structure_selectors.criterion import _check_min_components
 
@@ -21,6 +22,9 @@ class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
     Starting from ``min_components``, a mixture of ``k`` components of one family is tested against a mixture of
     ``k + 1`` components. The first ``k`` that is not rejected is selected, or ``max_components`` if all are rejected.
 
+    :meth:`select` raises :class:`~.StructureSelectionError` if more than ``n_bootstrap`` fits to the bootstrap samples
+    of one test fail.
+
     Parameters
     ----------
     family : ParametricFamily
@@ -28,8 +32,8 @@ class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
     max_components : int | numpy.integer
         The positive upper bound of the number of components.
     initializer : Initializer
-        The initializer that fits the mixtures; :class:`~pysatl_mpest.initializers.RefiningInitializer` adds the
-        refinement by an estimator.
+        The initializer that fits the mixtures. The test needs maximum likelihood fits: refine the start by an estimator
+        with :class:`~pysatl_mpest.initializers.RefiningInitializer`.
     n_bootstrap : int | numpy.integer, optional
         The number of bootstrap samples of one test.
     alpha : float, optional
@@ -93,31 +97,41 @@ class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
     def _select(self, X: UnivariateFloatArray, rng: np.random.Generator) -> ComponentCountResult:
         """Test ``k`` against ``k + 1`` components in ascending order and select the first ``k`` not rejected."""
 
-        if self.min_components == self.max_components:
-            return ComponentCountResult(k=self.min_components, mixture=self._fit_mixture(X, self.min_components, rng))
-
         n_samples = len(X)
+        mixture0 = self._fit_mixture(X, self.min_components, rng)
 
         for k0 in range(self.min_components, self.max_components):
-            mixture0 = self._fit_mixture(X, k0, rng)
             mixture1 = self._fit_mixture(X, k0 + 1, rng)
 
             t = _statistic(X, mixture1, mixture0)
-            counter = 0
+            exceed_counter = 0
+            error_counter = 0
             for _ in range(self.n_bootstrap):
-                bootstrap_X = mixture0.generate(n_samples, random_state=rng.spawn(1)[0])
-                bootstrap_mixture0 = self._fit_mixture(bootstrap_X, k0, rng)
-                bootstrap_mixture1 = self._fit_mixture(bootstrap_X, k0 + 1, rng)
+                while True:
+                    bootstrap_X = mixture0.generate(n_samples, random_state=rng.spawn(1)[0])
+                    try:
+                        bootstrap_mixture0 = self._fit_mixture(bootstrap_X, k0, rng)
+                        bootstrap_mixture1 = self._fit_mixture(bootstrap_X, k0 + 1, rng)
+                        break
+                    except InitializationError as error:
+                        error_counter += 1
+                        if error_counter > self.n_bootstrap:
+                            raise StructureSelectionError(
+                                f"More than {self.n_bootstrap} fits to the bootstrap samples failed "
+                                f"in the test of {k0} components."
+                            ) from error
 
                 bootstrap_t = _statistic(bootstrap_X, bootstrap_mixture1, bootstrap_mixture0)
                 if bootstrap_t >= t:
-                    counter += 1
+                    exceed_counter += 1
 
-            p_value = (1 + counter) / (self.n_bootstrap + 1)
-            if p_value > self.alpha:
-                return ComponentCountResult(k=k0, mixture=mixture0)
+                p_value = (1 + exceed_counter) / (self.n_bootstrap + 1)
+                if p_value > self.alpha:
+                    return ComponentCountResult(k=k0, mixture=mixture0)
 
-        return ComponentCountResult(k=self.max_components, mixture=self._fit_mixture(X, self.max_components, rng))
+            mixture0 = mixture1
+
+        return ComponentCountResult(k=self.max_components, mixture=mixture0)
 
     def _fit_mixture(self, X: UnivariateFloatArray, n_components: int, rng: np.random.Generator) -> MixtureModel:
         """Fit a mixture of ``n_components`` components of ``family`` to the sample."""
