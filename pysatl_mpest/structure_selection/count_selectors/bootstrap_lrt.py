@@ -107,11 +107,13 @@ class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
             exceed_counter = 0
             error_counter = 0
             for _ in range(self.n_bootstrap):
+                child = rng.spawn(1)[0]
+
                 while True:
-                    bootstrap_X = mixture0.generate(n_samples, random_state=rng.spawn(1)[0])
+                    bootstrap_X = mixture0.generate(n_samples, random_state=child)
                     try:
-                        bootstrap_mixture0 = self._fit_mixture(bootstrap_X, k0, rng)
-                        bootstrap_mixture1 = self._fit_mixture(bootstrap_X, k0 + 1, rng)
+                        bootstrap_mixture0 = self._fit_mixture(bootstrap_X, k0, child)
+                        bootstrap_mixture1 = self._fit_mixture(bootstrap_X, k0 + 1, child)
                         break
                     except InitializationError as error:
                         error_counter += 1
@@ -136,7 +138,7 @@ class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
     def _fit_mixture(self, X: UnivariateFloatArray, n_components: int, rng: np.random.Generator) -> MixtureModel:
         """Fit a mixture of ``n_components`` components of ``family`` to the sample."""
 
-        return self.initializer.initialize(X, [self.family] * n_components, rng.spawn(1)[0])
+        return self.initializer.initialize(X, [self.family] * n_components, rng)
 
 
 def _statistic(X: UnivariateFloatArray, next_mixture: MixtureModel, curr_mixture: MixtureModel) -> Scalar:
