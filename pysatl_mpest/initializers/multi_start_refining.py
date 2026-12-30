@@ -12,7 +12,7 @@ from pysatl_core.families import ParametricFamily
 
 from ..core import MixtureModel
 from ..estimators import BaseEstimator
-from ..typings import UnivariateFloatArray
+from ..typings import IntScalar, UnivariateFloatArray
 from .initializer import Initializer
 from .multi_start import MultiStartInitializer
 from .refining import RefiningInitializer
@@ -69,7 +69,7 @@ class MultiStartRefiningInitializer(Initializer):
         self,
         initializer: Initializer,
         estimator: BaseEstimator,
-        n_init: int | np.integer,
+        n_init: IntScalar,
         *,
         fit_kwargs: Mapping[str, Any] | Callable[[Sequence[ParametricFamily]], Mapping[str, Any]] | None = None,
     ) -> None:

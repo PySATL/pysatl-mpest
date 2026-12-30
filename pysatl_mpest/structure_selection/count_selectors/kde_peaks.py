@@ -8,7 +8,7 @@ import numpy as np
 import numpy.typing as npt
 
 from ...kde import BandwidthSelector, gaussian_kde_density
-from ...typings import UnivariateFloatArray
+from ...typings import IntScalar, UnivariateFloatArray
 from ..component_count_selector import ComponentCountSelector
 from ..exceptions import StructureSelectionError
 from ..results import ComponentCountResult
@@ -64,7 +64,7 @@ class KDEPeaksCountSelector(ComponentCountSelector[ComponentCountResult]):
 
     bandwidth: float | BandwidthSelector
 
-    def __init__(self, bandwidth: float | BandwidthSelector, max_components: int | np.integer) -> None:
+    def __init__(self, bandwidth: float | BandwidthSelector, max_components: IntScalar) -> None:
         super().__init__(max_components)
         self.bandwidth = _check_bandwidth(bandwidth)
 

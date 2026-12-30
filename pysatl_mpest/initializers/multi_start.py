@@ -11,7 +11,7 @@ import numpy as np
 from pysatl_core.families import ParametricFamily
 
 from ..core import MixtureModel
-from ..typings import UnivariateFloatArray
+from ..typings import IntScalar, UnivariateFloatArray
 from .exceptions import InitializationError
 from .initializer import Initializer
 
@@ -60,10 +60,10 @@ class MultiStartInitializer(Initializer):
     initializer: Initializer
     n_init: int
 
-    def __init__(self, initializer: Initializer, n_init: int | np.integer) -> None:
+    def __init__(self, initializer: Initializer, n_init: IntScalar) -> None:
         if not isinstance(initializer, Initializer):
             raise TypeError(f"initializer must be an Initializer, got {type(initializer).__name__}.")
-        if isinstance(n_init, bool) or not isinstance(n_init, (int, np.integer)) or n_init < 1:
+        if isinstance(n_init, bool) or not isinstance(n_init, IntScalar) or n_init < 1:
             raise ValueError(f"n_init must be a positive integer, got {n_init!r}.")
 
         self.initializer = initializer

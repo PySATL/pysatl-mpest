@@ -17,7 +17,7 @@ from pysatl_mpest.core import _components
 from pysatl_mpest.initializers.cluster._table._pair import PairEvaluation, evaluate_pair
 from pysatl_mpest.initializers.cluster.component_estimators.base import ComponentEstimator
 from pysatl_mpest.initializers.exceptions import ComponentEstimationError, InitializationError
-from pysatl_mpest.typings import UnivariateFloatArray
+from pysatl_mpest.typings import IntScalar, UnivariateFloatArray
 
 from tests.helpers.families import family
 
@@ -231,7 +231,7 @@ class TestEstimatorOutput:
         [pytest.param(np.float32(1.5), id="float32"), pytest.param(np.int64(2), id="int64"), pytest.param(3, id="int")],
     )
     def test_converts_numpy_numbers_and_integers_to_float(
-        self, value: int | np.integer | np.floating, normal: ParametricFamily
+        self, value: IntScalar | np.floating, normal: ParametricFamily
     ) -> None:
         X = univariate([1.0, 2.0, 3.0])
         h = univariate([1.0, 1.0, 1.0])
