@@ -12,6 +12,7 @@ from pysatl_mpest.core import MixtureModel
 from pysatl_mpest.information_criteria import BIC, InformationCriterion
 from pysatl_mpest.initializers import ClusterInitializer, Initializer, QuantilePartitioner
 from pysatl_mpest.structure_selection import (
+    BootstrapLRTCountSelector,
     ComponentCountResult,
     ComponentCountSelector,
     CriterionStructureSelector,
@@ -42,6 +43,12 @@ def probe(selector: FittedSelector, X: list[float]) -> None:
     assert_type(ComponentCountResult(k=1, mixture=None).mixture, MixtureModel | None)
     assert_type(KDEPeaksCountSelector(1.0, 3).select(X), ComponentCountResult)
     count_of(KDEPeaksCountSelector(1.0, 3))
+
+
+def bootstrap_lrt_probe(family: ParametricFamily, initializer: Initializer, X: list[float]) -> None:
+    selector = BootstrapLRTCountSelector(family, 3, initializer)
+    assert_type(selector.select(X), ComponentCountResult)
+    count_of(selector)
 
 
 def criterion_probe(
