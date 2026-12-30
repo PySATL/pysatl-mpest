@@ -153,6 +153,34 @@ weight=0.429  Exponential {'lambda_': 0.459}
 
 See the [initial approximation guide](docs/source/user_guide/initializers.md) for the partitioning methods, the multistart, fixed parameters and failed runs.
 
+### Structure selection
+
+When the number of the components or their families are unknown too, `structure_selection` chooses them from the sample. `CriterionStructureSelector` fits every combination of the given families and compares the fits by an information criterion. `KDEPeaksCountSelector` and `BootstrapLRTCountSelector` choose only the number of components: by the peaks of a kernel density estimate and by a sequential likelihood ratio test.
+
+The code below continues the previous example: it uses the same `X`, `initializer`, families and `show`.
+
+```Python
+from pysatl_mpest.information_criteria import BIC
+from pysatl_mpest.structure_selection import CriterionStructureSelector
+
+selector = CriterionStructureSelector(BIC(), {normal, expon}, max_components=3, initializer=initializer)
+result = selector.select(X, random_state=42)
+
+print(result.k, [str(family.name) for family in result.families])
+show(result.mixture)
+```
+
+Output:
+
+```
+3 ['Exponential', 'Normal', 'Normal']
+weight=0.429  Exponential {'lambda_': 0.459}
+weight=0.284  Normal {'mu': -8.043, 'sigma': 0.86}
+weight=0.287  Normal {'mu': -2.995, 'sigma': 0.724}
+```
+
+See the chapter [`05-structure-selection-api.ipynb`](notebooks/user_guide/05-structure-selection-api.ipynb) for the selectors, the criteria and how to choose between them.
+
 ## Requirements
 - python >= 3.12, < 3.14
 - numpy
