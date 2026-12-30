@@ -6,6 +6,7 @@ __license__ = "SPDX-License-Identifier: MIT"
 
 
 from collections.abc import Iterator, Sequence
+from typing import overload
 
 import numpy as np
 from numpy.typing import ArrayLike
@@ -13,7 +14,7 @@ from pysatl_core.families import ParametricFamilyDistribution
 from pysatl_core.transformations.operations.distributions.mixture import FiniteMixtureDistribution, finite_mixture
 from scipy.special import log_softmax, logsumexp, softmax
 
-from ..typings import FloatArray, Scalar, UnivariateFloatArray
+from ..typings import FloatArray, IntScalar, Scalar, UnivariateFloatArray
 from . import _components
 from ._sampling import DeterministicSampling
 
@@ -341,6 +342,17 @@ class MixtureModel:
 
         X = np.asarray(X, dtype=np.float64)
         return np.sum(self.lpdf(X))
+
+    @overload
+    def generate(self, size: None = None, random_state: int | np.random.Generator | None = None) -> np.float64: ...
+
+    @overload
+    def generate(
+        self, size: IntScalar, random_state: int | np.random.Generator | None = None
+    ) -> UnivariateFloatArray: ...
+
+    @overload
+    def generate(self, size: tuple[int, ...], random_state: int | np.random.Generator | None = None) -> FloatArray: ...
 
     def generate(
         self,
