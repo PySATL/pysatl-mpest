@@ -356,14 +356,14 @@ class MixtureModel:
 
     def generate(
         self,
-        size: int | np.integer[np.typing.NBitBase] | tuple[int, ...] | None = None,
+        size: IntScalar | tuple[int, ...] | None = None,
         random_state: int | np.random.Generator | None = None,
     ) -> np.float64 | FloatArray:
         """Sample random variates from the mixture distribution.
 
         Parameters
         ----------
-        size : int | np.integer[np.typing.NBitBase] | tuple[int, ...] | None, optional
+        size : int | numpy.integer | tuple[int, ...] | None, optional
             Number or shape of random variates to generate. If None, returns a scalar.
         random_state : int | np.random.Generator | None, optional
             Seed or random number generator for reproducible sampling.
@@ -384,7 +384,7 @@ class MixtureModel:
             n_samples = 1
             target_shape = ()
         else:
-            target_shape = (int(size),) if isinstance(size, (int, np.integer)) else tuple(size)
+            target_shape = (int(size),) if isinstance(size, IntScalar) else tuple(size)
             if any(dim < 0 for dim in target_shape):
                 raise ValueError(f"size must not contain negative dimensions, got {size}.")
             n_samples = int(np.prod(target_shape))

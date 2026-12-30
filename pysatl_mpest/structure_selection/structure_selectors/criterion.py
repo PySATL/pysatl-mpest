@@ -14,7 +14,7 @@ from pysatl_core.families import ParametricFamily, ParametricFamilyRegister
 
 from ...information_criteria import InformationCriterion, InformationCriterionError
 from ...initializers import InitializationError, Initializer
-from ...typings import UnivariateFloatArray
+from ...typings import IntScalar, UnivariateFloatArray
 from ..component_count_selector import ComponentCountSelector
 from ..exceptions import StructureSelectionError
 from ..results import ComponentCountResult, FittedStructureCandidate, StructureRanking
@@ -101,10 +101,10 @@ class CriterionStructureSelector(StructureSelector[FittedStructureCandidate]):
         self,
         criterion: InformationCriterion,
         pool: Set[ParametricFamily],
-        max_components: int | np.integer,
+        max_components: IntScalar,
         initializer: Initializer,
         *,
-        min_components: int | np.integer = 1,
+        min_components: IntScalar = 1,
         count_selector: ComponentCountSelector[ComponentCountResult] | None = None,
     ) -> None:
         super().__init__(max_components)
@@ -189,7 +189,7 @@ def _check_pool(value: object) -> frozenset[ParametricFamily]:
 def _check_min_components(value: object, max_components: int) -> int:
     """Check that the lower bound is a positive integer not above the upper bound and return it as ``int``."""
 
-    if isinstance(value, bool) or not isinstance(value, (int, np.integer)) or value < 1:
+    if isinstance(value, bool) or not isinstance(value, IntScalar) or value < 1:
         raise ValueError(f"min_components must be a positive integer, got {value!r}.")
     if value > max_components:
         raise ValueError(f"min_components = {value} is greater than max_components = {max_components}.")

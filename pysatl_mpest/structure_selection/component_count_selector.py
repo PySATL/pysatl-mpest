@@ -10,7 +10,7 @@ from typing import final
 import numpy as np
 from numpy.typing import ArrayLike
 
-from ..typings import UnivariateFloatArray
+from ..typings import IntScalar, UnivariateFloatArray
 from .results import ComponentCountResult
 
 
@@ -45,7 +45,7 @@ class ComponentCountSelector[ResultT: ComponentCountResult](ABC):
 
     max_components: int
 
-    def __init__(self, max_components: int | np.integer) -> None:
+    def __init__(self, max_components: IntScalar) -> None:
         self.max_components = _check_max_components(max_components)
 
     @final
@@ -88,7 +88,7 @@ class ComponentCountSelector[ResultT: ComponentCountResult](ABC):
 def _check_max_components(value: object) -> int:
     """Check that the upper bound is a positive integer and return it as ``int``."""
 
-    if isinstance(value, bool) or not isinstance(value, (int, np.integer)) or value < 1:
+    if isinstance(value, bool) or not isinstance(value, IntScalar) or value < 1:
         raise ValueError(f"max_components must be a positive integer, got {value!r}.")
     return int(value)
 

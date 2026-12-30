@@ -14,7 +14,7 @@ from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
 from pysatl_mpest.estimators import BaseEstimator
 from pysatl_mpest.initializers.multi_start_refining import MultiStartRefiningInitializer
-from pysatl_mpest.typings import UnivariateFloatArray
+from pysatl_mpest.typings import IntScalar, UnivariateFloatArray
 
 from tests.helpers.estimator_data import normal as normal_component
 from tests.helpers.families import family
@@ -68,7 +68,7 @@ def scripted_sequence(mixtures: Sequence[MixtureModel]) -> ScriptedInitializer:
 def multi_start_refining(
     nested: ScriptedInitializer | None = None,
     estimator: BaseEstimator | None = None,
-    n_init: int | np.integer = 3,
+    n_init: IntScalar = 3,
     fit_kwargs: Mapping[str, Any] | Callable[[Sequence[ParametricFamily]], Mapping[str, Any]] | None = None,
 ) -> MultiStartRefiningInitializer:
     """A facade with default test roles."""

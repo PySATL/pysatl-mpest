@@ -11,7 +11,7 @@ from pysatl_core.families import ParametricFamily
 
 from ..core import MixtureModel, _components
 from ..core._numerics import RELATIVE_WIDTH_TOLERANCE, check_positive_float
-from ..typings import UnivariateFloatArray
+from ..typings import IntScalar, UnivariateFloatArray
 from .cluster import ComponentEstimator, HungarianMatcher, Matcher, MLEComponentEstimator, Partitioner
 from .cluster._table._lazy import LazyComponentTable
 from .cluster._table._validation import cluster_is_large_enough, validate_partition, validate_permutation
@@ -87,7 +87,7 @@ class ClusterInitializer(Initializer):
         *,
         component_estimator: ComponentEstimator | None = None,
         matcher: Matcher | None = None,
-        min_cluster_size: int | np.integer | None = None,
+        min_cluster_size: IntScalar | None = None,
         min_relative_width: float = RELATIVE_WIDTH_TOLERANCE,
     ) -> None:
         component_estimator = MLEComponentEstimator() if component_estimator is None else component_estimator
@@ -102,9 +102,7 @@ class ClusterInitializer(Initializer):
         if not isinstance(matcher, Matcher):
             raise TypeError(f"matcher must be a Matcher, got {type(matcher).__name__}.")
         if min_cluster_size is not None and (
-            isinstance(min_cluster_size, bool)
-            or not isinstance(min_cluster_size, (int, np.integer))
-            or min_cluster_size < 1
+            isinstance(min_cluster_size, bool) or not isinstance(min_cluster_size, IntScalar) or min_cluster_size < 1
         ):
             raise ValueError(f"min_cluster_size must be a positive integer or None, got {min_cluster_size!r}.")
 

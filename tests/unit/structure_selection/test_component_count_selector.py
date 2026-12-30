@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 from numpy.typing import ArrayLike
 from pysatl_mpest.structure_selection import ComponentCountResult, ComponentCountSelector
-from pysatl_mpest.typings import UnivariateFloatArray
+from pysatl_mpest.typings import IntScalar, UnivariateFloatArray
 
 type Script = Callable[[UnivariateFloatArray, np.random.Generator], ComponentCountResult]
 
@@ -19,7 +19,7 @@ type Script = Callable[[UnivariateFloatArray, np.random.Generator], ComponentCou
 class ScriptedCountSelector(ComponentCountSelector[ComponentCountResult]):
     """Selector that records the sample and the generator it gets and returns the value of a script."""
 
-    def __init__(self, max_components: int | np.integer, script: Script) -> None:
+    def __init__(self, max_components: IntScalar, script: Script) -> None:
         super().__init__(max_components)
         self._script = script
         self.calls: list[tuple[UnivariateFloatArray, np.random.Generator]] = []
@@ -46,7 +46,7 @@ class TestCreation:
             pytest.param(np.int64(3), id="numpy-integer"),
         ],
     )
-    def test_stores_max_components_as_int(self, value: int | np.integer) -> None:
+    def test_stores_max_components_as_int(self, value: IntScalar) -> None:
         selector = ScriptedCountSelector(value, _draw)
 
         assert selector.max_components == value
