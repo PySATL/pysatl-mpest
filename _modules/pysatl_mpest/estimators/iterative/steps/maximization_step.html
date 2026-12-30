@@ -773,8 +773,9 @@ window.addEventListener("load", load);
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.families</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParametricFamilyDistribution</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">...._validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_positive_float</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">....core</span><span class="w"> </span><span class="kn">import</span> <span class="n">_components</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">....core._numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">RELATIVE_WIDTH_TOLERANCE</span><span class="p">,</span> <span class="n">check_positive_float</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">....core._numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">RELATIVE_WIDTH_TOLERANCE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">....optimizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optimizer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._strategies</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrategyFunction</span><span class="p">,</span> <span class="n">moments_strategy</span><span class="p">,</span> <span class="n">observed_data_likelihood_strategy</span><span class="p">,</span> <span class="n">q_function_strategy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._wave_planner</span><span class="w"> </span><span class="kn">import</span> <span class="n">plan_waves</span>

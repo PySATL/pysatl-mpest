@@ -765,15 +765,15 @@ window.addEventListener("load", load);
 <span class="n">__license__</span> <span class="o">=</span> <span class="s2">"SPDX-License-Identifier: MIT"</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.families</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParametricFamily</span><span class="p">,</span> <span class="n">ParametricFamilyRegister</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.families</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParametricFamily</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_positive_int</span><span class="p">,</span> <span class="n">check_registered_family</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixtureModel</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...initializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">InitializationError</span><span class="p">,</span> <span class="n">Initializer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...typings</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntScalar</span><span class="p">,</span> <span class="n">Scalar</span><span class="p">,</span> <span class="n">UnivariateFloatArray</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..component_count_selector</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComponentCountSelector</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">StructureSelectionError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..results</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComponentCountResult</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..structure_selectors.criterion</span><span class="w"> </span><span class="kn">import</span> <span class="n">_check_min_components</span>
 
 
 <div class="viewcode-block" id="BootstrapLRTCountSelector">
@@ -841,9 +841,14 @@ window.addEventListener("load", load);
         <span class="n">min_components</span><span class="p">:</span> <span class="n">IntScalar</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">max_components</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">family</span> <span class="o">=</span> <span class="n">_check_family</span><span class="p">(</span><span class="n">family</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">min_components</span> <span class="o">=</span> <span class="n">_check_min_components</span><span class="p">(</span><span class="n">min_components</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_components</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">n_bootstrap</span> <span class="o">=</span> <span class="n">_check_n_bootstrap</span><span class="p">(</span><span class="n">n_bootstrap</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">family</span> <span class="o">=</span> <span class="n">check_registered_family</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="s2">"family"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_components</span> <span class="o">=</span> <span class="n">check_positive_int</span><span class="p">(</span><span class="n">min_components</span><span class="p">,</span> <span class="s2">"min_components"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_components</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_components</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"min_components = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">min_components</span><span class="si">}</span><span class="s2"> is greater than max_components = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">max_components</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_bootstrap</span> <span class="o">=</span> <span class="n">check_positive_int</span><span class="p">(</span><span class="n">n_bootstrap</span><span class="p">,</span> <span class="s2">"n_bootstrap"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="n">_check_alpha</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_bootstrap</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">:</span>
@@ -921,26 +926,6 @@ window.addEventListener("load", load);
 <span class="w">    </span><span class="sd">"""Return the likelihood ratio statistic of the sample: twice the gain in log-likelihood of ``next_mixture``."""</span>
 
     <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">next_mixture</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">-</span> <span class="n">curr_mixture</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X</span><span class="p">))</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_check_family</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ParametricFamily</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Check that the family is registered and return it."""</span>
-
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">ParametricFamily</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"family must be a ParametricFamily, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="ow">or</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">value</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"family must be a registered family; </span><span class="si">{</span><span class="n">value</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is a view or is not registered."</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="n">value</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_check_n_bootstrap</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Check that the number of bootstrap samples is a positive integer and return it as ``int``."""</span>
-
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">IntScalar</span><span class="p">)</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"n_bootstrap must be a positive integer, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_check_alpha</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>

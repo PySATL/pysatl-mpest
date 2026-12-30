@@ -767,7 +767,8 @@ window.addEventListener("load", load);
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.cluster.vq</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClusterError</span><span class="p">,</span> <span class="n">kmeans2</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">....typings</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultivariateFloatArray</span><span class="p">,</span> <span class="n">UnivariateFloatArray</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...._validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_positive_int</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">....typings</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntScalar</span><span class="p">,</span> <span class="n">MultivariateFloatArray</span><span class="p">,</span> <span class="n">UnivariateFloatArray</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">InitializationError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._labels</span><span class="w"> </span><span class="kn">import</span> <span class="n">one_hot</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Partitioner</span>
@@ -804,11 +805,8 @@ window.addEventListener("load", load);
 <span class="sd">    """</span>
 
     <span class="c1"># The default is 100 because the default of ten iterations in kmeans2 is often not enough.</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_iter</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_iter</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="ow">or</span> <span class="n">max_iter</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"max_iter must be a positive integer, got </span><span class="si">{</span><span class="n">max_iter</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">max_iter</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">max_iter</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">:</span> <span class="n">IntScalar</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_iter</span> <span class="o">=</span> <span class="n">check_positive_int</span><span class="p">(</span><span class="n">max_iter</span><span class="p">,</span> <span class="s2">"max_iter"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="KMeansPartitioner.partition">
 <a class="viewcode-back" href="../../../../../api/initializers/generated/generated/pysatl_mpest.initializers.KMeansPartitioner.partition.html#pysatl_mpest.initializers.KMeansPartitioner.partition">[документация]</a>

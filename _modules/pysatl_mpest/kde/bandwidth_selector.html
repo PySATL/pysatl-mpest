@@ -771,7 +771,7 @@ window.addEventListener("load", load);
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.density</span><span class="w"> </span><span class="kn">import</span> <span class="n">_finite_1d</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_finite_1d</span>
 
 
 <div class="viewcode-block" id="BandwidthSelector">
@@ -814,7 +814,7 @@ window.addEventListener("load", load);
 <span class="sd">            unchanged.</span>
 <span class="sd">        """</span>
 
-        <span class="n">sample</span> <span class="o">=</span> <span class="n">_finite_1d</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span>
+        <span class="n">sample</span> <span class="o">=</span> <span class="n">check_finite_1d</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>  <span class="c1"># noqa: PLR2004</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"X must contain at least two values, got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
         <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_select</span><span class="p">(</span><span class="n">sample</span><span class="p">))</span>

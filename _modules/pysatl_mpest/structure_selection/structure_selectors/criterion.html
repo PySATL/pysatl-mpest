@@ -770,11 +770,12 @@ window.addEventListener("load", load);
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.families</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParametricFamily</span><span class="p">,</span> <span class="n">ParametricFamilyRegister</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.families</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParametricFamily</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_positive_int</span><span class="p">,</span> <span class="n">check_registered_family</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...information_criteria</span><span class="w"> </span><span class="kn">import</span> <span class="n">InformationCriterion</span><span class="p">,</span> <span class="n">InformationCriterionError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...initializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">InitializationError</span><span class="p">,</span> <span class="n">Initializer</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...typings</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnivariateFloatArray</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...typings</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntScalar</span><span class="p">,</span> <span class="n">UnivariateFloatArray</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..component_count_selector</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComponentCountSelector</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">StructureSelectionError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..results</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComponentCountResult</span><span class="p">,</span> <span class="n">FittedStructureCandidate</span><span class="p">,</span> <span class="n">StructureRanking</span>
@@ -863,10 +864,10 @@ window.addEventListener("load", load);
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">criterion</span><span class="p">:</span> <span class="n">InformationCriterion</span><span class="p">,</span>
         <span class="n">pool</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="n">ParametricFamily</span><span class="p">],</span>
-        <span class="n">max_components</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">,</span>
+        <span class="n">max_components</span><span class="p">:</span> <span class="n">IntScalar</span><span class="p">,</span>
         <span class="n">initializer</span><span class="p">:</span> <span class="n">Initializer</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
-        <span class="n">min_components</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">min_components</span><span class="p">:</span> <span class="n">IntScalar</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
         <span class="n">count_selector</span><span class="p">:</span> <span class="n">ComponentCountSelector</span><span class="p">[</span><span class="n">ComponentCountResult</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">max_components</span><span class="p">)</span>
@@ -874,7 +875,11 @@ window.addEventListener("load", load);
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"criterion must be an InformationCriterion, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">criterion</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">criterion</span> <span class="o">=</span> <span class="n">criterion</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">pool</span> <span class="o">=</span> <span class="n">_check_pool</span><span class="p">(</span><span class="n">pool</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">min_components</span> <span class="o">=</span> <span class="n">_check_min_components</span><span class="p">(</span><span class="n">min_components</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_components</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_components</span> <span class="o">=</span> <span class="n">check_positive_int</span><span class="p">(</span><span class="n">min_components</span><span class="p">,</span> <span class="s2">"min_components"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_components</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_components</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"min_components = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">min_components</span><span class="si">}</span><span class="s2"> is greater than max_components = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">max_components</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">)</span>
         <span class="k">if</span> <span class="n">count_selector</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">count_selector</span><span class="p">,</span> <span class="n">ComponentCountSelector</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"count_selector must be a ComponentCountSelector or None, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">count_selector</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
@@ -937,26 +942,9 @@ window.addEventListener("load", load);
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"pool must not be empty."</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">family</span> <span class="ow">in</span> <span class="n">value</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">ParametricFamily</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pool must contain only families, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">family</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
-        <span class="k">if</span> <span class="p">(</span>
-            <span class="ow">not</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">family</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-            <span class="ow">or</span> <span class="n">ParametricFamilyRegister</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">family</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">family</span>
-        <span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"pool must contain only registered families; </span><span class="si">{</span><span class="n">family</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is a view or is not registered."</span>
-            <span class="p">)</span>
+        <span class="n">check_registered_family</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="s2">"every element of pool"</span><span class="p">)</span>
+
     <span class="k">return</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_check_min_components</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">max_components</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Check that the lower bound is a positive integer not above the upper bound and return it as ``int``."""</span>
-
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"min_components must be a positive integer, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="n">max_components</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"min_components = </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2"> is greater than max_components = </span><span class="si">{</span><span class="n">max_components</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
-    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_ranking_key</span><span class="p">(</span><span class="n">candidate</span><span class="p">:</span> <span class="n">FittedStructureCandidate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>

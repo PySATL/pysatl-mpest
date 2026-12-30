@@ -769,9 +769,10 @@ window.addEventListener("load", load);
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_core.families</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParametricFamily</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_positive_float</span><span class="p">,</span> <span class="n">check_positive_int</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixtureModel</span><span class="p">,</span> <span class="n">_components</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..core._numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">RELATIVE_WIDTH_TOLERANCE</span><span class="p">,</span> <span class="n">check_positive_float</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..typings</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnivariateFloatArray</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core._numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">RELATIVE_WIDTH_TOLERANCE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..typings</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntScalar</span><span class="p">,</span> <span class="n">UnivariateFloatArray</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComponentEstimator</span><span class="p">,</span> <span class="n">HungarianMatcher</span><span class="p">,</span> <span class="n">Matcher</span><span class="p">,</span> <span class="n">MLEComponentEstimator</span><span class="p">,</span> <span class="n">Partitioner</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.cluster._table._lazy</span><span class="w"> </span><span class="kn">import</span> <span class="n">LazyComponentTable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.cluster._table._validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">cluster_is_large_enough</span><span class="p">,</span> <span class="n">validate_partition</span><span class="p">,</span> <span class="n">validate_permutation</span>
@@ -849,7 +850,7 @@ window.addEventListener("load", load);
         <span class="o">*</span><span class="p">,</span>
         <span class="n">component_estimator</span><span class="p">:</span> <span class="n">ComponentEstimator</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">matcher</span><span class="p">:</span> <span class="n">Matcher</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">min_cluster_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">min_cluster_size</span><span class="p">:</span> <span class="n">IntScalar</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">min_relative_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">RELATIVE_WIDTH_TOLERANCE</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">component_estimator</span> <span class="o">=</span> <span class="n">MLEComponentEstimator</span><span class="p">()</span> <span class="k">if</span> <span class="n">component_estimator</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">component_estimator</span>
@@ -863,19 +864,15 @@ window.addEventListener("load", load);
             <span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">matcher</span><span class="p">,</span> <span class="n">Matcher</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"matcher must be a Matcher, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">matcher</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">min_cluster_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
-            <span class="nb">isinstance</span><span class="p">(</span><span class="n">min_cluster_size</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
-            <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">min_cluster_size</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span>
-            <span class="ow">or</span> <span class="n">min_cluster_size</span> <span class="o">&lt;</span> <span class="mi">1</span>
-        <span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"min_cluster_size must be a positive integer or None, got </span><span class="si">{</span><span class="n">min_cluster_size</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">min_cluster_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">min_cluster_size</span> <span class="o">=</span> <span class="n">check_positive_int</span><span class="p">(</span><span class="n">min_cluster_size</span><span class="p">,</span> <span class="s2">"min_cluster_size"</span><span class="p">)</span>
 
         <span class="n">min_relative_width</span> <span class="o">=</span> <span class="n">check_positive_float</span><span class="p">(</span><span class="n">min_relative_width</span><span class="p">,</span> <span class="s2">"min_relative_width"</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">partitioner</span> <span class="o">=</span> <span class="n">partitioner</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">component_estimator</span> <span class="o">=</span> <span class="n">component_estimator</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">matcher</span> <span class="o">=</span> <span class="n">matcher</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">min_cluster_size</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">min_cluster_size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">min_cluster_size</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_cluster_size</span> <span class="o">=</span> <span class="n">min_cluster_size</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">min_relative_width</span> <span class="o">=</span> <span class="n">min_relative_width</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_initialize</span><span class="p">(</span>

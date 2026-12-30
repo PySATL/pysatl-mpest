@@ -772,7 +772,7 @@ window.addEventListener("load", load);
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixtureModel</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..estimators</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseEstimator</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..typings</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnivariateFloatArray</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..typings</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntScalar</span><span class="p">,</span> <span class="n">UnivariateFloatArray</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.initializer</span><span class="w"> </span><span class="kn">import</span> <span class="n">Initializer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.multi_start</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiStartInitializer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.refining</span><span class="w"> </span><span class="kn">import</span> <span class="n">RefiningInitializer</span>
@@ -831,7 +831,7 @@ window.addEventListener("load", load);
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">initializer</span><span class="p">:</span> <span class="n">Initializer</span><span class="p">,</span>
         <span class="n">estimator</span><span class="p">:</span> <span class="n">BaseEstimator</span><span class="p">,</span>
-        <span class="n">n_init</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">,</span>
+        <span class="n">n_init</span><span class="p">:</span> <span class="n">IntScalar</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
         <span class="n">fit_kwargs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">ParametricFamily</span><span class="p">]],</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

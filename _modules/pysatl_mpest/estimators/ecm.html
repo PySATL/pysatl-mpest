@@ -769,8 +769,9 @@ window.addEventListener("load", load);
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_positive_float</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixtureModel</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..core._numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">RELATIVE_WIDTH_TOLERANCE</span><span class="p">,</span> <span class="n">check_positive_float</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core._numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">RELATIVE_WIDTH_TOLERANCE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..optimizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optimizer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._parameter_groups</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_optimization_blocks</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.base_estimator</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseEstimator</span>

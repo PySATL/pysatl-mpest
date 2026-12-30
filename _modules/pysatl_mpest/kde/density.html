@@ -768,6 +768,8 @@ window.addEventListener("load", load);
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_finite_1d</span><span class="p">,</span> <span class="n">check_positive_finite</span>
+
 <span class="n">_BLOCK_SIZE</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">20</span>  <span class="c1"># the largest number of elements of a block of kernel values held in memory at once</span>
 
 
@@ -805,12 +807,11 @@ window.addEventListener("load", load);
 <span class="sd">    where :math:`\varphi` is the standard normal density.</span>
 <span class="sd">    """</span>
 
-    <span class="n">sample</span> <span class="o">=</span> <span class="n">_finite_1d</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span>
+    <span class="n">sample</span> <span class="o">=</span> <span class="n">check_finite_1d</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"X must not be empty."</span><span class="p">)</span>
-    <span class="n">points</span> <span class="o">=</span> <span class="n">_finite_1d</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"grid"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">bandwidth</span><span class="p">)</span> <span class="ow">and</span> <span class="n">bandwidth</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"bandwidth must be a positive finite number, got </span><span class="si">{</span><span class="n">bandwidth</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="n">points</span> <span class="o">=</span> <span class="n">check_finite_1d</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"grid"</span><span class="p">)</span>
+    <span class="n">check_positive_finite</span><span class="p">(</span><span class="n">bandwidth</span><span class="p">,</span> <span class="s2">"bandwidth"</span><span class="p">)</span>
 
     <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
@@ -822,18 +823,6 @@ window.addEventListener("load", load);
     <span class="n">result</span> <span class="o">/=</span> <span class="n">n</span> <span class="o">*</span> <span class="n">bandwidth</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">result</span></div>
 
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_finite_1d</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Return a read-only one-dimensional finite ``float64`` copy of the values."""</span>
-
-    <span class="n">array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
-    <span class="n">array</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="k">if</span> <span class="n">array</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be one-dimensional, got an array of shape </span><span class="si">{</span><span class="n">array</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">array</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must contain only finite values."</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">array</span>
 </pre></div>
 
                 </article>
