@@ -75,7 +75,7 @@ class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
         initializer: Initializer,
         *,
         n_bootstrap: IntScalar = 199,
-        alpha: Scalar = 0.1,
+        alpha: Scalar = 0.05,
         min_components: IntScalar = 1,
     ) -> None:
         super().__init__(max_components)
