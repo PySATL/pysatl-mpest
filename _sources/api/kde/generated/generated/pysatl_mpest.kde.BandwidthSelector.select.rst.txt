@@ -1,0 +1,7 @@
+
+select
+======
+
+.. currentmodule:: pysatl_mpest.kde
+
+.. automethod:: pysatl_mpest.kde.BandwidthSelector.select

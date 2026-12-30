@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ru" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Модуль structure_selection &#8212; документация pysatl-mpest 0.3.0a0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/drawio-viewer.css?v=fefc087d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/inline-code.css?v=52d095f9" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/landing.css?v=35102590" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=a25a39a3"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=cd1d70c9"></script>
+    <script defer="defer" src="https://viewer.diagrams.net/js/viewer-static.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/modules/structure_selection/index';</script>
+    <script src="../../../_static/navigation-early.js?v=3315ea9b"></script>
+    <script defer="defer" src="../../../_static/navigation.js?v=60fd207b"></script>
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Алфавитный указатель" href="../../../genindex.html" />
+    <link rel="search" title="Поиск" href="../../../search.html" />
+    <link rel="next" title="Модуль structure_selection.count_selectors" href="count_selectors/count_selectors.html" />
+    <link rel="prev" title="Модуль initializers.cluster" href="../initializers/cluster/cluster.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ru"/>
+  <meta name="docsearch:version" content="0.3.0a0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Перейти к основному содержанию</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Навигация по сайту">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="pysatl-mpest — главная страница"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="pysatl-mpest — главная страница"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../math/index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="На этой странице">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../math/index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="В этом разделе">
+  <p class="bd-links__title" role="heading" aria-level="1">В этом разделе</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../domain.html">Предметная область и сценарии</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html">Архитектура</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../behavior.html">Поведение</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Модули</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../core/core.html">Модуль <code class="docutils literal notranslate"><span class="pre">core</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimizers/optimizers.html">Модуль <code class="docutils literal notranslate"><span class="pre">optimizers</span></code></a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../estimators/index.html">Модуль <code class="docutils literal notranslate"><span class="pre">estimators</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../estimators/iterative/iterative.html">Модуль <code class="docutils literal notranslate"><span class="pre">estimators.iterative</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../estimators/direct/direct.html">Модуль <code class="docutils literal notranslate"><span class="pre">estimators.direct</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../initializers/index.html">Модуль <code class="docutils literal notranslate"><span class="pre">initializers</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../initializers/cluster/cluster.html">Модуль <code class="docutils literal notranslate"><span class="pre">initializers.cluster</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="current reference internal" href="#">Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection</span></code></a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="count_selectors/count_selectors.html">Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection.count_selectors</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="structure_selectors/structure_selectors.html">Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection.structure_selectors</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../information_criteria/information_criteria.html">Модуль <code class="docutils literal notranslate"><span class="pre">information_criteria</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kde/kde.html">Модуль <code class="docutils literal notranslate"><span class="pre">kde</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Хлебная крошка" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Главная">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Design</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Модули</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection</span></code></span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="structure-selection">
+<h1>Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection</span></code><a class="headerlink" href="#structure-selection" title="Ссылка на этот заголовок">#</a></h1>
+<p>Модуль выбирает структуру смеси по выборке: число компонент или число компонент вместе с их семействами. Сигнатуры, параметры и тексты ошибок — в <a class="reference internal" href="../../../api/structure_selection/index.html"><span class="std std-doc">справочнике API</span></a>. Выбор структуры машинным обучением сюда не входит: его дизайн пишется после экспериментов.</p>
+<p>Здесь описаны роли и результаты, общие для всех селекторов. Готовые селекторы описаны на подстраницах: <a class="reference internal" href="count_selectors/count_selectors.html"><span class="std std-doc">«Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection.count_selectors</span></code>»</span></a> и <a class="reference internal" href="structure_selectors/structure_selectors.html"><span class="std std-doc">«Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection.structure_selectors</span></code>»</span></a>.</p>
+<div class="toctree-wrapper compound">
+</div>
+<section id="id1">
+<h2>Состав модуля<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Группа</p></th>
+<th class="head"><p>Классы</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Роли</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ComponentCountSelector</span></code> (абстрактный), <code class="docutils literal notranslate"><span class="pre">StructureSelector</span></code> (абстрактный)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Результаты</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ComponentCountResult</span></code>, <code class="docutils literal notranslate"><span class="pre">StructureCandidate</span></code>, <code class="docutils literal notranslate"><span class="pre">FittedStructureCandidate</span></code>, <code class="docutils literal notranslate"><span class="pre">StructureRanking</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Выбор числа компонент</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BootstrapLRTCountSelector</span></code>, <code class="docutils literal notranslate"><span class="pre">KDEPeaksCountSelector</span></code> — <a class="reference internal" href="count_selectors/count_selectors.html"><span class="std std-doc">подстраница</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Выбор структуры</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CriterionStructureSelector</span></code> — <a class="reference internal" href="structure_selectors/structure_selectors.html"><span class="std std-doc">подстраница</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Ошибки</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StructureSelectionError</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Всё импортируется из <code class="docutils literal notranslate"><span class="pre">pysatl_mpest.structure_selection</span></code>. Реализации разложены по ролям, как в <code class="docutils literal notranslate"><span class="pre">estimators.iterative</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>structure_selection/
+├── __init__.py
+├── exceptions.py                 # StructureSelectionError
+├── results.py                    # результаты
+├── component_count_selector.py   # ComponentCountSelector
+├── structure_selector.py         # StructureSelector
+├── count_selectors/              # BootstrapLRTCountSelector, KDEPeaksCountSelector
+└── structure_selectors/          # CriterionStructureSelector
+</pre></div>
+</div>
+<p>Модуль зависит от <code class="docutils literal notranslate"><span class="pre">core</span></code>, <code class="docutils literal notranslate"><span class="pre">pysatl-core</span></code>, <code class="docutils literal notranslate"><span class="pre">initializers</span></code>, <a class="reference internal" href="../information_criteria/information_criteria.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">information_criteria</span></code></span></a> (критерии кандидатов) и <a class="reference internal" href="../kde/kde.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">kde</span></code></span></a> (ширина окна ядерной оценки). Обратных зависимостей нет.</p>
+</section>
+<section id="id2">
+<h2>Диаграмма классов<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">#</a></h2>
+<div class="mxgraph" style="max-width:100%;border:1px solid #e0e0e0;margin-bottom:1rem;" data-mxgraph="{&quot;highlight&quot;: &quot;#000000&quot;, &quot;nav&quot;: true, &quot;auto-fit&quot;: true, &quot;resize&quot;: false, &quot;toolbar&quot;: &quot;pages layers lightbox&quot;, &quot;toolbar-nohide&quot;: true, &quot;edit&quot;: null, &quot;page&quot;: 0, &quot;xml&quot;: &quot;&lt;?xml version=\&quot;1.0\&quot; encoding=\&quot;UTF-8\&quot;?&gt;\n&lt;mxfile host=\&quot;drawio\&quot; version=\&quot;26.0.0\&quot;&gt;&lt;diagram id=\&quot;overview\&quot; name=\&quot;Overview\&quot;&gt;&lt;mxGraphModel dx=\&quot;1200\&quot; dy=\&quot;900\&quot; grid=\&quot;1\&quot; gridSize=\&quot;10\&quot; guides=\&quot;1\&quot; tooltips=\&quot;1\&quot; connect=\&quot;1\&quot; arrows=\&quot;1\&quot; fold=\&quot;1\&quot; page=\&quot;0\&quot; pageScale=\&quot;1\&quot; math=\&quot;0\&quot; shadow=\&quot;0\&quot; background=\&quot;#ffffff\&quot;&gt;&lt;root&gt;&lt;mxCell id=\&quot;0\&quot;/&gt;&lt;mxCell id=\&quot;1\&quot; parent=\&quot;0\&quot;/&gt;&lt;mxCell id=\&quot;overview-title\&quot; value=\&quot;structure_selection: overview\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacing=0;fontSize=18;fontFamily=Helvetica;fontColor=#000000;whiteSpace=wrap;fontStyle=1;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;0\&quot; width=\&quot;680\&quot; height=\&quot;24\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-structure_selection\&quot; value=\&quot;structure_selection\&quot; style=\&quot;shape=umlFrame;whiteSpace=wrap;html=1;width=189;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;strokeColor=#000000;fontColor=#000000;fillColor=#ffffff;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;45\&quot; width=\&quot;680\&quot; height=\&quot;622\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-ComponentCountSelector\&quot; value=\&quot;«abstract»&amp;lt;br&amp;gt;&amp;lt;i&amp;gt;ComponentCountSelector&amp;lt;/i&amp;gt;\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=50;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;30\&quot; y=\&quot;90\&quot; width=\&quot;290\&quot; height=\&quot;128\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-ComponentCountSelector-s0\&quot; value=\&quot;+ max_components: int\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;overview-ComponentCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;50\&quot; width=\&quot;290\&quot; height=\&quot;26\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-ComponentCountSelector-l1\&quot; value=\&quot;\&quot; style=\&quot;line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;\&quot; vertex=\&quot;1\&quot; parent=\&quot;overview-ComponentCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;76\&quot; width=\&quot;290\&quot; height=\&quot;8\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-ComponentCountSelector-s1\&quot; value=\&quot;+ select(X, random_state): ResultT&amp;lt;br&amp;gt;&amp;lt;i&amp;gt;# _select(X, rng): ResultT&amp;lt;/i&amp;gt;\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;overview-ComponentCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;84\&quot; width=\&quot;290\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-ComponentCountSelector-tp\&quot; value=\&quot;ResultT: ComponentCountResult\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=2 2;fontSize=11;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;134\&quot; y=\&quot;77\&quot; width=\&quot;200\&quot; height=\&quot;20\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-ComponentCountResult\&quot; value=\&quot;«frozen dataclass»&amp;lt;br&amp;gt;ComponentCountResult\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=40;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;380\&quot; y=\&quot;90\&quot; width=\&quot;290\&quot; height=\&quot;84\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-ComponentCountResult-s0\&quot; value=\&quot;+ k: int&amp;lt;br&amp;gt;+ mixture: MixtureModel | None\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;overview-ComponentCountResult\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;40\&quot; width=\&quot;290\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-StructureSelector\&quot; value=\&quot;«abstract»&amp;lt;br&amp;gt;&amp;lt;i&amp;gt;StructureSelector&amp;lt;/i&amp;gt;\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=50;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;30\&quot; y=\&quot;278\&quot; width=\&quot;290\&quot; height=\&quot;130\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-StructureSelector-s0\&quot; value=\&quot;+ rank(X, random_state):&amp;lt;br&amp;gt;&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;StructureRanking[ResultT]&amp;lt;br&amp;gt;# _select(X, rng): ResultT&amp;lt;br&amp;gt;&amp;lt;i&amp;gt;# _rank(X, rng): StructureRanking[ResultT]&amp;lt;/i&amp;gt;\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;overview-StructureSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;50\&quot; width=\&quot;290\&quot; height=\&quot;80\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-StructureSelector-tp\&quot; value=\&quot;ResultT: StructureCandidate\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=2 2;fontSize=11;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;147\&quot; y=\&quot;265\&quot; width=\&quot;187\&quot; height=\&quot;20\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-StructureCandidate\&quot; value=\&quot;«frozen dataclass»&amp;lt;br&amp;gt;StructureCandidate\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=40;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;380\&quot; y=\&quot;278\&quot; width=\&quot;290\&quot; height=\&quot;102\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-StructureCandidate-s0\&quot; value=\&quot;+ families: tuple[ParametricFamily, ...]&amp;lt;br&amp;gt;+ score: float | None&amp;lt;br&amp;gt;+ «property» k: int\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;overview-StructureCandidate\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;40\&quot; width=\&quot;290\&quot; height=\&quot;62\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-StructureRanking\&quot; value=\&quot;«frozen dataclass»&amp;lt;br&amp;gt;StructureRanking\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=50;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;30\&quot; y=\&quot;468\&quot; width=\&quot;290\&quot; height=\&quot;94\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-StructureRanking-s0\&quot; value=\&quot;+ candidates: tuple[CandidateT, ...]&amp;lt;br&amp;gt;+ «property» best: CandidateT\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;overview-StructureRanking\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;50\&quot; width=\&quot;290\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-StructureRanking-tp\&quot; value=\&quot;CandidateT: StructureCandidate\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=2 2;fontSize=11;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;128\&quot; y=\&quot;455\&quot; width=\&quot;206\&quot; height=\&quot;20\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-FittedStructureCandidate\&quot; value=\&quot;«frozen dataclass»&amp;lt;br&amp;gt;FittedStructureCandidate\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=40;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;380\&quot; y=\&quot;468\&quot; width=\&quot;290\&quot; height=\&quot;84\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-FittedStructureCandidate-s0\&quot; value=\&quot;+ mixture: MixtureModel&amp;lt;br&amp;gt;+ score: float\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;overview-FittedStructureCandidate\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;40\&quot; width=\&quot;290\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-StructureSelectionError\&quot; value=\&quot;«exception»&amp;lt;br&amp;gt;StructureSelectionError\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=40;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;30\&quot; y=\&quot;602\&quot; width=\&quot;220\&quot; height=\&quot;40\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-core\&quot; value=\&quot;core\&quot; style=\&quot;shape=umlFrame;whiteSpace=wrap;html=1;width=54;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;strokeColor=#000000;fontColor=#000000;fillColor=#ffffff;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;710\&quot; y=\&quot;111\&quot; width=\&quot;170\&quot; height=\&quot;75\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-MixtureModel\&quot; value=\&quot;MixtureModel\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;720\&quot; y=\&quot;143\&quot; width=\&quot;150\&quot; height=\&quot;34\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-pysatl-core\&quot; value=\&quot;pysatl-core\&quot; style=\&quot;shape=umlFrame;whiteSpace=wrap;html=1;width=117;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;strokeColor=#000000;fontColor=#000000;fillColor=#F2F2F2;swimlaneFillColor=#F2F2F2;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;710\&quot; y=\&quot;304\&quot; width=\&quot;170\&quot; height=\&quot;75\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-ParametricFamily\&quot; value=\&quot;ParametricFamily\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;720\&quot; y=\&quot;336\&quot; width=\&quot;150\&quot; height=\&quot;34\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-lg\&quot; value=\&quot;Legend\&quot; style=\&quot;swimlane;startSize=18;html=1;fontSize=10;fontStyle=1;align=left;spacingLeft=6;fillColor=none;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;collapsible=0;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;710\&quot; y=\&quot;468\&quot; width=\&quot;110\&quot; height=\&quot;74\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-lg-s0\&quot; value=\&quot;\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;720\&quot; y=\&quot;496\&quot; width=\&quot;24\&quot; height=\&quot;14\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-lg-c0\&quot; value=\&quot;implemented\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=10;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;750\&quot; y=\&quot;494\&quot; width=\&quot;60\&quot; height=\&quot;18\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-lg-s2\&quot; value=\&quot;\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.5;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;720\&quot; y=\&quot;518\&quot; width=\&quot;24\&quot; height=\&quot;14\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-lg-c2\&quot; value=\&quot;external\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=10;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;750\&quot; y=\&quot;516\&quot; width=\&quot;60\&quot; height=\&quot;18\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-g-ss-cs\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=12;exitX=0.2414;exitY=0;exitPerimeter=0;entryX=0.2414;entryY=1;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;overview-StructureSelector\&quot; target=\&quot;overview-ComponentCountSelector\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-g-cd-cr\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;overview-StructureCandidate\&quot; target=\&quot;overview-ComponentCountResult\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-g-fc-cd\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;overview-FittedStructureCandidate\&quot; target=\&quot;overview-StructureCandidate\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-d-cs-cr\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=1;exitY=0.5469;exitPerimeter=0;entryX=0;entryY=0.8333;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;overview-ComponentCountSelector\&quot; target=\&quot;overview-ComponentCountResult\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-d-ss-rk\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.2414;exitY=1;exitPerimeter=0;entryX=0.2414;entryY=0;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;overview-StructureSelector\&quot; target=\&quot;overview-StructureRanking\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-c-rk-cd\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5000;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;overview-StructureRanking\&quot; target=\&quot;overview-StructureCandidate\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;Array as=\&quot;points\&quot;&gt;&lt;mxPoint x=\&quot;350\&quot; y=\&quot;515.0\&quot;/&gt;&lt;mxPoint x=\&quot;350\&quot; y=\&quot;329.0\&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-m-rk-cd\&quot; value=\&quot;*\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;364\&quot; y=\&quot;309.0\&quot; width=\&quot;14\&quot; height=\&quot;16\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-d-cr-mm\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=1;exitY=0.8333;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;overview-ComponentCountResult\&quot; target=\&quot;overview-MixtureModel\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;overview-d-cd-pf\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=1;exitY=0.7353;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;overview-StructureCandidate\&quot; target=\&quot;overview-ParametricFamily\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;&lt;/diagram&gt;&lt;/mxfile&gt;\n&quot;}"></div><p class="drawio-source"><a class="reference download internal" download="" href="../../../_downloads/b0f4b146f9b0eea9b14fdbe2ab65d20b/structure_selection.drawio"><span class="xref download myst">Исходник диаграммы классов</span></a></p>
+<ul class="simple">
+<li><p>Две роли. <code class="docutils literal notranslate"><span class="pre">ComponentCountSelector</span></code> выбирает только число компонент <code class="docutils literal notranslate"><span class="pre">k</span></code>, <code class="docutils literal notranslate"><span class="pre">StructureSelector</span></code> — ещё и семейства. Селектор структуры — частный случай селектора числа компонент: выбрав семейства, он выбрал и <code class="docutils literal notranslate"><span class="pre">k</span></code>. Поэтому любой селектор структуры годится везде, где ждут <code class="docutils literal notranslate"><span class="pre">ComponentCountSelector</span></code>.</p></li>
+<li><p>Роли обобщены по типу результата <code class="docutils literal notranslate"><span class="pre">ResultT</span></code>. Наследник фиксирует свой тип: у <code class="docutils literal notranslate"><span class="pre">CriterionStructureSelector</span></code> это <code class="docutils literal notranslate"><span class="pre">FittedStructureCandidate</span></code>, и по типу у его результата всегда есть смесь и значение критерия. Привязки <code class="docutils literal notranslate"><span class="pre">ResultT</span></code> готовых селекторов показаны на диаграммах подстраниц.</p></li>
+<li><p>Публичные <code class="docutils literal notranslate"><span class="pre">select</span></code> и <code class="docutils literal notranslate"><span class="pre">rank</span></code> общие для всех, наследник реализует только защищённые <code class="docutils literal notranslate"><span class="pre">_select</span></code> или <code class="docutils literal notranslate"><span class="pre">_rank</span></code>.</p></li>
+</ul>
+</section>
+<section id="select">
+<h2>Роли и общий <code class="docutils literal notranslate"><span class="pre">select</span></code><a class="headerlink" href="#select" title="Ссылка на этот заголовок">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ComponentCountSelector</span><span class="p">[</span><span class="n">ResultT</span><span class="p">:</span> <span class="n">ComponentCountResult</span><span class="p">]:</span>
+    <span class="n">max_components</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ResultT</span><span class="p">:</span> <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ResultT</span><span class="p">:</span> <span class="o">...</span>                        <span class="c1"># абстрактный</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">StructureSelector</span><span class="p">[</span><span class="n">ResultT</span><span class="p">:</span> <span class="n">StructureCandidate</span><span class="p">](</span><span class="n">ComponentCountSelector</span><span class="p">[</span><span class="n">ResultT</span><span class="p">]):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rank</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StructureRanking</span><span class="p">[</span><span class="n">ResultT</span><span class="p">]:</span> <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_rank</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StructureRanking</span><span class="p">[</span><span class="n">ResultT</span><span class="p">]:</span> <span class="o">...</span>        <span class="c1"># абстрактный</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">max_components</span></code> — обязательный параметр конструктора любого селектора, верхняя граница числа компонент. Нижней границы в ролях нет: она нужна не всем селекторам. Если это не целое положительное число, конструктор бросает <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">StructureSelector</span></code> реализует <code class="docutils literal notranslate"><span class="pre">_select</span></code> сам: это лучший кандидат из <code class="docutils literal notranslate"><span class="pre">_rank</span></code>. Наследнику достаточно <code class="docutils literal notranslate"><span class="pre">_rank</span></code>.</p>
+<p>Случайность — аргумент вызова <code class="docutils literal notranslate"><span class="pre">random_state</span></code>, а не поле объекта, как у <code class="docutils literal notranslate"><span class="pre">Initializer.initialize</span></code>. Общий <code class="docutils literal notranslate"><span class="pre">select</span></code> или <code class="docutils literal notranslate"><span class="pre">rank</span></code> создаёт из него генератор и передаёт в <code class="docutils literal notranslate"><span class="pre">_select</span></code> или <code class="docutils literal notranslate"><span class="pre">_rank</span></code>. Целый сид воспроизводит результат, переданный <code class="docutils literal notranslate"><span class="pre">np.random.Generator</span></code> сдвигается, <code class="docutils literal notranslate"><span class="pre">None</span></code> берёт свежую энтропию. Вложенный селектор получает дочерний генератор от внешнего, поэтому один сид воспроизводит весь выбор, включая двухэтапный. Детерминированный селектор генератор не использует.</p>
+<p>Перед <code class="docutils literal notranslate"><span class="pre">_select</span></code> или <code class="docutils literal notranslate"><span class="pre">_rank</span></code> общий метод проверяет выборку: она одномерная, непустая, все значения конечные. Иначе бросается <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. Наследник получает доступную только для чтения копию <code class="docutils literal notranslate"><span class="pre">float64</span></code>.</p>
+</section>
+<section id="id3">
+<h2>Результаты<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">#</a></h2>
+<p>Результаты — замороженные датаклассы:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ComponentCountResult(k: int, mixture: MixtureModel | None)
+└── StructureCandidate(families: tuple[ParametricFamily, ...], score: float | None)
+    └── FittedStructureCandidate(mixture: MixtureModel, score: float)
+
+StructureRanking[CandidateT: StructureCandidate](candidates: tuple[CandidateT, ...])
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mixture</span></code> равен <code class="docutils literal notranslate"><span class="pre">None</span></code> у селекторов, которые не подгоняют смесей, например у <code class="docutils literal notranslate"><span class="pre">KDEPeaksCountSelector</span></code>.</p></li>
+<li><p>У <code class="docutils literal notranslate"><span class="pre">StructureCandidate</span></code> число компонент не передаётся, а вычисляется: <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">len(families)</span></code>. Так <code class="docutils literal notranslate"><span class="pre">k</span></code> и семейства не могут разойтись.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">families</span></code> — кортеж, а не множество: семейства могут повторяться, и <code class="docutils literal notranslate"><span class="pre">families[j]</span></code> — семейство компоненты <code class="docutils literal notranslate"><span class="pre">j</span></code> смеси.</p></li>
+<li><p>Порядок <code class="docutils literal notranslate"><span class="pre">candidates</span></code> — контракт: лучший кандидат первый, <code class="docutils literal notranslate"><span class="pre">best</span></code> возвращает его. Пустое ранжирование создать нельзя: <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. <code class="docutils literal notranslate"><span class="pre">score</span></code> сравним только внутри одного ранжирования, а его смысл задаёт селектор: у <code class="docutils literal notranslate"><span class="pre">CriterionStructureSelector</span></code> это значение критерия, и меньше — лучше. У селектора без оценки <code class="docutils literal notranslate"><span class="pre">score</span></code> равен <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p>Кандидаты, которые не удалось подогнать, в ранжирование не попадают.</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>Ошибки<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">StructureSelectionError</span></code> наследует <code class="docutils literal notranslate"><span class="pre">Exception</span></code> и означает, что выбор не удался на этих данных. Когда её бросает каждый селектор, сказано на его подстранице: например, когда не подогнан ни один кандидат или пиков ядерной оценки больше <code class="docutils literal notranslate"><span class="pre">max_components</span></code>.</p>
+<p>Ошибки входа и конфигурации — <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> и <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>, например представление семейства в <code class="docutils literal notranslate"><span class="pre">pool</span></code>.</p>
+</section>
+<section id="id5">
+<h2>Как расширить<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">#</a></h2>
+<ul class="simple">
+<li><p><strong>Селектор числа компонент</strong> — наследник <code class="docutils literal notranslate"><span class="pre">ComponentCountSelector</span></code> с <code class="docutils literal notranslate"><span class="pre">_select</span></code>.</p></li>
+<li><p><strong>Селектор структуры</strong> — наследник <code class="docutils literal notranslate"><span class="pre">StructureSelector</span></code> с <code class="docutils literal notranslate"><span class="pre">_rank</span></code>. Он сразу годится и как селектор числа компонент, в том числе как <code class="docutils literal notranslate"><span class="pre">count_selector</span></code>.</p></li>
+<li><p><strong>Подробности результата</strong>, например p-значения проверок бутстрепа, — подкласс результата, которым наследник параметризует роль. Через общий <code class="docutils literal notranslate"><span class="pre">select</span></code> подкласс виден по типу.</p></li>
+<li><p><strong>Критерий</strong> добавляется в <a class="reference internal" href="../information_criteria/information_criteria.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">information_criteria</span></code></span></a>, <strong>правило ширины окна</strong> — в <a class="reference internal" href="../kde/kde.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">kde</span></code></span></a>.</p></li>
+</ul>
+</section>
+<section id="id6">
+<h2>Ограничения<a class="headerlink" href="#id6" title="Ссылка на этот заголовок">#</a></h2>
+<ul class="simple">
+<li><p>Только одномерные выборки.</p></li>
+<li><p>Селекторы, которые подгоняют смеси, работают долго, а параллельной подгонки пока нет.</p></li>
+<li><p>Фиксированные параметры семейств не поддерживаются.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EM</span></code> не двигает границы носителя <code class="docutils literal notranslate"><span class="pre">ContinuousUniform</span></code>, поэтому выбор со смесями равномерных компонент ненадёжен.</p></li>
+<li><p>Смесь с лишней компонентой может сесть на совпадающие значения выборки и завысить правдоподобие. От этого защищает граница ширины компоненты, которую задаёт <code class="docutils literal notranslate"><span class="pre">min_relative_width</span></code> в инициализаторе и оценщике.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../initializers/cluster/cluster.html"
+       title="предыдущая страница">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">назад</p>
+        <p class="prev-next-title">Модуль <code class="docutils literal notranslate"><span class="pre">initializers.cluster</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="count_selectors/count_selectors.html"
+       title="следующая страница">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">вперёд</p>
+        <p class="prev-next-title">Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection.count_selectors</span></code></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> На этой странице
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Состав модуля</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Диаграмма классов</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#select">Роли и общий <code class="docutils literal notranslate"><span class="pre">select</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Результаты</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Ошибки</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Как расширить</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Ограничения</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Копирайт 2025–2026, Danil Totmyanin, Anton Kazancev.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Создано с использованием <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Собрано с использованием темы <a href=\"https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html\">PyData Sphinx</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

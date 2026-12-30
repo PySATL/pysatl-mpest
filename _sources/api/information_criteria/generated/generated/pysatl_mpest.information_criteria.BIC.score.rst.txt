@@ -1,0 +1,7 @@
+
+score
+=====
+
+.. currentmodule:: pysatl_mpest.information_criteria
+
+.. automethod:: pysatl_mpest.information_criteria.BIC.score

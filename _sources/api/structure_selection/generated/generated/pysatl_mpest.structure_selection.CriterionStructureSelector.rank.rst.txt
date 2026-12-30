@@ -1,0 +1,7 @@
+
+rank
+====
+
+.. currentmodule:: pysatl_mpest.structure_selection
+
+.. automethod:: pysatl_mpest.structure_selection.CriterionStructureSelector.rank

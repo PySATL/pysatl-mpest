@@ -1,0 +1,12 @@
+﻿
+
+FittedStructureCandidate
+========================
+
+.. currentmodule:: pysatl_mpest.structure_selection
+
+.. autoclass:: pysatl_mpest.structure_selection.FittedStructureCandidate
+   :show-inheritance:
+
+..
+   .. automodule:: pysatl_mpest.structure_selection.FittedStructureCandidate

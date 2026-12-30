@@ -1,0 +1,12 @@
+﻿
+
+SilvermanSelector
+=================
+
+.. currentmodule:: pysatl_mpest.kde
+
+.. autoclass:: pysatl_mpest.kde.SilvermanSelector
+   :show-inheritance:
+
+..
+   .. automodule:: pysatl_mpest.kde.SilvermanSelector

@@ -1,0 +1,12 @@
+﻿
+
+BandwidthSelector
+=================
+
+.. currentmodule:: pysatl_mpest.kde
+
+.. autoclass:: pysatl_mpest.kde.BandwidthSelector
+   :show-inheritance:
+
+..
+   .. automodule:: pysatl_mpest.kde.BandwidthSelector

@@ -1,0 +1,12 @@
+﻿
+
+InformationCriterion
+====================
+
+.. currentmodule:: pysatl_mpest.information_criteria
+
+.. autoclass:: pysatl_mpest.information_criteria.InformationCriterion
+   :show-inheritance:
+
+..
+   .. automodule:: pysatl_mpest.information_criteria.InformationCriterion

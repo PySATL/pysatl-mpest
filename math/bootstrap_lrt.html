@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ru" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Бутстреп отношения правдоподобий &#8212; документация pysatl-mpest 0.3.0a0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/drawio-viewer.css?v=fefc087d" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../_static/inline-code.css?v=52d095f9" />
+    <link rel="stylesheet" type="text/css" href="../_static/landing.css?v=35102590" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=a25a39a3"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'math/bootstrap_lrt';</script>
+    <script src="../_static/navigation-early.js?v=3315ea9b"></script>
+    <script defer="defer" src="../_static/navigation.js?v=60fd207b"></script>
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="API Reference" href="../api/index.html" />
+    <link rel="prev" title="Информационные критерии" href="information_criteria.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ru"/>
+  <meta name="docsearch:version" content="0.3.0a0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Перейти к основному содержанию</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Навигация по сайту">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="pysatl-mpest — главная страница"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="pysatl-mpest — главная страница"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="На этой странице">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="В этом разделе">
+  <p class="bd-links__title" role="heading" aria-level="1">В этом разделе</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="mixture_model.html">Модель смеси</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="algorithms/index.html">EM-подобные алгоритмы</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="algorithms/em.html">EM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms/ecm.html">ECM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms/ecme.html">ECME</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="strategies/index.html">Стратегии M-шага</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="strategies/q_function.html">Стратегия <code class="docutils literal notranslate"><span class="pre">q_function</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="strategies/observed_data_likelihood.html">Стратегия <code class="docutils literal notranslate"><span class="pre">observed_data_likelihood</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="strategies/moments.html">Стратегия <code class="docutils literal notranslate"><span class="pre">moments</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="information_criteria.html">Информационные критерии</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Бутстреп отношения правдоподобий</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Хлебная крошка" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Главная">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Math</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Бутстреп отношения правдоподобий</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>Бутстреп отношения правдоподобий<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">#</a></h1>
+<p><strong>Назначение:</strong> объяснить, что проверяет <code class="docutils literal notranslate"><span class="pre">BootstrapLRTCountSelector</span></code>, почему распределение статистики приходится моделировать и что из этого доказано для смесей.</p>
+<section id="id2">
+<h2>Коротко<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">#</a></h2>
+<p>Селектор спрашивает, улучшает ли лишняя компонента описание выборки сильнее, чем это получается случайно. Для этого он сравнивает прирост правдоподобия на выборке с приростом на искусственных выборках, в которых лишней компоненты точно нет. Число компонент растёт, пока прирост не окажется случайным.</p>
+<ul class="simple">
+<li><p><strong>Уровень проверки</strong> — вероятность отвергнуть верное число компонент — приближённо не больше <span class="math notranslate nohighlight">\(\alpha\)</span>.</p></li>
+<li><p><strong>Завысить число компонент</strong> вся последовательность проверок может с той же вероятностью. Вероятность занизить его ничем не ограничена: если данных мало или компоненты близки, тест может не заметить нужную.</p></li>
+<li><p><strong>Доказана</strong> состоятельность бутстрепа для некоторых смесей; для семейств библиотеки в общем случае она не доказана.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>Статистика<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">#</a></h2>
+<p>Обозначения — со страницы <a class="reference internal" href="mixture_model.html"><span class="std std-doc">«Модель смеси»</span></a>. Все компоненты принадлежат одному семейству. Проверяются гипотезы:</p>
+<div class="math notranslate nohighlight">
+\[H_0: \text{компонент } k, \qquad H_1: \text{компонент } k + 1.\]</div>
+<p>Пусть <span class="math notranslate nohighlight">\(\hat\Psi_k\)</span> — параметры смеси из <span class="math notranslate nohighlight">\(k\)</span> компонент, подогнанной к выборке, а <span class="math notranslate nohighlight">\(\ell_k\)</span> — логарифм правдоподобия <a class="reference internal" href="mixture_model.html#equation-eq-observed-loglik">(2)</a> в этой точке. Статистика — удвоенный прирост от лишней компоненты:</p>
+<div class="math notranslate nohighlight" id="equation-eq-lrt-statistic">
+<span class="eqno">(34)<a class="headerlink" href="#equation-eq-lrt-statistic" title="Ссылка на эту формулу">#</a></span>\[T = 2\left(\ell_{k+1} - \ell_k\right).\]</div>
+<p>Смесь из <span class="math notranslate nohighlight">\(k\)</span> компонент — это и смесь из <span class="math notranslate nohighlight">\(k + 1\)</span> компоненты с нулевым весом лишней, поэтому у точных максимумов правдоподобия <span class="math notranslate nohighlight">\(T \ge 0\)</span>. Для смесей разных семейств такой вложенности нет, и отношение правдоподобий теряет этот смысл.</p>
+<p>EM находит максимум приближённо, поэтому <span class="math notranslate nohighlight">\(T\)</span> бывает и отрицательной. Такие значения не отбрасываются: они — часть распределения статистики при данной процедуре подгонки.</p>
+</section>
+<section id="chi-2">
+<h2>Почему не <span class="math notranslate nohighlight">\(\chi^2\)</span><a class="headerlink" href="#chi-2" title="Ссылка на этот заголовок">#</a></h2>
+<p>В регулярной модели <span class="math notranslate nohighlight">\(T\)</span> при верной <span class="math notranslate nohighlight">\(H_0\)</span> асимптотически имеет распределение <span class="math notranslate nohighlight">\(\chi^2\)</span> <a class="footnote-reference brackets" href="#footcite-wilks1938ratio" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. Для этого истинные параметры должны определяться однозначно и лежать внутри множества параметров. У смеси с лишней компонентой нарушено и то и другое: истинное распределение получается при нулевом весе лишней компоненты, а это граница, или при совпадении двух компонент, и тогда вес между ними делится произвольно <a class="footnote-reference brackets" href="#footcite-mclachlan2000finite" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>. Поэтому распределение <span class="math notranslate nohighlight">\(T\)</span> моделируют <a class="footnote-reference brackets" href="#footcite-mclachlan1987bootstrapping" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>.</p>
+</section>
+<section id="math-lrt-bootstrap">
+<span id="id7"></span><h2>Параметрический бутстреп<a class="headerlink" href="#math-lrt-bootstrap" title="Ссылка на этот заголовок">#</a></h2>
+<p>Из подогнанной смеси <span class="math notranslate nohighlight">\(f(\cdot \mid \hat\Psi_k)\)</span> генерируется <span class="math notranslate nohighlight">\(B\)</span> выборок того же объёма <span class="math notranslate nohighlight">\(n\)</span>. К каждой заново подгоняются смеси из <span class="math notranslate nohighlight">\(k\)</span> и <span class="math notranslate nohighlight">\(k + 1\)</span> компонент, и по формуле <a class="reference internal" href="#equation-eq-lrt-statistic">(34)</a> получаются статистики <span class="math notranslate nohighlight">\(T^*_1, \dots, T^*_B\)</span>. Пусть <span class="math notranslate nohighlight">\(m\)</span> — число тех из них, которые не меньше наблюдённой:</p>
+<div class="math notranslate nohighlight">
+\[m = \#\{b : T^*_b \ge T\}.\]</div>
+<p>Тогда p-значение равно</p>
+<div class="math notranslate nohighlight" id="equation-eq-lrt-pvalue">
+<span class="eqno">(35)<a class="headerlink" href="#equation-eq-lrt-pvalue" title="Ссылка на эту формулу">#</a></span>\[\hat p = \frac{1 + m}{B + 1},\]</div>
+<p>и гипотеза <span class="math notranslate nohighlight">\(H_0\)</span> отвергается, если</p>
+<div class="math notranslate nohighlight" id="equation-eq-lrt-rule">
+<span class="eqno">(36)<a class="headerlink" href="#equation-eq-lrt-rule" title="Ссылка на эту формулу">#</a></span>\[\hat p \le \alpha.\]</div>
+<p>Единицы в <a class="reference internal" href="#equation-eq-lrt-pvalue">(35)</a> учитывают саму наблюдённую статистику. С ними уровень теста не превышает <span class="math notranslate nohighlight">\(\alpha\)</span> при любом <span class="math notranslate nohighlight">\(B\)</span>, а без них p-значение занижено и может оказаться нулём <a class="footnote-reference brackets" href="#footcite-phipson2010pvalues" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>.</p>
+<div class="proof proposition admonition" id="prop-lrt-level">
+<p class="admonition-title"><span class="caption-number">Предложение 1 </span> (Уровень теста)</p>
+<section class="proposition-content" id="proof-content">
+<p>Пусть статистики <span class="math notranslate nohighlight">\(T, T^*_1, \dots, T^*_B\)</span> независимы и одинаково распределены. Тогда</p>
+<div class="math notranslate nohighlight">
+\[P(\hat p \le \alpha) \le \frac{\lfloor \alpha (B + 1) \rfloor}{B + 1} \le \alpha.\]</div>
+</section>
+</div><div class="proof admonition" id="proof">
+<p>Proof. Положим <span class="math notranslate nohighlight">\(r = \lfloor \alpha (B + 1) \rfloor\)</span>. Условие <a class="reference internal" href="#equation-eq-lrt-rule">(36)</a> равносильно условию <span class="math notranslate nohighlight">\(1 + m \le r\)</span>: вместе с самой <span class="math notranslate nohighlight">\(T\)</span> не меньше неё не больше <span class="math notranslate nohighlight">\(r\)</span> из <span class="math notranslate nohighlight">\(B + 1\)</span> статистик. Статистик с этим свойством в любом наборе не больше <span class="math notranslate nohighlight">\(r\)</span>: все они не меньше наименьшей из них, а не меньше неё не больше <span class="math notranslate nohighlight">\(r\)</span> статистик. Статистики независимы и одинаково распределены, поэтому каждая из них оказывается такой с одной и той же вероятностью, и эта вероятность не больше <span class="math notranslate nohighlight">\(r / (B + 1)\)</span>.</p>
+</div>
+<p>В тесте условие предложения выполнено приближённо: выборки берутся из подогнанной смеси, а не из истинной. Чем точнее <span class="math notranslate nohighlight">\(\hat\Psi_k\)</span>, тем ближе распределения <span class="math notranslate nohighlight">\(T\)</span> и <span class="math notranslate nohighlight">\(T^*_b\)</span>.</p>
+<p><strong>Выбор <span class="math notranslate nohighlight">\(B\)</span>.</strong> Наименьшее возможное p-значение равно <span class="math notranslate nohighlight">\(1 / (B + 1)\)</span>, поэтому отвергнуть гипотезу можно, только если</p>
+<div class="math notranslate nohighlight">
+\[B \ge \frac{1}{\alpha} - 1.\]</div>
+<p>Если <span class="math notranslate nohighlight">\(\alpha (B + 1)\)</span> — целое число, то для непрерывно распределённой статистики вероятность из оценки выше в точности равна <span class="math notranslate nohighlight">\(\alpha\)</span> <a class="footnote-reference brackets" href="#footcite-davidson2000bootstraps" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>. Для <span class="math notranslate nohighlight">\(\alpha = 0.05\)</span> это, например, <span class="math notranslate nohighlight">\(B = 19\)</span>, <span class="math notranslate nohighlight">\(99\)</span> и <span class="math notranslate nohighlight">\(199\)</span>.</p>
+<p><strong>Досрочная остановка.</strong> С каждой новой выборкой <span class="math notranslate nohighlight">\(m\)</span> не убывает. Как только <span class="math notranslate nohighlight">\((1 + m) / (B + 1) &gt; \alpha\)</span>, гипотеза уже не будет отвергнута, и остальные выборки не нужны. Решение получается то же, что при всех <span class="math notranslate nohighlight">\(B\)</span> выборках.</p>
+</section>
+<section id="math-lrt-sequence">
+<span id="id10"></span><h2>Последовательность проверок<a class="headerlink" href="#math-lrt-sequence" title="Ссылка на этот заголовок">#</a></h2>
+<p>Проверки идут по возрастанию <span class="math notranslate nohighlight">\(k\)</span>, и выбирается первое число компонент <span class="math notranslate nohighlight">\(\hat k\)</span>, для которого <span class="math notranslate nohighlight">\(H_0\)</span> не отвергнута. Пусть истинное число компонент <span class="math notranslate nohighlight">\(k_0\)</span> не меньше того, с которого начинаются проверки, и семейство выбрано верно. Чтобы получить <span class="math notranslate nohighlight">\(\hat k &gt; k_0\)</span>, нужно отвергнуть верную гипотезу «компонент <span class="math notranslate nohighlight">\(k_0\)</span>», поэтому</p>
+<div class="math notranslate nohighlight">
+\[P(\hat k &gt; k_0) \le P(\text{отвергнуть } H_0 \text{ при } k = k_0).\]</div>
+<p>Правая часть — уровень одной проверки. Поправка на число проверок не нужна: верная гипотеза в последовательности одна. Если семейство выбрано неверно, лишние компоненты могут описывать форму распределения, и оценка не действует.</p>
+</section>
+<section id="id11">
+<h2>Подгонка<a class="headerlink" href="#id11" title="Ссылка на этот заголовок">#</a></h2>
+<p><strong>Процедура должна быть одной и той же</strong> для выборки и для бутстреп-выборок: те же старты и то же правило остановки EM. Разные процедуры находят разные локальные максимумы, и распределения статистик различаются. Seidel с соавторами проверяли одну экспоненциальную компоненту против двух: когда квантили были посчитаны другой реализацией EM, реальный уровень при <span class="math notranslate nohighlight">\(\alpha = 0.1\)</span> и <span class="math notranslate nohighlight">\(n = 10\,000\)</span> оказался <span class="math notranslate nohighlight">\(0.417\)</span> <a class="footnote-reference brackets" href="#footcite-seidel2000cautionary" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>.</p>
+<p><strong>Одной лишь одинаковости мало.</strong> Бутстреп-выборки берутся из <span class="math notranslate nohighlight">\(f(\cdot \mid \hat\Psi_k)\)</span>, и если эта смесь далека от истинной, то и распределение <span class="math notranslate nohighlight">\(T^*_b\)</span> не то. Поэтому старт нужно уточнять оценщиком, а не сравнивать неуточнённые смеси.</p>
+<p><strong>Неудачные подгонки.</strong> Бутстреп-выборка, к которой смесь не удалось подогнать, заменяется новой. Проверка проводится, только если удалась подгонка к самой выборке, поэтому и <span class="math notranslate nohighlight">\(T\)</span>, и <span class="math notranslate nohighlight">\(T^*_b\)</span> берутся при одном условии «подгонка удалась». <a class="reference internal" href="#prop-lrt-level">Предложение 1</a> применимо к распределению статистики при этом условии.</p>
+</section>
+<section id="id13">
+<h2>Что доказано для смесей<a class="headerlink" href="#id13" title="Ссылка на этот заголовок">#</a></h2>
+<p>Бутстреп состоятелен, если его критические значения с ростом <span class="math notranslate nohighlight">\(n\)</span> и <span class="math notranslate nohighlight">\(B\)</span> сходятся к верным. Тогда уровень теста стремится к <span class="math notranslate nohighlight">\(\alpha\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Гипотезы</p></th>
+<th class="head"><p>Для каких смесей</p></th>
+<th class="head"><p>Источник</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>одна компонента против произвольной смеси</p></td>
+<td><p>параметр компонент в компакте; условия проверены, например, для нормальных компонент с известной общей дисперсией и для пуассоновских</p></td>
+<td><p>Gu, Koenker, Volgushev <a class="footnote-reference brackets" href="#footcite-gu2018homogeneity" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(k\)</span> против <span class="math notranslate nohighlight">\(k + 1\)</span></p></td>
+<td><p>нормальные компоненты с разными ковариациями; отношение правдоподобий, где параметры оценены со штрафом, а вес отделён от 0 и 1, или EM-тест со штрафом; доказано для <span class="math notranslate nohighlight">\(k = 1\)</span>, для <span class="math notranslate nohighlight">\(k \ge 2\)</span> авторы указывают, что доказательство аналогично</p></td>
+<td><p>Kasahara, Shimotsu <a class="footnote-reference brackets" href="#footcite-kasahara2019order" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(k\)</span> против <span class="math notranslate nohighlight">\(k + 1\)</span></p></td>
+<td><p>компоненты различны, веса положительны, выполнено асимптотическое разложение статистики</p></td>
+<td><p>Tuvaandorj, препринт <a class="footnote-reference brackets" href="#footcite-tuvaandorj2026quotient" id="id16" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Тест библиотеки отличается от этих постановок. В библиотеке нет ни штрафа при оценивании, ни ограничения на веса, дисперсии нормальных компонент неизвестны и различны, а правдоподобие нормальной смеси с разными дисперсиями <a class="reference internal" href="information_criteria.html"><span class="std std-doc">не ограничено</span></a>; его ограничивает только <a class="reference internal" href="strategies/index.html#math-width-bound"><span class="std std-ref">граница ширины</span></a>. Для <code class="docutils literal notranslate"><span class="pre">ContinuousUniform</span></code>, у которого носитель зависит от параметров, результата в просмотренной литературе нет. Кроме того, теоремы говорят о глобальном максимуме, а EM его <a class="reference internal" href="algorithms/em.html"><span class="std std-doc">не гарантирует</span></a>.</p>
+</section>
+<section id="id17">
+<h2>Литература<a class="headerlink" href="#id17" title="Ссылка на этот заголовок">#</a></h2>
+<div class="docutils container" id="id18">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-wilks1938ratio" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">1</a><span class="fn-bracket">]</span></span>
+<p>Samuel S. Wilks. The large-sample distribution of the likelihood ratio for testing composite hypotheses. <em>The Annals of Mathematical Statistics</em>, 9(1):60–62, 1938. <a class="reference external" href="https://doi.org/10.1214/aoms/1177732360">doi:10.1214/aoms/1177732360</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-mclachlan2000finite" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">2</a><span class="fn-bracket">]</span></span>
+<p>Geoffrey J. McLachlan and David Peel. <em>Finite Mixture Models</em>. Wiley Series in Probability and Statistics. John Wiley &amp; Sons, New York, 2000. ISBN 978-0-471-00626-8. <a class="reference external" href="https://doi.org/10.1002/0471721182">doi:10.1002/0471721182</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-mclachlan1987bootstrapping" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">3</a><span class="fn-bracket">]</span></span>
+<p>Geoffrey J. McLachlan. On bootstrapping the likelihood ratio test statistic for the number of components in a normal mixture. <em>Applied Statistics</em>, 36(3):318–324, 1987. <a class="reference external" href="https://doi.org/10.2307/2347790">doi:10.2307/2347790</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-phipson2010pvalues" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">4</a><span class="fn-bracket">]</span></span>
+<p>Belinda Phipson and Gordon K. Smyth. Permutation P-values should never be zero: calculating exact P-values when permutations are randomly drawn. <em>Statistical Applications in Genetics and Molecular Biology</em>, 2010. <a class="reference external" href="https://doi.org/10.2202/1544-6115.1585">doi:10.2202/1544-6115.1585</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-davidson2000bootstraps" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id9">5</a><span class="fn-bracket">]</span></span>
+<p>Russell Davidson and James G. MacKinnon. Bootstrap tests: how many bootstraps? <em>Econometric Reviews</em>, 19(1):55–68, 2000. <a class="reference external" href="https://doi.org/10.1080/07474930008800459">doi:10.1080/07474930008800459</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-seidel2000cautionary" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id12">6</a><span class="fn-bracket">]</span></span>
+<p>Wilfried Seidel, Karl Mosler, and Manfred Alker. A cautionary note on likelihood ratio tests in mixture models. <em>Annals of the Institute of Statistical Mathematics</em>, 52(3):481–487, 2000. <a class="reference external" href="https://doi.org/10.1023/A:1004117419204">doi:10.1023/A:1004117419204</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-gu2018homogeneity" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id14">7</a><span class="fn-bracket">]</span></span>
+<p>Jiaying Gu, Roger Koenker, and Stanislav Volgushev. Testing for homogeneity in mixture models. <em>Econometric Theory</em>, 34(4):850–895, 2018. <a class="reference external" href="https://doi.org/10.1017/S0266466617000299">doi:10.1017/S0266466617000299</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-kasahara2019order" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id15">8</a><span class="fn-bracket">]</span></span>
+<p>Hiroyuki Kasahara and Katsumi Shimotsu. Testing the order of multivariate normal mixture models. 2019. <a class="reference external" href="https://arxiv.org/abs/1902.02920">arXiv:1902.02920</a>, <a class="reference external" href="https://doi.org/10.48550/arXiv.1902.02920">doi:10.48550/arXiv.1902.02920</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-tuvaandorj2026quotient" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id16">9</a><span class="fn-bracket">]</span></span>
+<p>Purevdorj Tuvaandorj. Bootstrap likelihood ratio tests: quotient geometry and conditional inference. 2026. <a class="reference external" href="https://arxiv.org/abs/2611.37598">arXiv:2611.37598</a>, <a class="reference external" href="https://doi.org/10.48550/arXiv.2611.37598">doi:10.48550/arXiv.2611.37598</a>.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="information_criteria.html"
+       title="предыдущая страница">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">назад</p>
+        <p class="prev-next-title">Информационные критерии</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../api/index.html"
+       title="следующая страница">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">вперёд</p>
+        <p class="prev-next-title">API Reference</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> На этой странице
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Коротко</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Статистика</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chi-2">Почему не <span class="math notranslate nohighlight">\(\chi^2\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-lrt-bootstrap">Параметрический бутстреп</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-lrt-sequence">Последовательность проверок</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Подгонка</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Что доказано для смесей</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">Литература</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Копирайт 2025–2026, Danil Totmyanin, Anton Kazancev.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Создано с использованием <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Собрано с использованием темы <a href=\"https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html\">PyData Sphinx</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

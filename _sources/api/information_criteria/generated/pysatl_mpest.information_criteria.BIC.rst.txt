@@ -1,0 +1,12 @@
+﻿
+
+BIC
+===
+
+.. currentmodule:: pysatl_mpest.information_criteria
+
+.. autoclass:: pysatl_mpest.information_criteria.BIC
+   :show-inheritance:
+
+..
+   .. automodule:: pysatl_mpest.information_criteria.BIC

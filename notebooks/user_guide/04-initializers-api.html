@@ -56,7 +56,7 @@
     <link rel="icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Алфавитный указатель" href="../../genindex.html" />
     <link rel="search" title="Поиск" href="../../search.html" />
-    <link rel="next" title="Example: escaping local optima with a multistart" href="../examples/initializers/local-optima.html" />
+    <link rel="next" title="05. PySATL mpest Structure Selection API" href="05-structure-selection-api.html" />
     <link rel="prev" title="03. PySATL mpest Pipeline API" href="03-pipeline-api.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ru"/>
@@ -321,13 +321,14 @@
 <li class="toctree-l2"><a class="reference internal" href="02-estimators-api.html">02. PySATL mpest Estimators API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="03-pipeline-api.html">03. PySATL mpest Pipeline API</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">04. PySATL mpest Initializers API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-structure-selection-api.html">05. PySATL mpest Structure Selection API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/initializers/local-optima.html">Example: escaping local optima with a multistart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/initializers/heterogeneous-mixture.html">Example: a mixture of different families</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/initializers/known-component.html">Example: a component with a known parameter</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../examples/initializers/choosing-k.html">Example: choosing the number of components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/initializers/degenerate-data.html">Example: degenerate data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/initializers/custom-partitioner.html">Example: a partitioner from domain knowledge</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/initializers/partitioner-benchmark.html">Example: comparing partitioners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/structure_selection/choosing-k.html">Example: choosing the number of components</a></li>
 </ul>
 </details></li>
 </ul>
@@ -936,8 +937,9 @@ initializer then serves any mixture.</p>
 weight=0.275  Normal {'mu': -2.936, 'sigma': 0.675}
 weight=0.446  Exponential {'lambda_': 0.497}
 checked at creation: fit_kwargs do not match the signature of EM.fit: got an unexpected keyword argument 'parameter_groups'.
-
-weight=0.279  Normal {'mu': -8.09, 'sigma': 1.085}
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>weight=0.279  Normal {'mu': -8.09, 'sigma': 1.085}
 weight=0.275  Normal {'mu': -2.936, 'sigma': 0.675}
 weight=0.446  Exponential {'lambda_': 0.497}
 </pre></div>
@@ -1078,11 +1080,11 @@ of an estimator, and <code class="docutils literal notranslate"><span class="pre
       </div>
     </a>
     <a class="right-next"
-       href="../examples/initializers/local-optima.html"
+       href="05-structure-selection-api.html"
        title="следующая страница">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">вперёд</p>
-        <p class="prev-next-title">Example: escaping local optima with a multistart</p>
+        <p class="prev-next-title">05. PySATL mpest Structure Selection API</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

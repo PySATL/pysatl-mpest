@@ -1,0 +1,12 @@
+﻿
+
+SheatherJonesSelector
+=====================
+
+.. currentmodule:: pysatl_mpest.kde
+
+.. autoclass:: pysatl_mpest.kde.SheatherJonesSelector
+   :show-inheritance:
+
+..
+   .. automodule:: pysatl_mpest.kde.SheatherJonesSelector

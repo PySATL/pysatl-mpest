@@ -1,0 +1,12 @@
+﻿
+
+AIC
+===
+
+.. currentmodule:: pysatl_mpest.information_criteria
+
+.. autoclass:: pysatl_mpest.information_criteria.AIC
+   :show-inheritance:
+
+..
+   .. automodule:: pysatl_mpest.information_criteria.AIC

@@ -1,0 +1,12 @@
+﻿
+
+KDEPeaksCountSelector
+=====================
+
+.. currentmodule:: pysatl_mpest.structure_selection
+
+.. autoclass:: pysatl_mpest.structure_selection.KDEPeaksCountSelector
+   :show-inheritance:
+
+..
+   .. automodule:: pysatl_mpest.structure_selection.KDEPeaksCountSelector

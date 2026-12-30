@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ru" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Информационные критерии &#8212; документация pysatl-mpest 0.3.0a0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/drawio-viewer.css?v=fefc087d" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../_static/inline-code.css?v=52d095f9" />
+    <link rel="stylesheet" type="text/css" href="../_static/landing.css?v=35102590" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=a25a39a3"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'math/information_criteria';</script>
+    <script src="../_static/navigation-early.js?v=3315ea9b"></script>
+    <script defer="defer" src="../_static/navigation.js?v=60fd207b"></script>
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="Бутстреп отношения правдоподобий" href="bootstrap_lrt.html" />
+    <link rel="prev" title="Стратегия moments" href="strategies/moments.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ru"/>
+  <meta name="docsearch:version" content="0.3.0a0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Перейти к основному содержанию</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Навигация по сайту">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="pysatl-mpest — главная страница"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="pysatl-mpest — главная страница"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="На этой странице">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="В этом разделе">
+  <p class="bd-links__title" role="heading" aria-level="1">В этом разделе</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="mixture_model.html">Модель смеси</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="algorithms/index.html">EM-подобные алгоритмы</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="algorithms/em.html">EM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms/ecm.html">ECM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms/ecme.html">ECME</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="strategies/index.html">Стратегии M-шага</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="strategies/q_function.html">Стратегия <code class="docutils literal notranslate"><span class="pre">q_function</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="strategies/observed_data_likelihood.html">Стратегия <code class="docutils literal notranslate"><span class="pre">observed_data_likelihood</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="strategies/moments.html">Стратегия <code class="docutils literal notranslate"><span class="pre">moments</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Информационные критерии</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bootstrap_lrt.html">Бутстреп отношения правдоподобий</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Хлебная крошка" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Главная">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Math</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Информационные критерии</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>Информационные критерии<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">#</a></h1>
+<p><strong>Назначение:</strong> объяснить, что считает каждый критерий модуля <code class="docutils literal notranslate"><span class="pre">information_criteria</span></code>, что из этого доказано для смесей и как выбрать критерий под задачу.</p>
+<section id="id2">
+<h2>Коротко<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">#</a></h2>
+<p>Критерий складывает плату за плохое описание выборки и штраф за число параметров. Выбирается смесь с наименьшим значением.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Критерий</p></th>
+<th class="head"><p>Штраф</p></th>
+<th class="head"><p>Вопрос</p></th>
+<th class="head"><p>В какую сторону ошибается</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AIC</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(2p\)</span></p></td>
+<td><p>какая смесь лучше предскажет новую выборку</p></td>
+<td><p>обычно завышает число компонент</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BIC</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(p \ln n\)</span></p></td>
+<td><p>какая смесь вероятнее всего породила выборку</p></td>
+<td><p>на малых выборках занижает; при неподходящем семействе завышает</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CAIC</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(p (\ln n + 1)\)</span></p></td>
+<td><p>поправка AIC, состоятельная в регулярных моделях</p></td>
+<td><p>занижает чаще BIC</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ICL</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(p \ln n\)</span> и плата за перекрытие</p></td>
+<td><p>на сколько хорошо разделимых групп делится выборка</p></td>
+<td><p>сливает перекрытые компоненты в одну</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Выводы всех штрафов предполагают регулярную модель, а смесь нерегулярна. Для смесей доказано вот что:</p>
+<ul class="simple">
+<li><p><strong>Не занижают число компонент</strong> на больших выборках AIC, BIC и CAIC — для смесей нормальных или экспоненциальных компонент.</p></li>
+<li><p><strong>Находят верное число компонент</strong> BIC и CAIC, если семейство выбрано верно; из семейств библиотеки это проверено только для нормальных компонент с общей дисперсией.</p></li>
+<li><p><strong>ICL</strong> нацелен на другое: на число хорошо разделимых групп, а не компонент.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>Определения<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">#</a></h2>
+<p>Обозначения — со страницы <a class="reference internal" href="mixture_model.html"><span class="std std-doc">«Модель смеси»</span></a>; к ним добавляются величины уже подогнанной смеси:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Символ</p></th>
+<th class="head"><p>Смысл</p></th>
+<th class="head"><p>В коде</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\hat\Psi\)</span></p></td>
+<td><p>параметры подогнанной смеси, оценка максимального правдоподобия</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MixtureModel</span></code> целиком</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\ell\)</span></p></td>
+<td><p>логарифм правдоподобия <a class="reference internal" href="mixture_model.html#equation-eq-observed-loglik">(2)</a> в точке <span class="math notranslate nohighlight">\(\hat\Psi\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MixtureModel.loglikelihood(X)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>число свободных параметров</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MixtureModel.n_free_parameters</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\tau_{ij}\)</span></p></td>
+<td><p>апостериорная вероятность <a class="reference internal" href="mixture_model.html#equation-eq-responsibilities">(4)</a> в точке <span class="math notranslate nohighlight">\(\hat\Psi\)</span>, то есть <span class="math notranslate nohighlight">\(\gamma_{ij}(\hat\Psi)\)</span></p></td>
+<td><p>softmax строки <code class="docutils literal notranslate"><span class="pre">component_lpdf_matrix(X)</span> <span class="pre">+</span> <span class="pre">log_weights</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Смесь из <span class="math notranslate nohighlight">\(k\)</span> компонент — это и смесь из <span class="math notranslate nohighlight">\(k + 1\)</span> компоненты с нулевым весом лишней, поэтому максимум правдоподобия не убывает с ростом <span class="math notranslate nohighlight">\(k\)</span>. Одно правдоподобие всегда предпочтёт самую сложную модель; критерий добавляет к нему штраф за сложность.</p>
+<section id="math-ic-scale">
+<span id="id4"></span><h3>Шкала<a class="headerlink" href="#math-ic-scale" title="Ссылка на этот заголовок">#</a></h3>
+<p>Все критерии библиотеки записаны в шкале <span class="math notranslate nohighlight">\(-2\ell\)</span>, и меньшее значение лучше:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ic">
+<span class="eqno">(25)<a class="headerlink" href="#equation-eq-ic" title="Ссылка на эту формулу">#</a></span>\[\mathrm{IC} = -2\ell + \mathrm{pen}.\]</div>
+<p>Так критерии записаны у Akaike <a class="footnote-reference brackets" href="#footcite-akaike1974aic" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. Schwarz <a class="footnote-reference brackets" href="#footcite-schwarz1978bic" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> и Biernacki с соавторами <a class="footnote-reference brackets" href="#footcite-biernacki2000icl" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> максимизируют <span class="math notranslate nohighlight">\(\ell - \tfrac{1}{2}\mathrm{pen}\)</span>, а пакет mclust для R — величину <span class="math notranslate nohighlight">\(2\ell - p \ln n\)</span> <a class="footnote-reference brackets" href="#footcite-scrucca2016mclust" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>. Порядок моделей во всех шкалах один и тот же, но числа нужно пересчитывать. Смысл имеет только разность критериев двух смесей на одной выборке.</p>
+</section>
+<section id="math-ic-parameters">
+<span id="id9"></span><h3>Число свободных параметров<a class="headerlink" href="#math-ic-parameters" title="Ссылка на этот заголовок">#</a></h3>
+<p>Веса в сумме дают единицу, поэтому свободных весов на один меньше, чем компонент:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ic-parameters">
+<span class="eqno">(26)<a class="headerlink" href="#equation-eq-ic-parameters" title="Ссылка на эту формулу">#</a></span>\[p = (k - 1) + \sum_{j=1}^{k} d_j,\]</div>
+<p>где <span class="math notranslate nohighlight">\(d_j\)</span> — число параметров <span class="math notranslate nohighlight">\(j\)</span>-й компоненты, которые оцениваются по выборке. Параметр, зафиксированный через <code class="docutils literal notranslate"><span class="pre">family.view(...)</span></code>, в <span class="math notranslate nohighlight">\(d_j\)</span> не входит. Например, у смеси нормальной и экспоненциальной компонент <span class="math notranslate nohighlight">\(p = 1 + 2 + 1 = 4\)</span>.</p>
+</section>
+<section id="math-ic-aic">
+<span id="aic"></span><h3>AIC<a class="headerlink" href="#math-ic-aic" title="Ссылка на этот заголовок">#</a></h3>
+<div class="math notranslate nohighlight" id="equation-eq-aic">
+<span class="eqno">(27)<a class="headerlink" href="#equation-eq-aic" title="Ссылка на эту формулу">#</a></span>\[\mathrm{AIC} = -2\ell + 2p.\]</div>
+<p>Akaike оценивает модель по тому, насколько хорошо подогнанная плотность описывает новую выборку того же объёма из истинного распределения, то есть по расстоянию Кульбака–Лейблера <a class="footnote-reference brackets" href="#footcite-akaike1974aic" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. Логарифм правдоподобия на той же выборке, по которой подогнаны параметры, завышает это качество в среднем на <span class="math notranslate nohighlight">\(p\)</span>; штраф <span class="math notranslate nohighlight">\(2p\)</span> снимает это смещение. Вывод предполагает, что информационная матрица Фишера в истинной точке положительно определена. AIC ищет модель для прогноза, а не истинную модель.</p>
+</section>
+<section id="math-ic-bic">
+<span id="bic"></span><h3>BIC<a class="headerlink" href="#math-ic-bic" title="Ссылка на этот заголовок">#</a></h3>
+<div class="math notranslate nohighlight" id="equation-eq-bic">
+<span class="eqno">(28)<a class="headerlink" href="#equation-eq-bic" title="Ссылка на эту формулу">#</a></span>\[\mathrm{BIC} = -2\ell + p \ln n.\]</div>
+<p>BIC приближает интегральное правдоподобие модели, по которому модели сравнивают в байесовском подходе <a class="footnote-reference brackets" href="#footcite-schwarz1978bic" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>:</p>
+<div class="math notranslate nohighlight">
+\[-2 \ln \int L(\Psi \mid x) \, \pi(\Psi) \, d\Psi = -2\ell + p \ln n + O_P(1).\]</div>
+<p>Schwarz вывел это для экспоненциальных семейств, позже приближение получено методом Лапласа для регулярных моделей <a class="footnote-reference brackets" href="#footcite-drton2017sbic" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>. Первые два слагаемых не зависят от априорной плотности <span class="math notranslate nohighlight">\(\pi\)</span>: она входит только в остаток, поэтому её можно не задавать.</p>
+</section>
+<section id="math-ic-caic">
+<span id="caic"></span><h3>CAIC<a class="headerlink" href="#math-ic-caic" title="Ссылка на этот заголовок">#</a></h3>
+<div class="math notranslate nohighlight" id="equation-eq-caic">
+<span class="eqno">(29)<a class="headerlink" href="#equation-eq-caic" title="Ссылка на эту формулу">#</a></span>\[\mathrm{CAIC} = -2\ell + p (\ln n + 1) = \mathrm{BIC} + p.\]</div>
+<p>Штраф AIC не растёт с <span class="math notranslate nohighlight">\(n\)</span>, поэтому даже в регулярной модели вероятность выбрать лишние параметры не стремится к нулю. Bozdogan умножил на <span class="math notranslate nohighlight">\(\ln n\)</span> ту часть штрафа AIC, которая поправляет смещение, и получил критерий, у которого в регулярных вложенных моделях эта вероятность стремится к нулю <a class="footnote-reference brackets" href="#footcite-bozdogan1987caic" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>. При <span class="math notranslate nohighlight">\(n \ge 8\)</span> штрафы упорядочены: AIC мягче BIC, а BIC мягче CAIC.</p>
+</section>
+<section id="math-ic-icl">
+<span id="icl"></span><h3>ICL<a class="headerlink" href="#math-ic-icl" title="Ссылка на этот заголовок">#</a></h3>
+<p>ICL повторяет рассуждение BIC для <a class="reference internal" href="../glossary.html#term-11"><span class="xref std std-term">полных данных</span></a> — выборки вместе с метками компонент <a class="footnote-reference brackets" href="#footcite-biernacki2000icl" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>. К BIC добавляется плата за то, что наблюдения нельзя уверенно отнести к одной компоненте. Варианты различаются тем, чем заменяют неизвестные метки.</p>
+<p><strong>Жёсткий вариант</strong> (<code class="docutils literal notranslate"><span class="pre">ICL()</span></code>, по умолчанию) относит каждое наблюдение к самой вероятной компоненте; так ICL определяют Biernacki с соавторами <a class="footnote-reference brackets" href="#footcite-biernacki2000icl" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-icl-hard">
+<span class="eqno">(30)<a class="headerlink" href="#equation-eq-icl-hard" title="Ссылка на эту формулу">#</a></span>\[\mathrm{ICL}_{\mathrm{hard}} = \mathrm{BIC} - 2 \sum_{i=1}^{n} \ln \max_{j} \tau_{ij}.\]</div>
+<p><strong>Мягкий вариант</strong> (<code class="docutils literal notranslate"><span class="pre">ICL(is_soft=True)</span></code>) заменяет метки их вероятностями <span class="math notranslate nohighlight">\(\tau_{ij}\)</span>; у McLachlan и Peel он называется ICL-BIC <a class="footnote-reference brackets" href="#footcite-mclachlan2000finite" id="id16" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-icl-soft">
+<span class="eqno">(31)<a class="headerlink" href="#equation-eq-icl-soft" title="Ссылка на эту формулу">#</a></span>\[\mathrm{ICL}_{\mathrm{soft}} = \mathrm{BIC} - 2 \sum_{i=1}^{n} \sum_{j=1}^{k} \tau_{ij} \ln \tau_{ij}.\]</div>
+<p>Здесь <span class="math notranslate nohighlight">\(0 \ln 0 = 0\)</span>. Обе добавки неотрицательны, и мягкая не меньше жёсткой: для каждого наблюдения</p>
+<div class="math notranslate nohighlight">
+\[-\sum_{j=1}^{k} \tau_{ij} \ln \tau_{ij} \ge -\sum_{j=1}^{k} \tau_{ij} \ln \max_{l} \tau_{il} = -\ln \max_{l} \tau_{il}.\]</div>
+<p>Если компоненты хорошо разделены, обе добавки близки к нулю, и ICL почти совпадает с BIC. По наблюдению Baudry оба варианта ведут себя похоже <a class="footnote-reference brackets" href="#footcite-baudry2015icl" id="id17" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a>.</p>
+</section>
+</section>
+<section id="math-ic-regularity">
+<span id="id18"></span><h2>Что известно для смесей<a class="headerlink" href="#math-ic-regularity" title="Ссылка на этот заголовок">#</a></h2>
+<section id="id19">
+<h3>Почему смесь нерегулярна<a class="headerlink" href="#id19" title="Ссылка на этот заголовок">#</a></h3>
+<p><strong>Лишние компоненты.</strong> Если компонент больше, чем нужно, истинное распределение получается при нулевом весе лишней компоненты или при совпадении двух компонент. Ему отвечает целое множество параметров, информационная матрица на нём вырождена <a class="footnote-reference brackets" href="#footcite-mclachlan2000finite" id="id20" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>, и выводы штрафов неприменимы. Точная асимптотика интегрального правдоподобия для таких моделей показывает, что BIC штрафует лишние компоненты сильнее нужного и поэтому склонен занижать их число <a class="footnote-reference brackets" href="#footcite-drton2017sbic" id="id21" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>.</p>
+<p><strong>Неограниченное правдоподобие.</strong> В смеси из двух и более компонент одну компоненту можно стянуть в точку выборки:</p>
+<div class="math notranslate nohighlight">
+\[f_j(x_i) = \frac{1}{\sigma_j \sqrt{2\pi}} \to \infty \quad \text{при } \sigma_j \to 0.\]</div>
+<p>Так же растёт плотность компоненты <code class="docutils literal notranslate"><span class="pre">ContinuousUniform</span></code> с отрезком, стянутым к точке. Глобального максимума правдоподобия тогда нет <a class="footnote-reference brackets" href="#footcite-hathaway1985constrained" id="id22" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>. <a class="reference internal" href="strategies/index.html#math-width-bound"><span class="std std-ref">Граница ширины</span></a> в библиотеке ограничивает ширину компонент снизу, но средние не ограничивает.</p>
+<p><strong>Носитель зависит от параметра.</strong> У <code class="docutils literal notranslate"><span class="pre">ContinuousUniform</span></code> границы носителя — параметры, и плотность по ним разрывна. Теоремы ниже требуют непрерывности плотности по параметру.</p>
+</section>
+<section id="math-ic-consistency">
+<span id="id23"></span><h3>Что доказано<a class="headerlink" href="#math-ic-consistency" title="Ссылка на этот заголовок">#</a></h3>
+<p>Пусть истинная смесь состоит из <span class="math notranslate nohighlight">\(k_0\)</span> компонент одного семейства, а кандидаты — смеси от 1 до <span class="math notranslate nohighlight">\(K \ge k_0\)</span> компонент.</p>
+<p><strong>Критерий не занижает число компонент</strong>, если штраф растёт медленнее <span class="math notranslate nohighlight">\(n\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ic-slow">
+<span class="eqno">(32)<a class="headerlink" href="#equation-eq-ic-slow" title="Ссылка на эту формулу">#</a></span>\[\frac{\mathrm{pen}_k(n)}{n} \to 0.\]</div>
+<p>Смесь с недостающими компонентами хуже истинной на величину порядка <span class="math notranslate nohighlight">\(n\)</span> в <span class="math notranslate nohighlight">\(-2\ell\)</span>, и такой штраф этой разницы не перекрывает. Это теорема 4 Leroux <a class="footnote-reference brackets" href="#footcite-leroux1992mixing" id="id24" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a>; условию удовлетворяют AIC, BIC и CAIC. Условия теоремы проверены для экспоненциального распределения и для нормального с известной дисперсией. На компактном множестве параметров тот же вывод дают Nguyen и Nguyen, в том числе для нормальных компонент с разными дисперсиями <a class="footnote-reference brackets" href="#footcite-nguyen2025bicmod" id="id25" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a>.</p>
+<p><strong>Критерий не завышает число компонент</strong>, если штраф к тому же неограниченно растёт и заметно больше штрафа истинной модели:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ic-grow">
+<span class="eqno">(33)<a class="headerlink" href="#equation-eq-ic-grow" title="Ссылка на эту формулу">#</a></span>\[\mathrm{pen}_k(n) \to \infty, \qquad \lim_{n \to \infty} \frac{\mathrm{pen}_k(n)}{\mathrm{pen}_{k_0}(n)} &gt; 1 \quad \text{при } k &gt; k_0.\]</div>
+<p>Это теорема Keribin <a class="footnote-reference brackets" href="#footcite-keribin2000order" id="id26" role="doc-noteref"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></a>: при компактном множестве параметров, известной границе <span class="math notranslate nohighlight">\(K\)</span> и условиях на гладкость и моменты плотности компоненты вероятность выбрать <span class="math notranslate nohighlight">\(k_0\)</span> стремится к единице. Условию удовлетворяют BIC и CAIC, но не AIC, и AIC может завышать число компонент <a class="footnote-reference brackets" href="#footcite-mclachlan2000finite" id="id27" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>. Для нормальных смесей условия Keribin проверены при общей дисперсии, ограниченной снизу, и средних в компакте <a class="footnote-reference brackets" href="#footcite-baudry2015icl" id="id28" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a>. Для смесей сдвига, например нормальных с известной общей дисперсией, BIC состоятелен и без границы <span class="math notranslate nohighlight">\(K\)</span> <a class="footnote-reference brackets" href="#footcite-gassiat2013order" id="id29" role="doc-noteref"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></a>.</p>
+</section>
+<section id="id30">
+<h3>Семейства библиотеки<a class="headerlink" href="#id30" title="Ссылка на этот заголовок">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Семейство</p></th>
+<th class="head"><p>Не занижают</p></th>
+<th class="head"><p>Находят верное число</p></th>
+<th class="head"><p>Главная трудность</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Normal</span></code></p></td>
+<td><p>AIC, BIC, CAIC</p></td>
+<td><p>BIC, CAIC при общей дисперсии</p></td>
+<td><p>неограниченное правдоподобие</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Exponential</span></code></p></td>
+<td><p>AIC, BIC, CAIC</p></td>
+<td><p>не найдено</p></td>
+<td><p>информация Фишера по весу лишней компоненты бесконечна, если её среднее хотя бы вдвое больше среднего истинной <a class="footnote-reference brackets" href="#footcite-li2009nonfinite" id="id31" role="doc-noteref"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ContinuousUniform</span></code></p></td>
+<td><p>не найдено</p></td>
+<td><p>не найдено</p></td>
+<td><p>носитель зависит от параметра</p></td>
+</tr>
+<tr class="row-odd"><td><p>смесь разных семейств</p></td>
+<td><p>не найдено</p></td>
+<td><p>не найдено</p></td>
+<td><p>теоремы — о смесях одного семейства</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>«Не найдено» значит, что в просмотренной литературе результата нет. Общую неизвестную дисперсию компонент в <code class="docutils literal notranslate"><span class="pre">MixtureModel</span></code> задать нельзя: параметры компонент независимы.</p>
+</section>
+<section id="id32">
+<h3>Границы теорем<a class="headerlink" href="#id32" title="Ссылка на этот заголовок">#</a></h3>
+<p><strong>Семейство должно быть выбрано верно.</strong> Иначе критерий выбирает число компонент, при котором смесь ближе всего к истине по Кульбаку–Лейблеру <a class="footnote-reference brackets" href="#footcite-nguyen2025bicmod" id="id33" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a>, и BIC добавляет компоненты, чтобы описать форму распределения <a class="footnote-reference brackets" href="#footcite-biernacki2000icl" id="id34" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>.</p>
+<p><strong>Нужен глобальный максимум правдоподобия.</strong> EM его не гарантирует (<a class="reference internal" href="algorithms/em.html"><span class="std std-doc">«EM»</span></a>) <a class="footnote-reference brackets" href="#footcite-wu1983convergence" id="id35" role="doc-noteref"><span class="fn-bracket">[</span>15<span class="fn-bracket">]</span></a>.</p>
+<p><strong>Нужно ограниченное множество параметров.</strong> Его требует теорема Keribin, а в библиотеке средние компонент не ограничены.</p>
+</section>
+<section id="math-ic-clusters">
+<span id="id36"></span><h3>Компоненты и кластеры<a class="headerlink" href="#math-ic-clusters" title="Ссылка на этот заголовок">#</a></h3>
+<p>ICL не стремится найти истинное число компонент и при плохо разделённых компонентах может его занизить <a class="footnote-reference brackets" href="#footcite-celeux2019model" id="id37" role="doc-noteref"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></a>. В симуляциях Biernacki с соавторами смесь из трёх нормальных компонент, две из которых сильно перекрыты, BIC верно относит к трём компонентам в 92 % выборок, а ICL в 88 % выборок выбирает две <a class="footnote-reference brackets" href="#footcite-biernacki2000icl" id="id38" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>.</p>
+<p>Это не ошибка, а другой вопрос. BIC ищет число компонент, нужное для описания плотности, а ICL — число групп, которые можно уверенно разделить. Baudry показал, что ICL приближает критерий, состоятельный именно для такого числа групп, а не для числа компонент <a class="footnote-reference brackets" href="#footcite-baudry2015icl" id="id39" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a>.</p>
+</section>
+</section>
+<section id="math-ic-evidence">
+<span id="id40"></span><h2>Что показывают эксперименты<a class="headerlink" href="#math-ic-evidence" title="Ссылка на этот заголовок">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Работа</p></th>
+<th class="head"><p>Данные</p></th>
+<th class="head"><p>Результат</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Biernacki и др. <a class="footnote-reference brackets" href="#footcite-biernacki2000icl" id="id41" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></td>
+<td><p>двумерные нормальные смеси</p></td>
+<td><p>две сильно перекрытые компоненты из трёх: BIC верен в 92 %, ICL выбирает две в 88 %; равномерная и нормальная компоненты, подогнанные нормальными: BIC верен в 60 %, ICL — в 100 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nylund и др. <a class="footnote-reference brackets" href="#footcite-nylund2007classes" id="id42" role="doc-noteref"><span class="fn-bracket">[</span>17<span class="fn-bracket">]</span></a></p></td>
+<td><p>многомерные латентные классы и нормальные смеси</p></td>
+<td><p>BIC и CAIC при <span class="math notranslate nohighlight">\(n \ge 500\)</span> верны в 99–100 % в семи сценариях из девяти, но с маленьким классом занижают; AIC верен в 29–75 % и завышает</p></td>
+</tr>
+<tr class="row-even"><td><p>Andrews, Currim <a class="footnote-reference brackets" href="#footcite-andrews2003segment" id="id43" role="doc-noteref"><span class="fn-bracket">[</span>18<span class="fn-bracket">]</span></a></p></td>
+<td><p>смеси логит-моделей выбора</p></td>
+<td><p>AIC верен в 61 %, BIC — в 38 %, CAIC — в 33 %; BIC и CAIC занижают</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nguyen, Nguyen <a class="footnote-reference brackets" href="#footcite-nguyen2025bicmod" id="id44" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a></p></td>
+<td><p>одномерные смеси Лапласа и Стьюдента</p></td>
+<td><p>при <span class="math notranslate nohighlight">\(n = 100\)</span> BIC верен в 7–75,5 %, AIC — в 35–63 %; при <span class="math notranslate nohighlight">\(n \ge 1000\)</span> BIC — в 100 %, AIC — в 68,5–89,5 %</p></td>
+</tr>
+<tr class="row-even"><td><p>Fonseca, Cardoso <a class="footnote-reference brackets" href="#footcite-fonseca2007mixture" id="id45" role="doc-noteref"><span class="fn-bracket">[</span>19<span class="fn-bracket">]</span></a></p></td>
+<td><p>13 реальных наборов, нормальные смеси</p></td>
+<td><p>BIC верен в 77 %, CAIC — в 69 %, AIC — в 62 %, мягкий ICL — в 54 %</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Для смесей экспоненциальных или равномерных компонент и смесей разных семейств долю верного выбора в просмотренной литературе не измеряли.</p>
+</section>
+<section id="math-ic-choice">
+<span id="id46"></span><h2>Как выбрать критерий<a class="headerlink" href="#math-ic-choice" title="Ссылка на этот заголовок">#</a></h2>
+<p><strong>Число компонент и оценка плотности — BIC.</strong> Для оценки плотности его называют разумным инструментом <a class="footnote-reference brackets" href="#footcite-biernacki2000icl" id="id47" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>. На малых выборках он занижает число компонент <a class="footnote-reference brackets" href="#footcite-nylund2007classes" id="id48" role="doc-noteref"><span class="fn-bracket">[</span>17<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#footcite-nguyen2025bicmod" id="id49" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a>, а на реальных данных бывает склонен выбирать слишком много компонент <a class="footnote-reference brackets" href="#footcite-celeux2019model" id="id50" role="doc-noteref"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></a>.</p>
+<p><strong>Разбиение выборки на группы — ICL.</strong> Он сливает перекрытые компоненты в одну группу <a class="footnote-reference brackets" href="#footcite-biernacki2000icl" id="id51" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#footcite-celeux2019model" id="id52" role="doc-noteref"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></a>. Если важны все компоненты, включая перекрытые, ICL не подходит.</p>
+<p><strong>Прогноз новых данных — AIC.</strong> Его штраф выведен для предсказания, и этот вывод на смеси не переносится. Число компонент он обычно завышает <a class="footnote-reference brackets" href="#footcite-mclachlan2000finite" id="id53" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#footcite-celeux2019model" id="id54" role="doc-noteref"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></a>.</p>
+<p><strong>CAIC</strong> даёт те же гарантии, что BIC, но штрафует строже и занижает число компонент чаще <a class="footnote-reference brackets" href="#footcite-andrews2003segment" id="id55" role="doc-noteref"><span class="fn-bracket">[</span>18<span class="fn-bracket">]</span></a>.</p>
+<p><strong>Когда семейство под вопросом.</strong> BIC добавляет компоненты под форму распределения <a class="footnote-reference brackets" href="#footcite-biernacki2000icl" id="id56" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>; на страховых убытках выбранное им число компонент зависит от семейства, от двух компонент Бёрра до семи компонент Вейбулла <a class="footnote-reference brackets" href="#footcite-miljkovic2016loss" id="id57" role="doc-noteref"><span class="fn-bracket">[</span>20<span class="fn-bracket">]</span></a>. Celeux с соавторами советуют в таком случае брать более гибкие компоненты <a class="footnote-reference brackets" href="#footcite-celeux2019model" id="id58" role="doc-noteref"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></a>.</p>
+</section>
+<section id="id59">
+<h2>Литература<a class="headerlink" href="#id59" title="Ссылка на этот заголовок">#</a></h2>
+<div class="docutils container" id="id60">
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-akaike1974aic" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id5">1</a>,<a role="doc-backlink" href="#id10">2</a>)</span>
+<p>Hirotugu Akaike. A new look at the statistical model identification. <em>IEEE Transactions on Automatic Control</em>, 19(6):716–723, 1974. <a class="reference external" href="https://doi.org/10.1109/TAC.1974.1100705">doi:10.1109/TAC.1974.1100705</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-schwarz1978bic" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id6">1</a>,<a role="doc-backlink" href="#id11">2</a>)</span>
+<p>Gideon Schwarz. Estimating the dimension of a model. <em>The Annals of Statistics</em>, 6(2):461–464, 1978. <a class="reference external" href="https://doi.org/10.1214/aos/1176344136">doi:10.1214/aos/1176344136</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-biernacki2000icl" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id7">1</a>,<a role="doc-backlink" href="#id14">2</a>,<a role="doc-backlink" href="#id15">3</a>,<a role="doc-backlink" href="#id34">4</a>,<a role="doc-backlink" href="#id38">5</a>,<a role="doc-backlink" href="#id41">6</a>,<a role="doc-backlink" href="#id47">7</a>,<a role="doc-backlink" href="#id51">8</a>,<a role="doc-backlink" href="#id56">9</a>)</span>
+<p>Christophe Biernacki, Gilles Celeux, and Gérard Govaert. Assessing a mixture model for clustering with the integrated completed likelihood. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 22(7):719–725, 2000. <a class="reference external" href="https://doi.org/10.1109/34.865189">doi:10.1109/34.865189</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-scrucca2016mclust" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">4</a><span class="fn-bracket">]</span></span>
+<p>Luca Scrucca, Michael Fop, T. Brendan Murphy, and Adrian E. Raftery. Mclust 5: clustering, classification and density estimation using Gaussian finite mixture models. <em>The R Journal</em>, 8(1):289–317, 2016. <a class="reference external" href="https://doi.org/10.32614/RJ-2016-021">doi:10.32614/RJ-2016-021</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-drton2017sbic" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id12">1</a>,<a role="doc-backlink" href="#id21">2</a>)</span>
+<p>Mathias Drton and Martyn Plummer. A Bayesian information criterion for singular models. <em>Journal of the Royal Statistical Society: Series B (Statistical Methodology)</em>, 79(2):323–380, 2017. <a class="reference external" href="https://doi.org/10.1111/rssb.12187">doi:10.1111/rssb.12187</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-bozdogan1987caic" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id13">6</a><span class="fn-bracket">]</span></span>
+<p>Hamparsum Bozdogan. Model selection and Akaike’s information criterion (AIC): the general theory and its analytical extensions. <em>Psychometrika</em>, 52(3):345–370, 1987. <a class="reference external" href="https://doi.org/10.1007/BF02294361">doi:10.1007/BF02294361</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-mclachlan2000finite" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id16">1</a>,<a role="doc-backlink" href="#id20">2</a>,<a role="doc-backlink" href="#id27">3</a>,<a role="doc-backlink" href="#id53">4</a>)</span>
+<p>Geoffrey J. McLachlan and David Peel. <em>Finite Mixture Models</em>. Wiley Series in Probability and Statistics. John Wiley &amp; Sons, New York, 2000. ISBN 978-0-471-00626-8. <a class="reference external" href="https://doi.org/10.1002/0471721182">doi:10.1002/0471721182</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-baudry2015icl" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id17">1</a>,<a role="doc-backlink" href="#id28">2</a>,<a role="doc-backlink" href="#id39">3</a>)</span>
+<p>Jean-Patrick Baudry. Estimation and model selection for model-based clustering with the conditional classification likelihood. <em>Electronic Journal of Statistics</em>, 9(1):1041–1077, 2015. <a class="reference external" href="https://doi.org/10.1214/15-EJS1026">doi:10.1214/15-EJS1026</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hathaway1985constrained" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id22">9</a><span class="fn-bracket">]</span></span>
+<p>Richard J. Hathaway. A constrained formulation of maximum-likelihood estimation for normal mixture distributions. <em>The Annals of Statistics</em>, 13(2):795–800, 1985. <a class="reference external" href="https://doi.org/10.1214/aos/1176349557">doi:10.1214/aos/1176349557</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-leroux1992mixing" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id24">10</a><span class="fn-bracket">]</span></span>
+<p>Brian G. Leroux. Consistent estimation of a mixing distribution. <em>The Annals of Statistics</em>, 20(3):1350–1360, 1992. <a class="reference external" href="https://doi.org/10.1214/aos/1176348772">doi:10.1214/aos/1176348772</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-nguyen2025bicmod" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id25">1</a>,<a role="doc-backlink" href="#id33">2</a>,<a role="doc-backlink" href="#id44">3</a>,<a role="doc-backlink" href="#id49">4</a>)</span>
+<p>Hien Duy Nguyen and TrungTin Nguyen. Modifications of the BIC for order selection in finite mixture models. 2025. <a class="reference external" href="https://arxiv.org/abs/2506.20124">arXiv:2506.20124</a>, <a class="reference external" href="https://doi.org/10.48550/arXiv.2506.20124">doi:10.48550/arXiv.2506.20124</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-keribin2000order" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id26">12</a><span class="fn-bracket">]</span></span>
+<p>Christine Keribin. Consistent estimation of the order of mixture models. <em>Sankhyā: The Indian Journal of Statistics, Series A</em>, 62(1):49–66, 2000.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-gassiat2013order" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id29">13</a><span class="fn-bracket">]</span></span>
+<p>Elisabeth Gassiat and Ramon van Handel. Consistent order estimation and minimal penalties. <em>IEEE Transactions on Information Theory</em>, 59(2):1115–1128, 2013. <a class="reference external" href="https://doi.org/10.1109/TIT.2012.2221122">doi:10.1109/TIT.2012.2221122</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-li2009nonfinite" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id31">14</a><span class="fn-bracket">]</span></span>
+<p>Pengfei Li, Jiahua Chen, and Paul Marriott. Non-finite Fisher information and homogeneity: an EM approach. <em>Biometrika</em>, 96(2):411–426, 2009. <a class="reference external" href="https://doi.org/10.1093/biomet/asp011">doi:10.1093/biomet/asp011</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-wu1983convergence" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id35">15</a><span class="fn-bracket">]</span></span>
+<p>C. F. Jeff Wu. On the convergence properties of the EM algorithm. <em>The Annals of Statistics</em>, 11(1):95–103, 1983. <a class="reference external" href="https://doi.org/10.1214/aos/1176346060">doi:10.1214/aos/1176346060</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-celeux2019model" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id37">1</a>,<a role="doc-backlink" href="#id50">2</a>,<a role="doc-backlink" href="#id52">3</a>,<a role="doc-backlink" href="#id54">4</a>,<a role="doc-backlink" href="#id58">5</a>)</span>
+<p>Gilles Celeux, Sylvia Frühwirth-Schnatter, and Christian P. Robert. Model selection for mixture models – perspectives and strategies. In Sylvia Frühwirth-Schnatter, Gilles Celeux, and Christian P. Robert, editors, <em>Handbook of Mixture Analysis</em>, chapter 7. Chapman and Hall/CRC, 2019. <a class="reference external" href="https://arxiv.org/abs/1812.09885">arXiv:1812.09885</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-nylund2007classes" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>17<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id42">1</a>,<a role="doc-backlink" href="#id48">2</a>)</span>
+<p>Karen L. Nylund, Tihomir Asparouhov, and Bengt O. Muthén. Deciding on the number of classes in latent class analysis and growth mixture modeling: a Monte Carlo simulation study. <em>Structural Equation Modeling: A Multidisciplinary Journal</em>, 14(4):535–569, 2007. <a class="reference external" href="https://doi.org/10.1080/10705510701575396">doi:10.1080/10705510701575396</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-andrews2003segment" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>18<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id43">1</a>,<a role="doc-backlink" href="#id55">2</a>)</span>
+<p>Rick L. Andrews and Imran S. Currim. A comparison of segment retention criteria for finite mixture logit models. <em>Journal of Marketing Research</em>, 40(2):235–243, 2003. <a class="reference external" href="https://doi.org/10.1509/jmkr.40.2.235.19225">doi:10.1509/jmkr.40.2.235.19225</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-fonseca2007mixture" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id45">19</a><span class="fn-bracket">]</span></span>
+<p>Jaime R. S. Fonseca and Margarida G. M. S. Cardoso. Mixture-model cluster analysis using information theoretical criteria. <em>Intelligent Data Analysis</em>, 11(2):155–173, 2007. <a class="reference external" href="https://doi.org/10.3233/IDA-2007-11204">doi:10.3233/IDA-2007-11204</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-miljkovic2016loss" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id57">20</a><span class="fn-bracket">]</span></span>
+<p>Tatjana Miljkovic and Bettina Grün. Modeling loss data using mixtures of distributions. <em>Insurance: Mathematics and Economics</em>, 70:387–396, 2016. <a class="reference external" href="https://doi.org/10.1016/j.insmatheco.2016.06.019">doi:10.1016/j.insmatheco.2016.06.019</a>.</p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="strategies/moments.html"
+       title="предыдущая страница">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">назад</p>
+        <p class="prev-next-title">Стратегия <code class="docutils literal notranslate"><span class="pre">moments</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="bootstrap_lrt.html"
+       title="следующая страница">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">вперёд</p>
+        <p class="prev-next-title">Бутстреп отношения правдоподобий</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> На этой странице
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Коротко</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Определения</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#math-ic-scale">Шкала</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#math-ic-parameters">Число свободных параметров</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#math-ic-aic">AIC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#math-ic-bic">BIC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#math-ic-caic">CAIC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#math-ic-icl">ICL</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-ic-regularity">Что известно для смесей</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">Почему смесь нерегулярна</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#math-ic-consistency">Что доказано</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">Семейства библиотеки</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">Границы теорем</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#math-ic-clusters">Компоненты и кластеры</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-ic-evidence">Что показывают эксперименты</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-ic-choice">Как выбрать критерий</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id59">Литература</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Копирайт 2025–2026, Danil Totmyanin, Anton Kazancev.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Создано с использованием <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Собрано с использованием темы <a href=\"https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html\">PyData Sphinx</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

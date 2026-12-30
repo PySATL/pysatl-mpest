@@ -1,0 +1,12 @@
+﻿
+
+CAIC
+====
+
+.. currentmodule:: pysatl_mpest.information_criteria
+
+.. autoclass:: pysatl_mpest.information_criteria.CAIC
+   :show-inheritance:
+
+..
+   .. automodule:: pysatl_mpest.information_criteria.CAIC

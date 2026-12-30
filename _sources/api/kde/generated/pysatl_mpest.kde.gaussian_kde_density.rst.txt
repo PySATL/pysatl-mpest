@@ -1,0 +1,6 @@
+﻿pysatl\_mpest.kde.gaussian\_kde\_density
+========================================
+
+.. currentmodule:: pysatl_mpest.kde
+
+.. autofunction:: gaussian_kde_density

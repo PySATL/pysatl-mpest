@@ -1,0 +1,12 @@
+﻿
+
+StructureSelectionError
+=======================
+
+.. currentmodule:: pysatl_mpest.structure_selection
+
+.. autoclass:: pysatl_mpest.structure_selection.StructureSelectionError
+   :show-inheritance:
+
+..
+   .. automodule:: pysatl_mpest.structure_selection.StructureSelectionError

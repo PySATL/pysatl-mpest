@@ -1,0 +1,12 @@
+﻿
+
+InformationCriterionError
+=========================
+
+.. currentmodule:: pysatl_mpest.information_criteria
+
+.. autoclass:: pysatl_mpest.information_criteria.InformationCriterionError
+   :show-inheritance:
+
+..
+   .. automodule:: pysatl_mpest.information_criteria.InformationCriterionError

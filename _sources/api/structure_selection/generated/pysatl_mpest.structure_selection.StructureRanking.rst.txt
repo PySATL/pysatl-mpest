@@ -1,0 +1,12 @@
+﻿
+
+StructureRanking
+================
+
+.. currentmodule:: pysatl_mpest.structure_selection
+
+.. autoclass:: pysatl_mpest.structure_selection.StructureRanking
+   :show-inheritance:
+
+..
+   .. automodule:: pysatl_mpest.structure_selection.StructureRanking

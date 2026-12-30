@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ru" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Модуль structure_selection.count_selectors &#8212; документация pysatl-mpest 0.3.0a0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/drawio-viewer.css?v=fefc087d" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/navigation.css?v=e90a59ed" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/inline-code.css?v=52d095f9" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/landing.css?v=35102590" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../../_static/documentation_options.js?v=a25a39a3"></script>
+    <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/translations.js?v=cd1d70c9"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://viewer.diagrams.net/js/viewer-static.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/modules/structure_selection/count_selectors/count_selectors';</script>
+    <script src="../../../../_static/navigation-early.js?v=3315ea9b"></script>
+    <script defer="defer" src="../../../../_static/navigation.js?v=60fd207b"></script>
+    <link rel="icon" href="../../../../_static/favicon.svg"/>
+    <link rel="index" title="Алфавитный указатель" href="../../../../genindex.html" />
+    <link rel="search" title="Поиск" href="../../../../search.html" />
+    <link rel="next" title="Модуль structure_selection.structure_selectors" href="../structure_selectors/structure_selectors.html" />
+    <link rel="prev" title="Модуль structure_selection" href="../index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ru"/>
+  <meta name="docsearch:version" content="0.3.0a0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Перейти к основному содержанию</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Навигация по сайту">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo-light.svg" class="logo__image only-light" alt="pysatl-mpest — главная страница"/>
+    <img src="../../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="pysatl-mpest — главная страница"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../math/index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Поиск" aria-label="Поиск" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Поиск</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="На этой странице">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../math/index.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../glossary.html">
+    Глоссарий
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="светлая"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="темная"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="В этом разделе">
+  <p class="bd-links__title" role="heading" aria-level="1">В этом разделе</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../domain.html">Предметная область и сценарии</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Архитектура</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../behavior.html">Поведение</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">Модули</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../core/core.html">Модуль <code class="docutils literal notranslate"><span class="pre">core</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../optimizers/optimizers.html">Модуль <code class="docutils literal notranslate"><span class="pre">optimizers</span></code></a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../estimators/index.html">Модуль <code class="docutils literal notranslate"><span class="pre">estimators</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../estimators/iterative/iterative.html">Модуль <code class="docutils literal notranslate"><span class="pre">estimators.iterative</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../estimators/direct/direct.html">Модуль <code class="docutils literal notranslate"><span class="pre">estimators.direct</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../initializers/index.html">Модуль <code class="docutils literal notranslate"><span class="pre">initializers</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../initializers/cluster/cluster.html">Модуль <code class="docutils literal notranslate"><span class="pre">initializers.cluster</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../index.html">Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection</span></code></a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection.count_selectors</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structure_selectors/structure_selectors.html">Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection.structure_selectors</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../information_criteria/information_criteria.html">Модуль <code class="docutils literal notranslate"><span class="pre">information_criteria</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../kde/kde.html">Модуль <code class="docutils literal notranslate"><span class="pre">kde</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Хлебная крошка" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Главная">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Design</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Модули</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection</span></code></a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection.count_selectors</span></code></span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="structure-selection-count-selectors">
+<h1>Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection.count_selectors</span></code><a class="headerlink" href="#structure-selection-count-selectors" title="Ссылка на этот заголовок">#</a></h1>
+<p>Модуль содержит селекторы числа компонент. Они выбирают только число компонент <code class="docutils literal notranslate"><span class="pre">k</span></code>. Это наследники роли <code class="docutils literal notranslate"><span class="pre">ComponentCountSelector</span></code>, она и результаты описаны на странице <a class="reference internal" href="../index.html"><span class="std std-doc">«Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection</span></code>»</span></a>. Любой из них годится как первый этап двухэтапного выбора у <a class="reference internal" href="../structure_selectors/structure_selectors.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">CriterionStructureSelector</span></code></span></a>.</p>
+<section id="id1">
+<h2>Диаграмма классов<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">#</a></h2>
+<div class="mxgraph" style="max-width:100%;border:1px solid #e0e0e0;margin-bottom:1rem;" data-mxgraph="{&quot;highlight&quot;: &quot;#000000&quot;, &quot;nav&quot;: true, &quot;auto-fit&quot;: true, &quot;resize&quot;: false, &quot;toolbar&quot;: &quot;pages layers lightbox&quot;, &quot;toolbar-nohide&quot;: true, &quot;edit&quot;: null, &quot;page&quot;: 0, &quot;xml&quot;: &quot;&lt;?xml version=\&quot;1.0\&quot; encoding=\&quot;UTF-8\&quot;?&gt;\n&lt;mxfile host=\&quot;drawio\&quot; version=\&quot;26.0.0\&quot;&gt;&lt;diagram id=\&quot;overview\&quot; name=\&quot;Count selectors\&quot;&gt;&lt;mxGraphModel dx=\&quot;1200\&quot; dy=\&quot;900\&quot; grid=\&quot;1\&quot; gridSize=\&quot;10\&quot; guides=\&quot;1\&quot; tooltips=\&quot;1\&quot; connect=\&quot;1\&quot; arrows=\&quot;1\&quot; fold=\&quot;1\&quot; page=\&quot;0\&quot; pageScale=\&quot;1\&quot; math=\&quot;0\&quot; shadow=\&quot;0\&quot; background=\&quot;#ffffff\&quot;&gt;&lt;root&gt;&lt;mxCell id=\&quot;0\&quot;/&gt;&lt;mxCell id=\&quot;1\&quot; parent=\&quot;0\&quot;/&gt;&lt;mxCell id=\&quot;count-selectors-title\&quot; value=\&quot;structure_selection.count_selectors: overview\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacing=0;fontSize=18;fontFamily=Helvetica;fontColor=#000000;whiteSpace=wrap;fontStyle=1;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;0\&quot; width=\&quot;600\&quot; height=\&quot;24\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-structure_selection\&quot; value=\&quot;structure_selection\&quot; style=\&quot;shape=umlFrame;whiteSpace=wrap;html=1;width=189;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;strokeColor=#000000;fontColor=#000000;fillColor=#ffffff;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;45\&quot; width=\&quot;620\&quot; height=\&quot;441\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-count_selectors\&quot; value=\&quot;count_selectors\&quot; style=\&quot;shape=umlFrame;whiteSpace=wrap;html=1;width=153;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;strokeColor=#000000;fontColor=#000000;fillColor=#ffffff;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;20\&quot; y=\&quot;215\&quot; width=\&quot;590\&quot; height=\&quot;251\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-ComponentCountSelector\&quot; value=\&quot;«abstract»&amp;lt;br&amp;gt;&amp;lt;i&amp;gt;ComponentCountSelector&amp;lt;/i&amp;gt;\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=40;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;180\&quot; y=\&quot;90\&quot; width=\&quot;270\&quot; height=\&quot;40\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-BootstrapLRTCountSelector\&quot; value=\&quot;BootstrapLRTCountSelector\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;30\&quot; y=\&quot;260\&quot; width=\&quot;270\&quot; height=\&quot;156\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-BootstrapLRTCountSelector-s0\&quot; value=\&quot;+ family: ParametricFamily&amp;lt;br&amp;gt;+ initializer: Initializer&amp;lt;br&amp;gt;+ n_bootstrap: int&amp;lt;br&amp;gt;+ alpha: float&amp;lt;br&amp;gt;+ min_components: int\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-BootstrapLRTCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;30\&quot; width=\&quot;270\&quot; height=\&quot;89\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-BootstrapLRTCountSelector-l1\&quot; value=\&quot;\&quot; style=\&quot;line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-BootstrapLRTCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;119\&quot; width=\&quot;270\&quot; height=\&quot;8\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-BootstrapLRTCountSelector-s1\&quot; value=\&quot;# _select(X, rng): ComponentCountResult\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-BootstrapLRTCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;127\&quot; width=\&quot;270\&quot; height=\&quot;29\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-KDEPeaksCountSelector\&quot; value=\&quot;KDEPeaksCountSelector\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;330\&quot; y=\&quot;260\&quot; width=\&quot;270\&quot; height=\&quot;96\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-KDEPeaksCountSelector-s0\&quot; value=\&quot;+ bandwidth: float | BandwidthSelector\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-KDEPeaksCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;30\&quot; width=\&quot;270\&quot; height=\&quot;29\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-KDEPeaksCountSelector-l1\&quot; value=\&quot;\&quot; style=\&quot;line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-KDEPeaksCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;59\&quot; width=\&quot;270\&quot; height=\&quot;8\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-KDEPeaksCountSelector-s1\&quot; value=\&quot;# _select(X, rng): ComponentCountResult\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-KDEPeaksCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;67\&quot; width=\&quot;270\&quot; height=\&quot;29\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-g-lrt\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=12;exitX=0.75;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;count-selectors-BootstrapLRTCountSelector\&quot; target=\&quot;count-selectors-ComponentCountSelector\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;Array as=\&quot;points\&quot;&gt;&lt;mxPoint x=\&quot;232\&quot; y=\&quot;196\&quot;/&gt;&lt;mxPoint x=\&quot;315\&quot; y=\&quot;196\&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-g-kde\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=12;exitX=0.25;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;count-selectors-KDEPeaksCountSelector\&quot; target=\&quot;count-selectors-ComponentCountSelector\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;Array as=\&quot;points\&quot;&gt;&lt;mxPoint x=\&quot;397\&quot; y=\&quot;196\&quot;/&gt;&lt;mxPoint x=\&quot;315\&quot; y=\&quot;196\&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-b-cs\&quot; value=\&quot;«bind» ResultT →&amp;lt;br&amp;gt;ComponentCountResult\&quot; style=\&quot;text;html=1;align=center;verticalAlign=middle;spacing=0;fontSize=11;fontFamily=Helvetica;fontColor=#000000;fillColor=#ffffff;whiteSpace=wrap;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;245\&quot; y=\&quot;150\&quot; width=\&quot;140\&quot; height=\&quot;32\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-kde\&quot; value=\&quot;kde\&quot; style=\&quot;shape=umlFrame;whiteSpace=wrap;html=1;width=45;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;strokeColor=#000000;fontColor=#000000;fillColor=#ffffff;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;20\&quot; y=\&quot;526\&quot; width=\&quot;590\&quot; height=\&quot;140\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-density\&quot; value=\&quot;«module»&amp;lt;br&amp;gt;density\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=40;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;30\&quot; y=\&quot;566\&quot; width=\&quot;270\&quot; height=\&quot;84\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-density-s0\&quot; value=\&quot;+ gaussian_kde_density(X, bandwidth,&amp;lt;br&amp;gt;&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;grid): ndarray\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-density\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;40\&quot; width=\&quot;270\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-BandwidthSelector\&quot; value=\&quot;«abstract»&amp;lt;br&amp;gt;&amp;lt;i&amp;gt;BandwidthSelector&amp;lt;/i&amp;gt;\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=40;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;330\&quot; y=\&quot;566\&quot; width=\&quot;270\&quot; height=\&quot;84\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-BandwidthSelector-s0\&quot; value=\&quot;+ select(X): float&amp;lt;br&amp;gt;&amp;lt;i&amp;gt;# _select(X): float&amp;lt;/i&amp;gt;\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-BandwidthSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;40\&quot; width=\&quot;270\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-d-kde-bw\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;count-selectors-KDEPeaksCountSelector\&quot; target=\&quot;count-selectors-BandwidthSelector\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-d-kde-density\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.25;exitY=1;exitPerimeter=0;entryX=0.75;entryY=0;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;count-selectors-KDEPeaksCountSelector\&quot; target=\&quot;count-selectors-density\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;Array as=\&quot;points\&quot;&gt;&lt;mxPoint x=\&quot;397\&quot; y=\&quot;508\&quot;/&gt;&lt;mxPoint x=\&quot;232\&quot; y=\&quot;508\&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-lg\&quot; value=\&quot;Legend\&quot; style=\&quot;swimlane;startSize=18;html=1;fontSize=10;fontStyle=1;align=left;spacingLeft=6;fillColor=none;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;collapsible=0;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;686\&quot; width=\&quot;110\&quot; height=\&quot;52\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-lg-impl-s\&quot; value=\&quot;\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;20\&quot; y=\&quot;714\&quot; width=\&quot;24\&quot; height=\&quot;14\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-lg-impl-c\&quot; value=\&quot;implemented\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=10;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;50\&quot; y=\&quot;712\&quot; width=\&quot;60\&quot; height=\&quot;18\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;&lt;/diagram&gt;&lt;diagram id=\&quot;seq-kde\&quot; name=\&quot;Sequence: select of KDEPeaksCountSelector\&quot;&gt;&lt;mxGraphModel dx=\&quot;1200\&quot; dy=\&quot;900\&quot; grid=\&quot;1\&quot; gridSize=\&quot;10\&quot; guides=\&quot;1\&quot; tooltips=\&quot;1\&quot; connect=\&quot;1\&quot; arrows=\&quot;1\&quot; fold=\&quot;1\&quot; page=\&quot;0\&quot; pageScale=\&quot;1\&quot; math=\&quot;0\&quot; shadow=\&quot;0\&quot; background=\&quot;#ffffff\&quot;&gt;&lt;root&gt;&lt;mxCell id=\&quot;0\&quot;/&gt;&lt;mxCell id=\&quot;1\&quot; parent=\&quot;0\&quot;/&gt;&lt;mxCell id=\&quot;seq-kde-l-«module»\&quot; value=\&quot;\&quot; style=\&quot;html=1;rounded=0;dashed=1;endArrow=none;strokeColor=#000000;strokeWidth=1.2;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;690\&quot; y=\&quot;94\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;690\&quot; y=\&quot;594\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-l-bandwidth\&quot; value=\&quot;\&quot; style=\&quot;html=1;rounded=0;dashed=1;endArrow=none;strokeColor=#000000;strokeWidth=1.2;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;470\&quot; y=\&quot;94\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;470\&quot; y=\&quot;594\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-l-KDEPeaksCountSelector\&quot; value=\&quot;\&quot; style=\&quot;html=1;rounded=0;dashed=1;endArrow=none;strokeColor=#000000;strokeWidth=1.2;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;94\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;594\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-l-Caller\&quot; value=\&quot;\&quot; style=\&quot;html=1;rounded=0;dashed=1;endArrow=none;strokeColor=#000000;strokeWidth=1.2;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;50\&quot; y=\&quot;94\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;50\&quot; y=\&quot;594\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-title\&quot; value=\&quot;Sequence: select of KDEPeaksCountSelector\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacing=0;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;0\&quot; width=\&quot;700\&quot; height=\&quot;24\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-m1\&quot; value=\&quot;select(X, random_state)\&quot; style=\&quot;endArrow=block;endFill=1;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;50\&quot; y=\&quot;116\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;116\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-s2\&quot; value=\&quot;\&quot; style=\&quot;endArrow=block;endFill=1;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;146\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;168\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;Array as=\&quot;points\&quot;&gt;&lt;mxPoint x=\&quot;226\&quot; y=\&quot;146\&quot;/&gt;&lt;mxPoint x=\&quot;226\&quot; y=\&quot;168\&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-t3\&quot; value=\&quot;select: rng = default_rng(random_state); _select(X, rng); rng is not used\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;232\&quot; y=\&quot;148.0\&quot; width=\&quot;470\&quot; height=\&quot;18\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-m4\&quot; value=\&quot;select(X)\&quot; style=\&quot;endArrow=block;endFill=1;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;222\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;470\&quot; y=\&quot;222\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-r5\&quot; value=\&quot;h\&quot; style=\&quot;dashed=1;endArrow=open;endFill=0;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;470\&quot; y=\&quot;252\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;252\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-sep6\&quot; value=\&quot;\&quot; style=\&quot;html=1;rounded=0;dashed=1;endArrow=none;strokeColor=#000000;strokeWidth=1.2;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;160\&quot; y=\&quot;270\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;610\&quot; y=\&quot;270\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-g7\&quot; value=\&quot;[bandwidth is a float: h = bandwidth]\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;166\&quot; y=\&quot;273\&quot; width=\&quot;230\&quot; height=\&quot;16\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-f8\&quot; value=\&quot;alt\&quot; style=\&quot;shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontStyle=1;width=40;height=20;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;160\&quot; y=\&quot;182\&quot; width=\&quot;450\&quot; height=\&quot;120\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-g9\&quot; value=\&quot;[bandwidth is a BandwidthSelector]\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;206\&quot; y=\&quot;184\&quot; width=\&quot;212\&quot; height=\&quot;16\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-s10\&quot; value=\&quot;\&quot; style=\&quot;endArrow=block;endFill=1;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;322\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;344\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;Array as=\&quot;points\&quot;&gt;&lt;mxPoint x=\&quot;226\&quot; y=\&quot;322\&quot;/&gt;&lt;mxPoint x=\&quot;226\&quot; y=\&quot;344\&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-t11\&quot; value=\&quot;grid: an internal grid near the points of X\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;232\&quot; y=\&quot;324.0\&quot; width=\&quot;300\&quot; height=\&quot;18\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-m12\&quot; value=\&quot;for each block of nodes: gaussian_kde_density(points of X within 39h, h, block)\&quot; style=\&quot;endArrow=block;endFill=1;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;358\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;690\&quot; y=\&quot;358\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-r13\&quot; value=\&quot;f\&quot; style=\&quot;dashed=1;endArrow=open;endFill=0;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;690\&quot; y=\&quot;388\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;388\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-s14\&quot; value=\&quot;\&quot; style=\&quot;endArrow=block;endFill=1;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;418\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;440\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;Array as=\&quot;points\&quot;&gt;&lt;mxPoint x=\&quot;226\&quot; y=\&quot;418\&quot;/&gt;&lt;mxPoint x=\&quot;226\&quot; y=\&quot;440\&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-t15\&quot; value=\&quot;k = the number of local maxima of f\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;232\&quot; y=\&quot;420.0\&quot; width=\&quot;300\&quot; height=\&quot;18\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-r16\&quot; value=\&quot;ComponentCountResult(k, mixture=None)\&quot; style=\&quot;dashed=1;endArrow=open;endFill=0;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;494\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;50\&quot; y=\&quot;494\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-sep17\&quot; value=\&quot;\&quot; style=\&quot;html=1;rounded=0;dashed=1;endArrow=none;strokeColor=#000000;strokeWidth=1.2;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;10\&quot; y=\&quot;512\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;870\&quot; y=\&quot;512\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-g18\&quot; value=\&quot;[else]\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;16\&quot; y=\&quot;515\&quot; width=\&quot;44\&quot; height=\&quot;16\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-r19\&quot; value=\&quot;StructureSelectionError\&quot; style=\&quot;dashed=1;endArrow=open;endFill=0;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;552\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;50\&quot; y=\&quot;552\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-f20\&quot; value=\&quot;alt\&quot; style=\&quot;shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontStyle=1;width=40;height=20;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;454\&quot; width=\&quot;860\&quot; height=\&quot;120\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-g21\&quot; value=\&quot;[k ≤ max_components]\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;56\&quot; y=\&quot;456\&quot; width=\&quot;128\&quot; height=\&quot;16\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-Caller-top\&quot; value=\&quot;Caller\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;15.0\&quot; y=\&quot;50\&quot; width=\&quot;70\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-Caller-bottom\&quot; value=\&quot;Caller\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;15.0\&quot; y=\&quot;594\&quot; width=\&quot;70\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-KDEPeaksCountSelector-top\&quot; value=\&quot;KDEPeaksCountSelector\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;100.0\&quot; y=\&quot;50\&quot; width=\&quot;200\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-KDEPeaksCountSelector-bottom\&quot; value=\&quot;KDEPeaksCountSelector\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;100.0\&quot; y=\&quot;594\&quot; width=\&quot;200\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-bandwidth-top\&quot; value=\&quot;bandwidth:&amp;lt;br&amp;gt;BandwidthSelector\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;385.0\&quot; y=\&quot;50\&quot; width=\&quot;170\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-bandwidth-bottom\&quot; value=\&quot;bandwidth:&amp;lt;br&amp;gt;BandwidthSelector\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;385.0\&quot; y=\&quot;594\&quot; width=\&quot;170\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-«module»-top\&quot; value=\&quot;«module»&amp;lt;br&amp;gt;kde.density\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;605.0\&quot; y=\&quot;50\&quot; width=\&quot;170\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-«module»-bottom\&quot; value=\&quot;«module»&amp;lt;br&amp;gt;kde.density\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;605.0\&quot; y=\&quot;594\&quot; width=\&quot;170\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-lg\&quot; value=\&quot;Legend\&quot; style=\&quot;swimlane;startSize=18;html=1;fontSize=10;fontStyle=1;align=left;spacingLeft=6;fillColor=none;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;collapsible=0;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;658\&quot; width=\&quot;110\&quot; height=\&quot;52\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-lg-s0\&quot; value=\&quot;\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;20\&quot; y=\&quot;686\&quot; width=\&quot;24\&quot; height=\&quot;14\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-lg-c0\&quot; value=\&quot;implemented\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=10;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;50\&quot; y=\&quot;684\&quot; width=\&quot;60\&quot; height=\&quot;18\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;&lt;/diagram&gt;&lt;/mxfile&gt;\n&quot;}"></div><p class="drawio-source"><a class="reference download internal" download="" href="../../../../_downloads/8e894cce0dcd717b44a40947a02f93ca/count_selectors.drawio"><span class="xref download myst">Исходник диаграммы классов</span></a></p>
+<ul class="simple">
+<li><p>Оба селектора привязывают <code class="docutils literal notranslate"><span class="pre">ResultT</span></code> к <code class="docutils literal notranslate"><span class="pre">ComponentCountResult</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KDEPeaksCountSelector</span></code> берёт из модуля <a class="reference internal" href="../../kde/kde.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">kde</span></code></span></a> функцию плотности <code class="docutils literal notranslate"><span class="pre">gaussian_kde_density</span></code> и, если ширина окна не задана числом, правило <code class="docutils literal notranslate"><span class="pre">BandwidthSelector</span></code>.</p></li>
+</ul>
+</section>
+<section id="bootstraplrtcountselector">
+<h2><code class="docutils literal notranslate"><span class="pre">BootstrapLRTCountSelector</span></code><a class="headerlink" href="#bootstraplrtcountselector" title="Ссылка на этот заголовок">#</a></h2>
+<p>Выбирает число компонент последовательной проверкой «<code class="docutils literal notranslate"><span class="pre">k</span></code> компонент против <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">+</span> <span class="pre">1</span></code>» по отношению правдоподобий с параметрическим бутстрепом (STRUC-11). Статистика, p-значение и то, что доказано для смесей, описаны на странице <a class="reference internal" href="../../../../math/bootstrap_lrt.html"><span class="std std-doc">«Бутстреп отношения правдоподобий»</span></a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Параметр</p></th>
+<th class="head"><p>Тип</p></th>
+<th class="head"><p>Смысл</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">family</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ParametricFamily</span></code></p></td>
+<td><p>Семейство всех компонент; представления отклоняются, как в <code class="docutils literal notranslate"><span class="pre">pool</span></code> у <code class="docutils literal notranslate"><span class="pre">CriterionStructureSelector</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">initializer</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Initializer</span></code></p></td>
+<td><p>Подгонка всех смесей: и к выборке, и к бутстреп-выборкам</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_bootstrap</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
+<td><p>Число бутстреп-выборок на одну проверку</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Уровень значимости одной проверки</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_components</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
+<td><p>Число компонент, с которого начинаются проверки</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Семейство одно: тест сравнивает вложенные модели, а смеси разных семейств не вложены друг в друга. Оценщик отдельным параметром не передаётся, потому что старт с уточнением — это тоже <code class="docutils literal notranslate"><span class="pre">Initializer</span></code>: <code class="docutils literal notranslate"><span class="pre">RefiningInitializer(ClusterInitializer(...),</span> <span class="pre">EM(...))</span></code>. Уточнение нужно: бутстреп-выборки берутся из подогнанной смеси, и по неуточнённой тест ошибается чаще.</p>
+<p>Результат — первое неотвергнутое <code class="docutils literal notranslate"><span class="pre">k</span></code> и его смесь, а если отвергнуты все — <code class="docutils literal notranslate"><span class="pre">max_components</span></code>. К выборке каждая смесь подгоняется один раз: большая смесь одной проверки становится меньшей в следующей, и возвращается та самая смесь, которая участвовала в проверке. Проверка прекращается, как только ясно, что <code class="docutils literal notranslate"><span class="pre">k</span></code> не будет отвергнуто.</p>
+<p>Бутстреп-выборка, на которой подгонка бросила <code class="docutils literal notranslate"><span class="pre">InitializationError</span></code>, заменяется новой: одна неудача из сотен не должна отменять выбор. Если таких неудач за одну проверку больше <code class="docutils literal notranslate"><span class="pre">n_bootstrap</span></code>, то есть не удаётся больше половины попыток, бросается <code class="docutils literal notranslate"><span class="pre">StructureSelectionError</span></code>. То же исключение бросается, если смесь не подгоняется к самой выборке.</p>
+<p>У каждой бутстреп-выборки свой дочерний генератор, из которого берутся и повторные попытки. Поэтому неудача на одной выборке не меняет остальные.</p>
+</section>
+<section id="kdepeakscountselector">
+<h2><code class="docutils literal notranslate"><span class="pre">KDEPeaksCountSelector</span></code><a class="headerlink" href="#kdepeakscountselector" title="Ссылка на этот заголовок">#</a></h2>
+<p>Оценивает число компонент как число локальных максимумов ядерной оценки плотности с гауссовым ядром (STRUC-24). Смесей не подгоняет, поэтому намного дешевле перебора и подходит для первого этапа двухэтапного выбора.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Параметр</p></th>
+<th class="head"><p>Тип</p></th>
+<th class="head"><p>Смысл</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bandwidth</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">|</span> <span class="pre">BandwidthSelector</span></code></p></td>
+<td><p>Ширина окна: число или правило её выбора из модуля <a class="reference internal" href="../../kde/kde.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">kde</span></code></span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Число используется как есть и должно быть положительным конечным, иначе <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>; правило спрашивается через <code class="docutils literal notranslate"><span class="pre">select(X)</span></code> на выборке каждого вызова. Другой тип — <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p>
+<div class="mxgraph" style="max-width:100%;border:1px solid #e0e0e0;margin-bottom:1rem;" data-mxgraph="{&quot;highlight&quot;: &quot;#000000&quot;, &quot;nav&quot;: true, &quot;auto-fit&quot;: true, &quot;resize&quot;: false, &quot;toolbar&quot;: &quot;pages layers lightbox&quot;, &quot;toolbar-nohide&quot;: true, &quot;edit&quot;: null, &quot;page&quot;: 1, &quot;xml&quot;: &quot;&lt;?xml version=\&quot;1.0\&quot; encoding=\&quot;UTF-8\&quot;?&gt;\n&lt;mxfile host=\&quot;drawio\&quot; version=\&quot;26.0.0\&quot;&gt;&lt;diagram id=\&quot;overview\&quot; name=\&quot;Count selectors\&quot;&gt;&lt;mxGraphModel dx=\&quot;1200\&quot; dy=\&quot;900\&quot; grid=\&quot;1\&quot; gridSize=\&quot;10\&quot; guides=\&quot;1\&quot; tooltips=\&quot;1\&quot; connect=\&quot;1\&quot; arrows=\&quot;1\&quot; fold=\&quot;1\&quot; page=\&quot;0\&quot; pageScale=\&quot;1\&quot; math=\&quot;0\&quot; shadow=\&quot;0\&quot; background=\&quot;#ffffff\&quot;&gt;&lt;root&gt;&lt;mxCell id=\&quot;0\&quot;/&gt;&lt;mxCell id=\&quot;1\&quot; parent=\&quot;0\&quot;/&gt;&lt;mxCell id=\&quot;count-selectors-title\&quot; value=\&quot;structure_selection.count_selectors: overview\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacing=0;fontSize=18;fontFamily=Helvetica;fontColor=#000000;whiteSpace=wrap;fontStyle=1;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;0\&quot; width=\&quot;600\&quot; height=\&quot;24\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-structure_selection\&quot; value=\&quot;structure_selection\&quot; style=\&quot;shape=umlFrame;whiteSpace=wrap;html=1;width=189;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;strokeColor=#000000;fontColor=#000000;fillColor=#ffffff;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;45\&quot; width=\&quot;620\&quot; height=\&quot;441\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-count_selectors\&quot; value=\&quot;count_selectors\&quot; style=\&quot;shape=umlFrame;whiteSpace=wrap;html=1;width=153;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;strokeColor=#000000;fontColor=#000000;fillColor=#ffffff;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;20\&quot; y=\&quot;215\&quot; width=\&quot;590\&quot; height=\&quot;251\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-ComponentCountSelector\&quot; value=\&quot;«abstract»&amp;lt;br&amp;gt;&amp;lt;i&amp;gt;ComponentCountSelector&amp;lt;/i&amp;gt;\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=40;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;180\&quot; y=\&quot;90\&quot; width=\&quot;270\&quot; height=\&quot;40\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-BootstrapLRTCountSelector\&quot; value=\&quot;BootstrapLRTCountSelector\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;30\&quot; y=\&quot;260\&quot; width=\&quot;270\&quot; height=\&quot;156\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-BootstrapLRTCountSelector-s0\&quot; value=\&quot;+ family: ParametricFamily&amp;lt;br&amp;gt;+ initializer: Initializer&amp;lt;br&amp;gt;+ n_bootstrap: int&amp;lt;br&amp;gt;+ alpha: float&amp;lt;br&amp;gt;+ min_components: int\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-BootstrapLRTCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;30\&quot; width=\&quot;270\&quot; height=\&quot;89\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-BootstrapLRTCountSelector-l1\&quot; value=\&quot;\&quot; style=\&quot;line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-BootstrapLRTCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;119\&quot; width=\&quot;270\&quot; height=\&quot;8\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-BootstrapLRTCountSelector-s1\&quot; value=\&quot;# _select(X, rng): ComponentCountResult\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-BootstrapLRTCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;127\&quot; width=\&quot;270\&quot; height=\&quot;29\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-KDEPeaksCountSelector\&quot; value=\&quot;KDEPeaksCountSelector\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;330\&quot; y=\&quot;260\&quot; width=\&quot;270\&quot; height=\&quot;96\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-KDEPeaksCountSelector-s0\&quot; value=\&quot;+ bandwidth: float | BandwidthSelector\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-KDEPeaksCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;30\&quot; width=\&quot;270\&quot; height=\&quot;29\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-KDEPeaksCountSelector-l1\&quot; value=\&quot;\&quot; style=\&quot;line;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=none;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-KDEPeaksCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;59\&quot; width=\&quot;270\&quot; height=\&quot;8\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-KDEPeaksCountSelector-s1\&quot; value=\&quot;# _select(X, rng): ComponentCountResult\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-KDEPeaksCountSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;67\&quot; width=\&quot;270\&quot; height=\&quot;29\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-g-lrt\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=12;exitX=0.75;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;count-selectors-BootstrapLRTCountSelector\&quot; target=\&quot;count-selectors-ComponentCountSelector\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;Array as=\&quot;points\&quot;&gt;&lt;mxPoint x=\&quot;232\&quot; y=\&quot;196\&quot;/&gt;&lt;mxPoint x=\&quot;315\&quot; y=\&quot;196\&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-g-kde\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=12;exitX=0.25;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;count-selectors-KDEPeaksCountSelector\&quot; target=\&quot;count-selectors-ComponentCountSelector\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;Array as=\&quot;points\&quot;&gt;&lt;mxPoint x=\&quot;397\&quot; y=\&quot;196\&quot;/&gt;&lt;mxPoint x=\&quot;315\&quot; y=\&quot;196\&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-b-cs\&quot; value=\&quot;«bind» ResultT →&amp;lt;br&amp;gt;ComponentCountResult\&quot; style=\&quot;text;html=1;align=center;verticalAlign=middle;spacing=0;fontSize=11;fontFamily=Helvetica;fontColor=#000000;fillColor=#ffffff;whiteSpace=wrap;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;245\&quot; y=\&quot;150\&quot; width=\&quot;140\&quot; height=\&quot;32\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-kde\&quot; value=\&quot;kde\&quot; style=\&quot;shape=umlFrame;whiteSpace=wrap;html=1;width=45;height=26;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=8;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;strokeColor=#000000;fontColor=#000000;fillColor=#ffffff;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;20\&quot; y=\&quot;526\&quot; width=\&quot;590\&quot; height=\&quot;140\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-density\&quot; value=\&quot;«module»&amp;lt;br&amp;gt;density\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=40;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;30\&quot; y=\&quot;566\&quot; width=\&quot;270\&quot; height=\&quot;84\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-density-s0\&quot; value=\&quot;+ gaussian_kde_density(X, bandwidth,&amp;lt;br&amp;gt;&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;grid): ndarray\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-density\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;40\&quot; width=\&quot;270\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-BandwidthSelector\&quot; value=\&quot;«abstract»&amp;lt;br&amp;gt;&amp;lt;i&amp;gt;BandwidthSelector&amp;lt;/i&amp;gt;\&quot; style=\&quot;swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=40;horizontal=1;html=1;collapsible=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;330\&quot; y=\&quot;566\&quot; width=\&quot;270\&quot; height=\&quot;84\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-BandwidthSelector-s0\&quot; value=\&quot;+ select(X): float&amp;lt;br&amp;gt;&amp;lt;i&amp;gt;# _select(X): float&amp;lt;/i&amp;gt;\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;count-selectors-BandwidthSelector\&quot;&gt;&lt;mxGeometry x=\&quot;0\&quot; y=\&quot;40\&quot; width=\&quot;270\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-d-kde-bw\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;count-selectors-KDEPeaksCountSelector\&quot; target=\&quot;count-selectors-BandwidthSelector\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-d-kde-density\&quot; value=\&quot;\&quot; style=\&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.25;exitY=1;exitPerimeter=0;entryX=0.75;entryY=0;entryPerimeter=0;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot; source=\&quot;count-selectors-KDEPeaksCountSelector\&quot; target=\&quot;count-selectors-density\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;Array as=\&quot;points\&quot;&gt;&lt;mxPoint x=\&quot;397\&quot; y=\&quot;508\&quot;/&gt;&lt;mxPoint x=\&quot;232\&quot; y=\&quot;508\&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-lg\&quot; value=\&quot;Legend\&quot; style=\&quot;swimlane;startSize=18;html=1;fontSize=10;fontStyle=1;align=left;spacingLeft=6;fillColor=none;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;collapsible=0;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;686\&quot; width=\&quot;110\&quot; height=\&quot;52\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-lg-impl-s\&quot; value=\&quot;\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;20\&quot; y=\&quot;714\&quot; width=\&quot;24\&quot; height=\&quot;14\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;count-selectors-lg-impl-c\&quot; value=\&quot;implemented\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=10;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;50\&quot; y=\&quot;712\&quot; width=\&quot;60\&quot; height=\&quot;18\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;&lt;/diagram&gt;&lt;diagram id=\&quot;seq-kde\&quot; name=\&quot;Sequence: select of KDEPeaksCountSelector\&quot;&gt;&lt;mxGraphModel dx=\&quot;1200\&quot; dy=\&quot;900\&quot; grid=\&quot;1\&quot; gridSize=\&quot;10\&quot; guides=\&quot;1\&quot; tooltips=\&quot;1\&quot; connect=\&quot;1\&quot; arrows=\&quot;1\&quot; fold=\&quot;1\&quot; page=\&quot;0\&quot; pageScale=\&quot;1\&quot; math=\&quot;0\&quot; shadow=\&quot;0\&quot; background=\&quot;#ffffff\&quot;&gt;&lt;root&gt;&lt;mxCell id=\&quot;0\&quot;/&gt;&lt;mxCell id=\&quot;1\&quot; parent=\&quot;0\&quot;/&gt;&lt;mxCell id=\&quot;seq-kde-l-«module»\&quot; value=\&quot;\&quot; style=\&quot;html=1;rounded=0;dashed=1;endArrow=none;strokeColor=#000000;strokeWidth=1.2;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;690\&quot; y=\&quot;94\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;690\&quot; y=\&quot;594\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-l-bandwidth\&quot; value=\&quot;\&quot; style=\&quot;html=1;rounded=0;dashed=1;endArrow=none;strokeColor=#000000;strokeWidth=1.2;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;470\&quot; y=\&quot;94\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;470\&quot; y=\&quot;594\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-l-KDEPeaksCountSelector\&quot; value=\&quot;\&quot; style=\&quot;html=1;rounded=0;dashed=1;endArrow=none;strokeColor=#000000;strokeWidth=1.2;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;94\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;594\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-l-Caller\&quot; value=\&quot;\&quot; style=\&quot;html=1;rounded=0;dashed=1;endArrow=none;strokeColor=#000000;strokeWidth=1.2;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;50\&quot; y=\&quot;94\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;50\&quot; y=\&quot;594\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-title\&quot; value=\&quot;Sequence: select of KDEPeaksCountSelector\&quot; style=\&quot;text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacing=0;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;0\&quot; width=\&quot;700\&quot; height=\&quot;24\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-m1\&quot; value=\&quot;select(X, random_state)\&quot; style=\&quot;endArrow=block;endFill=1;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;50\&quot; y=\&quot;116\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;116\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-s2\&quot; value=\&quot;\&quot; style=\&quot;endArrow=block;endFill=1;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;146\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;168\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;Array as=\&quot;points\&quot;&gt;&lt;mxPoint x=\&quot;226\&quot; y=\&quot;146\&quot;/&gt;&lt;mxPoint x=\&quot;226\&quot; y=\&quot;168\&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-t3\&quot; value=\&quot;select: rng = default_rng(random_state); _select(X, rng); rng is not used\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;232\&quot; y=\&quot;148.0\&quot; width=\&quot;470\&quot; height=\&quot;18\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-m4\&quot; value=\&quot;select(X)\&quot; style=\&quot;endArrow=block;endFill=1;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;222\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;470\&quot; y=\&quot;222\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-r5\&quot; value=\&quot;h\&quot; style=\&quot;dashed=1;endArrow=open;endFill=0;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;470\&quot; y=\&quot;252\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;252\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-sep6\&quot; value=\&quot;\&quot; style=\&quot;html=1;rounded=0;dashed=1;endArrow=none;strokeColor=#000000;strokeWidth=1.2;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;160\&quot; y=\&quot;270\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;610\&quot; y=\&quot;270\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-g7\&quot; value=\&quot;[bandwidth is a float: h = bandwidth]\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;166\&quot; y=\&quot;273\&quot; width=\&quot;230\&quot; height=\&quot;16\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-f8\&quot; value=\&quot;alt\&quot; style=\&quot;shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontStyle=1;width=40;height=20;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;160\&quot; y=\&quot;182\&quot; width=\&quot;450\&quot; height=\&quot;120\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-g9\&quot; value=\&quot;[bandwidth is a BandwidthSelector]\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;206\&quot; y=\&quot;184\&quot; width=\&quot;212\&quot; height=\&quot;16\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-s10\&quot; value=\&quot;\&quot; style=\&quot;endArrow=block;endFill=1;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;322\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;344\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;Array as=\&quot;points\&quot;&gt;&lt;mxPoint x=\&quot;226\&quot; y=\&quot;322\&quot;/&gt;&lt;mxPoint x=\&quot;226\&quot; y=\&quot;344\&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-t11\&quot; value=\&quot;grid: an internal grid near the points of X\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;232\&quot; y=\&quot;324.0\&quot; width=\&quot;300\&quot; height=\&quot;18\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-m12\&quot; value=\&quot;for each block of nodes: gaussian_kde_density(points of X within 39h, h, block)\&quot; style=\&quot;endArrow=block;endFill=1;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;358\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;690\&quot; y=\&quot;358\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-r13\&quot; value=\&quot;f\&quot; style=\&quot;dashed=1;endArrow=open;endFill=0;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;690\&quot; y=\&quot;388\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;388\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-s14\&quot; value=\&quot;\&quot; style=\&quot;endArrow=block;endFill=1;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;418\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;440\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;Array as=\&quot;points\&quot;&gt;&lt;mxPoint x=\&quot;226\&quot; y=\&quot;418\&quot;/&gt;&lt;mxPoint x=\&quot;226\&quot; y=\&quot;440\&quot;/&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-t15\&quot; value=\&quot;k = the number of local maxima of f\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;232\&quot; y=\&quot;420.0\&quot; width=\&quot;300\&quot; height=\&quot;18\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-r16\&quot; value=\&quot;ComponentCountResult(k, mixture=None)\&quot; style=\&quot;dashed=1;endArrow=open;endFill=0;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;494\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;50\&quot; y=\&quot;494\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-sep17\&quot; value=\&quot;\&quot; style=\&quot;html=1;rounded=0;dashed=1;endArrow=none;strokeColor=#000000;strokeWidth=1.2;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;10\&quot; y=\&quot;512\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;870\&quot; y=\&quot;512\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-g18\&quot; value=\&quot;[else]\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;16\&quot; y=\&quot;515\&quot; width=\&quot;44\&quot; height=\&quot;16\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-r19\&quot; value=\&quot;StructureSelectionError\&quot; style=\&quot;dashed=1;endArrow=open;endFill=0;html=1;rounded=0;endSize=8;strokeColor=#000000;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; edge=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry relative=\&quot;1\&quot; as=\&quot;geometry\&quot;&gt;&lt;mxPoint x=\&quot;200\&quot; y=\&quot;552\&quot; as=\&quot;sourcePoint\&quot;/&gt;&lt;mxPoint x=\&quot;50\&quot; y=\&quot;552\&quot; as=\&quot;targetPoint\&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-f20\&quot; value=\&quot;alt\&quot; style=\&quot;shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontStyle=1;width=40;height=20;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;454\&quot; width=\&quot;860\&quot; height=\&quot;120\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-g21\&quot; value=\&quot;[k ≤ max_components]\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=2;spacingRight=2;fontSize=11;fillColor=#ffffff;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;56\&quot; y=\&quot;456\&quot; width=\&quot;128\&quot; height=\&quot;16\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-Caller-top\&quot; value=\&quot;Caller\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;15.0\&quot; y=\&quot;50\&quot; width=\&quot;70\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-Caller-bottom\&quot; value=\&quot;Caller\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;15.0\&quot; y=\&quot;594\&quot; width=\&quot;70\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-KDEPeaksCountSelector-top\&quot; value=\&quot;KDEPeaksCountSelector\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;100.0\&quot; y=\&quot;50\&quot; width=\&quot;200\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-KDEPeaksCountSelector-bottom\&quot; value=\&quot;KDEPeaksCountSelector\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;100.0\&quot; y=\&quot;594\&quot; width=\&quot;200\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-bandwidth-top\&quot; value=\&quot;bandwidth:&amp;lt;br&amp;gt;BandwidthSelector\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;385.0\&quot; y=\&quot;50\&quot; width=\&quot;170\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-bandwidth-bottom\&quot; value=\&quot;bandwidth:&amp;lt;br&amp;gt;BandwidthSelector\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;385.0\&quot; y=\&quot;594\&quot; width=\&quot;170\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-«module»-top\&quot; value=\&quot;«module»&amp;lt;br&amp;gt;kde.density\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;605.0\&quot; y=\&quot;50\&quot; width=\&quot;170\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-h-«module»-bottom\&quot; value=\&quot;«module»&amp;lt;br&amp;gt;kde.density\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;605.0\&quot; y=\&quot;594\&quot; width=\&quot;170\&quot; height=\&quot;44\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-lg\&quot; value=\&quot;Legend\&quot; style=\&quot;swimlane;startSize=18;html=1;fontSize=10;fontStyle=1;align=left;spacingLeft=6;fillColor=none;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;collapsible=0;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;10\&quot; y=\&quot;658\&quot; width=\&quot;110\&quot; height=\&quot;52\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-lg-s0\&quot; value=\&quot;\&quot; style=\&quot;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;20\&quot; y=\&quot;686\&quot; width=\&quot;24\&quot; height=\&quot;14\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=\&quot;seq-kde-lg-c0\&quot; value=\&quot;implemented\&quot; style=\&quot;text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=10;fontFamily=Helvetica;fontColor=#000000;\&quot; vertex=\&quot;1\&quot; parent=\&quot;1\&quot;&gt;&lt;mxGeometry x=\&quot;50\&quot; y=\&quot;684\&quot; width=\&quot;60\&quot; height=\&quot;18\&quot; as=\&quot;geometry\&quot;/&gt;&lt;/mxCell&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;&lt;/diagram&gt;&lt;/mxfile&gt;\n&quot;}"></div><p class="drawio-source"><a class="reference download internal" download="" href="../../../../_downloads/8e894cce0dcd717b44a40947a02f93ca/count_selectors.drawio"><span class="xref download myst">Исходник схемы вызовов</span></a></p>
+<p>Плотность оценки считает функция <code class="docutils literal notranslate"><span class="pre">gaussian_kde_density</span></code> модуля <a class="reference internal" href="../../kde/kde.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">kde</span></code></span></a> на внутренней сетке селектора, параметра для сетки нет. Каждая мода гауссовой ядерной оценки лежит не дальше <span class="math notranslate nohighlight">\(h\)</span> от какой-нибудь точки выборки: если точка <span class="math notranslate nohighlight">\(x\)</span> дальше <span class="math notranslate nohighlight">\(h\)</span> от всех точек, все слагаемые второй производной</p>
+<div class="math notranslate nohighlight">
+\[f''(x) \propto \sum_{i=1}^{n} \varphi(u_i)\,(u_i^2 - 1), \qquad u_i = \frac{x - X_i}{h},\]</div>
+<p>положительны, и максимума в <span class="math notranslate nohighlight">\(x\)</span> нет. Поэтому сетка покрывает только куски около данных: отсортированная выборка режется там, где соседние значения отстоят больше чем на <span class="math notranslate nohighlight">\(4h\)</span>, и кусок группы идёт от её первой точки минус <span class="math notranslate nohighlight">\(2h\)</span> до последней плюс <span class="math notranslate nohighlight">\(2h\)</span>. Шаг в куске не больше <span class="math notranslate nohighlight">\(h/16\)</span>. Между кусками и на их краях оценка строго выпукла, поэтому узлы всех кусков образуют одну последовательность: на стыке пик не появляется и не теряется. Узел суммирует только точки выборки ближе <span class="math notranslate nohighlight">\(39h\)</span>: вклад более далёких точек в float64 равен нулю. Поэтому время линейно по <span class="math notranslate nohighlight">\(n\)</span> при любой ширине окна, а далёкая точка не раздувает сетку.</p>
+<p>Пик — точка сетки выше соседей; несколько равных соседних точек считаются одной, поэтому пик, попавший ровно между двумя точками сетки, считается один раз. Разность соседних значений, меньшая <span class="math notranslate nohighlight">\(10^{-12}\)</span> от большего из них, считается равенством: на ровной вершине оценки, например у выборки на равномерной решётке, разности — шум округления со случайными знаками. Результат — <code class="docutils literal notranslate"><span class="pre">ComponentCountResult(k,</span> <span class="pre">mixture=None)</span></code>. Если пиков больше <code class="docutils literal notranslate"><span class="pre">max_components</span></code>, бросается <code class="docutils literal notranslate"><span class="pre">StructureSelectionError</span></code>. Если на сетке нет ни одного пика — так бывает, только когда ширина окна меньше разрядности значений выборки и куски вырождаются в точки, — тоже бросается <code class="docutils literal notranslate"><span class="pre">StructureSelectionError</span></code>. Генератор селектор не использует. Пики по высоте не фильтруются: значимость пиков проверяет тест числа мод (STRUC-25), он запланирован после первого выпуска.</p>
+<p>Для унимодальных семейств число пиков оценивает число компонент снизу: близкие компоненты сливаются в один пик. U-образная компонента, например бета-распределение с обоими параметрами меньше единицы, даёт больше одного пика. Стандартные правила ширины окна настроены на точность оценки плотности и на многомодальных данных склонны пересглаживать.</p>
+</section>
+<section id="id2">
+<h2>Ограничения<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">KDEPeaksCountSelector</span></code> находит не больше пиков, чем мод у оценки, и ровно столько, если каждая мода дальше <span class="math notranslate nohighlight">\(h/8\)</span> от соседних минимумов. Точного числа мод не гарантирует никакой шаг сетки: у двух точек на расстоянии чуть больше <span class="math notranslate nohighlight">\(2h\)</span> две моды сколь угодно близки. Потеряться может только мода с провалом не глубже примерно 0.02% от <span class="math notranslate nohighlight">\(\varphi(0)/h\)</span>; провалы мельче <span class="math notranslate nohighlight">\(10^{-12}\)</span> от значения не отличить от округления.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BootstrapLRTCountSelector</span></code> подгоняет по две смеси на каждую бутстреп-выборку каждой проверки и делает это последовательно, поэтому он намного медленнее <code class="docutils literal notranslate"><span class="pre">KDEPeaksCountSelector</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../index.html"
+       title="предыдущая страница">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">назад</p>
+        <p class="prev-next-title">Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../structure_selectors/structure_selectors.html"
+       title="следующая страница">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">вперёд</p>
+        <p class="prev-next-title">Модуль <code class="docutils literal notranslate"><span class="pre">structure_selection.structure_selectors</span></code></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> На этой странице
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Диаграмма классов</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bootstraplrtcountselector"><code class="docutils literal notranslate"><span class="pre">BootstrapLRTCountSelector</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kdepeakscountselector"><code class="docutils literal notranslate"><span class="pre">KDEPeaksCountSelector</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Ограничения</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Копирайт 2025–2026, Danil Totmyanin, Anton Kazancev.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Создано с использованием <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Собрано с использованием темы <a href=\"https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html\">PyData Sphinx</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

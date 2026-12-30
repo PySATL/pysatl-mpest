@@ -1,0 +1,7 @@
+
+select
+======
+
+.. currentmodule:: pysatl_mpest.structure_selection
+
+.. automethod:: pysatl_mpest.structure_selection.BootstrapLRTCountSelector.select
