@@ -40,9 +40,6 @@
         <mxCell id="e-ss-init" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;dashed=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;exitX=0.0698;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="structure_selection" target="initializers">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-ss-est" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;dashed=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;exitX=0.343;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="structure_selection" target="estimators">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
         <mxCell id="e-ss-core" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;dashed=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;exitX=0.6919;exitY=1;exitPerimeter=0;entryX=0.6818;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="structure_selection" target="core">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
@@ -334,9 +331,6 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e-ss-init" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;dashed=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;exitX=0.0654;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="structure_selection" target="initializers">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e-ss-est" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;dashed=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;exitX=0.4154;exitY=1;exitPerimeter=0;entryX=0.5082;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="structure_selection" target="estimators">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e-ss-core" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;dashed=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;exitX=0.9262;exitY=1;exitPerimeter=0;entryX=0.6429;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="structure_selection" target="core">
