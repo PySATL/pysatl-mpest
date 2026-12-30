@@ -8,6 +8,8 @@ import numpy as np
 import numpy.typing as npt
 from numpy.typing import ArrayLike
 
+from .._validation import check_finite_1d, check_positive_finite
+
 _BLOCK_SIZE = 2**20  # the largest number of elements of a block of kernel values held in memory at once
 
 
@@ -43,12 +45,11 @@ def gaussian_kde_density(X: ArrayLike, bandwidth: float, grid: ArrayLike) -> npt
     where :math:`\varphi` is the standard normal density.
     """
 
-    sample = _finite_1d(X, "X")
+    sample = check_finite_1d(X, "X")
     if len(sample) == 0:
         raise ValueError("X must not be empty.")
-    points = _finite_1d(grid, "grid")
-    if not (np.isfinite(bandwidth) and bandwidth > 0):
-        raise ValueError(f"bandwidth must be a positive finite number, got {bandwidth}.")
+    points = check_finite_1d(grid, "grid")
+    check_positive_finite(bandwidth, "bandwidth")
 
     n = len(sample)
     result = np.empty(points.shape, dtype=np.float64)
@@ -59,15 +60,3 @@ def gaussian_kde_density(X: ArrayLike, bandwidth: float, grid: ArrayLike) -> npt
         result[start : start + rows] = np.exp(-0.5 * scaled**2).sum(axis=1)
     result /= n * bandwidth * np.sqrt(2.0 * np.pi)
     return result
-
-
-def _finite_1d(values: ArrayLike, name: str) -> npt.NDArray[np.float64]:
-    """Return a read-only one-dimensional finite ``float64`` copy of the values."""
-
-    array = np.array(values, dtype=np.float64)
-    array.flags.writeable = False
-    if array.ndim != 1:
-        raise ValueError(f"{name} must be one-dimensional, got an array of shape {array.shape}.")
-    if not np.isfinite(array).all():
-        raise ValueError(f"{name} must contain only finite values.")
-    return array

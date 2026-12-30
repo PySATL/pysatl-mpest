@@ -12,6 +12,7 @@ import numpy as np
 from numpy.typing import ArrayLike
 from pysatl_core.families import ParametricFamily
 
+from .._validation import check_finite_1d
 from ..core import MixtureModel, _components
 from ..core._validation import sample_coverage
 from ..typings import UnivariateFloatArray, UnivariateIntArray
@@ -103,12 +104,7 @@ def _validate_input(X: ArrayLike, families: Sequence[ParametricFamily]) -> Univa
         if not isinstance(family, ParametricFamily):
             raise TypeError(f"families[{j}] must be a ParametricFamily, got {type(family).__name__}.")
 
-    sample = np.array(X, dtype=np.float64)
-    sample.flags.writeable = False
-    if sample.ndim != 1:
-        raise ValueError(f"X must be one-dimensional, got an array of shape {sample.shape}.")
-    if not np.isfinite(sample).all():
-        raise ValueError("X must contain only finite values.")
+    sample = check_finite_1d(X, "X")
 
     n = len(sample)
     k = len(families)

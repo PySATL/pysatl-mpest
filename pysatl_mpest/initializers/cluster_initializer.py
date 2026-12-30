@@ -9,8 +9,9 @@ from collections.abc import Sequence
 import numpy as np
 from pysatl_core.families import ParametricFamily
 
+from .._validation import check_positive_float, check_positive_int
 from ..core import MixtureModel, _components
-from ..core._numerics import RELATIVE_WIDTH_TOLERANCE, check_positive_float
+from ..core._numerics import RELATIVE_WIDTH_TOLERANCE
 from ..typings import IntScalar, UnivariateFloatArray
 from .cluster import ComponentEstimator, HungarianMatcher, Matcher, MLEComponentEstimator, Partitioner
 from .cluster._table._lazy import LazyComponentTable
@@ -101,17 +102,15 @@ class ClusterInitializer(Initializer):
             )
         if not isinstance(matcher, Matcher):
             raise TypeError(f"matcher must be a Matcher, got {type(matcher).__name__}.")
-        if min_cluster_size is not None and (
-            isinstance(min_cluster_size, bool) or not isinstance(min_cluster_size, IntScalar) or min_cluster_size < 1
-        ):
-            raise ValueError(f"min_cluster_size must be a positive integer or None, got {min_cluster_size!r}.")
+        if min_cluster_size is not None:
+            min_cluster_size = check_positive_int(min_cluster_size, "min_cluster_size")
 
         min_relative_width = check_positive_float(min_relative_width, "min_relative_width")
 
         self.partitioner = partitioner
         self.component_estimator = component_estimator
         self.matcher = matcher
-        self.min_cluster_size = None if min_cluster_size is None else int(min_cluster_size)
+        self.min_cluster_size = min_cluster_size
         self.min_relative_width = min_relative_width
 
     def _initialize(

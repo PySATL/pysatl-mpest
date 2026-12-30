@@ -13,8 +13,9 @@ from typing import ClassVar
 
 from pysatl_core.families import ParametricFamilyDistribution
 
+from ...._validation import check_positive_float
 from ....core import _components
-from ....core._numerics import RELATIVE_WIDTH_TOLERANCE, check_positive_float
+from ....core._numerics import RELATIVE_WIDTH_TOLERANCE
 from ....optimizers import Optimizer
 from .._strategies import StrategyFunction, moments_strategy, observed_data_likelihood_strategy, q_function_strategy
 from .._wave_planner import plan_waves

@@ -9,8 +9,9 @@ from collections.abc import Mapping, Sequence
 
 from numpy.typing import ArrayLike
 
+from .._validation import check_positive_float
 from ..core import MixtureModel
-from ..core._numerics import RELATIVE_WIDTH_TOLERANCE, check_positive_float
+from ..core._numerics import RELATIVE_WIDTH_TOLERANCE
 from ..optimizers import Optimizer
 from ._parameter_groups import build_optimization_blocks
 from .base_estimator import BaseEstimator

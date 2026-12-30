@@ -5,15 +5,15 @@ __copyright__ = "Copyright (c) 2026 PySATL project"
 __license__ = "SPDX-License-Identifier: MIT"
 
 import numpy as np
-from pysatl_core.families import ParametricFamily, ParametricFamilyRegister
+from pysatl_core.families import ParametricFamily
 
+from ..._validation import check_positive_int, check_registered_family
 from ...core import MixtureModel
 from ...initializers import InitializationError, Initializer
 from ...typings import IntScalar, Scalar, UnivariateFloatArray
 from ..component_count_selector import ComponentCountSelector
 from ..exceptions import StructureSelectionError
 from ..results import ComponentCountResult
-from ..structure_selectors.criterion import _check_min_components
 
 
 class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
@@ -79,9 +79,14 @@ class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
         min_components: IntScalar = 1,
     ) -> None:
         super().__init__(max_components)
-        self.family = _check_family(family)
-        self.min_components = _check_min_components(min_components, self.max_components)
-        self.n_bootstrap = _check_n_bootstrap(n_bootstrap)
+        self.family = check_registered_family(family, "family")
+        self.min_components = check_positive_int(min_components, "min_components")
+        if self.min_components > self.max_components:
+            raise ValueError(
+                f"min_components = {self.min_components} is greater than max_components = {self.max_components}."
+            )
+
+        self.n_bootstrap = check_positive_int(n_bootstrap, "n_bootstrap")
         self.alpha = _check_alpha(alpha)
 
         if 1 / (self.n_bootstrap + 1) > self.alpha:
@@ -158,26 +163,6 @@ def _statistic(X: UnivariateFloatArray, *, next_mixture: MixtureModel, curr_mixt
     """Return the likelihood ratio statistic of the sample: twice the gain in log-likelihood of ``next_mixture``."""
 
     return 2 * (next_mixture.loglikelihood(X) - curr_mixture.loglikelihood(X))
-
-
-def _check_family(value: object) -> ParametricFamily:
-    """Check that the family is registered and return it."""
-
-    if not isinstance(value, ParametricFamily):
-        raise TypeError(f"family must be a ParametricFamily, got {type(value).__name__}.")
-    if not ParametricFamilyRegister.contains(value.name) or ParametricFamilyRegister.get(value.name) is not value:
-        raise ValueError(f"family must be a registered family; {value.name} is a view or is not registered.")
-
-    return value
-
-
-def _check_n_bootstrap(value: object) -> int:
-    """Check that the number of bootstrap samples is a positive integer and return it as ``int``."""
-
-    if isinstance(value, bool) or not isinstance(value, IntScalar) or value < 1:
-        raise ValueError(f"n_bootstrap must be a positive integer, got {value!r}.")
-
-    return int(value)
 
 
 def _check_alpha(value: object) -> float:

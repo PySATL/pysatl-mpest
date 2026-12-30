@@ -13,9 +13,8 @@ import numpy as np
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
-from pysatl_core.distributions.support import ContinuousSupport
 from pysatl_core.families import ParametricFamily
-from pysatl_core.types import FamilyName, UnivariateContinuous
+from pysatl_core.types import FamilyName
 from pysatl_mpest.core import MixtureModel
 from pysatl_mpest.initializers import InitializationError
 from pysatl_mpest.structure_selection import (
@@ -26,7 +25,7 @@ from pysatl_mpest.structure_selection import (
 from pysatl_mpest.typings import UnivariateFloatArray
 
 from tests.helpers.estimator_data import normal
-from tests.helpers.families import family
+from tests.helpers.families import family, unregistered_family
 from tests.mocks.initializers import ScriptedInitializer
 
 NORMAL = family(FamilyName.NORMAL)
@@ -158,16 +157,6 @@ def _fitted_sizes(script: Script) -> list[int]:
     return [mixture.n_components for mixture in script.sample_fits]
 
 
-def _unregistered_family() -> ParametricFamily:
-    return ParametricFamily(
-        name="Unregistered",
-        distr_type=UnivariateContinuous,
-        distr_parametrizations=["base"],
-        distr_characteristics={},
-        support_by_parametrization=lambda _: ContinuousSupport(),
-    )
-
-
 def _make(**overrides: Any) -> BootstrapLRTCountSelector:
     arguments: dict[str, Any] = {
         "family": NORMAL,
@@ -219,7 +208,7 @@ class TestCreation:
         ("overrides", "match"),
         [
             pytest.param({"family": NORMAL.view(mu=0.0)}, "family must be a registered family", id="view"),
-            pytest.param({"family": _unregistered_family()}, "family must be a registered family", id="unregistered"),
+            pytest.param({"family": unregistered_family()}, "family must be a registered family", id="unregistered"),
             pytest.param({"min_components": 0}, "min_components must be a positive integer", id="min-zero"),
             pytest.param(
                 {"min_components": 4, "max_components": 3},

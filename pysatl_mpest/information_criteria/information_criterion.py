@@ -10,6 +10,7 @@ from typing import final
 import numpy as np
 from numpy.typing import ArrayLike
 
+from .._validation import check_finite_1d
 from ..core import MixtureModel
 from ..core._validation import sample_coverage
 from ..typings import UnivariateFloatArray, UnivariateIntArray
@@ -76,14 +77,9 @@ class InformationCriterion(ABC):
 def _check_input(X: ArrayLike, mixture: object) -> UnivariateFloatArray:
     """Check the sample and the mixture, returning a read-only one-dimensional ``float64`` copy of the sample."""
 
-    sample = np.array(X, dtype=np.float64)
-    sample.flags.writeable = False
-    if sample.ndim != 1:
-        raise ValueError(f"X must be one-dimensional, got an array of shape {sample.shape}.")
+    sample = check_finite_1d(X, "X")
     if len(sample) == 0:
         raise ValueError("X must not be empty.")
-    if not np.isfinite(sample).all():
-        raise ValueError("X must contain only finite values.")
     if not isinstance(mixture, MixtureModel):
         raise TypeError(f"mixture must be a MixtureModel, got {type(mixture).__name__}.")
     return sample

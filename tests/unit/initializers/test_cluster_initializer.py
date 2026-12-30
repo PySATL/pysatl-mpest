@@ -322,7 +322,7 @@ class TestConstruction:
         ],
     )
     def test_rejects_min_relative_width_that_is_not_finite_positive(self, events: list[str], value: float) -> None:
-        expected = f"min_relative_width must be a finite positive number, got {value!r}."
+        expected = f"min_relative_width must be a positive finite number, got {value!r}."
 
         with pytest.raises(ValueError, match=fullmatch(expected)):
             ClusterInitializer(ScriptedPartitioner(events, None), min_relative_width=value)
@@ -361,7 +361,7 @@ class TestConstruction:
         ],
     )
     def test_rejects_invalid_threshold(self, events: list[str], value: object) -> None:
-        expected = f"min_cluster_size must be a positive integer or None, got {value!r}."
+        expected = f"min_cluster_size must be a positive integer, got {value!r}."
 
         with pytest.raises(ValueError, match=fullmatch(expected)):
             ClusterInitializer(ScriptedPartitioner(events, None), min_cluster_size=value)

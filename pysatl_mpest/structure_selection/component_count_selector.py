@@ -10,6 +10,7 @@ from typing import final
 import numpy as np
 from numpy.typing import ArrayLike
 
+from .._validation import check_finite_1d, check_positive_int
 from ..typings import IntScalar, UnivariateFloatArray
 from .results import ComponentCountResult
 
@@ -46,7 +47,7 @@ class ComponentCountSelector[ResultT: ComponentCountResult](ABC):
     max_components: int
 
     def __init__(self, max_components: IntScalar) -> None:
-        self.max_components = _check_max_components(max_components)
+        self.max_components = check_positive_int(max_components, "max_components")
 
     @final
     def select(self, X: ArrayLike, random_state: int | np.random.Generator | None = None) -> ResultT:
@@ -85,23 +86,11 @@ class ComponentCountSelector[ResultT: ComponentCountResult](ABC):
         """
 
 
-def _check_max_components(value: object) -> int:
-    """Check that the upper bound is a positive integer and return it as ``int``."""
-
-    if isinstance(value, bool) or not isinstance(value, IntScalar) or value < 1:
-        raise ValueError(f"max_components must be a positive integer, got {value!r}.")
-    return int(value)
-
-
 def _check_sample(X: ArrayLike) -> UnivariateFloatArray:
     """Check the sample and return a read-only one-dimensional ``float64`` copy of it."""
 
-    sample = np.array(X, dtype=np.float64)
-    sample.flags.writeable = False
-    if sample.ndim != 1:
-        raise ValueError(f"X must be one-dimensional, got an array of shape {sample.shape}.")
+    sample = check_finite_1d(X, "X")
     if len(sample) == 0:
         raise ValueError("X must not be empty.")
-    if not np.isfinite(sample).all():
-        raise ValueError("X must contain only finite values.")
+
     return sample

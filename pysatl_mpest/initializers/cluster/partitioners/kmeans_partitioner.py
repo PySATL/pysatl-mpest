@@ -7,6 +7,7 @@ __license__ = "SPDX-License-Identifier: MIT"
 import numpy as np
 from scipy.cluster.vq import ClusterError, kmeans2
 
+from ...._validation import check_positive_int
 from ....typings import IntScalar, MultivariateFloatArray, UnivariateFloatArray
 from ...exceptions import InitializationError
 from ._labels import one_hot
@@ -43,10 +44,7 @@ class KMeansPartitioner(Partitioner):
 
     # The default is 100 because the default of ten iterations in kmeans2 is often not enough.
     def __init__(self, max_iter: IntScalar = 100) -> None:
-        if isinstance(max_iter, bool) or not isinstance(max_iter, IntScalar) or max_iter < 1:
-            raise ValueError(f"max_iter must be a positive integer, got {max_iter!r}.")
-
-        self.max_iter = int(max_iter)
+        self.max_iter = check_positive_int(max_iter, "max_iter")
 
     def partition(self, X: UnivariateFloatArray, k: int, rng: np.random.Generator) -> MultivariateFloatArray:
         """Divide the sample into ``k`` clusters by one k-means run.
