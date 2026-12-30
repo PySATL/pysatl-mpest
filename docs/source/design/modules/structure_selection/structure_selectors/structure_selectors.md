@@ -21,8 +21,6 @@
 | `max_components` | `int` | Верхняя граница, параметр роли |
 | `count_selector` | `ComponentCountSelector \| None`, по умолчанию `None` | Первый этап двухэтапного выбора |
 | `initializer` | `Initializer` | Подгонка кандидата |
-| `estimator` | `BaseEstimator \| None`, по умолчанию `None` | Уточнение старта оценщиком смеси |
-| `fit_kwargs` | как у `RefiningInitializer` | Аргументы `fit` оценщика; только вместе с `estimator` |
 
 [Исходник схемы вызовов](diagrams/structure_selectors.drawio "Sequence: select of CriterionStructureSelector")
 
@@ -44,9 +42,9 @@ $$
 
 ### Подгонка кандидата
 
-Кандидат подгоняется `initializer`. С `estimator` селектор оборачивает их в `RefiningInitializer(initializer, estimator, fit_kwargs=fit_kwargs)`, без него берёт результат `initializer` как есть. `fit_kwargs` без `estimator` — `ValueError`.
+Кандидат подгоняется `initializer`. Оценщик отдельным параметром не передаётся, потому что старт с уточнением — это тоже `Initializer`: `RefiningInitializer(ClusterInitializer(...), EM(...))`. Уточнение нужно: критерии сравнивают максимумы правдоподобия, а старт без уточнения до максимума не доведён.
 
-Мультистарт передаётся целиком в `initializer`, без `estimator`: `initializer=MultiStartRefiningInitializer(ClusterInitializer(...), EM(...), n_init)`. Пара `initializer` и `estimator` уточняет один старт: с `MultiStartInitializer` в роли `initializer` уточнялся бы только лучший по стартовому правдоподобию запуск.
+Мультистарт передаётся так же: `MultiStartRefiningInitializer(ClusterInitializer(...), EM(...), n_init)`. Он уточняет каждый запуск, а `RefiningInitializer` поверх `MultiStartInitializer` — только лучший по стартовому правдоподобию.
 
 Каждый кандидат получает свой дочерний генератор: кандидат с номером $i$ в порядке перебора — $i$-й дочерний генератор, а `count_selector`, если он задан, — дочерний генератор перед ними. Результат кандидата не зависит от порядка подгонки, поэтому подгонку можно будет распараллелить, не меняя результата.
 

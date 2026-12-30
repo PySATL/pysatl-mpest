@@ -35,7 +35,7 @@ structure_selection/
 └── structure_selectors/          # CriterionStructureSelector
 ```
 
-Модуль зависит от `core`, `pysatl-core`, `initializers`, `estimators`, [`information_criteria`](../information_criteria/information_criteria.md) (критерии кандидатов) и [`kde`](../kde/kde.md) (ширина окна ядерной оценки). Обратных зависимостей нет.
+Модуль зависит от `core`, `pysatl-core`, `initializers`, [`information_criteria`](../information_criteria/information_criteria.md) (критерии кандидатов) и [`kde`](../kde/kde.md) (ширина окна ядерной оценки). Обратных зависимостей нет.
 
 ## Диаграмма классов
 
@@ -88,7 +88,7 @@ StructureRanking[CandidateT: StructureCandidate](candidates: tuple[CandidateT, .
 
 `StructureSelectionError` наследует `Exception` и означает, что выбор не удался на этих данных. Когда её бросает каждый селектор, сказано на его подстранице: например, когда не подогнан ни один кандидат или пиков ядерной оценки больше `max_components`.
 
-Ошибки входа и конфигурации — `ValueError` и `TypeError`, например представление семейства в `pool` или `fit_kwargs` без `estimator`.
+Ошибки входа и конфигурации — `ValueError` и `TypeError`, например представление семейства в `pool`.
 
 ## Как расширить
 
