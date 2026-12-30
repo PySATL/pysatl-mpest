@@ -81,6 +81,7 @@ class Script:
         self._sample_errors = sample_errors or {}
         self.initializer = ScriptedInitializer(self._build)
         self.sample_fits: list[MixtureModel] = []
+        self.sample_draws: list[float] = []
         self.bootstrap_samples: list[BootstrapSample] = []
 
     def select(self, random_state: int = 0, **overrides: Any) -> ComponentCountResult:
@@ -118,6 +119,7 @@ class Script:
             gain = sum(value / 2 for tested_k, value in self._statistics.items() if tested_k < k)
             mixture = ScriptedMixture(self, X, k, -100.0 + gain)
             self.sample_fits.append(mixture)
+            self.sample_draws.append(rng.random())
 
             return mixture
 
@@ -455,6 +457,16 @@ class TestGenerators:
 
         assert randomness(7) == randomness(7)
         assert randomness(7) != randomness(8)
+
+    def test_integer_seed_reproduces_fits_to_the_sample(self) -> None:
+        def draws(seed: int) -> list[float]:
+            script = Script({1: T}, {1: [ABOVE]})
+            script.select(random_state=seed)
+
+            return script.sample_draws
+
+        assert len(draws(7)) == 2  # noqa: PLR2004
+        assert draws(7) == draws(7)
 
 
 def _randomness_of_successes(script: Script) -> list[tuple[list[float], list[float]]]:
