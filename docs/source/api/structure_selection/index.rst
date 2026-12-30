@@ -17,6 +17,7 @@ Component Count Selectors
    :nosignatures:
    :template: class.rst
 
+   ~BootstrapLRTCountSelector
    ~KDEPeaksCountSelector
 
 Structure Selectors
