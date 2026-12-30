@@ -12,6 +12,7 @@
 ../notebooks/user_guide/02-estimators-api
 ../notebooks/user_guide/03-pipeline-api
 ../notebooks/user_guide/04-initializers-api
+../notebooks/user_guide/05-structure-selection-api
 ```
 
 ## Примеры: начальное приближение
@@ -22,8 +23,15 @@
 ../notebooks/examples/initializers/local-optima
 ../notebooks/examples/initializers/heterogeneous-mixture
 ../notebooks/examples/initializers/known-component
-../notebooks/examples/initializers/choosing-k
 ../notebooks/examples/initializers/degenerate-data
 ../notebooks/examples/initializers/custom-partitioner
 ../notebooks/examples/initializers/partitioner-benchmark
+```
+
+## Примеры: выбор структуры
+
+```{toctree}
+:maxdepth: 1
+
+../notebooks/examples/structure_selection/choosing-k
 ```
