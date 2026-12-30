@@ -47,9 +47,8 @@ def _assert_same_mixture(actual: MixtureModel, expected: MixtureModel) -> None:
 
 def test_each_candidate_matches_manual_refining_fit() -> None:
     X = _sample()
-    initializer = ClusterInitializer(QuantilePartitioner())
-    em = _em()
-    selector = CriterionStructureSelector(BIC(), _pool(), max_components=2, initializer=initializer, estimator=em)
+    refining = RefiningInitializer(ClusterInitializer(QuantilePartitioner()), _em())
+    selector = CriterionStructureSelector(BIC(), _pool(), max_components=2, initializer=refining)
     exponential, normal = family(EXPONENTIAL), family(NORMAL)
     # The candidates in the order of the enumeration, each with the child of the generator that fits it.
     enumeration = [
@@ -65,7 +64,6 @@ def test_each_candidate_matches_manual_refining_fit() -> None:
     by_families = {candidate.families: candidate for candidate in ranking.candidates}
     assert set(by_families) == set(enumeration)
     children = np.random.default_rng(42).spawn(len(enumeration))
-    refining = RefiningInitializer(initializer, em)
     for families, child in zip(enumeration, children):
         expected_mixture = refining.initialize(X, families, random_state=child)
         candidate = by_families[families]

@@ -28,7 +28,6 @@ from pysatl_mpest.typings import UnivariateFloatArray
 
 from tests.helpers.estimator_data import exponential, normal, parameters, uniform
 from tests.helpers.families import family
-from tests.mocks.estimators import RecordingEstimator
 from tests.mocks.initializers import ScriptedInitializer
 
 NORMAL = FamilyName.NORMAL
@@ -110,9 +109,7 @@ class TestCreation:
     def test_stores_roles_as_passed(self) -> None:
         criterion = ScriptedCriterion(_zero)
         initializer = ScriptedInitializer(_build)
-        estimator = RecordingEstimator()
         count_selector = ScriptedCountSelector(k=1)
-        fit_kwargs = {"tolerance": 0.5}
 
         selector = CriterionStructureSelector(
             criterion,
@@ -121,15 +118,11 @@ class TestCreation:
             initializer,
             min_components=2,
             count_selector=count_selector,
-            estimator=estimator,
-            fit_kwargs=fit_kwargs,
         )
 
         assert selector.criterion is criterion
         assert selector.initializer is initializer
-        assert selector.estimator is estimator
         assert selector.count_selector is count_selector
-        assert selector.fit_kwargs is fit_kwargs
 
     def test_stores_pool_as_frozenset_equal_to_passed(self) -> None:
         pool = {family(NORMAL), family(EXPONENTIAL)}
@@ -163,12 +156,6 @@ class TestCreation:
                 id="count",
             ),
             pytest.param({"initializer": object()}, "initializer must be an Initializer, got object", id="initializer"),
-            pytest.param({"estimator": object()}, "estimator must be a BaseEstimator", id="estimator"),
-            pytest.param(
-                {"estimator": RecordingEstimator(), "fit_kwargs": {"unknown": 1}},
-                "fit_kwargs do not match",
-                id="fit-kwargs-signature",
-            ),
         ],
     )
     def test_rejects_wrong_type_with_type_error(self, overrides: dict[str, Any], match: str) -> None:
@@ -191,7 +178,6 @@ class TestCreation:
                 "min_components = 3 is greater than max_components = 2",
                 id="min-above-max",
             ),
-            pytest.param({"fit_kwargs": {"tolerance": 0.5}}, "fit_kwargs require an estimator", id="kwargs-alone"),
         ],
     )
     def test_rejects_wrong_value_with_value_error(self, overrides: dict[str, Any], match: str) -> None:
@@ -303,7 +289,7 @@ class TestCandidates:
 
 
 class TestFitting:
-    def test_without_estimator_keeps_the_mixture_of_initializer(self) -> None:
+    def test_keeps_the_mixture_of_initializer(self) -> None:
         built: list[MixtureModel] = []
 
         def build(
@@ -318,38 +304,6 @@ class TestFitting:
         ranking = selector.rank(SAMPLE, random_state=0)
 
         assert ranking.best.mixture is built[0]
-
-    def test_with_estimator_refines_start_with_fit_kwargs(self) -> None:
-        built: list[MixtureModel] = []
-        refined: list[MixtureModel] = []
-
-        def build(
-            X: UnivariateFloatArray, families: Sequence[ParametricFamily], rng: np.random.Generator
-        ) -> MixtureModel:
-            mixture = _build(X, families, rng)
-            built.append(mixture)
-            return mixture
-
-        def refine(mixture: MixtureModel) -> MixtureModel:
-            result = MixtureModel(list(mixture.components))
-            refined.append(result)
-            return result
-
-        estimator = RecordingEstimator(result=refine)
-        selector = _make(
-            pool=_pool(NORMAL),
-            max_components=1,
-            initializer=ScriptedInitializer(build),
-            estimator=estimator,
-            fit_kwargs={"tolerance": 0.5},
-        )
-
-        ranking = selector.rank(SAMPLE, random_state=0)
-
-        ((_, start, kwargs),) = estimator.calls
-        assert start is built[0]
-        assert kwargs["tolerance"] == 0.5  # noqa: PLR2004
-        assert ranking.best.mixture is refined[0]
 
     def test_scores_fitted_mixture_on_the_sample(self) -> None:
         criterion = ScriptedCriterion(lambda mixture: 2.5)

@@ -6,16 +6,14 @@ __license__ = "SPDX-License-Identifier: MIT"
 
 import itertools
 import warnings
-from collections.abc import Callable, Mapping, Sequence, Set
+from collections.abc import Sequence, Set
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 from pysatl_core.families import ParametricFamily, ParametricFamilyRegister
 
-from ...estimators import BaseEstimator
 from ...information_criteria import InformationCriterion, InformationCriterionError
-from ...initializers import InitializationError, Initializer, RefiningInitializer
+from ...initializers import InitializationError, Initializer
 from ...typings import UnivariateFloatArray
 from ..component_count_selector import ComponentCountSelector
 from ..exceptions import StructureSelectionError
@@ -42,16 +40,12 @@ class CriterionStructureSelector(StructureSelector[FittedStructureCandidate]):
     max_components : int | numpy.integer
         The positive upper bound of the number of components.
     initializer : Initializer
-        The initializer that fits every candidate.
+        The initializer that fits every candidate. The criteria need maximum likelihood fits: refine the start by an
+        estimator with :class:`~pysatl_mpest.initializers.RefiningInitializer`.
     min_components : int | numpy.integer, optional
         The lower bound of the number of components, 1 by default.
     count_selector : ComponentCountSelector[ComponentCountResult] | None, optional
         The first stage: if set, only the candidates of the number of components it selects are fitted.
-    estimator : BaseEstimator | None, optional
-        If set, the start of ``initializer`` is refined by it as in
-        :class:`~pysatl_mpest.initializers.RefiningInitializer`.
-    fit_kwargs : Mapping[str, Any] | Callable[[Sequence[ParametricFamily]], Mapping[str, Any]] | None, optional
-        Keyword arguments of ``fit`` of ``estimator``, as in :class:`~pysatl_mpest.initializers.RefiningInitializer`.
 
     Attributes
     ----------
@@ -67,19 +61,14 @@ class CriterionStructureSelector(StructureSelector[FittedStructureCandidate]):
         The first stage, the same object that was passed to the constructor.
     initializer : Initializer
         The initializer that fits every candidate, the same object that was passed to the constructor.
-    estimator : BaseEstimator | None
-        The estimator that refines the start, the same object that was passed to the constructor.
-    fit_kwargs : Mapping[str, Any] | Callable[[Sequence[ParametricFamily]], Mapping[str, Any]] | None
-        The keyword arguments of ``fit``, the same object that was passed to the constructor.
 
     Raises
     ------
     TypeError
-        If an argument has the wrong type, or ``fit_kwargs`` do not fit the signature of ``fit`` of ``estimator``.
+        If an argument has the wrong type.
     ValueError
         If ``pool`` is empty or contains a view or an unregistered family, ``min_components`` or ``max_components`` is
-        not a positive integer, ``min_components`` is greater than ``max_components``, or ``fit_kwargs`` are passed
-        without ``estimator``.
+        not a positive integer, or ``min_components`` is greater than ``max_components``.
 
     Notes
     -----
@@ -107,8 +96,6 @@ class CriterionStructureSelector(StructureSelector[FittedStructureCandidate]):
     min_components: int
     count_selector: ComponentCountSelector[ComponentCountResult] | None
     initializer: Initializer
-    estimator: BaseEstimator | None
-    fit_kwargs: Mapping[str, Any] | Callable[[Sequence[ParametricFamily]], Mapping[str, Any]] | None
 
     def __init__(
         self,
@@ -119,8 +106,6 @@ class CriterionStructureSelector(StructureSelector[FittedStructureCandidate]):
         *,
         min_components: int | np.integer = 1,
         count_selector: ComponentCountSelector[ComponentCountResult] | None = None,
-        estimator: BaseEstimator | None = None,
-        fit_kwargs: Mapping[str, Any] | Callable[[Sequence[ParametricFamily]], Mapping[str, Any]] | None = None,
     ) -> None:
         super().__init__(max_components)
         if not isinstance(criterion, InformationCriterion):
@@ -136,13 +121,6 @@ class CriterionStructureSelector(StructureSelector[FittedStructureCandidate]):
         if not isinstance(initializer, Initializer):
             raise TypeError(f"initializer must be an Initializer, got {type(initializer).__name__}.")
         self.initializer = initializer
-        if estimator is None and fit_kwargs is not None:
-            raise ValueError("fit_kwargs require an estimator.")
-        if estimator is not None:
-            # The construction checks the estimator and fit_kwargs against the role of refining the start.
-            RefiningInitializer(initializer, estimator, fit_kwargs=fit_kwargs)
-        self.estimator = estimator
-        self.fit_kwargs = fit_kwargs
 
     def _rank(self, X: UnivariateFloatArray, rng: np.random.Generator) -> StructureRanking[FittedStructureCandidate]:
         """Fit the candidates of the chosen sizes and rank them by the criterion."""
@@ -169,16 +147,12 @@ class CriterionStructureSelector(StructureSelector[FittedStructureCandidate]):
                 skip_file_prefixes=(_PACKAGE_DIR,),
             )
 
-        fitter: Initializer = self.initializer
-        if self.estimator is not None:
-            fitter = RefiningInitializer(self.initializer, self.estimator, fit_kwargs=self.fit_kwargs)
-
         children = rng.spawn(n)
         fitted: list[FittedStructureCandidate] = []
         last_error: Exception | None = None
         for candidate_families, child in zip(candidates, children):
             try:
-                mixture = fitter.initialize(X, candidate_families, random_state=child)
+                mixture = self.initializer.initialize(X, candidate_families, random_state=child)
                 score = self.criterion.score(X, mixture)
             except (InitializationError, InformationCriterionError) as error:
                 last_error = error
