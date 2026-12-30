@@ -103,7 +103,7 @@ class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
         for k0 in range(self.min_components, self.max_components):
             mixture1 = self._fit_mixture(X, k0 + 1, rng)
 
-            t = _statistic(X, mixture1, mixture0)
+            t = _statistic(X, next_mixture=mixture1, curr_mixture=mixture0)
             exceed_counter = 0
             error_counter = 0
             for _ in range(self.n_bootstrap):
@@ -111,19 +111,21 @@ class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
 
                 while True:
                     bootstrap_X = mixture0.generate(n_samples, random_state=child)
+
                     try:
                         bootstrap_mixture0 = self._fit_mixture(bootstrap_X, k0, child)
                         bootstrap_mixture1 = self._fit_mixture(bootstrap_X, k0 + 1, child)
                         break
                     except InitializationError as error:
                         error_counter += 1
+
                         if error_counter > self.n_bootstrap:
                             raise StructureSelectionError(
                                 f"More than {self.n_bootstrap} fits to the bootstrap samples failed "
                                 f"in the test of {k0} components."
                             ) from error
 
-                bootstrap_t = _statistic(bootstrap_X, bootstrap_mixture1, bootstrap_mixture0)
+                bootstrap_t = _statistic(bootstrap_X, next_mixture=bootstrap_mixture1, curr_mixture=bootstrap_mixture0)
                 if bootstrap_t >= t:
                     exceed_counter += 1
 
@@ -141,7 +143,7 @@ class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
         return self.initializer.initialize(X, [self.family] * n_components, rng)
 
 
-def _statistic(X: UnivariateFloatArray, next_mixture: MixtureModel, curr_mixture: MixtureModel) -> Scalar:
+def _statistic(X: UnivariateFloatArray, *, next_mixture: MixtureModel, curr_mixture: MixtureModel) -> Scalar:
     """Return the likelihood ratio statistic of the sample: twice the gain in log-likelihood of ``next_mixture``."""
 
     return 2 * (next_mixture.loglikelihood(X) - curr_mixture.loglikelihood(X))
