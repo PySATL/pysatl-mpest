@@ -6,7 +6,8 @@ __license__ = "SPDX-License-Identifier: MIT"
 
 import numpy as np
 
-Scalar = int | float | np.floating | np.integer
+IntScalar = int | np.integer
+Scalar = IntScalar | float | np.floating
 BoolScalar = bool | np.bool_
 
 type UnivariateFloatArray = np.ndarray[tuple[int], np.dtype[np.float64]]
