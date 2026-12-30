@@ -18,7 +18,7 @@ structure_selectors/structure_selectors
 | --- | --- |
 | Роли | `ComponentCountSelector` (абстрактный), `StructureSelector` (абстрактный) |
 | Результаты | `ComponentCountResult`, `StructureCandidate`, `FittedStructureCandidate`, `StructureRanking` |
-| Выбор числа компонент | `KDEPeaksCountSelector`; `BootstrapLRTCountSelector` запланирован, в коде его нет — [подстраница](count_selectors/count_selectors.md) |
+| Выбор числа компонент | `BootstrapLRTCountSelector`, `KDEPeaksCountSelector` — [подстраница](count_selectors/count_selectors.md) |
 | Выбор структуры | `CriterionStructureSelector` — [подстраница](structure_selectors/structure_selectors.md) |
 | Ошибки | `StructureSelectionError` |
 
@@ -31,7 +31,7 @@ structure_selection/
 ├── results.py                    # результаты
 ├── component_count_selector.py   # ComponentCountSelector
 ├── structure_selector.py         # StructureSelector
-├── count_selectors/              # KDEPeaksCountSelector (BootstrapLRTCountSelector запланирован)
+├── count_selectors/              # BootstrapLRTCountSelector, KDEPeaksCountSelector
 └── structure_selectors/          # CriterionStructureSelector
 ```
 
