@@ -22,8 +22,8 @@ class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
     Starting from ``min_components``, a mixture of ``k`` components of one family is tested against a mixture of
     ``k + 1`` components. The first ``k`` that is not rejected is selected, or ``max_components`` if all are rejected.
 
-    :meth:`select` raises :class:`~.StructureSelectionError` if more than ``n_bootstrap`` fits to the bootstrap samples
-    of one test fail.
+    :meth:`select` raises :class:`~.StructureSelectionError` if a mixture cannot be fitted to the sample, or if more
+    than ``n_bootstrap`` fits to the bootstrap samples of one test fail.
 
     Parameters
     ----------
@@ -98,10 +98,21 @@ class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
         """Test ``k`` against ``k + 1`` components in ascending order and select the first ``k`` not rejected."""
 
         n_samples = len(X)
-        mixture0 = self._fit_mixture(X, self.min_components, rng)
+
+        try:
+            mixture0 = self._fit_mixture(X, self.min_components, rng)
+        except InitializationError as error:
+            raise StructureSelectionError(
+                f"The mixture of {self.min_components} components could not be fitted to the sample."
+            ) from error
 
         for k0 in range(self.min_components, self.max_components):
-            mixture1 = self._fit_mixture(X, k0 + 1, rng)
+            try:
+                mixture1 = self._fit_mixture(X, k0 + 1, rng)
+            except InitializationError as error:
+                raise StructureSelectionError(
+                    f"The mixture of {k0 + 1} components could not be fitted to the sample."
+                ) from error
 
             t = _statistic(X, next_mixture=mixture1, curr_mixture=mixture0)
             exceed_counter = 0
