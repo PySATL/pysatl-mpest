@@ -11,7 +11,7 @@ import numpy as np
 import numpy.typing as npt
 from numpy.typing import ArrayLike
 
-from .density import _finite_1d
+from .._validation import check_finite_1d
 
 
 class BandwidthSelector(ABC):
@@ -50,7 +50,7 @@ class BandwidthSelector(ABC):
             unchanged.
         """
 
-        sample = _finite_1d(X, "X")
+        sample = check_finite_1d(X, "X")
         if len(sample) < 2:  # noqa: PLR2004
             raise ValueError(f"X must contain at least two values, got {len(sample)}.")
         value = float(self._select(sample))

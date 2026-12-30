@@ -10,8 +10,9 @@ from collections.abc import Sequence, Set
 from pathlib import Path
 
 import numpy as np
-from pysatl_core.families import ParametricFamily, ParametricFamilyRegister
+from pysatl_core.families import ParametricFamily
 
+from ..._validation import check_positive_int, check_registered_family
 from ...information_criteria import InformationCriterion, InformationCriterionError
 from ...initializers import InitializationError, Initializer
 from ...typings import IntScalar, UnivariateFloatArray
@@ -112,7 +113,11 @@ class CriterionStructureSelector(StructureSelector[FittedStructureCandidate]):
             raise TypeError(f"criterion must be an InformationCriterion, got {type(criterion).__name__}.")
         self.criterion = criterion
         self.pool = _check_pool(pool)
-        self.min_components = _check_min_components(min_components, self.max_components)
+        self.min_components = check_positive_int(min_components, "min_components")
+        if self.min_components > self.max_components:
+            raise ValueError(
+                f"min_components = {self.min_components} is greater than max_components = {self.max_components}."
+            )
         if count_selector is not None and not isinstance(count_selector, ComponentCountSelector):
             raise TypeError(
                 f"count_selector must be a ComponentCountSelector or None, got {type(count_selector).__name__}."
@@ -174,26 +179,9 @@ def _check_pool(value: object) -> frozenset[ParametricFamily]:
     if len(value) == 0:
         raise ValueError("pool must not be empty.")
     for family in value:
-        if not isinstance(family, ParametricFamily):
-            raise TypeError(f"pool must contain only families, got {type(family).__name__}.")
-        if (
-            not ParametricFamilyRegister.contains(family.name)
-            or ParametricFamilyRegister.get(family.name) is not family
-        ):
-            raise ValueError(
-                f"pool must contain only registered families; {family.name} is a view or is not registered."
-            )
+        check_registered_family(family, "every element of pool")
+
     return frozenset(value)
-
-
-def _check_min_components(value: object, max_components: int) -> int:
-    """Check that the lower bound is a positive integer not above the upper bound and return it as ``int``."""
-
-    if isinstance(value, bool) or not isinstance(value, IntScalar) or value < 1:
-        raise ValueError(f"min_components must be a positive integer, got {value!r}.")
-    if value > max_components:
-        raise ValueError(f"min_components = {value} is greater than max_components = {max_components}.")
-    return int(value)
 
 
 def _ranking_key(candidate: FittedStructureCandidate) -> tuple[float, int, int, tuple[str, ...]]:

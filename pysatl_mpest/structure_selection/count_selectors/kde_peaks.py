@@ -7,6 +7,7 @@ __license__ = "SPDX-License-Identifier: MIT"
 import numpy as np
 import numpy.typing as npt
 
+from ..._validation import check_positive_float
 from ...kde import BandwidthSelector, gaussian_kde_density
 from ...typings import IntScalar, UnivariateFloatArray
 from ..component_count_selector import ComponentCountSelector
@@ -96,10 +97,8 @@ def _check_bandwidth(value: object) -> float | BandwidthSelector:
         return value
     if isinstance(value, bool) or not isinstance(value, (int, float, np.integer, np.floating)):
         raise TypeError(f"bandwidth must be a number or a BandwidthSelector, got {type(value).__name__}.")
-    number = float(value)
-    if not (np.isfinite(number) and number > 0):
-        raise ValueError(f"bandwidth must be a positive finite number, got {value}.")
-    return number
+
+    return check_positive_float(value, "bandwidth")
 
 
 def _grid_near_sample(points: npt.NDArray[np.float64], h: float) -> npt.NDArray[np.float64]:

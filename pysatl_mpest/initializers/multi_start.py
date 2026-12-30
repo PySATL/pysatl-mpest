@@ -10,6 +10,7 @@ from collections.abc import Sequence
 import numpy as np
 from pysatl_core.families import ParametricFamily
 
+from .._validation import check_positive_int
 from ..core import MixtureModel
 from ..typings import IntScalar, UnivariateFloatArray
 from .exceptions import InitializationError
@@ -63,11 +64,9 @@ class MultiStartInitializer(Initializer):
     def __init__(self, initializer: Initializer, n_init: IntScalar) -> None:
         if not isinstance(initializer, Initializer):
             raise TypeError(f"initializer must be an Initializer, got {type(initializer).__name__}.")
-        if isinstance(n_init, bool) or not isinstance(n_init, IntScalar) or n_init < 1:
-            raise ValueError(f"n_init must be a positive integer, got {n_init!r}.")
 
         self.initializer = initializer
-        self.n_init = int(n_init)
+        self.n_init = check_positive_int(n_init, "n_init")
 
     def _initialize(
         self, X: UnivariateFloatArray, families: Sequence[ParametricFamily], rng: np.random.Generator

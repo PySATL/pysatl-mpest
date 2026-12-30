@@ -149,7 +149,9 @@ class TestCreation:
         [
             pytest.param({"criterion": "BIC"}, "criterion must be an InformationCriterion, got str", id="criterion"),
             pytest.param({"pool": [family(NORMAL)]}, "pool must be a set of families, got list", id="pool-not-set"),
-            pytest.param({"pool": {"Normal"}}, "pool must contain only families, got str", id="pool-not-family"),
+            pytest.param(
+                {"pool": {"Normal"}}, "every element of pool must be a ParametricFamily, got str", id="pool-not-family"
+            ),
             pytest.param(
                 {"count_selector": object()},
                 "count_selector must be a ComponentCountSelector or None, got object",
@@ -168,7 +170,7 @@ class TestCreation:
             pytest.param({"pool": frozenset()}, "pool must not be empty", id="empty-pool"),
             pytest.param(
                 {"pool": {family(NORMAL).view(mu=0.0)}},
-                "pool must contain only registered families; Normal is a view",
+                "every element of pool must be a registered family; Normal is a view",
                 id="view-in-pool",
             ),
             pytest.param({"min_components": 0}, "min_components must be a positive integer", id="zero"),
