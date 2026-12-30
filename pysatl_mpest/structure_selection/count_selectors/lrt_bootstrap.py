@@ -7,12 +7,12 @@ __license__ = "SPDX-License-Identifier: MIT"
 import numpy as np
 from pysatl_core.families import ParametricFamily, ParametricFamilyRegister
 
-from pysatl_mpest.core.mixture import MixtureModel
-from pysatl_mpest.initializers.initializer import Initializer
-from pysatl_mpest.structure_selection.component_count_selector import ComponentCountSelector
-from pysatl_mpest.structure_selection.results import ComponentCountResult
-from pysatl_mpest.structure_selection.structure_selectors.criterion import _check_min_components
-from pysatl_mpest.typings import IntScalar, Scalar, UnivariateFloatArray
+from ...core import MixtureModel
+from ...initializers import Initializer
+from ...typings import IntScalar, Scalar, UnivariateFloatArray
+from ..component_count_selector import ComponentCountSelector
+from ..results import ComponentCountResult
+from ..structure_selectors.criterion import _check_min_components
 
 
 class BootstrapLRTCountSelector(ComponentCountSelector[ComponentCountResult]):
