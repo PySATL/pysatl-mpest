@@ -2,10 +2,11 @@ pysatl-mpest
 ============
 
 ``pysatl-mpest`` — библиотека Python для оценки параметров конечных смесей распределений по выборке EM-подобными
-алгоритмами: :class:`~pysatl_mpest.estimators.EM`, :class:`~pysatl_mpest.estimators.ECM` и
-:class:`~pysatl_mpest.estimators.ECME`. Компоненты смеси — параметрические распределения из
-`pysatl-core <https://github.com/PySATL/pysatl-core>`_, поэтому в одной смеси могут сочетаться разные семейства, а
-начальное приближение задаётся вручную или строится по выборке :doc:`инициализаторами <user_guide/initializers>`.
+алгоритмами: :class:`~pysatl_mpest.estimators.EM`, :class:`~pysatl_mpest.estimators.CEM`,
+:class:`~pysatl_mpest.estimators.ECM` и :class:`~pysatl_mpest.estimators.ECME`. Компоненты смеси —
+параметрические распределения из `pysatl-core <https://github.com/PySATL/pysatl-core>`_, поэтому в одной смеси могут
+сочетаться разные семейства, а начальное приближение задаётся вручную или строится по выборке
+:doc:`инициализаторами <user_guide/initializers>`.
 
 Разделы
 -------
@@ -26,7 +27,7 @@ pysatl-mpest
 
 * :doc:`Математика <math/index>`
 
-  Модель смеси, алгоритмы EM, ECM и ECME, стратегии шага максимизации и литература.
+  Модель смеси, алгоритмы EM, CEM, ECM и ECME, стратегии шага максимизации и литература.
 
 * :doc:`API <api/index>`
 

@@ -160,6 +160,9 @@
         <mxCell id="ecme" value="ECME" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
           <mxGeometry x="291" y="362" width="58" height="28" as="geometry" />
         </mxCell>
+        <mxCell id="cem" value="CEM" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="359" y="362" width="58" height="28" as="geometry" />
+        </mxCell>
         <mxCell id="iterative" value="iterative" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" vertex="1" parent="1">
           <mxGeometry x="155" y="420" width="194" height="28" as="geometry" />
         </mxCell>
@@ -268,8 +271,24 @@
             </Array>
           </mxGeometry>
         </mxCell>
+        <mxCell id="e-cem-base" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="cem" target="base_estimator">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="388" y="348" />
+              <mxPoint x="252" y="348" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
         <mxCell id="e-ecme-iter" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;dashed=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.8505;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="ecme" target="iterative">
           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cem-iter" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;dashed=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.93;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="cem" target="iterative">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="388" y="405" />
+              <mxPoint x="335" y="405" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="e-iter-base" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="iterative" target="base_estimator">
           <mxGeometry relative="1" as="geometry">

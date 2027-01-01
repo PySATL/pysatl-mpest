@@ -20,6 +20,6 @@
 
 [Исходник детальной схемы](diagrams/module-architecture.drawio "Detailed")
 
-`EM`, `ECM` и `ECME` реализуют интерфейс `BaseEstimator` и делегируют вычисления конвейеру `Pipeline`. Готовые оценщики настраивают его сами. Для собственного конвейера [API `estimators.iterative`](../api/estimators/iterative/index.rst) предоставляет шаги, критерии остановки и правила удаления компонент. Порядок их работы описан на странице [«Поведение»](behavior.md).
+`EM`, `CEM`, `ECM` и `ECME` реализуют интерфейс `BaseEstimator` и делегируют вычисления конвейеру `Pipeline`. Готовые оценщики настраивают его сами. Для собственного конвейера [API `estimators.iterative`](../api/estimators/iterative/index.rst) предоставляет шаги, критерии остановки и правила удаления компонент. Порядок их работы описан на странице [«Поведение»](behavior.md).
 
 В `structure_selection` любой `StructureSelector` — это и `ComponentCountSelector`: выбрав семейства компонент, он выбрал и их число.

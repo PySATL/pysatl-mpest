@@ -29,9 +29,9 @@ modules/index
 [Исходник схемы контекста](diagrams/full-architecture.drawio "System context")
 
 - Вход: выборка `X` и начальная `MixtureModel`, которую пользователь сам собирает из компонент `pysatl-core` (`ParametricFamilyDistribution`).
-- Настройка: пользователь выбирает оценщик (`EM`, `ECM`, `ECME`), критерии остановки (`breakpointers`), правила удаления компонент (`pruners`) и оптимизатор.
+- Настройка: пользователь выбирает оценщик (`EM`, `CEM`, `ECM`, `ECME`), критерии остановки (`breakpointers`), правила удаления компонент (`pruners`) и оптимизатор.
 - Выход: `fit` возвращает обученную `MixtureModel`; историю итераций даёт свойство `history` (`IterationsHistory`).
-- На листе на входе написан `EM(...)`; `ECM` и `ECME` принимают ту же базовую конфигурацию и дополнительно поддерживают разбиение параметров на группы.
+- На листе на входе написан `EM(...)`; остальные оценщики принимают ту же базовую конфигурацию, а `ECM` и `ECME` дополнительно поддерживают разбиение параметров на группы.
 - Вместо готовой смеси пользователь может передать `X` и семейства без параметров: начальные параметры подбирает модуль `initializers`.
 - Если неизвестны и семейства, пользователь передаёт только `X`: модуль `structure_selection` выбирает число компонент или число компонент вместе с их семействами.
 - Из зависимостей берутся:
@@ -53,7 +53,7 @@ modules/index
 | Возможность | Модуль | Статус |
 | --- | --- | --- |
 | Смесь распределений: плотность, логарифм правдоподобия, генерация выборки | [`core`](modules/core/core.md) | Готово |
-| Готовые оценщики `EM`, `ECM`, `ECME` | [`estimators`](modules/estimators/index.md) | Готово |
+| Готовые оценщики `EM`, `CEM`, `ECM`, `ECME` | [`estimators`](modules/estimators/index.md) | Готово |
 | Собственный итеративный конвейер из шагов (`Pipeline`, `ExpectationStep`, `WeightsStep`, `MaximizationStep`) | [`estimators.iterative`](modules/estimators/iterative/iterative.md) | Готово |
 | Критерии остановки (`StepBreakpointer`, `LikelihoodBreakpointer`) | [`estimators.iterative`](modules/estimators/iterative/iterative.md) | Готово |
 | Удаление компонент с малым весом (`PriorThresholdPruner`) | [`estimators.iterative`](modules/estimators/iterative/iterative.md) | Готово |
