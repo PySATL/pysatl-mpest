@@ -10,15 +10,18 @@ import numpy as np
 import pytest
 from pysatl_core.families import ParametricFamily, ParametricFamilyDistribution
 from pysatl_core.types import CharacteristicName, FamilyName
-from pysatl_mpest.estimators import ECM, ECME, EM
+from pysatl_mpest.estimators import CEM, ECM, ECME, EM
+from pysatl_mpest.estimators.iterative import LikelihoodBreakpointer, PriorThresholdPruner, StepBreakpointer
 from pysatl_mpest.initializers import (
     ClusterInitializer,
     IdentityMatcher,
     InitializationError,
     KMeansPartitioner,
+    MultiStartRefiningInitializer,
     Partitioner,
     QuantilePartitioner,
 )
+from pysatl_mpest.optimizers import ScipyNelderMead
 from pysatl_mpest.typings import UnivariateFloatArray
 
 from tests.helpers.families import family
@@ -399,3 +402,25 @@ def test_normal_and_exponential_sample_starts_and_em_keeps_exponential_rate_in_r
 
     assert np.isfinite(result.loglikelihood(X))
     assert 0.5 <= result[1].parameters["lambda_"] <= 2  # noqa: PLR2004
+
+
+@pytest.mark.filterwarnings("error")
+def test_cem_em_start_leads_to_the_true_mixture() -> None:
+    """Short CEM runs choose a start from which EM recovers a mixture of different families."""
+
+    rng = np.random.default_rng(42)
+    X = np.concatenate([rng.normal(-8, 1, 200), rng.normal(-3, 0.7, 200), rng.exponential(2, 300)])
+    families = [family(FamilyName.NORMAL), family(FamilyName.NORMAL), family(FamilyName.EXPONENTIAL)]
+    short_cem = CEM(
+        [LikelihoodBreakpointer(1e-6), StepBreakpointer(20)], [PriorThresholdPruner(0.01)], ScipyNelderMead()
+    )
+    initializer = MultiStartRefiningInitializer(ClusterInitializer(KMeansPartitioner()), short_cem, n_init=5)
+
+    start = initializer.initialize(X, families, random_state=42)
+    result = make_em(50).fit(X, start)
+
+    assert result.loglikelihood(X) >= start.loglikelihood(X)
+    assert result[0].parameters["mu"] == pytest.approx(-8, abs=0.2)
+    assert result[1].parameters["mu"] == pytest.approx(-3, abs=0.2)
+    assert result[2].parameters["lambda_"] == pytest.approx(0.5, abs=0.1)
+    assert list(result.weights) == pytest.approx([2 / 7, 2 / 7, 3 / 7], abs=0.02)
