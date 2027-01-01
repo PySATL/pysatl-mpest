@@ -41,10 +41,11 @@ A component is created from a family that is registered in `pysatl-core`: `norma
 The estimators fit a `MixtureModel` to a sample starting from an initial approximation:
 
 - `EM` fits the mixture by the classic Expectation-Maximization algorithm: the E-step computes the responsibilities of the observations and the M-step updates the weights and every free parameter of each component by maximizing the Q-function.
+- `CEM` is the classification variant of `EM`: the E-step assigns every observation entirely to its most likely component. It converges in a few iterations, but its estimates are biased when the components overlap, so it is mostly used as a short run that chooses a start for `EM`.
 - `ECM` replaces the joint M-step of a component with conditional steps: the Q-function is maximized over ordered groups of the component's parameters, given by `parameter_groups` in `fit`, for example `parameter_groups={0: [{"sigma"}, {"mu"}]}`. Without `parameter_groups`, `ECM` is identical to `EM`.
 - `ECME` chooses for every component whether to maximize the Q-function or the observed data likelihood directly. By default (`default_strategy="odl"`) every component maximizes the observed data likelihood; `q_indices_raw` and `odl_indices_raw` in `fit` choose the strategy per component.
 
-All three take the same arguments:
+All of them take the same arguments:
 
 - `breakpointers` - the stopping criteria. `StepBreakpointer(max_steps)` stops after a number of iterations, `LikelihoodBreakpointer(threshold)` stops when the log-likelihood no longer changes by more than the threshold.
 - `pruners` - strategies that remove components during the fit. `PriorThresholdPruner(threshold)` removes the components whose weight falls below the threshold. May be empty.

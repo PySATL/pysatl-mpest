@@ -1,7 +1,7 @@
 # Начальное приближение
 **Назначение:** показать, как построить начальную смесь по выборке, когда известны число компонент и их семейства, но не параметры.
 
-Оценщики `EM`, `ECM` и `ECME` улучшают смесь от итерации к итерации, поэтому им нужна начальная смесь. В [быстром старте](quickstart.md) её параметры угадывались по гистограмме. Модуль `initializers` строит её сам: по выборке `X` и списку семейств `families`, по одному на компоненту.
+Оценщики `EM`, `CEM`, `ECM` и `ECME` улучшают смесь от итерации к итерации, поэтому им нужна начальная смесь. В [быстром старте](quickstart.md) её параметры угадывались по гистограмме. Модуль `initializers` строит её сам: по выборке `X` и списку семейств `families`, по одному на компоненту.
 
 ## Пример
 
@@ -109,6 +109,39 @@ show(em.fit(X, start))
 - **С детерминированным способом** (`QuantilePartitioner`, `SklearnPartitioner(AgglomerativeClustering())`) мультистарт бесполезен: все запуски одинаковы.
 
 Подробный разбор с шестью модами — в ноутбуке {doc}`«Escaping local optima with a multistart» </notebooks/examples/initializers/local-optima>`.
+
+(user-guide-cem-em)=
+### Короткий прогон `CEM`
+
+Разбиение не знает о семействах, поэтому кластеры могут плохо им подходить. `CEM` исправляет разбиение с учётом самих семейств: относит каждую точку к самой вероятной компоненте и заново оценивает компоненты. Если взять его для короткого прогона, получится схема CEM-EM:
+
+```python
+from pysatl_mpest.estimators import CEM
+from pysatl_mpest.estimators.iterative import LikelihoodBreakpointer, PriorThresholdPruner
+
+short_cem = CEM(
+    breakpointers=[LikelihoodBreakpointer(1e-6), StepBreakpointer(20)],
+    pruners=[PriorThresholdPruner(0.01)],
+    optimizer=ScipyNelderMead(),
+)
+cem_em = MultiStartRefiningInitializer(initializer, short_cem, n_init=10)
+start = cem_em.initialize(X, [normal, normal, expon], random_state=42)
+show(start)
+show(em.fit(X, start))
+```
+
+```text
+weight=0.284  Normal {'mu': -8.045, 'sigma': 0.857}
+weight=0.287  Normal {'mu': -2.996, 'sigma': 0.725}
+weight=0.429  Exponential {'lambda_': 0.459}
+weight=0.284  Normal {'mu': -8.043, 'sigma': 0.86}
+weight=0.287  Normal {'mu': -2.995, 'sigma': 0.724}
+weight=0.429  Exponential {'lambda_': 0.459}
+```
+
+`PriorThresholdPruner` здесь нужен: компонента может потерять все точки. С ним такой запуск считается неудачным, и мультистарт его пропускает. Без него компонента останется в старте с ничтожным весом, и `EM` её не оживит. Какая схема лучше, emEM или CEM-EM, зависит от данных.
+
+### Аргументы `fit`
 
 Аргументы `fit` короткого прогона передаёт `fit_kwargs`. Настройки `ECM` и `ECME` задаются по номерам компонент, поэтому вместо словаря можно передать функцию от семейств: она вызывается на каждый `initialize` с семействами этого вызова, и один инициализатор подходит к любой смеси.
 

@@ -20,7 +20,7 @@ kde/kde
 | --- | --- | --- |
 | [`core`](core/core.md) | Модель смеси `MixtureModel` поверх распределений `pysatl-core` | Готово |
 | [`optimizers`](optimizers/optimizers.md) | Численные оптимизаторы для M-шага | Готово |
-| [`estimators`](estimators/index.md) | Готовые оценщики `EM`, `ECM`, `ECME` | Готово |
+| [`estimators`](estimators/index.md) | Готовые оценщики `EM`, `CEM`, `ECM`, `ECME` | Готово |
 | [`estimators.iterative`](estimators/iterative/iterative.md) | Итерационный конвейер: шаги, критерии остановки, удаление компонент, история | Готово |
 | [`initializers`](initializers/index.md) | Подбор начальных параметров по выборке | Готово |
 | [`estimators.direct`](estimators/direct/direct.md) | Неитерационные оценщики | Запланировано |
