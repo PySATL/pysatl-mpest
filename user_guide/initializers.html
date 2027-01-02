@@ -394,7 +394,7 @@
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>Начальное приближение<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">#</a></h1>
 <p><strong>Назначение:</strong> показать, как построить начальную смесь по выборке, когда известны число компонент и их семейства, но не параметры.</p>
-<p>Оценщики <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> и <code class="docutils literal notranslate"><span class="pre">ECME</span></code> улучшают смесь от итерации к итерации, поэтому им нужна начальная смесь. В <a class="reference internal" href="quickstart.html"><span class="std std-doc">быстром старте</span></a> её параметры угадывались по гистограмме. Модуль <code class="docutils literal notranslate"><span class="pre">initializers</span></code> строит её сам: по выборке <code class="docutils literal notranslate"><span class="pre">X</span></code> и списку семейств <code class="docutils literal notranslate"><span class="pre">families</span></code>, по одному на компоненту.</p>
+<p>Оценщики <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">CEM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> и <code class="docutils literal notranslate"><span class="pre">ECME</span></code> улучшают смесь от итерации к итерации, поэтому им нужна начальная смесь. В <a class="reference internal" href="quickstart.html"><span class="std std-doc">быстром старте</span></a> её параметры угадывались по гистограмме. Модуль <code class="docutils literal notranslate"><span class="pre">initializers</span></code> строит её сам: по выборке <code class="docutils literal notranslate"><span class="pre">X</span></code> и списку семейств <code class="docutils literal notranslate"><span class="pre">families</span></code>, по одному на компоненту.</p>
 <section id="id2">
 <h2>Пример<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">#</a></h2>
 <p>Выборка из трёх мод: две нормальные и одна экспоненциальная, 700 наблюдений.</p>
@@ -514,6 +514,35 @@ weight=0.429  Exponential {'lambda_': 0.459}
 <li><p><strong>С детерминированным способом</strong> (<code class="docutils literal notranslate"><span class="pre">QuantilePartitioner</span></code>, <code class="docutils literal notranslate"><span class="pre">SklearnPartitioner(AgglomerativeClustering())</span></code>) мультистарт бесполезен: все запуски одинаковы.</p></li>
 </ul>
 <p>Подробный разбор с шестью модами — в ноутбуке <a class="reference internal" href="../notebooks/examples/initializers/local-optima.html"><span class="doc">«Escaping local optima with a multistart»</span></a>.</p>
+<section id="user-guide-cem-em">
+<span id="cem"></span><h3>Короткий прогон <code class="docutils literal notranslate"><span class="pre">CEM</span></code><a class="headerlink" href="#user-guide-cem-em" title="Ссылка на этот заголовок">#</a></h3>
+<p>Разбиение не знает о семействах, поэтому кластеры могут плохо им подходить. <code class="docutils literal notranslate"><span class="pre">CEM</span></code> исправляет разбиение с учётом самих семейств: относит каждую точку к самой вероятной компоненте и заново оценивает компоненты. Если взять его для короткого прогона, получится схема CEM-EM:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators</span><span class="w"> </span><span class="kn">import</span> <span class="n">CEM</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators.iterative</span><span class="w"> </span><span class="kn">import</span> <span class="n">LikelihoodBreakpointer</span><span class="p">,</span> <span class="n">PriorThresholdPruner</span>
+
+<span class="n">short_cem</span> <span class="o">=</span> <span class="n">CEM</span><span class="p">(</span>
+    <span class="n">breakpointers</span><span class="o">=</span><span class="p">[</span><span class="n">LikelihoodBreakpointer</span><span class="p">(</span><span class="mf">1e-6</span><span class="p">),</span> <span class="n">StepBreakpointer</span><span class="p">(</span><span class="mi">20</span><span class="p">)],</span>
+    <span class="n">pruners</span><span class="o">=</span><span class="p">[</span><span class="n">PriorThresholdPruner</span><span class="p">(</span><span class="mf">0.01</span><span class="p">)],</span>
+    <span class="n">optimizer</span><span class="o">=</span><span class="n">ScipyNelderMead</span><span class="p">(),</span>
+<span class="p">)</span>
+<span class="n">cem_em</span> <span class="o">=</span> <span class="n">MultiStartRefiningInitializer</span><span class="p">(</span><span class="n">initializer</span><span class="p">,</span> <span class="n">short_cem</span><span class="p">,</span> <span class="n">n_init</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">start</span> <span class="o">=</span> <span class="n">cem_em</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="p">[</span><span class="n">normal</span><span class="p">,</span> <span class="n">normal</span><span class="p">,</span> <span class="n">expon</span><span class="p">],</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="n">start</span><span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="n">em</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">start</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>weight=0.284  Normal {'mu': -8.045, 'sigma': 0.857}
+weight=0.287  Normal {'mu': -2.996, 'sigma': 0.725}
+weight=0.429  Exponential {'lambda_': 0.459}
+weight=0.284  Normal {'mu': -8.043, 'sigma': 0.86}
+weight=0.287  Normal {'mu': -2.995, 'sigma': 0.724}
+weight=0.429  Exponential {'lambda_': 0.459}
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">PriorThresholdPruner</span></code> здесь нужен: компонента может потерять все точки. С ним такой запуск считается неудачным, и мультистарт его пропускает. Без него компонента останется в старте с ничтожным весом, и <code class="docutils literal notranslate"><span class="pre">EM</span></code> её не оживит. Какая схема лучше, emEM или CEM-EM, зависит от данных.</p>
+</section>
+<section id="fit">
+<h3>Аргументы <code class="docutils literal notranslate"><span class="pre">fit</span></code><a class="headerlink" href="#fit" title="Ссылка на этот заголовок">#</a></h3>
 <p>Аргументы <code class="docutils literal notranslate"><span class="pre">fit</span></code> короткого прогона передаёт <code class="docutils literal notranslate"><span class="pre">fit_kwargs</span></code>. Настройки <code class="docutils literal notranslate"><span class="pre">ECM</span></code> и <code class="docutils literal notranslate"><span class="pre">ECME</span></code> задаются по номерам компонент, поэтому вместо словаря можно передать функцию от семейств: она вызывается на каждый <code class="docutils literal notranslate"><span class="pre">initialize</span></code> с семействами этого вызова, и один инициализатор подходит к любой смеси.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators</span><span class="w"> </span><span class="kn">import</span> <span class="n">ECM</span>
 
@@ -542,6 +571,7 @@ weight=0.287  Normal {'mu': -2.995, 'sigma': 0.724}
 </pre></div>
 </div>
 <p>Со словарём <code class="docutils literal notranslate"><span class="pre">{&quot;parameter_groups&quot;:</span> <span class="pre">{0:</span> <span class="pre">...,</span> <span class="pre">1:</span> <span class="pre">...}}</span></code> второй вызов не прошёл бы: компонента 0 в нём экспоненциальная. Результат функции проверяется по сигнатуре <code class="docutils literal notranslate"><span class="pre">fit</span></code> при каждом вызове, ошибка — <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p>
+</section>
 </section>
 <section id="id5">
 <h2>Фиксированные параметры<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">#</a></h2>
@@ -626,7 +656,11 @@ weight=0.429  Exponential {'lambda_': 0.459}
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Пример</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Способ разбиения</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Мультистарт</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Мультистарт</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#user-guide-cem-em">Короткий прогон <code class="docutils literal notranslate"><span class="pre">CEM</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fit">Аргументы <code class="docutils literal notranslate"><span class="pre">fit</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Фиксированные параметры</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Если запуск не удался</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Что дальше</a></li>

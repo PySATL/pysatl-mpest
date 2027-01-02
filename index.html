@@ -335,10 +335,11 @@
   <section id="pysatl-mpest">
 <h1>pysatl-mpest<a class="headerlink" href="#pysatl-mpest" title="Ссылка на этот заголовок">#</a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">pysatl-mpest</span></code> — библиотека Python для оценки параметров конечных смесей распределений по выборке EM-подобными
-алгоритмами: <a class="reference internal" href="api/estimators/generated/pysatl_mpest.estimators.EM.html#pysatl_mpest.estimators.EM" title="pysatl_mpest.estimators.EM"><code class="xref py py-class docutils literal notranslate"><span class="pre">EM</span></code></a>, <a class="reference internal" href="api/estimators/generated/pysatl_mpest.estimators.ECM.html#pysatl_mpest.estimators.ECM" title="pysatl_mpest.estimators.ECM"><code class="xref py py-class docutils literal notranslate"><span class="pre">ECM</span></code></a> и
-<a class="reference internal" href="api/estimators/generated/pysatl_mpest.estimators.ECME.html#pysatl_mpest.estimators.ECME" title="pysatl_mpest.estimators.ECME"><code class="xref py py-class docutils literal notranslate"><span class="pre">ECME</span></code></a>. Компоненты смеси — параметрические распределения из
-<a class="reference external" href="https://github.com/PySATL/pysatl-core">pysatl-core</a>, поэтому в одной смеси могут сочетаться разные семейства, а
-начальное приближение задаётся вручную или строится по выборке <a class="reference internal" href="user_guide/initializers.html"><span class="doc">инициализаторами</span></a>.</p>
+алгоритмами: <a class="reference internal" href="api/estimators/generated/pysatl_mpest.estimators.EM.html#pysatl_mpest.estimators.EM" title="pysatl_mpest.estimators.EM"><code class="xref py py-class docutils literal notranslate"><span class="pre">EM</span></code></a>, <a class="reference internal" href="api/estimators/generated/pysatl_mpest.estimators.CEM.html#pysatl_mpest.estimators.CEM" title="pysatl_mpest.estimators.CEM"><code class="xref py py-class docutils literal notranslate"><span class="pre">CEM</span></code></a>,
+<a class="reference internal" href="api/estimators/generated/pysatl_mpest.estimators.ECM.html#pysatl_mpest.estimators.ECM" title="pysatl_mpest.estimators.ECM"><code class="xref py py-class docutils literal notranslate"><span class="pre">ECM</span></code></a> и <a class="reference internal" href="api/estimators/generated/pysatl_mpest.estimators.ECME.html#pysatl_mpest.estimators.ECME" title="pysatl_mpest.estimators.ECME"><code class="xref py py-class docutils literal notranslate"><span class="pre">ECME</span></code></a>. Компоненты смеси —
+параметрические распределения из <a class="reference external" href="https://github.com/PySATL/pysatl-core">pysatl-core</a>, поэтому в одной смеси могут
+сочетаться разные семейства, а начальное приближение задаётся вручную или строится по выборке
+<a class="reference internal" href="user_guide/initializers.html"><span class="doc">инициализаторами</span></a>.</p>
 <section id="id1">
 <h2>Разделы<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">#</a></h2>
 <ul class="landing-cards">
@@ -352,7 +353,7 @@
 <p>Предметная область, архитектура, поведение <code class="docutils literal notranslate"><span class="pre">fit</span></code> и устройство каждого модуля.</p>
 </li>
 <li><p><a class="reference internal" href="math/index.html"><span class="doc">Математика</span></a></p>
-<p>Модель смеси, алгоритмы EM, ECM и ECME, стратегии шага максимизации и литература.</p>
+<p>Модель смеси, алгоритмы EM, CEM, ECM и ECME, стратегии шага максимизации и литература.</p>
 </li>
 <li><p><a class="reference internal" href="api/index.html"><span class="doc">API</span></a></p>
 <p>Справочник классов и функций пакетов <code class="docutils literal notranslate"><span class="pre">core</span></code>, <code class="docutils literal notranslate"><span class="pre">estimators</span></code>, <code class="docutils literal notranslate"><span class="pre">optimizers</span></code> и <code class="docutils literal notranslate"><span class="pre">initializers</span></code>.</p>

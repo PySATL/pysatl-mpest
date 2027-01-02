@@ -393,11 +393,11 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>Выбор и настройка оценщика<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">#</a></h1>
-<p><strong>Назначение:</strong> помочь выбрать между <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> и <code class="docutils literal notranslate"><span class="pre">ECME</span></code> и настроить критерии остановки, удаление компонент и оптимизатор.</p>
+<p><strong>Назначение:</strong> помочь выбрать между <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">CEM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> и <code class="docutils literal notranslate"><span class="pre">ECME</span></code> и настроить критерии остановки, удаление компонент и оптимизатор.</p>
 <p>Примеры продолжают <a class="reference internal" href="quickstart.html"><span class="std std-doc">быстрый старт</span></a>: используются его импорты, функция <code class="docutils literal notranslate"><span class="pre">show</span></code>, выборка <code class="docutils literal notranslate"><span class="pre">X</span></code> и начальная смесь <code class="docutils literal notranslate"><span class="pre">start</span></code>.</p>
 <section id="id2">
 <h2>Общие аргументы<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">#</a></h2>
-<p>Все три оценщика создаются с одними и теми же аргументами:</p>
+<p>Все оценщики создаются с одними и теми же аргументами:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">breakpointers</span></code> — <a class="reference internal" href="../glossary.html#term-7"><span class="xref std std-term">критерии остановки</span></a>. Оценка останавливается, когда срабатывает хотя бы один. Список не может быть пустым: иначе <code class="docutils literal notranslate"><span class="pre">fit</span></code> бросает <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">pruners</span></code> — правила <a class="reference internal" href="../glossary.html#term-13"><span class="xref std std-term">удаления компонент</span></a>. Может быть пустым.</p></li>
@@ -419,18 +419,40 @@
 <td><p>обновляет все свободные параметры компоненты за один шаг по <a class="reference internal" href="../glossary.html#term-Q"><span class="xref std std-term">Q-функции</span></a></p></td>
 <td><p>по умолчанию</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ECM</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CEM</span></code></p></td>
+<td><p>как <code class="docutils literal notranslate"><span class="pre">EM</span></code>, но каждую точку целиком относит к одной компоненте</p></td>
+<td><p>короткий прогон для выбора старта <code class="docutils literal notranslate"><span class="pre">EM</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ECM</span></code></p></td>
 <td><p>обновляет параметры компоненты группами по очереди, каждую группу — по Q-функции</p></td>
 <td><p>совместная максимизация трудна, а по группам проще: меньше параметров на один вызов оптимизатора</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ECME</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ECME</span></code></p></td>
 <td><p>для выбранных компонент максимизирует не Q-функцию, а само правдоподобие</p></td>
 <td><p>нужно меньше итераций; шаг по правдоподобию всегда численный и дороже</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>При мягком E-шаге и без удаления компонент все три алгоритма не уменьшают правдоподобие от итерации к итерации, если оптимизатор не возвращает точку хуже стартовой. У <code class="docutils literal notranslate"><span class="pre">ECME</span></code> есть ещё одна оговорка: он максимизирует логарифм правдоподобия, ограниченный снизу, и когда ограничение срабатывает, монотонность не гарантирована. Доказательства и оговорки — в разделе <a class="reference internal" href="../math/algorithms/index.html"><span class="std std-doc">EM-подобные алгоритмы</span></a>.</p>
+<p>При мягком E-шаге и без удаления компонент <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> и <code class="docutils literal notranslate"><span class="pre">ECME</span></code> не уменьшают правдоподобие от итерации к итерации, если оптимизатор не возвращает точку хуже стартовой. У <code class="docutils literal notranslate"><span class="pre">ECME</span></code> есть ещё одна оговорка: он максимизирует логарифм правдоподобия, ограниченный снизу, и когда ограничение срабатывает, монотонность не гарантирована. Доказательства и оговорки — в разделе <a class="reference internal" href="../math/algorithms/index.html"><span class="std std-doc">EM-подобные алгоритмы</span></a>.</p>
+<section id="cem">
+<h3><code class="docutils literal notranslate"><span class="pre">CEM</span></code>: жёсткое разбиение<a class="headerlink" href="#cem" title="Ссылка на этот заголовок">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">CEM</span></code> относит каждую точку к самой вероятной компоненте (<a class="reference internal" href="../glossary.html#term-5"><span class="xref std std-term">жёсткий E-шаг</span></a>) и оценивает компоненту только по её точкам:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators</span><span class="w"> </span><span class="kn">import</span> <span class="n">CEM</span>
+
+<span class="n">cem</span> <span class="o">=</span> <span class="n">CEM</span><span class="p">([</span><span class="n">LikelihoodBreakpointer</span><span class="p">(</span><span class="mf">1e-6</span><span class="p">),</span> <span class="n">StepBreakpointer</span><span class="p">(</span><span class="mi">200</span><span class="p">)],</span> <span class="p">[],</span> <span class="n">ScipyNelderMead</span><span class="p">())</span>
+<span class="n">show</span><span class="p">(</span><span class="n">cem</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">start</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cem</span><span class="o">.</span><span class="n">history</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>weight=0.406  {'mu': -0.05, 'sigma': 0.965}
+weight=0.594  {'mu': 5.994, 'sigma': 1.471}
+3
+</pre></div>
+</div>
+<p>Хватило 3 итераций (у <code class="docutils literal notranslate"><span class="pre">EM</span></code> было 14), но оценки другие: граница между компонентами отрезает их хвосты, и <code class="docutils literal notranslate"><span class="pre">sigma</span></code> занижены. Чем сильнее перекрытие, тем больше смещение, поэтому итоговую оценку делает <code class="docutils literal notranslate"><span class="pre">EM</span></code>, а <code class="docutils literal notranslate"><span class="pre">CEM</span></code> готовит для него старт: пример — в разделе <a class="reference internal" href="initializers.html#user-guide-cem-em"><span class="std std-ref">Короткий прогон CEM</span></a>. Рост правдоподобия <code class="docutils literal notranslate"><span class="pre">CEM</span></code> не гарантирует, подробности — на странице <a class="reference internal" href="../math/algorithms/cem.html"><span class="std std-doc">CEM</span></a>.</p>
+<p>Компонента, потерявшая все точки, остаётся в смеси с ничтожным весом и прежними параметрами. Чтобы она удалялась, добавьте <code class="docutils literal notranslate"><span class="pre">PriorThresholdPruner</span></code>.</p>
+</section>
 <section id="ecm">
 <h3><code class="docutils literal notranslate"><span class="pre">ECM</span></code>: группы параметров<a class="headerlink" href="#ecm" title="Ссылка на этот заголовок">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">parameter_groups</span></code> сопоставляет номеру компоненты упорядоченный список групп. Группы должны быть непустыми, не пересекаться и вместе покрывать все свободные параметры компоненты:</p>
@@ -540,7 +562,7 @@ weight=0.595  {'mu': 5.978, 'sigma': 1.495}
 </pre></div>
 </div>
 <p>У метода моментов нет гарантии роста правдоподобия; подробности — на странице <a class="reference internal" href="../math/strategies/moments.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">moments</span></code></span></a>.</p>
-<p>Так же собирается конвейер с <a class="reference internal" href="../glossary.html#term-5"><span class="xref std std-term">жёстким E-шагом</span></a>: вместо <code class="docutils literal notranslate"><span class="pre">ExpectationStep()</span></code> передаётся <code class="docutils literal notranslate"><span class="pre">ExpectationStep(is_soft=False)</span></code>. Готовые оценщики используют только мягкий E-шаг. Как устроен конвейер и как добавить свой шаг — на странице модуля <a class="reference internal" href="../design/modules/estimators/iterative/iterative.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">iterative</span></code></span></a>.</p>
+<p>Так же собирается конвейер с <a class="reference internal" href="../glossary.html#term-5"><span class="xref std std-term">жёстким E-шагом</span></a>: вместо <code class="docutils literal notranslate"><span class="pre">ExpectationStep()</span></code> передаётся <code class="docutils literal notranslate"><span class="pre">ExpectationStep(is_soft=False)</span></code>. Из готовых оценщиков его использует только <code class="docutils literal notranslate"><span class="pre">CEM</span></code>. Как устроен конвейер и как добавить свой шаг — на странице модуля <a class="reference internal" href="../design/modules/estimators/iterative/iterative.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">iterative</span></code></span></a>.</p>
 </section>
 </section>
 
@@ -593,6 +615,7 @@ weight=0.595  {'mu': 5.978, 'sigma': 1.495}
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Общие аргументы</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Какой оценщик выбрать</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cem"><code class="docutils literal notranslate"><span class="pre">CEM</span></code>: жёсткое разбиение</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ecm"><code class="docutils literal notranslate"><span class="pre">ECM</span></code>: группы параметров</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ecme"><code class="docutils literal notranslate"><span class="pre">ECME</span></code>: выбор стратегии по компонентам</a></li>
 </ul>

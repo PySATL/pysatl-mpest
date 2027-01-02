@@ -314,6 +314,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../mixture_model.html">Модель смеси</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../algorithms/index.html">EM-подобные алгоритмы</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../algorithms/em.html">EM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms/cem.html">CEM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../algorithms/ecm.html">ECM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../algorithms/ecme.html">ECME</a></li>
 </ul>
@@ -396,15 +397,15 @@
 <h2>Задача<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">#</a></h2>
 <p>Обозначим слагаемое Q-функции, относящееся к <span class="math notranslate nohighlight">\(j\)</span>-й компоненте в разложении <a class="reference internal" href="../algorithms/em.html#equation-eq-q-split">(7)</a>:</p>
 <div class="math notranslate nohighlight" id="equation-eq-qj">
-<span class="eqno">(15)<a class="headerlink" href="#equation-eq-qj" title="Ссылка на эту формулу">#</a></span>\[Q_j(\theta_j) = \sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j).\]</div>
-<p>Блок стратегии <code class="docutils literal notranslate"><span class="pre">QFUNCTION</span></code> для компоненты <span class="math notranslate nohighlight">\(j\)</span> с набором параметров <span class="math notranslate nohighlight">\(\theta_j^{[s]}\)</span> максимизирует <a class="reference internal" href="#equation-eq-qj">(15)</a> по этому набору, остальные параметры <span class="math notranslate nohighlight">\(\theta_j\)</span> не меняются:</p>
+<span class="eqno">(18)<a class="headerlink" href="#equation-eq-qj" title="Ссылка на эту формулу">#</a></span>\[Q_j(\theta_j) = \sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \theta_j).\]</div>
+<p>Блок стратегии <code class="docutils literal notranslate"><span class="pre">QFUNCTION</span></code> для компоненты <span class="math notranslate nohighlight">\(j\)</span> с набором параметров <span class="math notranslate nohighlight">\(\theta_j^{[s]}\)</span> максимизирует <a class="reference internal" href="#equation-eq-qj">(18)</a> по этому набору, остальные параметры <span class="math notranslate nohighlight">\(\theta_j\)</span> не меняются:</p>
 <div class="math notranslate nohighlight">
 \[\theta_j^{[s]} \leftarrow \arg\max_{\theta_j^{[s]}} Q_j(\theta_j).\]</div>
-<p>Если блок содержит все параметры компоненты, это M-шаг EM <a class="reference internal" href="../algorithms/em.html#equation-eq-em-component">(10)</a>, иначе — CM-шаг ECM <a class="reference internal" href="../algorithms/ecm.html#equation-eq-ecm-cm-step">(12)</a>.</p>
+<p>Если блок содержит все параметры компоненты, это M-шаг EM <a class="reference internal" href="../algorithms/em.html#equation-eq-em-component">(10)</a>, иначе — CM-шаг ECM <a class="reference internal" href="../algorithms/ecm.html#equation-eq-ecm-cm-step">(15)</a>.</p>
 </section>
 <section id="id2">
 <h2>Независимость компонент<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">#</a></h2>
-<p>По разложению <a class="reference internal" href="../algorithms/em.html#equation-eq-q-split">(7)</a> функция <span class="math notranslate nohighlight">\(Q\)</span> — сумма слагаемого весов и слагаемых <a class="reference internal" href="#equation-eq-qj">(15)</a>. Слагаемое <span class="math notranslate nohighlight">\(Q_j\)</span> зависит только от <span class="math notranslate nohighlight">\(\theta_j\)</span>, от выборки и от столбца <span class="math notranslate nohighlight">\(\gamma_{\cdot j}^{(t)}\)</span>, который на M-шаге не меняется. Поэтому:</p>
+<p>По разложению <a class="reference internal" href="../algorithms/em.html#equation-eq-q-split">(7)</a> функция <span class="math notranslate nohighlight">\(Q\)</span> — сумма слагаемого весов и слагаемых <a class="reference internal" href="#equation-eq-qj">(18)</a>. Слагаемое <span class="math notranslate nohighlight">\(Q_j\)</span> зависит только от <span class="math notranslate nohighlight">\(\theta_j\)</span>, от выборки и от столбца <span class="math notranslate nohighlight">\(\gamma_{\cdot j}^{(t)}\)</span>, который на M-шаге не меняется. Поэтому:</p>
 <ul class="simple">
 <li><p>максимум <span class="math notranslate nohighlight">\(Q\)</span> по <span class="math notranslate nohighlight">\(\theta_j\)</span> не зависит от параметров других компонент;</p></li>
 <li><p>блок <code class="docutils literal notranslate"><span class="pre">QFUNCTION</span></code> читает только свою компоненту, то есть в <code class="docutils literal notranslate"><span class="pre">STRATEGY_ACCESS</span></code> он <code class="docutils literal notranslate"><span class="pre">OWN_COMPONENT</span></code> (см. <a class="reference internal" href="index.html#math-strategy-access"><span class="std std-ref">Что читает стратегия</span></a>);</p></li>
@@ -426,7 +427,7 @@
 \end{cases}\end{split}\]</div>
 <p>где <span class="math notranslate nohighlight">\(w(f_j)\)</span> — межквартильная ширина компоненты. Граница <span class="math notranslate nohighlight">\(c s\)</span> считается один раз до оптимизации; допустимое множество и монотонность описаны в разделе <a class="reference internal" href="index.html#math-width-bound"><span class="std std-ref">Граница ширины</span></a>.</p>
 <p><strong>Стоимость.</strong> Для ширины целевая функция на каждом вызове вычисляет квантили кандидата (<code class="docutils literal notranslate"><span class="pre">ppf</span></code>). У трёх семейств <code class="docutils literal notranslate"><span class="pre">pysatl-core</span> <span class="pre">0.1.0a0</span></code> квантиль вычисляется по формуле, и это заметно, но не критично: <code class="docutils literal notranslate"><span class="pre">EM</span></code> с <code class="docutils literal notranslate"><span class="pre">ScipyNelderMead</span></code> на выборке из 330 точек с атомом проходит 50 итераций за 3.0 с вместо 1.7 с без границы. У семейства без формулы квантиля (например, Gamma) <code class="docutils literal notranslate"><span class="pre">ppf</span></code> обращает функцию распределения численно, и эта цена ляжет на каждый шаг оптимизатора.</p>
-<p>Численный путь находит не точный максимум <a class="reference internal" href="#equation-eq-qj">(15)</a>, поэтому монотонность итерации зависит от того, возвращает ли оптимизатор точку не хуже стартовой; это разобрано в разделе <a class="reference internal" href="../algorithms/em.html#math-em-deviations"><span class="std std-ref">Отступления от теории</span></a>.</p>
+<p>Численный путь находит не точный максимум <a class="reference internal" href="#equation-eq-qj">(18)</a>, поэтому монотонность итерации зависит от того, возвращает ли оптимизатор точку не хуже стартовой; это разобрано в разделе <a class="reference internal" href="../algorithms/em.html#math-em-deviations"><span class="std std-ref">Отступления от теории</span></a>.</p>
 </section>
 <section id="id4">
 <h2>Решения в явном виде<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">#</a></h2>
@@ -454,7 +455,7 @@
 <p>Плотность компоненты:</p>
 <div class="math notranslate nohighlight">
 \[f_j(x \mid \mu_j, \sigma_j) = \frac{1}{\sigma_j \sqrt{2\pi}} \exp\Bigl(-\frac{(x - \mu_j)^2}{2\sigma_j^2}\Bigr).\]</div>
-<p>Подставляя её в <a class="reference internal" href="#equation-eq-qj">(15)</a>, получаем</p>
+<p>Подставляя её в <a class="reference internal" href="#equation-eq-qj">(18)</a>, получаем</p>
 <div class="math notranslate nohighlight">
 \[Q_j(\mu_j, \sigma_j) = -n_j \ln \sigma_j - \frac{1}{2\sigma_j^2} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2 + \text{const}.\]</div>
 <p>Частные производные:</p>
@@ -462,11 +463,11 @@
 \[\frac{\partial Q_j}{\partial \mu_j} = \frac{1}{\sigma_j^2} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j), \qquad \frac{\partial Q_j}{\partial \sigma_j} = -\frac{n_j}{\sigma_j} + \frac{1}{\sigma_j^3} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2.\]</div>
 <p>Приравнивая их нулю, получаем</p>
 <div class="math notranslate nohighlight" id="equation-eq-q-normal">
-<span class="eqno">(16)<a class="headerlink" href="#equation-eq-q-normal" title="Ссылка на эту формулу">#</a></span>\[\mu_j = \bar{x}_j, \qquad \sigma_j^2 = \frac{1}{n_j} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2.\]</div>
+<span class="eqno">(19)<a class="headerlink" href="#equation-eq-q-normal" title="Ссылка на эту формулу">#</a></span>\[\mu_j = \bar{x}_j, \qquad \sigma_j^2 = \frac{1}{n_j} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2.\]</div>
 <p>Обе точки — максимумы. По <span class="math notranslate nohighlight">\(\mu_j\)</span> функция <span class="math notranslate nohighlight">\(Q_j\)</span> вогнута. По <span class="math notranslate nohighlight">\(\sigma_j\)</span> при фиксированном <span class="math notranslate nohighlight">\(\mu_j\)</span> она стремится к <span class="math notranslate nohighlight">\(-\infty\)</span> на обоих концах интервала:</p>
 <div class="math notranslate nohighlight">
 \[Q_j \to -\infty \quad \text{при} \quad \sigma_j \to 0 \quad \text{и} \quad \sigma_j \to \infty,\]</div>
-<p>поэтому единственная стационарная точка — максимум. Условие для <span class="math notranslate nohighlight">\(\mu_j\)</span> не зависит от <span class="math notranslate nohighlight">\(\sigma_j\)</span>, а условие для <span class="math notranslate nohighlight">\(\sigma_j\)</span> — условный максимум при данном <span class="math notranslate nohighlight">\(\mu_j\)</span>. Поэтому <a class="reference internal" href="#equation-eq-q-normal">(16)</a> решает задачу блока для любого набора параметров:</p>
+<p>поэтому единственная стационарная точка — максимум. Условие для <span class="math notranslate nohighlight">\(\mu_j\)</span> не зависит от <span class="math notranslate nohighlight">\(\sigma_j\)</span>, а условие для <span class="math notranslate nohighlight">\(\sigma_j\)</span> — условный максимум при данном <span class="math notranslate nohighlight">\(\mu_j\)</span>. Поэтому <a class="reference internal" href="#equation-eq-q-normal">(19)</a> решает задачу блока для любого набора параметров:</p>
 <ul class="simple">
 <li><p>блок <code class="docutils literal notranslate"><span class="pre">{&quot;mu&quot;,</span> <span class="pre">&quot;sigma&quot;}</span></code> или блок без имён: <span class="math notranslate nohighlight">\(\mu_j = \bar{x}_j\)</span>, затем <span class="math notranslate nohighlight">\(\sigma_j^2\)</span> относительно нового <span class="math notranslate nohighlight">\(\mu_j\)</span>; это совместный максимум;</p></li>
 <li><p>блок <code class="docutils literal notranslate"><span class="pre">{&quot;mu&quot;}</span></code>: только <span class="math notranslate nohighlight">\(\mu_j = \bar{x}_j\)</span>;</p></li>
@@ -492,16 +493,16 @@
 <p>Плотность компоненты:</p>
 <div class="math notranslate nohighlight">
 \[f_j(x \mid \lambda_j) = \lambda_j e^{-\lambda_j x}, \qquad x \ge 0.\]</div>
-<p>Подставляя её в <a class="reference internal" href="#equation-eq-qj">(15)</a> и дифференцируя:</p>
+<p>Подставляя её в <a class="reference internal" href="#equation-eq-qj">(18)</a> и дифференцируя:</p>
 <div class="math notranslate nohighlight">
 \[Q_j(\lambda_j) = n_j \ln \lambda_j - \lambda_j \sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i, \qquad \frac{d Q_j}{d \lambda_j} = \frac{n_j}{\lambda_j} - \sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i.\]</div>
 <p>Функция <span class="math notranslate nohighlight">\(Q_j\)</span> вогнута, и единственная стационарная точка — максимум:</p>
 <div class="math notranslate nohighlight" id="equation-eq-q-exponential">
-<span class="eqno">(17)<a class="headerlink" href="#equation-eq-q-exponential" title="Ссылка на эту формулу">#</a></span>\[\lambda_j = \frac{n_j}{\sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i} = \frac{1}{\bar{x}_j}.\]</div>
+<span class="eqno">(20)<a class="headerlink" href="#equation-eq-q-exponential" title="Ссылка на эту формулу">#</a></span>\[\lambda_j = \frac{n_j}{\sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i} = \frac{1}{\bar{x}_j}.\]</div>
 </section>
 <section id="id5">
 <h3>Граница ширины<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">#</a></h3>
-<p>Решения <a class="reference internal" href="#equation-eq-q-normal">(16)</a> и <a class="reference internal" href="#equation-eq-q-exponential">(17)</a> ограничены снизу по ширине компоненты, а при пустой компоненте или выборке без разброса параметры не обновляются. Численный путь ограничен той же границей. Всё это описано в разделе <a class="reference internal" href="index.html#math-width-bound"><span class="std std-ref">Граница ширины</span></a>.</p>
+<p>Решения <a class="reference internal" href="#equation-eq-q-normal">(19)</a> и <a class="reference internal" href="#equation-eq-q-exponential">(20)</a> ограничены снизу по ширине компоненты, а при пустой компоненте или выборке без разброса параметры не обновляются. Численный путь ограничен той же границей. Всё это описано в разделе <a class="reference internal" href="index.html#math-width-bound"><span class="std std-ref">Граница ширины</span></a>.</p>
 </section>
 </section>
 </section>

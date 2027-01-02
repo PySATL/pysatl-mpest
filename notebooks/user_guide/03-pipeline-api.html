@@ -396,7 +396,7 @@
 <h1>03. PySATL mpest Pipeline API<a class="headerlink" href="#pysatl-mpest-pipeline-api" title="Ссылка на этот заголовок">#</a></h1>
 <section id="section-1-orientation">
 <h2>Section 1. Orientation<a class="headerlink" href="#section-1-orientation" title="Ссылка на этот заголовок">#</a></h2>
-<p>Chapter 02 used <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> and <code class="docutils literal notranslate"><span class="pre">ECME</span></code> as ready tools. Inside, each of them builds a <code class="docutils literal notranslate"><span class="pre">Pipeline</span></code> and runs it. Open this
+<p>Chapter 02 used <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">CEM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> and <code class="docutils literal notranslate"><span class="pre">ECME</span></code> as ready tools. Inside, each of them builds a <code class="docutils literal notranslate"><span class="pre">Pipeline</span></code> and runs it. Open this
 chapter when the ready estimators are not enough: the weights are known and must not change, two parameters of one
 component need different updates, the fit should stop by a rule of your own.</p>
 </section>
@@ -749,7 +749,8 @@ the likelihood costs searches and saves iterations.</p>
 <h2>Section 4. The hard E-step<a class="headerlink" href="#section-4-the-hard-e-step" title="Ссылка на этот заголовок">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">ExpectationStep(is_soft=False)</span></code> gives every point entirely to its most probable component, so <code class="docutils literal notranslate"><span class="pre">H</span></code> consists of zeros and
 ones. Fits become short, and the result changes: the component loses its tail to the neighbour, and its standard
-deviation is underestimated when the components overlap. The ready estimators use the soft step only.</p>
+deviation is underestimated when the components overlap. <code class="docutils literal notranslate"><span class="pre">CEM</span></code> of chapter 02 is this
+pipeline in a ready form; the other estimators use the soft step.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hard</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([</span><span class="n">ExpectationStep</span><span class="p">(</span><span class="n">is_soft</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">WeightsStep</span><span class="p">(),</span> <span class="n">maximization</span><span class="p">(</span><span class="n">Q</span><span class="p">)],</span> <span class="n">stopping</span><span class="p">())</span>

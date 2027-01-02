@@ -1,0 +1,12 @@
+﻿
+
+CEM
+===
+
+.. currentmodule:: pysatl_mpest.estimators
+
+.. autoclass:: pysatl_mpest.estimators.CEM
+   :show-inheritance:
+
+..
+   .. automodule:: pysatl_mpest.estimators.CEM

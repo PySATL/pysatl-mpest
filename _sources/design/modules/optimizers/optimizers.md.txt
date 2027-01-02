@@ -15,7 +15,7 @@
 
 [Исходник диаграммы классов](diagrams/optimizers.drawio "Overview")
 
-- `EM`, `ECM` и `ECME` принимают оптимизатор в конструкторе и передают его в `MaximizationStep`, тот — стратегиям M-шага.
+- `EM`, `CEM`, `ECM` и `ECME` принимают оптимизатор в конструкторе и передают его в `MaximizationStep`, тот — стратегиям M-шага.
 - `minimize` вызывают две стратегии M-шага: `observed_data_likelihood_strategy` и `q_function_strategy`. Последняя обращается к оптимизатору только для семейств без аналитического решения; оно есть для `Normal` с параметризацией `meanStd` и `Exponential` с параметризацией `rate`. `moments_strategy` получает оптимизатор, но не использует.
 - Оба наследника вызывают `scipy.optimize.minimize` с настройками `scipy` по умолчанию.
 

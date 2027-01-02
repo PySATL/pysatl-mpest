@@ -57,7 +57,7 @@
     <link rel="index" title="Алфавитный указатель" href="../../genindex.html" />
     <link rel="search" title="Поиск" href="../../search.html" />
     <link rel="next" title="ECME" href="ecme.html" />
-    <link rel="prev" title="EM" href="em.html" />
+    <link rel="prev" title="CEM" href="cem.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ru"/>
   <meta name="docsearch:version" content="0.4.0a0" />
@@ -314,6 +314,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../mixture_model.html">Модель смеси</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">EM-подобные алгоритмы</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="em.html">EM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cem.html">CEM</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">ECM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ecme.html">ECME</a></li>
 </ul>
@@ -408,14 +409,14 @@
 <li><p><strong>CM-шаги для компонент.</strong> Для каждой компоненты <span class="math notranslate nohighlight">\(j\)</span> по порядку групп <span class="math notranslate nohighlight">\(s = 1, \dots, S_j\)</span>:</p></li>
 </ol>
 <div class="math notranslate nohighlight" id="equation-eq-ecm-cm-step">
-<span class="eqno">(12)<a class="headerlink" href="#equation-eq-ecm-cm-step" title="Ссылка на эту формулу">#</a></span>\[\theta_j^{[s]} \leftarrow \arg\max_{\theta_j^{[s]}} \sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j\bigl(x_i \mid \theta_j^{[1]}, \dots, \theta_j^{[s]}, \dots, \theta_j^{[S_j]}\bigr).\]</div>
-<p>В <a class="reference internal" href="#equation-eq-ecm-cm-step">(12)</a> группы с номерами меньше <span class="math notranslate nohighlight">\(s\)</span> уже обновлены на этой итерации, а группы с номерами больше <span class="math notranslate nohighlight">\(s\)</span> ещё имеют значения с итерации <span class="math notranslate nohighlight">\(t\)</span>.</p>
+<span class="eqno">(15)<a class="headerlink" href="#equation-eq-ecm-cm-step" title="Ссылка на эту формулу">#</a></span>\[\theta_j^{[s]} \leftarrow \arg\max_{\theta_j^{[s]}} \sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j\bigl(x_i \mid \theta_j^{[1]}, \dots, \theta_j^{[s]}, \dots, \theta_j^{[S_j]}\bigr).\]</div>
+<p>В <a class="reference internal" href="#equation-eq-ecm-cm-step">(15)</a> группы с номерами меньше <span class="math notranslate nohighlight">\(s\)</span> уже обновлены на этой итерации, а группы с номерами больше <span class="math notranslate nohighlight">\(s\)</span> ещё имеют значения с итерации <span class="math notranslate nohighlight">\(t\)</span>.</p>
 <p>Все CM-шаги одной итерации максимизируют одну и ту же функцию <span class="math notranslate nohighlight">\(Q(\cdot \mid \Psi^{(t)})\)</span>: ответственности между CM-шагами не пересчитываются. По разложению <a class="reference internal" href="em.html#equation-eq-q-split">(7)</a> CM-шаги разных компонент решают независимые задачи, поэтому порядок важен только между группами одной компоненты. При <span class="math notranslate nohighlight">\(S_j = 1\)</span> CM-шаг совпадает с M-шагом EM <a class="reference internal" href="em.html#equation-eq-em-component">(10)</a>.</p>
 </section>
 <section id="id4">
 <h2>Свойства<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">#</a></h2>
 <div class="proof theorem admonition" id="thm-ecm-monotone">
-<p class="admonition-title"><span class="caption-number">Теорема 3 </span> (Монотонность ECM)</p>
+<p class="admonition-title"><span class="caption-number">Теорема 4 </span> (Монотонность ECM)</p>
 <section class="theorem-content" id="proof-content">
 <p>Итерация ECM — итерация <a class="reference internal" href="../../glossary.html#term-EM"><span class="xref std std-term">обобщённого EM</span></a>, поэтому она не уменьшает правдоподобие наблюдаемых данных.</p>
 </section>
@@ -434,7 +435,7 @@
 <p>Доказательство использует только то, что каждый CM-шаг не уменьшает <span class="math notranslate nohighlight">\(Q\)</span>. Поэтому оно верно и для CM-шагов, которые находят не точный максимум, а лишь не ухудшают текущую точку. Meng and Rubin<a class="footnote-reference brackets" href="#footcite-meng1993ecm" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> показывают, что ECM сохраняет свойства сходимости EM, в том числе монотонный рост правдоподобия.</p>
 <section id="id6">
 <h3>Пример: нормальная компонента<a class="headerlink" href="#id6" title="Ссылка на этот заголовок">#</a></h3>
-<p>Для нормальной компоненты с параметрами <span class="math notranslate nohighlight">\(\mu_j\)</span> и <span class="math notranslate nohighlight">\(\sigma_j\)</span> целевая функция CM-шага <a class="reference internal" href="#equation-eq-ecm-cm-step">(12)</a> с точностью до константы равна</p>
+<p>Для нормальной компоненты с параметрами <span class="math notranslate nohighlight">\(\mu_j\)</span> и <span class="math notranslate nohighlight">\(\sigma_j\)</span> целевая функция CM-шага <a class="reference internal" href="#equation-eq-ecm-cm-step">(15)</a> с точностью до константы равна</p>
 <div class="math notranslate nohighlight">
 \[\sum_{i=1}^{n} \gamma_{ij}^{(t)} \ln f_j(x_i \mid \mu_j, \sigma_j) = -n_j^{(t)} \ln \sigma_j - \frac{1}{2 \sigma_j^2} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2 + \text{const}.\]</div>
 <p>Обозначим взвешенное среднее:</p>
@@ -442,17 +443,17 @@
 \[\bar{x}_j = \frac{1}{n_j^{(t)}} \sum_{i=1}^{n} \gamma_{ij}^{(t)} x_i.\]</div>
 <p>Приравнивая нулю частные производные, получаем условные максимумы (вывод — в разделе <a class="reference internal" href="../strategies/q_function.html#math-q-normal"><span class="std std-ref">Normal, параметризация meanStd</span></a>):</p>
 <div class="math notranslate nohighlight" id="equation-eq-ecm-normal">
-<span class="eqno">(13)<a class="headerlink" href="#equation-eq-ecm-normal" title="Ссылка на эту формулу">#</a></span>\[\mu_j = \bar{x}_j \quad \text{при любом } \sigma_j, \qquad \sigma_j^2 = \frac{1}{n_j^{(t)}} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2 \quad \text{при фиксированном } \mu_j.\]</div>
+<span class="eqno">(16)<a class="headerlink" href="#equation-eq-ecm-normal" title="Ссылка на эту формулу">#</a></span>\[\mu_j = \bar{x}_j \quad \text{при любом } \sigma_j, \qquad \sigma_j^2 = \frac{1}{n_j^{(t)}} \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \mu_j)^2 \quad \text{при фиксированном } \mu_j.\]</div>
 <p>Порядок групп влияет на результат.</p>
-<p><strong>Группы <code class="docutils literal notranslate"><span class="pre">[{&quot;mu&quot;},</span> <span class="pre">{&quot;sigma&quot;}]</span></code>.</strong> Сначала <span class="math notranslate nohighlight">\(\mu_j = \bar{x}_j\)</span>, затем <span class="math notranslate nohighlight">\(\sigma_j^2\)</span> по <a class="reference internal" href="#equation-eq-ecm-normal">(13)</a> относительно нового <span class="math notranslate nohighlight">\(\mu_j\)</span>. Условный максимум по <span class="math notranslate nohighlight">\(\mu_j\)</span> не зависит от <span class="math notranslate nohighlight">\(\sigma_j\)</span>, поэтому результат совпадает с итерацией EM.</p>
+<p><strong>Группы <code class="docutils literal notranslate"><span class="pre">[{&quot;mu&quot;},</span> <span class="pre">{&quot;sigma&quot;}]</span></code>.</strong> Сначала <span class="math notranslate nohighlight">\(\mu_j = \bar{x}_j\)</span>, затем <span class="math notranslate nohighlight">\(\sigma_j^2\)</span> по <a class="reference internal" href="#equation-eq-ecm-normal">(16)</a> относительно нового <span class="math notranslate nohighlight">\(\mu_j\)</span>. Условный максимум по <span class="math notranslate nohighlight">\(\mu_j\)</span> не зависит от <span class="math notranslate nohighlight">\(\sigma_j\)</span>, поэтому результат совпадает с итерацией EM.</p>
 <p><strong>Группы <code class="docutils literal notranslate"><span class="pre">[{&quot;sigma&quot;},</span> <span class="pre">{&quot;mu&quot;}]</span></code>.</strong> Сначала <span class="math notranslate nohighlight">\(\sigma_j^2\)</span> вычисляется относительно старого <span class="math notranslate nohighlight">\(\mu_j^{(t)}\)</span>, затем <span class="math notranslate nohighlight">\(\mu_j = \bar{x}_j\)</span>. Из разложения суммы квадратов</p>
 <div class="math notranslate nohighlight">
 \[\sum_{i=1}^{n} \gamma_{ij}^{(t)} \bigl(x_i - \mu_j^{(t)}\bigr)^2 = \sum_{i=1}^{n} \gamma_{ij}^{(t)} (x_i - \bar{x}_j)^2 + n_j^{(t)} \bigl(\bar{x}_j - \mu_j^{(t)}\bigr)^2\]</div>
 <p>следует, что новая дисперсия больше, чем у EM:</p>
 <div class="math notranslate nohighlight">
 \[\sigma_{j, \text{ECM}}^2 = \sigma_{j, \text{EM}}^2 + \bigl(\bar{x}_j - \mu_j^{(t)}\bigr)^2.\]</div>
-<p>Итерация отличается от EM, но по теореме <a class="reference internal" href="#thm-ecm-monotone">Теорема 3</a> остаётся монотонной.</p>
-<p>Стратегия <code class="docutils literal notranslate"><span class="pre">QFUNCTION</span></code> для пары (<code class="docutils literal notranslate"><span class="pre">Normal</span></code>, <code class="docutils literal notranslate"><span class="pre">meanStd</span></code>) реализует ровно формулы <a class="reference internal" href="#equation-eq-ecm-normal">(13)</a>: если в блоке есть только <code class="docutils literal notranslate"><span class="pre">sigma</span></code>, дисперсия считается относительно текущего <code class="docutils literal notranslate"><span class="pre">mu</span></code> компоненты.</p>
+<p>Итерация отличается от EM, но по теореме <a class="reference internal" href="#thm-ecm-monotone">Теорема 4</a> остаётся монотонной.</p>
+<p>Стратегия <code class="docutils literal notranslate"><span class="pre">QFUNCTION</span></code> для пары (<code class="docutils literal notranslate"><span class="pre">Normal</span></code>, <code class="docutils literal notranslate"><span class="pre">meanStd</span></code>) реализует ровно формулы <a class="reference internal" href="#equation-eq-ecm-normal">(16)</a>: если в блоке есть только <code class="docutils literal notranslate"><span class="pre">sigma</span></code>, дисперсия считается относительно текущего <code class="docutils literal notranslate"><span class="pre">mu</span></code> компоненты.</p>
 </section>
 </section>
 <section id="id7">
@@ -467,7 +468,7 @@
 <tr class="row-even"><td><p>разбиение <span class="math notranslate nohighlight">\(\theta_j\)</span> на группы</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">parameter_groups[j]</span></code> — список множеств имён параметров в аргументе <code class="docutils literal notranslate"><span class="pre">ECM.fit</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>CM-шаг <a class="reference internal" href="#equation-eq-ecm-cm-step">(12)</a> для группы <span class="math notranslate nohighlight">\(s\)</span></p></td>
+<tr class="row-odd"><td><p>CM-шаг <a class="reference internal" href="#equation-eq-ecm-cm-step">(15)</a> для группы <span class="math notranslate nohighlight">\(s\)</span></p></td>
 <td><p>блок <code class="docutils literal notranslate"><span class="pre">OptimizationBlock(j,</span> <span class="pre">group,</span> <span class="pre">MaximizationStrategy.QFUNCTION)</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>CM-шаг для весов</p></td>
@@ -483,7 +484,7 @@
 </table>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">ECM.fit</span></code> строит блоки функцией <code class="docutils literal notranslate"><span class="pre">build_optimization_blocks</span></code>. Группы компоненты должны быть непустыми, не пересекаться и вместе покрывать все её свободные параметры; иначе <code class="docutils literal notranslate"><span class="pre">fit</span></code> бросает <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. Компонента, которой нет в <code class="docutils literal notranslate"><span class="pre">parameter_groups</span></code>, получает один блок на все параметры, и для неё итерация совпадает с EM. Без <code class="docutils literal notranslate"><span class="pre">parameter_groups</span></code> <code class="docutils literal notranslate"><span class="pre">ECM</span></code> делает то же, что <code class="docutils literal notranslate"><span class="pre">EM</span></code>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">MaximizationStep</span></code> выполняет блоки волнами. Блоки одной компоненты попадают в разные волны в порядке списка, поэтому каждый следующий CM-шаг видит параметры, обновлённые предыдущими, как в <a class="reference internal" href="#equation-eq-ecm-cm-step">(12)</a>. Блоки разных компонент со стратегией <code class="docutils literal notranslate"><span class="pre">QFUNCTION</span></code> независимы по <a class="reference internal" href="em.html#equation-eq-q-split">(7)</a> и могут выполняться в одной волне.</p>
+<p><code class="docutils literal notranslate"><span class="pre">MaximizationStep</span></code> выполняет блоки волнами. Блоки одной компоненты попадают в разные волны в порядке списка, поэтому каждый следующий CM-шаг видит параметры, обновлённые предыдущими, как в <a class="reference internal" href="#equation-eq-ecm-cm-step">(15)</a>. Блоки разных компонент со стратегией <code class="docutils literal notranslate"><span class="pre">QFUNCTION</span></code> независимы по <a class="reference internal" href="em.html#equation-eq-q-split">(7)</a> и могут выполняться в одной волне.</p>
 </section>
 <section id="id8">
 <h2>Отступления от теории<a class="headerlink" href="#id8" title="Ссылка на этот заголовок">#</a></h2>
@@ -515,12 +516,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="em.html"
+       href="cem.html"
        title="предыдущая страница">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">назад</p>
-        <p class="prev-next-title">EM</p>
+        <p class="prev-next-title">CEM</p>
       </div>
     </a>
     <a class="right-next"

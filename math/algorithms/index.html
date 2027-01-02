@@ -314,6 +314,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../mixture_model.html">Модель смеси</a></li>
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">EM-подобные алгоритмы</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="em.html">EM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cem.html">CEM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ecm.html">ECM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ecme.html">ECME</a></li>
 </ul>
@@ -388,12 +389,12 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="em">
 <h1>EM-подобные алгоритмы<a class="headerlink" href="#em" title="Ссылка на этот заголовок">#</a></h1>
-<p><strong>Назначение:</strong> показать, что общего у алгоритмов <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> и <code class="docutils literal notranslate"><span class="pre">ECME</span></code>, чем они отличаются и каким оценщиком и набором шагов конвейера реализован каждый.</p>
+<p><strong>Назначение:</strong> показать, что общего у алгоритмов <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">CEM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> и <code class="docutils literal notranslate"><span class="pre">ECME</span></code>, чем они отличаются и каким оценщиком и набором шагов конвейера реализован каждый.</p>
 <div class="toctree-wrapper compound">
 </div>
 <section id="id1">
 <h2>Общая схема<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">#</a></h2>
-<p>Все три алгоритма чередуют два шага. <a class="reference internal" href="../../glossary.html#term-E"><span class="xref std std-term">E-шаг</span></a> по текущим параметрам вычисляет <a class="reference internal" href="../../glossary.html#term-1"><span class="xref std std-term">ответственности</span></a> <a class="reference internal" href="../mixture_model.html#equation-eq-responsibilities">(4)</a> и тем самым <a class="reference internal" href="../../glossary.html#term-Q"><span class="xref std std-term">Q-функцию</span></a> <a class="reference internal" href="../mixture_model.html#equation-eq-q-function">(5)</a>. <a class="reference internal" href="../../glossary.html#term-9"><span class="xref std std-term">M-шаг</span></a> выбирает новые параметры. Алгоритмы отличаются только M-шагом:</p>
+<p>Все четыре алгоритма чередуют два шага. <a class="reference internal" href="../../glossary.html#term-E"><span class="xref std std-term">E-шаг</span></a> по текущим параметрам вычисляет <a class="reference internal" href="../../glossary.html#term-1"><span class="xref std std-term">ответственности</span></a> <a class="reference internal" href="../mixture_model.html#equation-eq-responsibilities">(4)</a> и тем самым <a class="reference internal" href="../../glossary.html#term-Q"><span class="xref std std-term">Q-функцию</span></a> <a class="reference internal" href="../mixture_model.html#equation-eq-q-function">(5)</a>. <a class="reference internal" href="../../glossary.html#term-9"><span class="xref std std-term">M-шаг</span></a> выбирает новые параметры. <code class="docutils literal notranslate"><span class="pre">ECM</span></code> и <code class="docutils literal notranslate"><span class="pre">ECME</span></code> отличаются от <code class="docutils literal notranslate"><span class="pre">EM</span></code> только M-шагом, <code class="docutils literal notranslate"><span class="pre">CEM</span></code> — только E-шагом:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Алгоритм</p></th>
@@ -410,30 +411,36 @@
 <td><p>один блок на компоненту, стратегия <code class="docutils literal notranslate"><span class="pre">QFUNCTION</span></code></p></td>
 <td><p>Dempster <em>et al.</em><a class="footnote-reference brackets" href="#footcite-dempster1977em" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="ecm.html"><span class="std std-doc">ECM</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="cem.html"><span class="std std-doc">CEM</span></a></p></td>
+<td><p>как у EM, но после <a class="reference internal" href="../../glossary.html#term-5"><span class="xref std std-term">жёсткого E-шага</span></a>: каждое наблюдение целиком относится к одной компоненте</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CEM</span></code></p></td>
+<td><p>как у <code class="docutils literal notranslate"><span class="pre">EM</span></code></p></td>
+<td><p>Celeux and Govaert<a class="footnote-reference brackets" href="#footcite-celeux1992cem" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ecm.html"><span class="std std-doc">ECM</span></a></p></td>
 <td><p>последовательность <a class="reference internal" href="../../glossary.html#term-CM"><span class="xref std std-term">CM-шагов</span></a>: максимизация <span class="math notranslate nohighlight">\(Q\)</span> по группе параметров при фиксированных остальных</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ECM</span></code></p></td>
 <td><p>блок на каждую группу из <code class="docutils literal notranslate"><span class="pre">parameter_groups</span></code>, стратегия <code class="docutils literal notranslate"><span class="pre">QFUNCTION</span></code></p></td>
-<td><p>Meng and Rubin<a class="footnote-reference brackets" href="#footcite-meng1993ecm" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+<td><p>Meng and Rubin<a class="footnote-reference brackets" href="#footcite-meng1993ecm" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="ecme.html"><span class="std std-doc">ECME</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ecme.html"><span class="std std-doc">ECME</span></a></p></td>
 <td><p>часть CM-шагов максимизирует не <span class="math notranslate nohighlight">\(Q\)</span>, а <a class="reference internal" href="../../glossary.html#term-12"><span class="xref std std-term">правдоподобие наблюдаемых данных</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ECME</span></code></p></td>
 <td><p>блоки как у <code class="docutils literal notranslate"><span class="pre">ECM</span></code>, стратегия <code class="docutils literal notranslate"><span class="pre">QFUNCTION</span></code> или <code class="docutils literal notranslate"><span class="pre">OBSERVED_DATA_LIKELIHOOD</span></code> для каждой компоненты</p></td>
-<td><p>Liu and Rubin<a class="footnote-reference brackets" href="#footcite-liu1994ecme" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></td>
+<td><p>Liu and Rubin<a class="footnote-reference brackets" href="#footcite-liu1994ecme" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Монотонность правдоподобия у EM и ECM выводится из одного результата: если M-шаг не уменьшает Q-функцию, то не уменьшается и правдоподобие. Этот результат и понятие <a class="reference internal" href="../../glossary.html#term-EM"><span class="xref std std-term">обобщённого EM</span></a> разобраны на странице <a class="reference internal" href="em.html"><span class="std std-doc">EM</span></a>. ECME нужен отдельный аргумент: его шаги по правдоподобию наблюдаемых данных не обязаны увеличивать Q-функцию, и монотонность зависит от порядка шагов. Он разобран на странице <a class="reference internal" href="ecme.html"><span class="std std-doc">ECME</span></a>.</p>
-</section>
-<section id="id5">
-<h2>Цикл конвейера<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">#</a></h2>
-<p>Оценщики <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> и <code class="docutils literal notranslate"><span class="pre">ECME</span></code> собирают один и тот же конвейер <code class="docutils literal notranslate"><span class="pre">Pipeline</span></code> из шагов <code class="docutils literal notranslate"><span class="pre">ExpectationStep</span></code> (E-шаг), <code class="docutils literal notranslate"><span class="pre">WeightsStep</span></code> (M-шаг для весов) и <code class="docutils literal notranslate"><span class="pre">MaximizationStep</span></code> (M-шаг для параметров компонент) и отличаются только списком блоков, который получает <code class="docutils literal notranslate"><span class="pre">MaximizationStep</span></code>. Для математики важно одно: все блоки M-шага итерации используют одну и ту же матрицу ответственностей <code class="docutils literal notranslate"><span class="pre">state.H</span></code>, вычисленную E-шагом по <span class="math notranslate nohighlight">\(\Psi^{(t)}\)</span>. Порядок шагов итерации, удаление компонент, запись истории и остановка описаны в разделе <a class="reference internal" href="../../design/behavior.html"><span class="std std-doc">«Поведение»</span></a>.</p>
+<p>Монотонность правдоподобия у EM и ECM выводится из одного результата: если M-шаг не уменьшает Q-функцию, то не уменьшается и правдоподобие. Этот результат и понятие <a class="reference internal" href="../../glossary.html#term-EM"><span class="xref std std-term">обобщённого EM</span></a> разобраны на странице <a class="reference internal" href="em.html"><span class="std std-doc">EM</span></a>. ECME нужен отдельный аргумент: его шаги по правдоподобию наблюдаемых данных не обязаны увеличивать Q-функцию, и монотонность зависит от порядка шагов. Он разобран на странице <a class="reference internal" href="ecme.html"><span class="std std-doc">ECME</span></a>. CEM не уменьшает другую функцию, классификационное правдоподобие, а правдоподобие наблюдаемых данных у него может уменьшаться: страница <a class="reference internal" href="cem.html"><span class="std std-doc">CEM</span></a>.</p>
 </section>
 <section id="id6">
-<h2>Литература<a class="headerlink" href="#id6" title="Ссылка на этот заголовок">#</a></h2>
-<div class="docutils container" id="id7">
+<h2>Цикл конвейера<a class="headerlink" href="#id6" title="Ссылка на этот заголовок">#</a></h2>
+<p>Оценщики <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">CEM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> и <code class="docutils literal notranslate"><span class="pre">ECME</span></code> собирают один и тот же конвейер <code class="docutils literal notranslate"><span class="pre">Pipeline</span></code> из шагов <code class="docutils literal notranslate"><span class="pre">ExpectationStep</span></code> (E-шаг), <code class="docutils literal notranslate"><span class="pre">WeightsStep</span></code> (M-шаг для весов) и <code class="docutils literal notranslate"><span class="pre">MaximizationStep</span></code> (M-шаг для параметров компонент) и отличаются списком блоков, который получает <code class="docutils literal notranslate"><span class="pre">MaximizationStep</span></code>, а <code class="docutils literal notranslate"><span class="pre">CEM</span></code> — жёстким вариантом <code class="docutils literal notranslate"><span class="pre">ExpectationStep</span></code>. Для математики важно одно: все блоки M-шага итерации используют одну и ту же матрицу ответственностей <code class="docutils literal notranslate"><span class="pre">state.H</span></code>, вычисленную E-шагом по <span class="math notranslate nohighlight">\(\Psi^{(t)}\)</span>. Порядок шагов итерации, удаление компонент, запись истории и остановка описаны в разделе <a class="reference internal" href="../../design/behavior.html"><span class="std std-doc">«Поведение»</span></a>.</p>
+</section>
+<section id="id7">
+<h2>Литература<a class="headerlink" href="#id7" title="Ссылка на этот заголовок">#</a></h2>
+<div class="docutils container" id="id8">
 </div>
 </section>
 </section>
@@ -443,12 +450,16 @@
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">1</a><span class="fn-bracket">]</span></span>
 <p>A. P. Dempster, N. M. Laird, and D. B. Rubin. Maximum likelihood from incomplete data via the EM algorithm. <em>Journal of the Royal Statistical Society: Series B (Methodological)</em>, 39(1):1–22, 1977. <a class="reference external" href="https://doi.org/10.1111/j.2517-6161.1977.tb01600.x">doi:10.1111/j.2517-6161.1977.tb01600.x</a>.</p>
 </aside>
-<aside class="footnote brackets" id="footcite-meng1993ecm" role="doc-footnote">
+<aside class="footnote brackets" id="footcite-celeux1992cem" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">2</a><span class="fn-bracket">]</span></span>
+<p>Gilles Celeux and Gérard Govaert. A classification EM algorithm for clustering and two stochastic versions. <em>Computational Statistics &amp; Data Analysis</em>, 14(3):315–332, 1992. <a class="reference external" href="https://doi.org/10.1016/0167-9473(92)90042-E">doi:10.1016/0167-9473(92)90042-E</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-meng1993ecm" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">3</a><span class="fn-bracket">]</span></span>
 <p>Xiao-Li Meng and Donald B. Rubin. Maximum likelihood estimation via the ECM algorithm: a general framework. <em>Biometrika</em>, 80(2):267–278, 1993. <a class="reference external" href="https://doi.org/10.1093/biomet/80.2.267">doi:10.1093/biomet/80.2.267</a>.</p>
 </aside>
 <aside class="footnote brackets" id="footcite-liu1994ecme" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">3</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">4</a><span class="fn-bracket">]</span></span>
 <p>Chuanhai Liu and Donald B. Rubin. The ECME algorithm: a simple extension of EM and ECM with faster monotone convergence. <em>Biometrika</em>, 81(4):633–648, 1994. <a class="reference external" href="https://doi.org/10.1093/biomet/81.4.633">doi:10.1093/biomet/81.4.633</a>.</p>
 </aside>
 </aside>
@@ -501,8 +512,8 @@
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Общая схема</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Цикл конвейера</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Литература</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Цикл конвейера</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Литература</a></li>
 </ul>
   </nav></div>
 

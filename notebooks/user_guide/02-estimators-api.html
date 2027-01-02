@@ -409,17 +409,18 @@ starting mixture and improve it step by step until the likelihood of the sample 
 <li><p>How to fit a mixture to a sample, and what the starting mixture decides.</p></li>
 <li><p>How to choose when the fit stops, and how to see whether it has converged.</p></li>
 <li><p>What to do with a component that nobody needs and with a component that shrinks to a point.</p></li>
-<li><p>How <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> and <code class="docutils literal notranslate"><span class="pre">ECME</span></code> differ, and which of them to choose.</p></li>
+<li><p>How <code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECME</span></code> and <code class="docutils literal notranslate"><span class="pre">CEM</span></code> differ, and which of them to choose.</p></li>
 <li><p>Which mistakes are reported before the first iteration.</p></li>
 </ol>
 </section>
 <section id="interface-overview">
 <h2>Interface overview<a class="headerlink" href="#interface-overview" title="Ссылка на этот заголовок">#</a></h2>
-<p>There are three estimators with one interface: <code class="docutils literal notranslate"><span class="pre">fit(X,</span> <span class="pre">mixture)</span></code> returns a new, fitted <code class="docutils literal notranslate"><span class="pre">MixtureModel</span></code>.</p>
+<p>There are four estimators with one interface: <code class="docutils literal notranslate"><span class="pre">fit(X,</span> <span class="pre">mixture)</span></code> returns a new, fitted <code class="docutils literal notranslate"><span class="pre">MixtureModel</span></code>.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">EM</span></code> updates all parameters of a component in one step.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ECM</span></code> updates them in groups, one group after another.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ECME</span></code> can maximize the likelihood itself instead of the bound that <code class="docutils literal notranslate"><span class="pre">EM</span></code> works with.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CEM</span></code> gives every point entirely to one component; it is a quick way to a start.</p></li>
 </ul>
 <p>All of them are configured with the same parts.</p>
 <ul class="simple">
@@ -436,7 +437,7 @@ starting mixture and improve it step by step until the likelihood of the sample 
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixtureModel</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators</span><span class="w"> </span><span class="kn">import</span> <span class="n">ECM</span><span class="p">,</span> <span class="n">ECME</span><span class="p">,</span> <span class="n">EM</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators</span><span class="w"> </span><span class="kn">import</span> <span class="n">CEM</span><span class="p">,</span> <span class="n">ECM</span><span class="p">,</span> <span class="n">ECME</span><span class="p">,</span> <span class="n">EM</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.estimators.iterative</span><span class="w"> </span><span class="kn">import</span> <span class="n">LikelihoodBreakpointer</span><span class="p">,</span> <span class="n">PriorThresholdPruner</span><span class="p">,</span> <span class="n">StepBreakpointer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.initializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClusterInitializer</span><span class="p">,</span> <span class="n">KMeansPartitioner</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pysatl_mpest.optimizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScipyNelderMead</span><span class="p">,</span> <span class="n">ScipyPowell</span>
@@ -945,10 +946,67 @@ the optimizer that computes the density of the sample many times. Compare the ti
 <p><strong>Summary of Section 8:</strong> <code class="docutils literal notranslate"><span class="pre">ECME</span></code> trades cheap iterations for a smaller number of expensive ones. It helps when the
 components overlap and <code class="docutils literal notranslate"><span class="pre">EM</span></code> crawls.</p>
 </section>
-<section id="section-9-mistakes-found-before-the-first-iteration">
-<h2>Section 9. Mistakes found before the first iteration<a class="headerlink" href="#section-9-mistakes-found-before-the-first-iteration" title="Ссылка на этот заголовок">#</a></h2>
+<section id="section-9-cem-every-point-to-one-component">
+<h2>Section 9. CEM: every point to one component<a class="headerlink" href="#section-9-cem-every-point-to-one-component" title="Ссылка на этот заголовок">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">EM</span></code> shares a point between the components by its responsibilities. <code class="docutils literal notranslate"><span class="pre">CEM</span></code> gives the whole point to the most likely
+component and estimates every component on its own points, as k-means does, but with the families and the weights of the
+mixture. Below it runs on the overlapping sample of Section 8, and then <code class="docutils literal notranslate"><span class="pre">EM</span></code> starts from its result.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cem</span> <span class="o">=</span> <span class="n">CEM</span><span class="p">(</span><span class="n">stopping</span><span class="p">(),</span> <span class="p">[],</span> <span class="n">ScipyNelderMead</span><span class="p">())</span>
+<span class="n">cem_result</span> <span class="o">=</span> <span class="n">cem</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_overlap</span><span class="p">,</span> <span class="n">overlap_start</span><span class="p">)</span>
+<span class="n">after_cem</span> <span class="o">=</span> <span class="n">EM</span><span class="p">(</span><span class="n">stopping</span><span class="p">(),</span> <span class="p">[],</span> <span class="n">ScipyNelderMead</span><span class="p">())</span>
+<span class="n">after_cem_result</span> <span class="o">=</span> <span class="n">after_cem</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_overlap</span><span class="p">,</span> <span class="n">cem_result</span><span class="p">)</span>
+<span class="n">em_result</span> <span class="o">=</span> <span class="n">fits</span><span class="p">[</span><span class="s2">"EM"</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">estimator</span><span class="p">,</span> <span class="n">fitted</span> <span class="ow">in</span> <span class="p">(</span>
+    <span class="p">(</span><span class="s2">"CEM"</span><span class="p">,</span> <span class="n">cem</span><span class="p">,</span> <span class="n">cem_result</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"EM from the result of CEM"</span><span class="p">,</span> <span class="n">after_cem</span><span class="p">,</span> <span class="n">after_cem_result</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"EM"</span><span class="p">,</span> <span class="n">slow_em</span><span class="p">,</span> <span class="n">em_result</span><span class="p">),</span>
+<span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: iterations=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">estimator</span><span class="o">.</span><span class="n">history</span><span class="p">)</span><span class="si">}</span><span class="s2">, log-likelihood=</span><span class="si">{</span><span class="n">fitted</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X_overlap</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">show</span><span class="p">(</span><span class="n">fitted</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="n">plot_mixtures</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">X_overlap</span><span class="p">,</span> <span class="p">{</span><span class="s2">"true mixture"</span><span class="p">:</span> <span class="n">overlapping</span><span class="p">,</span> <span class="s2">"EM"</span><span class="p">:</span> <span class="n">em_result</span><span class="p">,</span> <span class="s2">"CEM"</span><span class="p">:</span> <span class="n">cem_result</span><span class="p">})</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"CEM cuts the overlap between the components"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">cem</span><span class="o">.</span><span class="n">history</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">slow_em</span><span class="o">.</span><span class="n">history</span><span class="p">)</span> <span class="o">/</span> <span class="mi">10</span>
+<span class="k">assert</span> <span class="n">cem_result</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X_overlap</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">em_result</span><span class="o">.</span><span class="n">loglikelihood</span><span class="p">(</span><span class="n">X_overlap</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s2">"sigma"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">e</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s2">"sigma"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cem_result</span><span class="p">,</span> <span class="n">em_result</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">close</span><span class="p">(</span><span class="n">after_cem_result</span><span class="p">,</span> <span class="n">em_result</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CEM: iterations=7, log-likelihood=-4158.806
+weight=0.490  Normal {'mu': 0.059, 'sigma': 0.932}
+weight=0.510  Normal {'mu': 3.393, 'sigma': 1.18}
+EM from the result of CEM: iterations=213, log-likelihood=-4127.912
+weight=0.390  Normal {'mu': -0.071, 'sigma': 0.969}
+weight=0.610  Normal {'mu': 2.929, 'sigma': 1.518}
+EM: iterations=211, log-likelihood=-4127.912
+weight=0.390  Normal {'mu': -0.071, 'sigma': 0.969}
+weight=0.610  Normal {'mu': 2.929, 'sigma': 1.518}
+</pre></div>
+</div>
+<img alt="../../_images/ff1ab9dd1effc5b8ef1ca2987aa0715f99018ae78c994797e302f3e3ded2f4dc.png" src="../../_images/ff1ab9dd1effc5b8ef1ca2987aa0715f99018ae78c994797e302f3e3ded2f4dc.png" />
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">CEM</span></code> needs a few iterations, but the border between the components cuts off their tails: the standard deviations are too
+small and the means are too far apart. More data do not help, so <code class="docutils literal notranslate"><span class="pre">CEM</span></code> is not a replacement of <code class="docutils literal notranslate"><span class="pre">EM</span></code>. <code class="docutils literal notranslate"><span class="pre">EM</span></code> corrects the
+result, and from this start it is not faster than from the rough one: the last, slow iterations are the same.</p>
+<p><code class="docutils literal notranslate"><span class="pre">CEM</span></code> is useful where many starts have to be compared cheaply: short runs of it choose the start, and <code class="docutils literal notranslate"><span class="pre">EM</span></code> finishes the
+best one. Pass it to <code class="docutils literal notranslate"><span class="pre">MultiStartRefiningInitializer</span></code> (chapter 04) together with a <code class="docutils literal notranslate"><span class="pre">PriorThresholdPruner</span></code>: a component of
+<code class="docutils literal notranslate"><span class="pre">CEM</span></code> may lose all its points, and without a pruner it stays in the mixture with a negligible weight.</p>
+<p><strong>Summary of Section 9:</strong> <code class="docutils literal notranslate"><span class="pre">CEM</span></code> is a quick clustering by the families of the mixture; use it for a start and not for the
+final estimate.</p>
+</section>
+<section id="section-10-mistakes-found-before-the-first-iteration">
+<h2>Section 10. Mistakes found before the first iteration<a class="headerlink" href="#section-10-mistakes-found-before-the-first-iteration" title="Ссылка на этот заголовок">#</a></h2>
 <section id="a-start-that-does-not-fit-the-sample">
-<h3>9.1 A start that does not fit the sample<a class="headerlink" href="#a-start-that-does-not-fit-the-sample" title="Ссылка на этот заголовок">#</a></h3>
+<h3>10.1 A start that does not fit the sample<a class="headerlink" href="#a-start-that-does-not-fit-the-sample" title="Ссылка на этот заголовок">#</a></h3>
 <p>Every estimator checks the start on the sample. Each point must be covered by at least one component, and each component
 must have a non-zero weight, since <code class="docutils literal notranslate"><span class="pre">EM</span></code> can never revive a component with a zero weight.</p>
 <div class="cell docutils container">
@@ -980,7 +1038,7 @@ a component with a zero weight: The starting mixture has components with zero we
 </div>
 </section>
 <section id="wrong-settings">
-<h3>9.2 Wrong settings<a class="headerlink" href="#wrong-settings" title="Ссылка на этот заголовок">#</a></h3>
+<h3>10.2 Wrong settings<a class="headerlink" href="#wrong-settings" title="Ссылка на этот заголовок">#</a></h3>
 <p>The settings that refer to components and parameters are checked as well: the groups must cover the free parameters and
 nothing else, and a component of <code class="docutils literal notranslate"><span class="pre">ECME</span></code> has one strategy.</p>
 <div class="cell docutils container">
@@ -1013,12 +1071,12 @@ two strategies: Indices {0} specified for both Q-function and ODL strategies.
 </div>
 </div>
 </div>
-<p><strong>Summary of Section 9:</strong> a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> from <code class="docutils literal notranslate"><span class="pre">fit</span></code> is a mistake in the start or in the settings, and its message names
+<p><strong>Summary of Section 10:</strong> a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> from <code class="docutils literal notranslate"><span class="pre">fit</span></code> is a mistake in the start or in the settings, and its message names
 the point, the component or the parameter to look at.</p>
 </section>
 </section>
-<section id="section-10-final-recap">
-<h2>Section 10. Final recap<a class="headerlink" href="#section-10-final-recap" title="Ссылка на этот заголовок">#</a></h2>
+<section id="section-11-final-recap">
+<h2>Section 11. Final recap<a class="headerlink" href="#section-11-final-recap" title="Ссылка на этот заголовок">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Estimator</p></th>
@@ -1039,6 +1097,10 @@ the point, the component or the parameter to look at.</p>
 <td><p>the likelihood itself for the chosen components</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">EM</span></code> needs too many iterations</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CEM</span></code></p></td>
+<td><p>as <code class="docutils literal notranslate"><span class="pre">EM</span></code>, but on its own points only</p></td>
+<td><p>short runs that choose a start</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1047,7 +1109,8 @@ the point, the component or the parameter to look at.</p>
 guess.</p></li>
 <li><p>Give <code class="docutils literal notranslate"><span class="pre">LikelihoodBreakpointer</span></code> and <code class="docutils literal notranslate"><span class="pre">StepBreakpointer</span></code> together and check which of them has stopped the fit.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">fit</span></code> returns the result; <code class="docutils literal notranslate"><span class="pre">history</span></code> shows how it was reached.</p></li>
-<li><p>All three estimators find a local maximum of the likelihood, so the start matters. If the result looks wrong, try
+<li><p><code class="docutils literal notranslate"><span class="pre">EM</span></code>, <code class="docutils literal notranslate"><span class="pre">ECM</span></code> and <code class="docutils literal notranslate"><span class="pre">ECME</span></code> find a local maximum of the likelihood, and <code class="docutils literal notranslate"><span class="pre">CEM</span></code> a local maximum of the likelihood of the
+sample with its partition, so the start matters. If the result looks wrong, try
 another start before another estimator.</p></li>
 </ul>
 <p>The next chapter, <code class="docutils literal notranslate"><span class="pre">03-pipeline-api.ipynb</span></code>, shows what the estimators are built from and how to build your own.</p>
@@ -1120,12 +1183,13 @@ another start before another estimator.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-6-the-optimizer">Section 6. The optimizer</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-7-ecm-parameters-in-groups">Section 7. ECM: parameters in groups</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-8-ecme-the-likelihood-itself">Section 8. ECME: the likelihood itself</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-9-mistakes-found-before-the-first-iteration">Section 9. Mistakes found before the first iteration</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-start-that-does-not-fit-the-sample">9.1 A start that does not fit the sample</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wrong-settings">9.2 Wrong settings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-9-cem-every-point-to-one-component">Section 9. CEM: every point to one component</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-10-mistakes-found-before-the-first-iteration">Section 10. Mistakes found before the first iteration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-start-that-does-not-fit-the-sample">10.1 A start that does not fit the sample</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wrong-settings">10.2 Wrong settings</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-10-final-recap">Section 10. Final recap</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-11-final-recap">Section 11. Final recap</a></li>
 </ul>
   </nav></div>
 

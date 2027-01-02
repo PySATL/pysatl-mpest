@@ -9,7 +9,7 @@
     "\n",
     "## Section 1. Orientation\n",
     "\n",
-    "Chapter 02 used `EM`, `ECM` and `ECME` as ready tools. Inside, each of them builds a `Pipeline` and runs it. Open this\n",
+    "Chapter 02 used `EM`, `CEM`, `ECM` and `ECME` as ready tools. Inside, each of them builds a `Pipeline` and runs it. Open this\n",
     "chapter when the ready estimators are not enough: the weights are known and must not change, two parameters of one\n",
     "component need different updates, the fit should stop by a rule of your own.\n",
     "\n",
@@ -381,7 +381,8 @@
     "\n",
     "`ExpectationStep(is_soft=False)` gives every point entirely to its most probable component, so `H` consists of zeros and\n",
     "ones. Fits become short, and the result changes: the component loses its tail to the neighbour, and its standard\n",
-    "deviation is underestimated when the components overlap. The ready estimators use the soft step only."
+    "deviation is underestimated when the components overlap. `CEM` of chapter 02 is this\n",
+    "pipeline in a ready form; the other estimators use the soft step."
    ]
   },
   {

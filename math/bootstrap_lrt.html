@@ -314,6 +314,7 @@
 <li class="toctree-l1"><a class="reference internal" href="mixture_model.html">Модель смеси</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="algorithms/index.html">EM-подобные алгоритмы</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="algorithms/em.html">EM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms/cem.html">CEM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="algorithms/ecm.html">ECM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="algorithms/ecme.html">ECME</a></li>
 </ul>
@@ -405,7 +406,7 @@
 \[H_0: \text{компонент } k, \qquad H_1: \text{компонент } k + 1.\]</div>
 <p>Пусть <span class="math notranslate nohighlight">\(\hat\Psi_k\)</span> — параметры смеси из <span class="math notranslate nohighlight">\(k\)</span> компонент, подогнанной к выборке, а <span class="math notranslate nohighlight">\(\ell_k\)</span> — логарифм правдоподобия <a class="reference internal" href="mixture_model.html#equation-eq-observed-loglik">(2)</a> в этой точке. Статистика — удвоенный прирост от лишней компоненты:</p>
 <div class="math notranslate nohighlight" id="equation-eq-lrt-statistic">
-<span class="eqno">(34)<a class="headerlink" href="#equation-eq-lrt-statistic" title="Ссылка на эту формулу">#</a></span>\[T = 2\left(\ell_{k+1} - \ell_k\right).\]</div>
+<span class="eqno">(37)<a class="headerlink" href="#equation-eq-lrt-statistic" title="Ссылка на эту формулу">#</a></span>\[T = 2\left(\ell_{k+1} - \ell_k\right).\]</div>
 <p>Смесь из <span class="math notranslate nohighlight">\(k\)</span> компонент — это и смесь из <span class="math notranslate nohighlight">\(k + 1\)</span> компоненты с нулевым весом лишней, поэтому у точных максимумов правдоподобия <span class="math notranslate nohighlight">\(T \ge 0\)</span>. Для смесей разных семейств такой вложенности нет, и отношение правдоподобий теряет этот смысл.</p>
 <p>EM находит максимум приближённо, поэтому <span class="math notranslate nohighlight">\(T\)</span> бывает и отрицательной. Такие значения не отбрасываются: они — часть распределения статистики при данной процедуре подгонки.</p>
 </section>
@@ -415,16 +416,16 @@
 </section>
 <section id="math-lrt-bootstrap">
 <span id="id7"></span><h2>Параметрический бутстреп<a class="headerlink" href="#math-lrt-bootstrap" title="Ссылка на этот заголовок">#</a></h2>
-<p>Из подогнанной смеси <span class="math notranslate nohighlight">\(f(\cdot \mid \hat\Psi_k)\)</span> генерируется <span class="math notranslate nohighlight">\(B\)</span> выборок того же объёма <span class="math notranslate nohighlight">\(n\)</span>. К каждой заново подгоняются смеси из <span class="math notranslate nohighlight">\(k\)</span> и <span class="math notranslate nohighlight">\(k + 1\)</span> компонент, и по формуле <a class="reference internal" href="#equation-eq-lrt-statistic">(34)</a> получаются статистики <span class="math notranslate nohighlight">\(T^*_1, \dots, T^*_B\)</span>. Пусть <span class="math notranslate nohighlight">\(m\)</span> — число тех из них, которые не меньше наблюдённой:</p>
+<p>Из подогнанной смеси <span class="math notranslate nohighlight">\(f(\cdot \mid \hat\Psi_k)\)</span> генерируется <span class="math notranslate nohighlight">\(B\)</span> выборок того же объёма <span class="math notranslate nohighlight">\(n\)</span>. К каждой заново подгоняются смеси из <span class="math notranslate nohighlight">\(k\)</span> и <span class="math notranslate nohighlight">\(k + 1\)</span> компонент, и по формуле <a class="reference internal" href="#equation-eq-lrt-statistic">(37)</a> получаются статистики <span class="math notranslate nohighlight">\(T^*_1, \dots, T^*_B\)</span>. Пусть <span class="math notranslate nohighlight">\(m\)</span> — число тех из них, которые не меньше наблюдённой:</p>
 <div class="math notranslate nohighlight">
 \[m = \#\{b : T^*_b \ge T\}.\]</div>
 <p>Тогда p-значение равно</p>
 <div class="math notranslate nohighlight" id="equation-eq-lrt-pvalue">
-<span class="eqno">(35)<a class="headerlink" href="#equation-eq-lrt-pvalue" title="Ссылка на эту формулу">#</a></span>\[\hat p = \frac{1 + m}{B + 1},\]</div>
+<span class="eqno">(38)<a class="headerlink" href="#equation-eq-lrt-pvalue" title="Ссылка на эту формулу">#</a></span>\[\hat p = \frac{1 + m}{B + 1},\]</div>
 <p>и гипотеза <span class="math notranslate nohighlight">\(H_0\)</span> отвергается, если</p>
 <div class="math notranslate nohighlight" id="equation-eq-lrt-rule">
-<span class="eqno">(36)<a class="headerlink" href="#equation-eq-lrt-rule" title="Ссылка на эту формулу">#</a></span>\[\hat p \le \alpha.\]</div>
-<p>Единицы в <a class="reference internal" href="#equation-eq-lrt-pvalue">(35)</a> учитывают саму наблюдённую статистику. С ними уровень теста не превышает <span class="math notranslate nohighlight">\(\alpha\)</span> при любом <span class="math notranslate nohighlight">\(B\)</span>, а без них p-значение занижено и может оказаться нулём <a class="footnote-reference brackets" href="#footcite-phipson2010pvalues" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>.</p>
+<span class="eqno">(39)<a class="headerlink" href="#equation-eq-lrt-rule" title="Ссылка на эту формулу">#</a></span>\[\hat p \le \alpha.\]</div>
+<p>Единицы в <a class="reference internal" href="#equation-eq-lrt-pvalue">(38)</a> учитывают саму наблюдённую статистику. С ними уровень теста не превышает <span class="math notranslate nohighlight">\(\alpha\)</span> при любом <span class="math notranslate nohighlight">\(B\)</span>, а без них p-значение занижено и может оказаться нулём <a class="footnote-reference brackets" href="#footcite-phipson2010pvalues" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>.</p>
 <div class="proof proposition admonition" id="prop-lrt-level">
 <p class="admonition-title"><span class="caption-number">Предложение 1 </span> (Уровень теста)</p>
 <section class="proposition-content" id="proof-content">
@@ -433,7 +434,7 @@
 \[P(\hat p \le \alpha) \le \frac{\lfloor \alpha (B + 1) \rfloor}{B + 1} \le \alpha.\]</div>
 </section>
 </div><div class="proof admonition" id="proof">
-<p>Proof. Положим <span class="math notranslate nohighlight">\(r = \lfloor \alpha (B + 1) \rfloor\)</span>. Условие <a class="reference internal" href="#equation-eq-lrt-rule">(36)</a> равносильно условию <span class="math notranslate nohighlight">\(1 + m \le r\)</span>: вместе с самой <span class="math notranslate nohighlight">\(T\)</span> не меньше неё не больше <span class="math notranslate nohighlight">\(r\)</span> из <span class="math notranslate nohighlight">\(B + 1\)</span> статистик. Статистик с этим свойством в любом наборе не больше <span class="math notranslate nohighlight">\(r\)</span>: все они не меньше наименьшей из них, а не меньше неё не больше <span class="math notranslate nohighlight">\(r\)</span> статистик. Статистики независимы и одинаково распределены, поэтому каждая из них оказывается такой с одной и той же вероятностью, и эта вероятность не больше <span class="math notranslate nohighlight">\(r / (B + 1)\)</span>.</p>
+<p>Proof. Положим <span class="math notranslate nohighlight">\(r = \lfloor \alpha (B + 1) \rfloor\)</span>. Условие <a class="reference internal" href="#equation-eq-lrt-rule">(39)</a> равносильно условию <span class="math notranslate nohighlight">\(1 + m \le r\)</span>: вместе с самой <span class="math notranslate nohighlight">\(T\)</span> не меньше неё не больше <span class="math notranslate nohighlight">\(r\)</span> из <span class="math notranslate nohighlight">\(B + 1\)</span> статистик. Статистик с этим свойством в любом наборе не больше <span class="math notranslate nohighlight">\(r\)</span>: все они не меньше наименьшей из них, а не меньше неё не больше <span class="math notranslate nohighlight">\(r\)</span> статистик. Статистики независимы и одинаково распределены, поэтому каждая из них оказывается такой с одной и той же вероятностью, и эта вероятность не больше <span class="math notranslate nohighlight">\(r / (B + 1)\)</span>.</p>
 </div>
 <p>В тесте условие предложения выполнено приближённо: выборки берутся из подогнанной смеси, а не из истинной. Чем точнее <span class="math notranslate nohighlight">\(\hat\Psi_k\)</span>, тем ближе распределения <span class="math notranslate nohighlight">\(T\)</span> и <span class="math notranslate nohighlight">\(T^*_b\)</span>.</p>
 <p><strong>Выбор <span class="math notranslate nohighlight">\(B\)</span>.</strong> Наименьшее возможное p-значение равно <span class="math notranslate nohighlight">\(1 / (B + 1)\)</span>, поэтому отвергнуть гипотезу можно, только если</p>

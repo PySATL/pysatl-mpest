@@ -314,6 +314,7 @@
 <li class="toctree-l1"><a class="reference internal" href="mixture_model.html">Модель смеси</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="algorithms/index.html">EM-подобные алгоритмы</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="algorithms/em.html">EM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms/cem.html">CEM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="algorithms/ecm.html">ECM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="algorithms/ecme.html">ECME</a></li>
 </ul>
@@ -466,26 +467,26 @@
 <span id="id4"></span><h3>Шкала<a class="headerlink" href="#math-ic-scale" title="Ссылка на этот заголовок">#</a></h3>
 <p>Все критерии библиотеки записаны в шкале <span class="math notranslate nohighlight">\(-2\ell\)</span>, и меньшее значение лучше:</p>
 <div class="math notranslate nohighlight" id="equation-eq-ic">
-<span class="eqno">(25)<a class="headerlink" href="#equation-eq-ic" title="Ссылка на эту формулу">#</a></span>\[\mathrm{IC} = -2\ell + \mathrm{pen}.\]</div>
+<span class="eqno">(28)<a class="headerlink" href="#equation-eq-ic" title="Ссылка на эту формулу">#</a></span>\[\mathrm{IC} = -2\ell + \mathrm{pen}.\]</div>
 <p>Так критерии записаны у Akaike <a class="footnote-reference brackets" href="#footcite-akaike1974aic" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. Schwarz <a class="footnote-reference brackets" href="#footcite-schwarz1978bic" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> и Biernacki с соавторами <a class="footnote-reference brackets" href="#footcite-biernacki2000icl" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> максимизируют <span class="math notranslate nohighlight">\(\ell - \tfrac{1}{2}\mathrm{pen}\)</span>, а пакет mclust для R — величину <span class="math notranslate nohighlight">\(2\ell - p \ln n\)</span> <a class="footnote-reference brackets" href="#footcite-scrucca2016mclust" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>. Порядок моделей во всех шкалах один и тот же, но числа нужно пересчитывать. Смысл имеет только разность критериев двух смесей на одной выборке.</p>
 </section>
 <section id="math-ic-parameters">
 <span id="id9"></span><h3>Число свободных параметров<a class="headerlink" href="#math-ic-parameters" title="Ссылка на этот заголовок">#</a></h3>
 <p>Веса в сумме дают единицу, поэтому свободных весов на один меньше, чем компонент:</p>
 <div class="math notranslate nohighlight" id="equation-eq-ic-parameters">
-<span class="eqno">(26)<a class="headerlink" href="#equation-eq-ic-parameters" title="Ссылка на эту формулу">#</a></span>\[p = (k - 1) + \sum_{j=1}^{k} d_j,\]</div>
+<span class="eqno">(29)<a class="headerlink" href="#equation-eq-ic-parameters" title="Ссылка на эту формулу">#</a></span>\[p = (k - 1) + \sum_{j=1}^{k} d_j,\]</div>
 <p>где <span class="math notranslate nohighlight">\(d_j\)</span> — число параметров <span class="math notranslate nohighlight">\(j\)</span>-й компоненты, которые оцениваются по выборке. Параметр, зафиксированный через <code class="docutils literal notranslate"><span class="pre">family.view(...)</span></code>, в <span class="math notranslate nohighlight">\(d_j\)</span> не входит. Например, у смеси нормальной и экспоненциальной компонент <span class="math notranslate nohighlight">\(p = 1 + 2 + 1 = 4\)</span>.</p>
 </section>
 <section id="math-ic-aic">
 <span id="aic"></span><h3>AIC<a class="headerlink" href="#math-ic-aic" title="Ссылка на этот заголовок">#</a></h3>
 <div class="math notranslate nohighlight" id="equation-eq-aic">
-<span class="eqno">(27)<a class="headerlink" href="#equation-eq-aic" title="Ссылка на эту формулу">#</a></span>\[\mathrm{AIC} = -2\ell + 2p.\]</div>
+<span class="eqno">(30)<a class="headerlink" href="#equation-eq-aic" title="Ссылка на эту формулу">#</a></span>\[\mathrm{AIC} = -2\ell + 2p.\]</div>
 <p>Akaike оценивает модель по тому, насколько хорошо подогнанная плотность описывает новую выборку того же объёма из истинного распределения, то есть по расстоянию Кульбака–Лейблера <a class="footnote-reference brackets" href="#footcite-akaike1974aic" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. Логарифм правдоподобия на той же выборке, по которой подогнаны параметры, завышает это качество в среднем на <span class="math notranslate nohighlight">\(p\)</span>; штраф <span class="math notranslate nohighlight">\(2p\)</span> снимает это смещение. Вывод предполагает, что информационная матрица Фишера в истинной точке положительно определена. AIC ищет модель для прогноза, а не истинную модель.</p>
 </section>
 <section id="math-ic-bic">
 <span id="bic"></span><h3>BIC<a class="headerlink" href="#math-ic-bic" title="Ссылка на этот заголовок">#</a></h3>
 <div class="math notranslate nohighlight" id="equation-eq-bic">
-<span class="eqno">(28)<a class="headerlink" href="#equation-eq-bic" title="Ссылка на эту формулу">#</a></span>\[\mathrm{BIC} = -2\ell + p \ln n.\]</div>
+<span class="eqno">(31)<a class="headerlink" href="#equation-eq-bic" title="Ссылка на эту формулу">#</a></span>\[\mathrm{BIC} = -2\ell + p \ln n.\]</div>
 <p>BIC приближает интегральное правдоподобие модели, по которому модели сравнивают в байесовском подходе <a class="footnote-reference brackets" href="#footcite-schwarz1978bic" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>:</p>
 <div class="math notranslate nohighlight">
 \[-2 \ln \int L(\Psi \mid x) \, \pi(\Psi) \, d\Psi = -2\ell + p \ln n + O_P(1).\]</div>
@@ -494,7 +495,7 @@
 <section id="math-ic-caic">
 <span id="caic"></span><h3>CAIC<a class="headerlink" href="#math-ic-caic" title="Ссылка на этот заголовок">#</a></h3>
 <div class="math notranslate nohighlight" id="equation-eq-caic">
-<span class="eqno">(29)<a class="headerlink" href="#equation-eq-caic" title="Ссылка на эту формулу">#</a></span>\[\mathrm{CAIC} = -2\ell + p (\ln n + 1) = \mathrm{BIC} + p.\]</div>
+<span class="eqno">(32)<a class="headerlink" href="#equation-eq-caic" title="Ссылка на эту формулу">#</a></span>\[\mathrm{CAIC} = -2\ell + p (\ln n + 1) = \mathrm{BIC} + p.\]</div>
 <p>Штраф AIC не растёт с <span class="math notranslate nohighlight">\(n\)</span>, поэтому даже в регулярной модели вероятность выбрать лишние параметры не стремится к нулю. Bozdogan умножил на <span class="math notranslate nohighlight">\(\ln n\)</span> ту часть штрафа AIC, которая поправляет смещение, и получил критерий, у которого в регулярных вложенных моделях эта вероятность стремится к нулю <a class="footnote-reference brackets" href="#footcite-bozdogan1987caic" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>. При <span class="math notranslate nohighlight">\(n \ge 8\)</span> штрафы упорядочены: AIC мягче BIC, а BIC мягче CAIC.</p>
 </section>
 <section id="math-ic-icl">
@@ -502,10 +503,10 @@
 <p>ICL повторяет рассуждение BIC для <a class="reference internal" href="../glossary.html#term-11"><span class="xref std std-term">полных данных</span></a> — выборки вместе с метками компонент <a class="footnote-reference brackets" href="#footcite-biernacki2000icl" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>. К BIC добавляется плата за то, что наблюдения нельзя уверенно отнести к одной компоненте. Варианты различаются тем, чем заменяют неизвестные метки.</p>
 <p><strong>Жёсткий вариант</strong> (<code class="docutils literal notranslate"><span class="pre">ICL()</span></code>, по умолчанию) относит каждое наблюдение к самой вероятной компоненте; так ICL определяют Biernacki с соавторами <a class="footnote-reference brackets" href="#footcite-biernacki2000icl" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>:</p>
 <div class="math notranslate nohighlight" id="equation-eq-icl-hard">
-<span class="eqno">(30)<a class="headerlink" href="#equation-eq-icl-hard" title="Ссылка на эту формулу">#</a></span>\[\mathrm{ICL}_{\mathrm{hard}} = \mathrm{BIC} - 2 \sum_{i=1}^{n} \ln \max_{j} \tau_{ij}.\]</div>
+<span class="eqno">(33)<a class="headerlink" href="#equation-eq-icl-hard" title="Ссылка на эту формулу">#</a></span>\[\mathrm{ICL}_{\mathrm{hard}} = \mathrm{BIC} - 2 \sum_{i=1}^{n} \ln \max_{j} \tau_{ij}.\]</div>
 <p><strong>Мягкий вариант</strong> (<code class="docutils literal notranslate"><span class="pre">ICL(is_soft=True)</span></code>) заменяет метки их вероятностями <span class="math notranslate nohighlight">\(\tau_{ij}\)</span>; у McLachlan и Peel он называется ICL-BIC <a class="footnote-reference brackets" href="#footcite-mclachlan2000finite" id="id16" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>:</p>
 <div class="math notranslate nohighlight" id="equation-eq-icl-soft">
-<span class="eqno">(31)<a class="headerlink" href="#equation-eq-icl-soft" title="Ссылка на эту формулу">#</a></span>\[\mathrm{ICL}_{\mathrm{soft}} = \mathrm{BIC} - 2 \sum_{i=1}^{n} \sum_{j=1}^{k} \tau_{ij} \ln \tau_{ij}.\]</div>
+<span class="eqno">(34)<a class="headerlink" href="#equation-eq-icl-soft" title="Ссылка на эту формулу">#</a></span>\[\mathrm{ICL}_{\mathrm{soft}} = \mathrm{BIC} - 2 \sum_{i=1}^{n} \sum_{j=1}^{k} \tau_{ij} \ln \tau_{ij}.\]</div>
 <p>Здесь <span class="math notranslate nohighlight">\(0 \ln 0 = 0\)</span>. Обе добавки неотрицательны, и мягкая не меньше жёсткой: для каждого наблюдения</p>
 <div class="math notranslate nohighlight">
 \[-\sum_{j=1}^{k} \tau_{ij} \ln \tau_{ij} \ge -\sum_{j=1}^{k} \tau_{ij} \ln \max_{l} \tau_{il} = -\ln \max_{l} \tau_{il}.\]</div>
@@ -528,11 +529,11 @@
 <p>Пусть истинная смесь состоит из <span class="math notranslate nohighlight">\(k_0\)</span> компонент одного семейства, а кандидаты — смеси от 1 до <span class="math notranslate nohighlight">\(K \ge k_0\)</span> компонент.</p>
 <p><strong>Критерий не занижает число компонент</strong>, если штраф растёт медленнее <span class="math notranslate nohighlight">\(n\)</span>:</p>
 <div class="math notranslate nohighlight" id="equation-eq-ic-slow">
-<span class="eqno">(32)<a class="headerlink" href="#equation-eq-ic-slow" title="Ссылка на эту формулу">#</a></span>\[\frac{\mathrm{pen}_k(n)}{n} \to 0.\]</div>
+<span class="eqno">(35)<a class="headerlink" href="#equation-eq-ic-slow" title="Ссылка на эту формулу">#</a></span>\[\frac{\mathrm{pen}_k(n)}{n} \to 0.\]</div>
 <p>Смесь с недостающими компонентами хуже истинной на величину порядка <span class="math notranslate nohighlight">\(n\)</span> в <span class="math notranslate nohighlight">\(-2\ell\)</span>, и такой штраф этой разницы не перекрывает. Это теорема 4 Leroux <a class="footnote-reference brackets" href="#footcite-leroux1992mixing" id="id24" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a>; условию удовлетворяют AIC, BIC и CAIC. Условия теоремы проверены для экспоненциального распределения и для нормального с известной дисперсией. На компактном множестве параметров тот же вывод дают Nguyen и Nguyen, в том числе для нормальных компонент с разными дисперсиями <a class="footnote-reference brackets" href="#footcite-nguyen2025bicmod" id="id25" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a>.</p>
 <p><strong>Критерий не завышает число компонент</strong>, если штраф к тому же неограниченно растёт и заметно больше штрафа истинной модели:</p>
 <div class="math notranslate nohighlight" id="equation-eq-ic-grow">
-<span class="eqno">(33)<a class="headerlink" href="#equation-eq-ic-grow" title="Ссылка на эту формулу">#</a></span>\[\mathrm{pen}_k(n) \to \infty, \qquad \lim_{n \to \infty} \frac{\mathrm{pen}_k(n)}{\mathrm{pen}_{k_0}(n)} &gt; 1 \quad \text{при } k &gt; k_0.\]</div>
+<span class="eqno">(36)<a class="headerlink" href="#equation-eq-ic-grow" title="Ссылка на эту формулу">#</a></span>\[\mathrm{pen}_k(n) \to \infty, \qquad \lim_{n \to \infty} \frac{\mathrm{pen}_k(n)}{\mathrm{pen}_{k_0}(n)} &gt; 1 \quad \text{при } k &gt; k_0.\]</div>
 <p>Это теорема Keribin <a class="footnote-reference brackets" href="#footcite-keribin2000order" id="id26" role="doc-noteref"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></a>: при компактном множестве параметров, известной границе <span class="math notranslate nohighlight">\(K\)</span> и условиях на гладкость и моменты плотности компоненты вероятность выбрать <span class="math notranslate nohighlight">\(k_0\)</span> стремится к единице. Условию удовлетворяют BIC и CAIC, но не AIC, и AIC может завышать число компонент <a class="footnote-reference brackets" href="#footcite-mclachlan2000finite" id="id27" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>. Для нормальных смесей условия Keribin проверены при общей дисперсии, ограниченной снизу, и средних в компакте <a class="footnote-reference brackets" href="#footcite-baudry2015icl" id="id28" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a>. Для смесей сдвига, например нормальных с известной общей дисперсией, BIC состоятелен и без границы <span class="math notranslate nohighlight">\(K\)</span> <a class="footnote-reference brackets" href="#footcite-gassiat2013order" id="id29" role="doc-noteref"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></a>.</p>
 </section>
 <section id="id30">
